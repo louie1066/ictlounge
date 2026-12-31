@@ -1,0 +1,246 @@
+{
+ "title": "Section 1 Notes: Flat or Solid?",
+ "summary": "Detailed notes for Section 1 of 3D Design Basic: 1D, 2D and 3D, images and models, what CAD is, sizes in millimetres and how a design becomes an object, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "dimensions",
+   "lesson": "1d-2d-and-3d",
+   "title": "Dimensions: 1D, 2D and 3D",
+   "intro": "<p>The letter D stands for <strong>dimension</strong>, which means a direction that you can measure. Counting dimensions tells you if something is a line, a flat shape or a solid. Think of a piece of string, a sheet of paper and a brick.</p>",
+   "terms": [
+    {"term": "Dimension", "say": "A direction that you can measure."},
+    {"term": "Solid", "say": "A shape with length, width and height. It takes up space."}
+   ],
+   "steps": [
+    "Look at the object. Ask which directions you can measure.",
+    "Only length means it is <strong>1D</strong>: a line.",
+    "Length and width mean it is <strong>2D</strong>: flat.",
+    "Length, width and height mean it is <strong>3D</strong>: solid."
+   ],
+   "images": [
+    {"src": "cad-course/dimensions.svg", "alt": "Four drawings in a row. A point has no size. A line is 1D and has a length. A square is 2D and has a length and a width. A cube is 3D and has a length, a width and a height.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "measuring a shoebox",
+    "intro": "<p>You want to say how big a shoebox is. Count the numbers that you need.</p>",
+    "explain": [
+     "Measure from one end to the other. This is the length.",
+     "Measure from the front to the back. This is the width.",
+     "Measure from the bottom to the top. This is the height.",
+     "You needed three numbers, so the box is 3D."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "A square is 3D because it has four sides.", "why": "Count directions, not sides. A square has only length and width.", "right": "A square is 2D."},
+    {"wrong": "A thin book is flat, so it is 2D.", "why": "A thin book still has a height that you can measure. Thin is not the same as flat.", "right": "A thin book is 3D."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Sort three things",
+     "task": "<p>Say if each one is 1D, 2D or 3D: a drawn triangle, an orange, and a straight line made with a ruler.</p>",
+     "solution": ["The drawn triangle is 2D.", "The orange is 3D.", "The straight line is 1D."],
+     "explain": "<ul class=\"pc-points\"><li>The triangle goes across and down.</li><li>The orange also has a height that you can measure.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "How many numbers?",
+     "task": "<p>How many numbers do you need for the size of a ruled line, a window pane and a fridge? Treat the pane as flat.</p>",
+     "solution": ["The ruled line needs 1 number: its length.", "The flat pane needs 2 numbers: width and height.", "The fridge needs 3 numbers: width, depth and height."],
+     "explain": "<ul class=\"pc-points\"><li>The number of measurements matches the D.</li><li>A real pane has a small thickness. Here we ignore it.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Grow a shape",
+     "task": "<p>Start with a line that is 4 cm long. Explain how to turn it into a square, and then into a cube.</p>",
+     "solution": ["Give the line a width of 4 cm. It is now a flat square.", "Give the square a height of 4 cm. It is now a cube."],
+     "explain": "<ul class=\"pc-points\"><li>Each step adds one dimension.</li><li>All three sizes of the cube are 4 cm.</li></ul>"
+    }
+   ],
+   "remember": [
+    "1D is a line, 2D is flat and 3D is solid.",
+    "A dimension is a direction that you can measure."
+   ]
+  },
+  {
+   "id": "images-and-models",
+   "lesson": "1d-2d-and-3d",
+   "title": "Pictures and 3D models",
+   "intro": "<p>Images have dimensions too. A photo is flat, so it keeps only the side that the camera saw. A <strong>3D model</strong> keeps every side, so you can turn it round.</p>",
+   "terms": [
+    {"term": "Image", "say": "A picture that you can see, such as a photo or a drawing."},
+    {"term": "3D model", "say": "A solid object stored in a computer, with all of its sides."}
+   ],
+   "steps": [
+    "A straight line on a screen shows a 1D image: it only has length.",
+    "A photo or a drawing is a 2D image. It goes across and down.",
+    "A 3D model holds the shape of the whole object.",
+    "Your screen is flat. It draws a new 2D picture each time you turn the model."
+   ],
+   "images": [
+    {"src": "cad-course/line-photo-model.svg", "alt": "Three images side by side. 1D: a straight line with its length marked. 2D: a flat photo of a mug, which goes across and down. 3D: a model of a mug with an arrow round it, to show that it can turn.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "a picture of a chair",
+    "intro": "<p>You want to know what the back of a chair looks like. You have a photo and a 3D model.</p>",
+    "explain": [
+     "Look at the photo. It was taken from the front, so it shows the front.",
+     "Turn the photo over. You see plain paper, not the back of the chair.",
+     "Open the 3D model and turn it round.",
+     "The computer draws the back of the chair, because the model holds it."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "A flat screen cannot show a 3D model.", "why": "The screen shows flat pictures, one after another. The computer keeps the whole solid.", "right": "A flat screen can show a 3D model from any side."},
+    {"wrong": "A photo of a shoe is 3D because a shoe is 3D.", "why": "The object is 3D, but the photo of it is flat.", "right": "A photo of a shoe is a 2D image."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name the image",
+     "task": "<p>Is each one a 2D image or a 3D model? A poster on a wall, and a game character that you can view from behind.</p>",
+     "solution": ["The poster is a 2D image.", "The game character is a 3D model."],
+     "explain": "<ul class=\"pc-points\"><li>A poster goes across and down.</li><li>Seeing the character from behind shows that every side is stored.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Which is better?",
+     "task": "<p>A shop wants buyers to look at a bag from every side. Should it use one photo or a 3D model? Why?</p>",
+     "solution": ["It should use a 3D model.", "Buyers can turn the model round.", "One photo shows only one side."],
+     "explain": "<ul class=\"pc-points\"><li>A model holds the shape of every side.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Explain the trick",
+     "task": "<p>A friend asks how a flat screen can show a solid object. Answer in two or three sentences.</p>",
+     "solution": ["The computer stores the whole object.", "It draws a flat picture of the side that faces you.", "When you turn the object, it draws a new picture."],
+     "explain": "<ul class=\"pc-points\"><li>Your words can be different. Check that you said what is stored and what is drawn.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A photo is 2D. A 3D model is solid.",
+    "A 3D model holds the shape of every side, not only the side that you see."
+   ]
+  },
+  {
+   "id": "cad-and-sizes",
+   "lesson": "what-is-cad",
+   "title": "CAD and real sizes",
+   "intro": "<p><strong>CAD</strong> means computer-aided design: using a computer to design objects. A mistake on a screen is much cheaper to fix than a mistake in a real object. CAD sizes are real sizes, like the marks on a ruler.</p>",
+   "terms": [
+    {"term": "CAD", "say": "Computer-aided design: using a computer to design objects."},
+    {"term": "Millimetre (mm)", "say": "The unit for sizes in CAD. 10 mm make 1 cm."}
+   ],
+   "steps": [
+    "Measure the real object with a ruler.",
+    "Change centimetres into millimetres: multiply by 10.",
+    "Type the sizes in the CAD tool in mm.",
+    "Turn the design and check every side. Use Undo if you make a mistake."
+   ],
+   "images": [
+    {"src": "cad-course/stand-6.webp", "alt": "The finished phone stand in the 3D tool. A blue base holds a yellow back that leans away. The back has a diamond window. A green lip at the front has the name ALEX in raised white letters.", "width": 800, "height": 600}
+   ],
+   "example": {
+    "title": "sizes for a soap dish",
+    "intro": "<p>A bar of soap is 9 cm long, 6 cm wide and 2.5 cm high. You want its size for a CAD design.</p>",
+    "explain": [
+     "Length: 9 × 10 = 90 mm.",
+     "Width: 6 × 10 = 60 mm.",
+     "Height: 2.5 × 10 = 25 mm.",
+     "Write the three numbers on a sketch before you start to design."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I type 8 for a part that is 8 cm long.", "why": "The tool uses millimetres, so 8 means 8 mm. That is less than 1 cm.", "right": "I type 80 for a part that is 8 cm long."},
+    {"wrong": "CAD sizes are measured in pixels.", "why": "Pixels measure pictures. CAD uses real units, so the object can be made.", "right": "CAD sizes are measured in millimetres."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change to millimetres",
+     "task": "<p>Change these sizes into mm: 3 cm, 7.5 cm and 12 cm.</p>",
+     "solution": ["3 cm is 30 mm.", "7.5 cm is 75 mm.", "12 cm is 120 mm."],
+     "explain": "<ul class=\"pc-points\"><li>There are 10 mm in each centimetre, so multiply by 10.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Will it fit?",
+     "task": "<p>A toy car is 45 mm long. Its box is 5 cm long inside. Does the car fit? How much space is left?</p>",
+     "solution": ["5 cm is 50 mm.", "50 - 45 = 5.", "The car fits, with 5 mm to spare."],
+     "explain": "<ul class=\"pc-points\"><li>Use the same unit for both sizes before you compare them.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Why use CAD?",
+     "task": "<p>You want to design a shelf bracket. Give three ways that CAD helps you.</p>",
+     "solution": ["The sizes are exact.", "You can turn the design and check every side.", "Changes are quick, and Undo fixes mistakes."],
+     "explain": "<ul class=\"pc-points\"><li>Another good answer: you can send the design to a machine that makes it.</li></ul>"
+    }
+   ],
+   "remember": [
+    "CAD means computer-aided design.",
+    "Sizes in CAD are real sizes, in millimetres."
+   ]
+  },
+  {
+   "id": "idea-to-object",
+   "lesson": "what-is-cad",
+   "title": "From an idea to an object",
+   "intro": "<p>A <strong>3D printer</strong> can make a real object from your CAD design. You go through four steps in order. It is like a recipe: each step needs the one before it.</p>",
+   "terms": [
+    {"term": "Export", "say": "To save your design as a file that another program can use."},
+    {"term": "Slice", "say": "To cut a shape into thin layers, with a program called a slicer."}
+   ],
+   "steps": [
+    "<strong>Design</strong> the object in a CAD tool.",
+    "<strong>Export</strong> it as an STL file. This file holds the shape.",
+    "<strong>Slice</strong> it in a slicer program.",
+    "<strong>Print</strong> it, one layer on top of another."
+   ],
+   "images": [
+    {"src": "cad-course/idea-to-object.svg", "alt": "Four steps joined by arrows. 1, Design: a phone stand on a screen. 2, Export: an STL file. 3, Slice: the stand cut into layers. 4, Print: a 3D printer builds the stand.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "a new game counter",
+    "intro": "<p>A board game has lost one of its counters. Here is how you could make a new one.</p>",
+    "explain": [
+     "Design: draw a small, flat round counter in a CAD tool, with sizes in mm.",
+     "Export: save it as an STL file.",
+     "Slice: open the file in a slicer, which cuts the counter into layers.",
+     "Print: the 3D printer builds the counter from the bottom to the top."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I print first and slice later.", "why": "The printer needs the layers before it can start.", "right": "I slice first, then print."},
+    {"wrong": "The STL file is the real object.", "why": "An STL file holds only the shape. A printer must still build it.", "right": "The STL file describes the shape of the object."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "What comes next?",
+     "task": "<p>You have finished your design. What is the next step?</p>",
+     "solution": ["Export the design as an STL file."],
+     "explain": "<ul class=\"pc-points\"><li>The order is design, export, slice, print.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Match the job",
+     "task": "<p>Which step does each job? A program cuts the shape into layers. A machine builds the object. You choose the sizes.</p>",
+     "solution": ["Cutting into layers is the slice step.", "Building the object is the print step.", "Choosing the sizes is the design step."],
+     "explain": "<ul class=\"pc-points\"><li>Export is the step that is not on this list. It makes the file.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A change of plan",
+     "task": "<p>You printed a bookmark, but it is too short. Which steps do you do again, and in what order?</p>",
+     "solution": ["Change the length in the design.", "Export a new STL file.", "Slice the new file.", "Print it."],
+     "explain": "<ul class=\"pc-points\"><li>The old file still has the old length, so you need a new one.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Design, export, slice, print.",
+    "An STL file holds the shape of your object."
+   ]
+  }
+ ]
+}

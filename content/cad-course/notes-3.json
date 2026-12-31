@@ -1,0 +1,326 @@
+{
+ "title": "Section 3 Notes: Four Small Projects",
+ "summary": "Detailed notes for Section 3 of 3D Design Basic: flat tags with holes and names, hollow shapes, extruding your own drawings, planning a design and testing it, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "flat-tags",
+   "lesson": "name-key-ring",
+   "title": "Flat tags with holes and names",
+   "intro": "<p>A tag is a thin, flat plate with a name on it. A small hole lets you hang it up, like the tag on a suitcase. Small, flat objects are the best first prints.</p>",
+   "terms": [
+    {"term": "Rounded edges", "say": "A setting for a box that makes its sharp edges smooth."}
+   ],
+   "steps": [
+    "Add a thin box for the tag.",
+    "Add a cylinder where the hole goes. Make it taller than the tag.",
+    "Press <strong>Make hole</strong>, and check that it sticks out above and below.",
+    "Add text. Start the letters a little inside the tag.",
+    "Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>."
+   ],
+   "images": [
+    {"src": "cad-course/keyring.webp", "alt": "A flat blue tag with rounded edges. It has a small round hole on the left and the name SAM in raised white letters.", "width": 800, "height": 600}
+   ],
+   "example": {
+    "title": "a bike shed tag",
+    "intro": "<p>This tag is bigger than a key ring and says BIKE.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Type Width <strong>70</strong>, Depth <strong>30</strong>, Height <strong>3</strong>. Set <strong>Rounded edges</strong> to <strong>1</strong>. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Type 6, 6 and 10. Position -28, 0, -3. Press <strong>Make hole</strong>.",
+     "Press <strong>Text</strong> and type <strong>BIKE</strong>. Letter height <strong>10</strong>, Thickness <strong>2</strong>.",
+     "Position the text at 5, 0, 2.5.",
+     "Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "The tag is 3 mm high, so the hole is 3 mm high.", "why": "The tool may leave a very thin skin. Let the hole stick out on both sides.", "right": "The hole is 10 mm high and starts 3 mm below the plate."},
+    {"wrong": "The text has Above base 3, on a tag 3 mm high.", "why": "The letters only touch the top. Sink them a little so they are joined well.", "right": "The text has Above base 2.5."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Room at the edge",
+     "task": "<p>A tag is 70 mm wide. A 6 mm hole has its middle 28 mm left of the centre. How much tag is left between the hole and the left edge?</p>",
+     "solution": ["The left edge is at -35.", "The hole reaches -28 - 3 = -31.", "There is 4 mm of tag left."],
+     "explain": "<ul class=\"pc-points\"><li>Half of 70 is 35, and half of 6 is 3.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two holes",
+     "task": "<p>Make a tag 50 by 25 by 3 mm. Cut two holes, 4 mm wide, 20 mm left and right of the middle.</p>",
+     "solution": ["Press Box. Type 50, 25 and 3. Position 0, 0, 0.", "Press Cylinder. Type 4, 4 and 10. Position -20, 0, -3. Press Make hole.", "Press Cylinder. Type 4, 4 and 10. Position 20, 0, -3. Press Make hole.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>Each hole leaves 3 mm of tag at the short end.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Shelf label",
+     "task": "<p>Make a tag 70 by 20 by 3 mm, with rounded edges of 1. Cut a 4 mm hole 30 mm left of the middle. Add SHOES, 8 mm high and 2 mm thick, 5 mm right of the middle.</p>",
+     "solution": ["Press Box. Type 70, 20 and 3, and Rounded edges 1. Position 0, 0, 0.", "Press Cylinder. Type 4, 4 and 10. Position -30, 0, -3. Press Make hole.", "Press Text. Type SHOES. Letter height 8, Thickness 2.", "Position the text at 5, 0, 2.5.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>The letters start 0.5 mm inside the tag.</li><li>If the word is too wide, make the letter height smaller.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "A hole must stick out on both sides.",
+    "Small, flat objects are the best first prints."
+   ]
+  },
+  {
+   "id": "hollow-shapes",
+   "lesson": "pencil-pot",
+   "title": "Hollow shapes",
+   "intro": "<p>A pot, a cup and a tray are all hollow. You make one by cutting a smaller shape out of a bigger one. It is like scooping out the middle of a pumpkin.</p>",
+   "terms": [
+    {"term": "Hollow", "say": "Empty inside, with walls around the space."},
+    {"term": "Wall thickness", "say": "The outside width take away the inside width, divided by 2."}
+   ],
+   "steps": [
+    "Add the outside shape.",
+    "Add a second shape that is narrower: this is the inside.",
+    "Lift it above the plate by the floor thickness you want.",
+    "Press <strong>Make hole</strong>, then group the two shapes.",
+    "Check that the top is open: the hole must be higher than the pot."
+   ],
+   "images": [
+    {"src": "cad-course/pot-cutaway.svg", "alt": "A pencil pot cut in half. The outside is 70 mm wide, the inside is 62 mm wide, and the wall and the floor are 4 mm thick.", "width": 640, "height": 480},
+    {"src": "cad-course/pot.webp", "alt": "A round teal pencil pot, open at the top.", "width": 800, "height": 600}
+   ],
+   "example": {
+    "title": "a coin pot",
+    "intro": "<p>This short pot has walls and a floor that are 3 mm thick.</p>",
+    "explain": [
+     "Press <strong>Cylinder</strong>. Type 50, 50 and 30. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Type 44, 44 and 30. Position 0, 0, 3.",
+     "Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>.",
+     "Wall: (50 - 44) ÷ 2 = 3 mm. Floor: 3 mm."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "The inside starts at Above base 0.", "why": "The hole cuts right through, so the pot has no floor.", "right": "The inside starts a few mm above the plate."},
+    {"wrong": "Outside 50 and inside 44 means a 6 mm wall.", "why": "The 6 mm is shared between two sides of the pot.", "right": "Each wall is 3 mm thick."},
+    {"wrong": "I will drink from my printed cup.", "why": "Do not use a 3D print for food or drink. Food can stay in tiny gaps between the layers, and it is hard to clean.", "right": "I use my printed pot for pencils or other dry things."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Wall sum",
+     "task": "<p>A pot is 80 mm wide outside and 72 mm wide inside. How thick is each wall?</p>",
+     "solution": ["80 - 72 = 8.", "8 ÷ 2 = 4 mm."],
+     "explain": "<ul class=\"pc-points\"><li>Divide by 2 because there is a wall on each side.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A square tray",
+     "task": "<p>Make an open tray 60 wide, 40 deep and 20 mm high. Give it walls and a floor 3 mm thick.</p>",
+     "solution": ["Press Box. Type 60, 40 and 20. Position 0, 0, 0.", "Press Box. Type 54, 34 and 20. Position 0, 0, 3.", "Press Make hole.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>The inside is 6 mm smaller each way, so each wall is 3 mm.</li><li>The hole reaches 23 mm, so the top is open.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Six-sided pot",
+     "task": "<p>Make a pot with 6 sides. The outside is 40 by 40 by 50 mm. The inside is 32 by 32 mm, with a 5 mm floor.</p>",
+     "solution": ["Press Cylinder. Set Sides to 6. Type 40, 40 and 50. Position 0, 0, 0.", "Press Cylinder. Set Sides to 6. Type 32, 32 and 50. Position 0, 0, 5.", "Press Make hole.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>Both shapes need 6 sides, so the walls follow each other.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "To make something hollow, cut a smaller shape out of a bigger one.",
+    "Start the hole above the plate, so there is a floor."
+   ]
+  },
+  {
+   "id": "extrude-a-drawing",
+   "lesson": "draw-a-medal",
+   "title": "Turn a drawing into a solid",
+   "intro": "<p>To <strong>extrude</strong> means to give a flat shape a height. A cookie cutter does something like this: a flat outline becomes a thick biscuit. In the tool, <strong>Free draw</strong> turns your own drawing into a solid.</p>",
+   "terms": [
+    {"term": "Extrude", "say": "To give a flat shape a height, so it becomes solid."},
+    {"term": "Free draw", "say": "The button that lets you draw your own shape on the plate."}
+   ],
+   "steps": [
+    "Press <strong>Free draw</strong>. You look straight down at the plate.",
+    "Choose <strong>Filled shape</strong> or <strong>Line</strong>.",
+    "Draw with the left mouse button or your finger.",
+    "Press <strong>Done</strong>. Your drawing is now 3D.",
+    "Set <strong>Height</strong> and <strong>Above base</strong>. Sink it a little into the shape under it."
+   ],
+   "images": [
+    {"src": "cad-course/extrude.svg", "alt": "A flat drawing of a fish, then an arrow, then the same fish as a solid shape with a height of 3 mm.", "width": 640, "height": 480},
+    {"src": "cad-course/medal.webp", "alt": "A round yellow medal with a raised blue fish on it and a small hole at the top for a ribbon.", "width": 800, "height": 600}
+   ],
+   "example": {
+    "title": "a leaf badge",
+    "intro": "<p>Draw a leaf and fix it on top of a round disc.</p>",
+    "explain": [
+     "Press <strong>Cylinder</strong>. Type 40, 40 and 3. Position 0, 0, 0.",
+     "Press <strong>Free draw</strong> and choose <strong>Filled shape</strong>. Draw a leaf inside the circle.",
+     "Press <strong>Done</strong>.",
+     "Type <strong>3</strong> in Height and <strong>2</strong> in Above base.",
+     "The leaf is sunk 1 mm into the disc.",
+     "Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "The disc is 3 mm high, so the drawing goes at Above base 4.", "why": "There is a 1 mm gap, so you get loose parts.", "right": "The drawing goes at Above base 2."},
+    {"wrong": "I draw with very thin lines.", "why": "Thin lines can snap. For most home printers 1 mm is the least, and 2 mm is better.", "right": "I draw lines at least 2 mm thick."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Your own shape",
+     "task": "<p>Draw a filled cloud and make it 4 mm high.</p>",
+     "solution": ["Press Free draw and choose Filled shape.", "Draw round the edge of a cloud.", "Press Done.", "Type 4 in Height."],
+     "explain": "<ul class=\"pc-points\"><li>Your cloud can be any shape. The height is what matters.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Medium",
+     "title": "Game counter",
+     "task": "<p>Make a disc 30 by 30 by 4 mm. Draw a number on it. Make the number 2 mm high, sunk 1 mm into the disc. Then group.</p>",
+     "solution": ["Press Cylinder. Type 30, 30 and 4. Position 0, 0, 0.", "Press Free draw. Draw a number inside the circle. Press Done.", "Type 2 in Height and 3 in Above base.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>The number goes from 3 to 5 mm, so 1 mm sticks out.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Signed plate",
+     "task": "<p>Make a plate 80 by 30 by 3 mm. Sign it with a drawn <strong>Line</strong> 2 mm thick. Make the line 2 mm high at Above base 2. Then group.</p>",
+     "solution": ["Press Box. Type 80, 30 and 3. Position 0, 0, 0.", "Press Free draw. Choose Line and type 2 in Thickness.", "Sign your name on the plate and press Done.", "Type 2 in Height and 2 in Above base.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>The line starts 1 mm inside the plate, so it is joined.</li><li>Check that no part of your name hangs off the plate.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Extrude means to give a flat shape a height.",
+    "Lines in a drawing should be at least 1 mm thick."
+   ]
+  },
+  {
+   "id": "plan-a-design",
+   "lesson": "design-your-own",
+   "title": "Plan before you build",
+   "intro": "<p>Good designers start with a problem, not with a shape. A plan is like a map: it shows where you are going before you set off.</p>",
+   "terms": [
+    {"term": "Sketch", "say": "A quick drawing on paper that shows your idea and its sizes."}
+   ],
+   "steps": [
+    "Write down the problem that you want to solve.",
+    "<strong>Sketch</strong> your idea from the front and from above.",
+    "<strong>Measure</strong> the things that must fit. Add 0.5 mm of space on each side.",
+    "<strong>List</strong> the shapes that you need.",
+    "<strong>Build</strong> from the bottom to the top, then <strong>check</strong> from every side."
+   ],
+   "images": [
+    {"src": "cad-course/plan-sketch.svg", "alt": "A sketch on squared paper of a small house, from the front and from the side, with its sizes written on it: 40 mm wide, 30 mm deep, 30 mm to the roof and 50 mm in all.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "a glue stick holder",
+    "intro": "<p>The problem: a glue stick keeps rolling off the desk. It is 25 mm wide.</p>",
+    "explain": [
+     "Add 0.5 mm on each side: the hole is 26 mm wide.",
+     "Press <strong>Cylinder</strong>. Type 34, 34 and 20. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Type 26, 26 and 20. Position 0, 0, 3. Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>.",
+     "The wall is (34 - 26) ÷ 2 = 4 mm, and the floor is 3 mm."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "A pen is 10 mm thick, so the hole is 10 mm.", "why": "The hole is too tight. Leave space on each side.", "right": "The hole is 11 mm wide."},
+    {"wrong": "I guess the size of my object.", "why": "A guess is often wrong, and the print will not fit.", "right": "I measure the object with a ruler first."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make it fit",
+     "task": "<p>A marker is 12 mm thick. How wide should its hole be?</p>",
+     "solution": ["12 + 0.5 + 0.5 = 13 mm."],
+     "explain": "<ul class=\"pc-points\"><li>Add the space once for each side.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Brush block",
+     "task": "<p>Make a block 24 by 24 by 18 mm that holds a 9 mm paintbrush upright. Leave 0.5 mm of space on each side and a floor 3 mm thick.</p>",
+     "solution": ["Press Box. Type 24, 24 and 18. Position 0, 0, 0.", "Press Cylinder. Type 10, 10 and 20. Position 0, 0, 3.", "Press Make hole.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>9 + 0.5 + 0.5 = 10, so the hole is 10 mm wide.</li><li>It goes past the top, so it is open.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Eraser tray",
+     "task": "<p>An eraser is 40 by 20 mm. Make an open tray with 0.5 mm of space on each side. Use 2 mm walls and floor, and make it 10 mm high.</p>",
+     "solution": ["The inside is 41 by 21 mm. The outside is 45 by 25 mm.", "Press Box. Type 45, 25 and 10. Position 0, 0, 0.", "Press Box. Type 41, 21 and 10. Position 0, 0, 2. Press Make hole.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>Add the space first, then add the walls.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Start with a problem, then sketch and measure.",
+    "Leave about 0.5 mm of space on each side of a part that must fit."
+   ]
+  },
+  {
+   "id": "test-and-improve",
+   "lesson": "design-your-own",
+   "title": "Test and improve",
+   "intro": "<p>The first version of a design is almost never the best one. Designers make it, test it and change it. A cook does the same with a new recipe.</p>",
+   "terms": [
+    {"term": "Prototype", "say": "A first version that you make to test an idea."}
+   ],
+   "steps": [
+    "Check that the design is one piece and sits flat on the plate.",
+    "Check that every solid part is at least 2 mm thick.",
+    "Ask a friend what they would change.",
+    "Change one thing, then test again."
+   ],
+   "images": [
+    {"src": "cad-course/house.webp", "alt": "A tiny orange house with a red roof and a door cut out of the front.", "width": 800, "height": 600}
+   ],
+   "example": {
+    "title": "a better plant label",
+    "intro": "<p>Version 1 of a plant label had a stick 1 mm thick. It bent too easily.</p>",
+    "explain": [
+     "Open the design and select the group. Press <strong>Ungroup</strong>.",
+     "Select the stick. Type <strong>3</strong> in Height, so it is thicker.",
+     "Check that the other parts still overlap the stick.",
+     "Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>.",
+     "Press <strong>Save</strong>. This is version 2."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "My first design is finished, so I never check it.", "why": "Small faults hide on the back or underneath. Look from every side.", "right": "I check my design from every side and improve it."},
+    {"wrong": "The parts look joined from the top, so they are one piece.", "why": "From the top you cannot see a gap in height. Look from the front or the side too.", "right": "I check the front and the side views for gaps."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "First versions",
+     "task": "<p>What do you call a first version that you make to test an idea?</p>",
+     "solution": ["A prototype."],
+     "explain": "<ul class=\"pc-points\"><li>A prototype shows you what to change.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Too tight",
+     "task": "<p>A ring holder has a 15 mm hole for a 15 mm rod. The rod will not go in. What do you change?</p>",
+     "solution": ["Make the hole 16 mm wide."],
+     "explain": "<ul class=\"pc-points\"><li>That gives 0.5 mm of space on each side.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Tiny signpost",
+     "task": "<p>Make a base 30 by 30 by 4 mm with a 5 mm hole near one corner. Stand a 6 by 6 by 40 mm post on it, sunk 2 mm. Fix a 30 by 3 by 12 mm board to the front of the post.</p>",
+     "solution": ["Press Box. Type 30, 30 and 4. Position 0, 0, 0.", "Press Cylinder. Type 5, 5 and 10. Position 10, 10, -3. Press Make hole.", "Press Box. Type 6, 6 and 40. Position 0, 0, 2.", "Press Box. Type 30, 3 and 12. Position 0, -3, 30.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>The board goes 1.5 mm into the post, so it is joined.</li><li>Every solid part is at least 2 mm thick.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Make it, test it, improve it.",
+    "Ask other people what they would change."
+   ]
+  }
+ ]
+}

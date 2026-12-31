@@ -1,0 +1,924 @@
+{
+  "title": "Section 6 Notes: Repeating with while Loops",
+  "summary": "Detailed notes for Section 6 of Python Basic: while loops, start, check and change, infinite loops, validation, stop values and break, with diagrams, worked examples, common mistakes and practice tasks.",
+  "concepts": [
+    {
+      "id": "while-loops",
+      "lesson": "repeating-with-while",
+      "title": "Repeating with a while loop",
+      "intro": "<p>A <code>while</code> loop repeats for as long as a condition is True. It is useful when you do not know how many repeats you need. It is like filling a glass until it is full.</p>",
+      "terms": [
+        {
+          "term": "While loop",
+          "say": "A loop that repeats its indented lines for as long as its condition is True.",
+          "eg": "while lives > 0:",
+          "mark": "while"
+        },
+        {
+          "term": "Counter",
+          "say": "A variable that counts how many times something has happened.",
+          "eg": "count = count + 1",
+          "mark": "+ 1"
+        }
+      ],
+      "steps": [
+        "Give your variable a starting value.",
+        "Type <code>while</code>, then the condition, then a colon.",
+        "Indent the lines to repeat.",
+        "Inside the loop, change the variable.",
+        "Python checks the condition before every repeat. When it is False, the loop ends."
+      ],
+      "images": [
+        {
+          "src": "python-course/while-loop-flow.svg",
+          "alt": "A flowchart of a while loop. The program checks whether the condition is True. If yes, it runs the loop body and goes back to check again. If no, it carries on after the loop.",
+          "width": 640,
+          "height": 480,
+          "caption": "The condition is checked first, every time."
+        }
+      ],
+      "example": {
+        "title": "a piggy bank",
+        "intro": "<p>Coins go into a piggy bank until it holds at least 10.</p>",
+        "code": [
+          "money = 0",
+          "while money < 10:",
+          "    print(\"In the bank:\", money)",
+          "    money = money + 3",
+          "print(\"Enough!\", money)"
+        ],
+        "explain": [
+          "The loop shows 0, 3, 6 and 9.",
+          "Then <code>money</code> becomes 12, so <code>money &lt; 10</code> is False.",
+          "The last line runs once and shows <code>Enough! 12</code>."
+        ],
+        "out": [
+          "In the bank: 9",
+          "Enough! 12"
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "n = 0\nwhile n < 3\n    n = n + 1",
+          "why": "The colon is missing after the condition. Python shows a <strong>SyntaxError</strong>.",
+          "right": "n = 0\nwhile n < 3:\n    n = n + 1"
+        },
+        {
+          "wrong": "n = 1\nwhile n < 3:\n    print(\"Knock\")\n    n = n + 1",
+          "why": "You wanted 3 knocks but get 2. There is no error: <code>3 &lt; 3</code> is False. Use <code>&lt;=</code>.",
+          "right": "n = 1\nwhile n <= 3:\n    print(\"Knock\")\n    n = n + 1"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Star jumps",
+          "task": "<p>Use a <code>while</code> loop and a counter to print <code>Jump!</code> 4 times. Then print <code>Rest</code>.</p>",
+          "starter": [
+            "count = 0",
+            "# Write your loop here"
+          ],
+          "solution": [
+            "count = 0",
+            "while count < 4:",
+            "    print(\"Jump!\")",
+            "    count = count + 1",
+            "print(\"Rest\")"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The counter goes 0, 1, 2, 3.</li><li>At 4 the loop ends.</li></ul>",
+          "out": [
+            "Jump!\nRest"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Counted triangle",
+          "task": "<p>Draw a triangle with sides of 120 pixels. Use a <code>while</code> loop and a counter called <code>sides</code>. Turn left 120 degrees after each side.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "sides = 0",
+            "# Draw 3 sides"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "sides = 0",
+            "while sides < 3:",
+            "    t.forward(120)",
+            "    t.left(120)",
+            "    sides = sides + 1"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Add 1 to the counter after each side.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Doubling",
+          "task": "<p>Start with <code>n = 1</code>. While <code>n</code> is below 100, print it and then double it. Count the doublings. At the end, print <code>Doublings:</code> with the count.</p>",
+          "starter": [
+            "n = 1",
+            "count = 0",
+            "# Double n in a loop"
+          ],
+          "solution": [
+            "n = 1",
+            "count = 0",
+            "while n < 100:",
+            "    print(n)",
+            "    n = n * 2",
+            "    count = count + 1",
+            "print(\"Doublings:\", count)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The numbers shown are 1, 2, 4 and so on, up to 64.</li><li>There are 7 doublings.</li></ul>",
+          "out": [
+            "64\n",
+            "Doublings: 7"
+          ]
+        }
+      ],
+      "remember": [
+        "A <strong>while loop</strong> repeats for as long as its condition is True.",
+        "A <strong>counter</strong> counts how many times something has happened.",
+        "The condition is checked <strong>before</strong> each repeat."
+      ]
+    },
+    {
+      "id": "start-check-change",
+      "lesson": "conditions-that-change",
+      "title": "Start, check, change",
+      "intro": "<p>A good <code>while</code> loop has three parts. You <strong>start</strong> a variable, <strong>check</strong> it and <strong>change</strong> it. The change lets the condition become False, so the loop can end.</p>",
+      "terms": [
+        {
+          "term": "Condition",
+          "say": "A test that is either True or False.",
+          "eg": "while x < 150:",
+          "mark": "x < 150"
+        }
+      ],
+      "steps": [
+        "<strong>Start:</strong> give the variable a value before the loop.",
+        "<strong>Check:</strong> write the condition on the <code>while</code> line.",
+        "<strong>Change:</strong> add to the variable or take away from it inside the loop.",
+        "Count up with <code>&lt;</code> or <code>&lt;=</code>. Count down with <code>&gt;</code> or <code>&gt;=</code>.",
+        "If the condition is False at the start, the loop runs 0 times."
+      ],
+      "images": [
+        {
+          "src": "python-course/while-three-parts.svg",
+          "alt": "A while loop with three parts. Part 1, start: lives = 3 before the loop. Part 2, check: the condition lives > 0 on the while line. Part 3, change: lives = lives - 1 inside the loop. If nothing changes inside the loop, it never ends.",
+          "width": 640,
+          "height": 480,
+          "caption": "The three parts of a while loop."
+        },
+        {
+          "src": "python-course/while-zero-times.svg",
+          "alt": "The battery is 100, so the condition battery < 100 is False the first time it is checked. The loop body is skipped, so the loop runs 0 times.",
+          "width": 640,
+          "height": 480,
+          "caption": "A False condition at the start means the loop is skipped."
+        }
+      ],
+      "example": {
+        "title": "a dotted road",
+        "intro": "<p>The turtle draws road markings until it has gone 150 pixels.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "x = 0",
+          "while x < 150:",
+          "    t.forward(20)",
+          "    t.penup()",
+          "    t.forward(10)",
+          "    t.pendown()",
+          "    x = x + 30"
+        ],
+        "explain": [
+          "<code>x = 0</code> is the start.",
+          "<code>x &lt; 150</code> is the check.",
+          "<code>x = x + 30</code> is the change. The loop draws 5 dashes."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "temp = 20\nwhile temp > 100:\n    temp = temp + 10",
+          "why": "The sign is the wrong way round. <code>20 &gt; 100</code> is False, so the loop never runs. There is no error.",
+          "right": "temp = 20\nwhile temp < 100:\n    temp = temp + 10"
+        },
+        {
+          "wrong": "n = 10\nwhile n < 50:\n    print(n)\n    n = n + 10",
+          "why": "This stops at 40. To include 50, use <code>&lt;=</code>.",
+          "right": "n = 10\nwhile n <= 50:\n    print(n)\n    n = n + 10"
+        },
+        {
+          "wrong": "while n > 0:\n    n = n - 1",
+          "why": "There is no start. <code>n</code> has no value yet, so Python shows a <strong>NameError</strong>.",
+          "right": "n = 5\nwhile n > 0:\n    n = n - 1"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Down in fives",
+          "task": "<p>Print 20, 15, 10 and 5 with a <code>while</code> loop.</p>",
+          "starter": [
+            "n = 20",
+            "# Count down in fives"
+          ],
+          "solution": [
+            "n = 20",
+            "while n > 0:",
+            "    print(n)",
+            "    n = n - 5"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The change takes 5 away.</li><li>The loop ends when <code>n</code> is 0.</li></ul>",
+          "out": [
+            "20\n15\n10\n5\n"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Climbing stairs",
+          "task": "<p>Draw stairs until they are 100 pixels tall. Each step goes 30 across and 20 up. Use a variable called <code>height</code>.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "height = 0",
+            "# Draw steps in a loop"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "height = 0",
+            "while height < 100:",
+            "    t.forward(30)",
+            "    t.left(90)",
+            "    t.forward(20)",
+            "    t.right(90)",
+            "    height = height + 20"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The loop draws 5 steps.</li><li><code>t.right(90)</code> points the turtle across again.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Saving up",
+          "task": "<p>Ask for a goal and for the amount saved each week. Count the weeks until the savings reach the goal. Print <code>Weeks:</code> with the answer.</p>",
+          "starter": [
+            "goal = int(input(\"Goal: \"))",
+            "each = int(input(\"Each week: \"))",
+            "# Count the weeks"
+          ],
+          "solution": [
+            "goal = int(input(\"Goal: \"))",
+            "each = int(input(\"Each week: \"))",
+            "saved = 0",
+            "weeks = 0",
+            "while saved < goal:",
+            "    saved = saved + each",
+            "    weeks = weeks + 1",
+            "print(\"Weeks:\", weeks)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>For a goal of 50 and 8 each week, the answer is 7.</li><li>After 6 weeks there is only 48.</li></ul>",
+          "inputs": [
+            "50",
+            "8"
+          ],
+          "out": [
+            "Weeks: 7"
+          ]
+        }
+      ],
+      "remember": [
+        "A while loop needs three things: <strong>start</strong> the variable, <strong>check</strong> it, <strong>change</strong> it inside the loop.",
+        "If the condition is False at the start, the loop runs 0 times."
+      ]
+    },
+    {
+      "id": "infinite-loops",
+      "lesson": "infinite-loops",
+      "title": "Loops that never end",
+      "intro": "<p>If a condition never becomes False, the loop never ends. This is called an <strong>infinite loop</strong>. It will not hurt your computer: click <strong>Stop</strong> to end it.</p>",
+      "terms": [
+        {
+          "term": "Infinite loop",
+          "say": "A loop that never ends, because its condition never becomes False.",
+          "eg": "while True:",
+          "mark": "True"
+        }
+      ],
+      "steps": [
+        "Click <strong>Stop</strong> if a program will not finish.",
+        "Look at the condition on the <code>while</code> line.",
+        "Check that a line inside the loop changes that variable.",
+        "Check that the change moves towards making the condition False.",
+        "Check that the change line is indented."
+      ],
+      "images": [
+        {
+          "src": "python-course/infinite-loop.svg",
+          "alt": "An infinite loop. The variable n is 1 and never changes, so the condition n < 4 is True every time. A table shows True again and again. The loop never ends, so the learner must click the Stop button.",
+          "width": 640,
+          "height": 480,
+          "caption": "Nothing changes n, so the loop cannot end."
+        }
+      ],
+      "example": {
+        "title": "filling a tank",
+        "intro": "<p>This loop ends because the water level keeps rising.</p>",
+        "code": [
+          "water = 0",
+          "while water < 100:",
+          "    water = water + 25",
+          "    print(\"Level:\", water)",
+          "print(\"Tank full\")"
+        ],
+        "explain": [
+          "The levels are 25, 50, 75 and 100.",
+          "At 100 the condition <code>water &lt; 100</code> is False.",
+          "Without the change line, the level would stay at 0 and the loop would never end."
+        ],
+        "out": [
+          "Level: 100",
+          "Tank full"
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "n = 1\nwhile n < 5:\n    print(n)\nn = n + 1",
+          "why": "The change is not indented, so it is outside the loop. <code>n</code> stays at 1 and the loop never ends.",
+          "right": "n = 1\nwhile n < 5:\n    print(n)\n    n = n + 1"
+        },
+        {
+          "wrong": "n = 1\nwhile n < 5:\n    n = n - 1",
+          "why": "The change goes the wrong way. <code>n</code> gets smaller, so it is always below 5.",
+          "right": "n = 1\nwhile n < 5:\n    n = n + 1"
+        },
+        {
+          "wrong": "n = 0\nwhile n != 10:\n    n = n + 3",
+          "why": "<code>n</code> goes 9, then 12, and jumps past 10. The loop never ends. Use <code>&lt;</code>.",
+          "right": "n = 0\nwhile n < 10:\n    n = n + 3"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Missing change",
+          "task": "<p>This program should print 1, 2, 3 and 4. It never ends. Fix it.</p>",
+          "starter": [
+            "n = 1",
+            "while n <= 4:",
+            "    print(n)"
+          ],
+          "solution": [
+            "n = 1",
+            "while n <= 4:",
+            "    print(n)",
+            "    n = n + 1"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The new line is indented, so it is inside the loop.</li></ul>",
+          "out": [
+            "1\n2\n3\n4\n"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Wrong direction",
+          "task": "<p>This spiral should have sides of 20, 40 and 60. Fix the loop so that it stops.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "size = 20",
+            "while size < 80:",
+            "    t.forward(size)",
+            "    t.left(90)",
+            "    size = size - 20"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "size = 20",
+            "while size < 80:",
+            "    t.forward(size)",
+            "    t.left(90)",
+            "    size = size + 20"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The size must grow to reach 80.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Jumping past",
+          "task": "<p>This should print 10, 6 and 2, then <code>Stop</code>. It never ends. Change the condition to fix it.</p>",
+          "starter": [
+            "n = 10",
+            "while n != 0:",
+            "    print(n)",
+            "    n = n - 4",
+            "print(\"Stop\")"
+          ],
+          "solution": [
+            "n = 10",
+            "while n > 0:",
+            "    print(n)",
+            "    n = n - 4",
+            "print(\"Stop\")"
+          ],
+          "explain": "<ul class=\"pc-points\"><li><code>n</code> goes from 2 to -2 and never equals 0.</li><li><code>n &gt; 0</code> still works when it jumps past.</li></ul>",
+          "out": [
+            "10\n6\n2\nStop"
+          ]
+        }
+      ],
+      "remember": [
+        "An <strong>infinite loop</strong> never ends, because its condition never becomes False.",
+        "Make sure the loop changes a variable towards making the condition False.",
+        "Press Stop to end a loop that will not finish."
+      ]
+    },
+    {
+      "id": "validation",
+      "lesson": "validation-loops",
+      "title": "Checking input with a loop",
+      "intro": "<p>People sometimes type the wrong thing. A <strong>validation loop</strong> asks again until the answer is allowed. It is like a ticket machine that returns a bad coin.</p>",
+      "terms": [
+        {
+          "term": "Validation",
+          "say": "Checking that data is sensible before the program uses it."
+        }
+      ],
+      "steps": [
+        "Ask the question once, before the loop.",
+        "Write a <code>while</code> condition that lists the <strong>bad</strong> answers.",
+        "Inside the loop, show a message and ask again.",
+        "Use the answer after the loop, when you know it is good."
+      ],
+      "images": [
+        {
+          "src": "python-course/validation-loop.svg",
+          "alt": "A validation loop flowchart. Ask the user. If the answer is OK, carry on. If not, show a message and ask again. The code below shows while sides < 3 or sides > 12, which lists the bad answers.",
+          "width": 640,
+          "height": 480,
+          "caption": "A bad answer sends the program back to ask again."
+        }
+      ],
+      "example": {
+        "title": "choosing a month",
+        "intro": "<p>A month number must be from 1 to 12.</p>",
+        "code": [
+          "m = int(input(\"Month: \"))",
+          "while m < 1 or m > 12:",
+          "    print(\"Use 1 to 12\")",
+          "    m = int(input(\"Month: \"))",
+          "print(\"Month saved:\", m)"
+        ],
+        "explain": [
+          "Suppose you type 15, then 0, then 7.",
+          "15 and 0 are bad, so the program asks again.",
+          "7 is allowed, so the loop ends."
+        ],
+        "inputs": [
+          "15",
+          "0",
+          "7"
+        ],
+        "out": [
+          "Month saved: 7"
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "while x < 1 and x > 10:",
+          "why": "No number is below 1 and above 10 at once. The loop never runs, so bad numbers get in.",
+          "right": "while x < 1 or x > 10:"
+        },
+        {
+          "wrong": "while a != \"cat\" or a != \"dog\":",
+          "why": "Every answer is either not <code>\"cat\"</code> or not <code>\"dog\"</code>. The loop never ends. Use <code>and</code>.",
+          "right": "while a != \"cat\" and a != \"dog\":"
+        },
+        {
+          "wrong": "x = int(input(\"1 to 9: \"))\nwhile x > 9:\n    print(\"Too big\")",
+          "why": "The loop never asks again, so <code>x</code> never changes. A number above 9 prints <code>Too big</code> for ever.",
+          "right": "x = int(input(\"1 to 9: \"))\nwhile x > 9:\n    x = int(input(\"1 to 9: \"))"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Volume control",
+          "task": "<p>Ask for a volume from 0 to 10. Keep asking until it is in range. Then print <code>Volume:</code> with the number.</p>",
+          "starter": [
+            "v = int(input(\"Volume: \"))",
+            "# Check the answer"
+          ],
+          "solution": [
+            "v = int(input(\"Volume: \"))",
+            "while v < 0 or v > 10:",
+            "    v = int(input(\"Volume: \"))",
+            "print(\"Volume:\", v)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The bad answers are below 0 or above 10.</li></ul>",
+          "inputs": [
+            "11",
+            "-2",
+            "6"
+          ],
+          "out": [
+            "Volume: 6"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Pen colour",
+          "task": "<p>Ask for <code>r</code> (red) or <code>b</code> (blue) and keep asking until you get one. Then draw a 100 pixel line in that colour.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "c = input(\"r or b? \")",
+            "# Check, then draw"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "c = input(\"r or b? \")",
+            "while c != \"r\" and c != \"b\":",
+            "    c = input(\"r or b? \")",
+            "if c == \"r\":",
+            "    t.color(\"red\")",
+            "else:",
+            "    t.color(\"blue\")",
+            "t.forward(100)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Use <code>and</code>: a bad answer is not r and not b.</li></ul>",
+          "inputs": [
+            "pink",
+            "b"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Count the bad tries",
+          "task": "<p>Ask for a size from 20 to 100. Count the bad answers. Print <code>Bad tries:</code> with the count, then draw a square of that size.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "size = int(input(\"Size: \"))",
+            "tries = 0",
+            "# Check, count, then draw"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "size = int(input(\"Size: \"))",
+            "tries = 0",
+            "while size < 20 or size > 100:",
+            "    tries = tries + 1",
+            "    size = int(input(\"Size: \"))",
+            "print(\"Bad tries:\", tries)",
+            "for i in range(4):",
+            "    t.forward(size)",
+            "    t.left(90)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The counter goes up only inside the loop.</li><li>The <code>for</code> loop draws the square afterwards.</li></ul>",
+          "inputs": [
+            "5",
+            "200",
+            "80"
+          ],
+          "out": [
+            "Bad tries: 2"
+          ]
+        }
+      ],
+      "remember": [
+        "A validation loop keeps asking until the answer is allowed.",
+        "The <code>while</code> condition lists the <strong>bad</strong> answers.",
+        "Ask once before the loop, and again inside it."
+      ]
+    },
+    {
+      "id": "stop-values",
+      "lesson": "stop-values",
+      "title": "Stop values",
+      "intro": "<p>Sometimes only the user knows when there is no more data. They type a special <strong>stop value</strong> to say they have finished. It works like saying \"that is all\" at a shop.</p>",
+      "terms": [
+        {
+          "term": "Stop value",
+          "say": "A special value that tells a loop to stop. It is not real data. It is also called a <strong>sentinel</strong>."
+        }
+      ],
+      "steps": [
+        "Choose a value that can never be real data.",
+        "Ask for the first value before the loop.",
+        "Loop while the value is not the stop value.",
+        "Use the value, then ask for the next one at the end of the loop."
+      ],
+      "images": [
+        {
+          "src": "python-course/sentinel-loop.svg",
+          "alt": "A loop with a stop value. The user types 50, 80 and 30, which are added to the total. Then the user types -1, the stop value, which ends the loop. The stop value is not used.",
+          "width": 640,
+          "height": 480,
+          "caption": "The stop value ends the loop and is not added."
+        }
+      ],
+      "example": {
+        "title": "a shopping basket",
+        "intro": "<p>Type each price. Type 0 when the basket is empty.</p>",
+        "code": [
+          "total = 0",
+          "items = 0",
+          "p = int(input(\"Price: \"))",
+          "while p != 0:",
+          "    total = total + p",
+          "    items = items + 1",
+          "    p = int(input(\"Price: \"))",
+          "print(\"Items:\", items)",
+          "print(\"Total:\", total)"
+        ],
+        "explain": [
+          "Suppose you type 3, 5, 2 and then 0.",
+          "There are 3 items, with a total of 10.",
+          "The 0 only stops the loop."
+        ],
+        "inputs": [
+          "3",
+          "5",
+          "2",
+          "0"
+        ],
+        "out": [
+          "Items: 3",
+          "Total: 10"
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "a = input(\"Word: \")\nwhile a != 0:\n    a = input(\"Word: \")",
+          "why": "<code>input()</code> gives text, and the text \"0\" is not the number 0. The loop never ends.",
+          "right": "a = input(\"Word: \")\nwhile a != \"0\":\n    a = input(\"Word: \")"
+        },
+        {
+          "wrong": "print(total / count)",
+          "why": "If nothing was typed, <code>count</code> is 0. Python shows a <strong>ZeroDivisionError</strong>. Check first.",
+          "right": "if count > 0:\n    print(total / count)"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Game points",
+          "task": "<p>Keep asking for points until the user types 0. Then print <code>Score:</code> with the total.</p>",
+          "starter": [
+            "score = 0",
+            "p = int(input(\"Points: \"))",
+            "# Add until 0"
+          ],
+          "solution": [
+            "score = 0",
+            "p = int(input(\"Points: \"))",
+            "while p != 0:",
+            "    score = score + p",
+            "    p = int(input(\"Points: \"))",
+            "print(\"Score:\", score)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Add first, then ask for the next number.</li></ul>",
+          "inputs": [
+            "10",
+            "25",
+            "5",
+            "0"
+          ],
+          "out": [
+            "Score: 40"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Guest list",
+          "task": "<p>Keep asking for names until the user types <code>done</code>. Then print <code>Guests:</code> with how many names were typed.</p>",
+          "starter": [
+            "count = 0",
+            "name = input(\"Name: \")",
+            "# Count until done"
+          ],
+          "solution": [
+            "count = 0",
+            "name = input(\"Name: \")",
+            "while name != \"done\":",
+            "    count = count + 1",
+            "    name = input(\"Name: \")",
+            "print(\"Guests:\", count)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The word <code>done</code> is not counted.</li></ul>",
+          "inputs": [
+            "Mia",
+            "Leo",
+            "Ana",
+            "done"
+          ],
+          "out": [
+            "Guests: 3"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Average height",
+          "task": "<p>Ask for heights in centimetres until -1. Print the average with <code>Average:</code>. If no height was typed, print <code>No data</code>.</p>",
+          "starter": [
+            "total = 0",
+            "count = 0",
+            "h = int(input(\"Height: \"))",
+            "# Finish the program"
+          ],
+          "solution": [
+            "total = 0",
+            "count = 0",
+            "h = int(input(\"Height: \"))",
+            "while h != -1:",
+            "    total = total + h",
+            "    count = count + 1",
+            "    h = int(input(\"Height: \"))",
+            "if count > 0:",
+            "    avg = total / count",
+            "    print(\"Average:\", avg)",
+            "else:",
+            "    print(\"No data\")"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The <code>if</code> stops you dividing by 0.</li></ul>",
+          "inputs": [
+            "150",
+            "160",
+            "-1"
+          ],
+          "out": [
+            "Average: 155.0"
+          ]
+        }
+      ],
+      "remember": [
+        "A stop value only tells the loop to stop. Do not add or count it.",
+        "Ask once before the loop, and again at the end of it."
+      ]
+    },
+    {
+      "id": "break",
+      "lesson": "stop-values",
+      "title": "Leaving a loop with break",
+      "intro": "<p><code>break</code> leaves a loop at once. You can put it inside <code>while True:</code>, a loop whose condition is always True. Then you only need to write the question once.</p>",
+      "terms": [
+        {
+          "term": "break",
+          "say": "A command that leaves the loop at once.",
+          "eg": "    break",
+          "mark": "break"
+        }
+      ],
+      "steps": [
+        "Start with <code>while True:</code>",
+        "Ask for the value inside the loop.",
+        "Use <code>if</code> to check for the stop value.",
+        "Under the <code>if</code>, indented once more, write <code>break</code>.",
+        "Put the lines that use the value after the check."
+      ],
+      "images": [
+        {
+          "src": "python-course/break-exit.svg",
+          "alt": "Leaving a loop with break. Inside while True, the program asks the user, then checks for the stop value. If it is not the stop value, the loop goes round again. If it is, break leaves the loop and the program carries on after it.",
+          "width": 640,
+          "height": 480,
+          "caption": "break jumps out to the first line after the loop."
+        }
+      ],
+      "example": {
+        "title": "the secret word",
+        "intro": "<p>The program keeps asking until you type the secret word.</p>",
+        "code": [
+          "while True:",
+          "    w = input(\"Secret word: \")",
+          "    if w == \"moon\":",
+          "        break",
+          "    print(\"Try again\")",
+          "print(\"Door open\")"
+        ],
+        "explain": [
+          "Suppose you type <code>sun</code> and then <code>moon</code>.",
+          "<code>sun</code> shows <code>Try again</code>.",
+          "<code>moon</code> reaches <code>break</code>, so the loop ends and the door opens."
+        ],
+        "inputs": [
+          "sun",
+          "moon"
+        ],
+        "out": [
+          "Try again",
+          "Door open"
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "while True:\n    a = input(\"Quit? \")\n    if a == \"yes\":\n        print(\"Bye\")",
+          "why": "There is no <code>break</code>, so the loop never ends.",
+          "right": "while True:\n    a = input(\"Quit? \")\n    if a == \"yes\":\n        break"
+        },
+        {
+          "wrong": "while True:\n    a = input(\"Quit? \")\n    if a == \"yes\":\n        print(\"Bye\")\n    break",
+          "why": "<code>break</code> is not inside the <code>if</code>. The loop ends after one question, whatever you type.",
+          "right": "while True:\n    a = input(\"Quit? \")\n    if a == \"yes\":\n        break"
+        },
+        {
+          "wrong": "while true:\n    break",
+          "why": "Python needs a capital T. <code>true</code> gives a <strong>NameError</strong>.",
+          "right": "while True:\n    break"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Echo",
+          "task": "<p>Keep asking for a word and print it back. When the user types <code>bye</code>, stop and print <code>The end</code>. Do not print <code>bye</code>.</p>",
+          "starter": [
+            "while True:",
+            "    word = input(\"Word: \")",
+            "    # Check, then print"
+          ],
+          "solution": [
+            "while True:",
+            "    word = input(\"Word: \")",
+            "    if word == \"bye\":",
+            "        break",
+            "    print(word)",
+            "print(\"The end\")"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Check before you print.</li></ul>",
+          "inputs": [
+            "hello",
+            "tree",
+            "bye"
+          ],
+          "out": [
+            "hello\ntree\nThe end"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Turtle steering",
+          "task": "<p>Keep asking for a turn in degrees. Stop at 0. For any other number, turn left by it and draw a 60 pixel line.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "while True:",
+            "    # Ask, check, turn, draw"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "while True:",
+            "    turn = int(input(\"Turn: \"))",
+            "    if turn == 0:",
+            "        break",
+            "    t.left(turn)",
+            "    t.forward(60)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>0 is the stop value, so nothing is drawn for it.</li></ul>",
+          "inputs": [
+            "90",
+            "90",
+            "45",
+            "0"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Guess the number",
+          "task": "<p>The secret number is 7. Keep asking until it is guessed. Count every guess. Then print <code>Guesses:</code> with the count.</p>",
+          "starter": [
+            "count = 0",
+            "while True:",
+            "    # Ask and count"
+          ],
+          "solution": [
+            "count = 0",
+            "while True:",
+            "    g = int(input(\"Guess: \"))",
+            "    count = count + 1",
+            "    if g == 7:",
+            "        break",
+            "print(\"Guesses:\", count)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Count before the check, so the right guess is counted too.</li></ul>",
+          "inputs": [
+            "3",
+            "9",
+            "7"
+          ],
+          "out": [
+            "Guesses: 3"
+          ]
+        }
+      ],
+      "remember": [
+        "<code>break</code> leaves the loop at once. The program carries on after it.",
+        "A <code>while True</code> loop needs a <code>break</code>, or it is an infinite loop."
+      ]
+    }
+  ]
+}

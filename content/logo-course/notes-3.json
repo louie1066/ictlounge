@@ -1,0 +1,417 @@
+{
+ "title": "Section 3 Notes: The Pen",
+ "summary": "Detailed notes for Section 3 of Logo Basic: pen up and down, pen colours, mixing colours, pen size, hiding the turtle and filling shapes, with diagrams, worked examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "pen-up-down",
+   "lesson": "pen-up-and-pen-down",
+   "title": "Pen up and pen down",
+   "intro": "<p>The turtle holds a pen. With the pen down it draws, and with the pen up it only moves. It is like lifting your pencil to start a new part of a picture.</p>",
+   "terms": [
+    {"term": "PENUP (PU)", "say": "Lifts the pen, so the turtle moves without drawing.", "eg": "PU", "mark": "PU"},
+    {"term": "PENDOWN (PD)", "say": "Puts the pen down, so the turtle draws again.", "eg": "PD", "mark": "PD"},
+    {"term": "Gap", "say": "A space where the turtle walked but did not draw.", "eg": "PU FD 25 PD", "mark": "FD 25"}
+   ],
+   "steps": [
+    "Draw the first part with the pen down.",
+    "Use <code>PU</code> to lift the pen.",
+    "Walk and turn to the next place.",
+    "Use <code>PD</code> to put the pen down.",
+    "Draw the next part."
+   ],
+   "images": [{"src": "logo-course/logo-pen-up-down.svg", "alt": "Two drawing areas. With the pen down, the turtle walks up and draws a line, and the dot in its shell is filled. With the pen up, the turtle walks up the same way but no line is drawn, and the dot in its shell is an empty ring.", "width": 640, "height": 480}, {"src": "logo-course/logo-dashed-line.svg", "alt": "The code FD 30, PU, FD 20, PD, FD 30. The turtle draws a line, then leaves a gap while the pen is up, then draws a line again.", "width": 640, "height": 480}],
+   "example": {
+    "title": "two goal posts",
+    "intro": "<p>Draw one post, hop across without drawing, then draw the other.</p>",
+    "code": ["FD 80", "PU", "RT 90", "FD 60", "RT 90", "PD", "FD 80"],
+    "explain": [
+     "<code>FD 80</code> draws the first post.",
+     "With the pen up, the turtle crosses the top without a line.",
+     "The second <code>RT 90</code> makes it face down.",
+     "After <code>PD</code> it draws the second post."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "FD 50\nPU\nFD 20\nFD 50", "why": "The pen is never put down again, so the last line does not show.", "right": "FD 50\nPU\nFD 20\nPD\nFD 50"},
+    {"wrong": "FD 50\nPU\nPD\nFD 20", "why": "<code>PD</code> comes before the walk, so there is no gap.", "right": "FD 50\nPU\nFD 20\nPD"},
+    {"wrong": "PU 20", "why": "<code>PU</code> takes no number. Logo does not know what the <code>20</code> is for.", "right": "PU\nFD 20"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two lines and a big gap",
+     "task": "<p>Draw a line of <strong>60</strong> going up. Leave a gap of <strong>50</strong>. Draw another line of <strong>60</strong>.</p>",
+     "starter": ["FD 60", "PU"],
+     "solution": ["FD 60", "PU", "FD 50", "PD", "FD 60"],
+     "explain": "<ul class=\"pc-points\"><li>The gap is the walk between <code>PU</code> and <code>PD</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "An equals sign",
+     "task": "<p>Turn right and draw <strong>80</strong>. With the pen up, turn right, walk <strong>30</strong> and turn right. Put the pen down and draw <strong>80</strong>.</p>",
+     "starter": ["RT 90", "FD 80", "PU"],
+     "solution": ["RT 90", "FD 80", "PU", "RT 90", "FD 30", "RT 90", "PD", "FD 80"],
+     "explain": "<ul class=\"pc-points\"><li>Two right turns bring the turtle round to face left.</li><li>The second line goes under the first.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two boxes apart",
+     "task": "<p>Draw a square with sides of <strong>50</strong>, turning right. With the pen up, turn right, walk <strong>80</strong> and turn left. Put the pen down and draw the square again.</p>",
+     "starter": ["FD 50", "RT 90"],
+     "solution": ["FD 50", "RT 90", "FD 50", "RT 90", "FD 50", "RT 90", "FD 50", "RT 90", "PU", "RT 90", "FD 80", "LT 90", "PD", "FD 50", "RT 90", "FD 50", "RT 90", "FD 50", "RT 90", "FD 50", "RT 90"],
+     "explain": "<ul class=\"pc-points\"><li><code>LT 90</code> makes the turtle face up again.</li><li>The walk of 80 leaves a gap of 30 between the boxes.</li></ul>"
+    }
+   ],
+   "remember": ["<strong>PU</strong> lifts the pen. The turtle moves with no line.", "<strong>PD</strong> puts the pen down. The turtle draws again.", "A gap is made with <code>PU</code>, a walk, then <code>PD</code>."]
+  },
+  {
+   "id": "pen-colours",
+   "lesson": "pen-colours",
+   "title": "Colour names and numbers",
+   "intro": "<p>The pen starts black. <code>SETPC</code> picks a new colour, like choosing a new felt pen. You can give a colour name or a number.</p>",
+   "terms": [
+    {"term": "SETPENCOLOR (SETPC)", "say": "Sets the pen colour for the next lines.", "eg": "SETPC purple", "mark": "purple"},
+    {"term": "Colour number", "say": "A number from 0 to 15 that stands for a colour.", "eg": "SETPC 5", "mark": "5"}
+   ],
+   "steps": [
+    "Write <code>SETPC</code> and a space.",
+    "Add a name such as <code>purple</code>, or a number from 0 to 15.",
+    "Draw your line after it.",
+    "Use <code>SETPC</code> again to change colour."
+   ],
+   "images": [{"src": "logo-course/logo-colour-names.svg", "alt": "Eight colours and their names: red, orange, yellow, green, blue, purple, pink and brown. The code SETPC red gives a red pen.", "width": 640, "height": 480}, {"src": "logo-course/logo-colour-numbers.svg", "alt": "A chart of the colour numbers 0 to 15. 0 is black, 1 is blue, 2 is green, 3 is cyan, 4 is red, 5 is magenta, 6 is yellow and 7 is white. Numbers 8 to 15 are brown, gold, olive green, grey-blue, salmon pink, purple, orange and grey.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a three colour path",
+    "intro": "<p>Change the colour before each line.</p>",
+    "code": ["SETPC purple", "FD 70", "RT 90", "SETPC orange", "FD 70", "RT 90", "SETPC green", "FD 70"],
+    "explain": [
+     "The first line is purple and goes up.",
+     "The second line is orange and goes right.",
+     "The third line is green and goes down."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "SETPC 20\nFD 50", "why": "Colour numbers stop at <code>15</code>. Logo shows a message.", "right": "SETPC 4\nFD 50"},
+    {"wrong": "FD 50\nSETPC pink", "why": "The line was drawn before the colour changed, so it stays black.", "right": "SETPC pink\nFD 50"},
+    {"wrong": "SETPC bleu\nFD 50", "why": "The name is spelled wrong. Logo does not know the colour <code>bleu</code>.", "right": "SETPC blue\nFD 50"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A pink line",
+     "task": "<p>Draw a <strong>pink</strong> line that is <strong>110</strong> steps long.</p>",
+     "starter": ["FD 110"],
+     "solution": ["SETPC pink", "FD 110"],
+     "explain": "<ul class=\"pc-points\"><li>Set the colour first, then draw.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A four colour square",
+     "task": "<p>Draw a square with sides of <strong>80</strong>, turning right. Make the sides <strong>red</strong>, <strong>blue</strong>, <strong>green</strong> and <strong>orange</strong>, in that order.</p>",
+     "starter": ["SETPC red", "FD 80"],
+     "solution": ["SETPC red", "FD 80", "RT 90", "SETPC blue", "FD 80", "RT 90", "SETPC green", "FD 80", "RT 90", "SETPC orange", "FD 80", "RT 90"],
+     "explain": "<ul class=\"pc-points\"><li>Put a new <code>SETPC</code> before each side.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three stripes",
+     "task": "<p>Turn right and draw <strong>100</strong> in colour <strong>1</strong>. With the pen up, turn right, walk <strong>30</strong>, turn right. Draw <strong>100</strong> in colour <strong>4</strong>. Move down <strong>30</strong> the same way with left turns. Draw <strong>100</strong> in colour <strong>2</strong>.</p>",
+     "starter": ["RT 90", "SETPC 1", "FD 100"],
+     "solution": ["RT 90", "SETPC 1", "FD 100", "PU", "RT 90", "FD 30", "RT 90", "PD", "SETPC 4", "FD 100", "PU", "LT 90", "FD 30", "LT 90", "PD", "SETPC 2", "FD 100"],
+     "explain": "<ul class=\"pc-points\"><li>You see blue, red and green stripes.</li><li>The pen goes up for each move down.</li></ul>"
+    }
+   ],
+   "remember": ["<strong>SETPC</strong> changes the pen colour for the lines that come next.", "Use a <strong>name</strong> or a <strong>number</strong> from 0 to 15.", "Lines that are already drawn do not change colour."]
+  },
+  {
+   "id": "mix-colours",
+   "lesson": "pen-colours",
+   "title": "Mix your own colour",
+   "intro": "<p>You can make your own colour from red, green and blue light. You give three numbers, one for each. This gives you far more colours than the names.</p>",
+   "terms": [
+    {"term": "RGB list", "say": "Three numbers in [ ] for red, green and blue.", "eg": "SETPC [0 150 150]", "mark": "[0 150 150]"}
+   ],
+   "steps": [
+    "Write <code>SETPC</code> and an opening bracket <code>[</code>.",
+    "Type the amount of red, from 0 to 255.",
+    "Type the green, then the blue, with spaces between.",
+    "Close with <code>]</code> and draw a line to see it."
+   ],
+   "images": [{"src": "logo-course/logo-colour-rgb.svg", "alt": "A list of three numbers in square brackets mixes colour. Red 255, green 128 and blue 0 make orange.", "width": 640, "height": 480}],
+   "example": {
+    "title": "teal and bright pink",
+    "intro": "<p>Mix two new colours and draw a corner.</p>",
+    "code": ["SETPC [0 150 150]", "FD 90", "RT 90", "SETPC [255 0 128]", "FD 90"],
+    "explain": [
+     "No red, with equal green and blue, makes teal.",
+     "Full red with some blue makes a bright pink."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "SETPC [300 0 0]", "why": "Each number can be no bigger than <code>255</code>. Logo shows a message.", "right": "SETPC [255 0 0]"},
+    {"wrong": "SETPC [255 0]", "why": "The list needs three numbers: red, green and blue.", "right": "SETPC [255 0 0]"},
+    {"wrong": "SETPC 0 0 255", "why": "Without brackets, Logo reads only the first <code>0</code>. Then it finds numbers with no command.", "right": "SETPC [0 0 255]"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Pure green",
+     "task": "<p>Mix a colour with no red, full green (<strong>255</strong>) and no blue. Draw a line of <strong>90</strong>.</p>",
+     "starter": ["SETPC [0 0 0]", "FD 90"],
+     "solution": ["SETPC [0 255 0]", "FD 90"],
+     "explain": "<ul class=\"pc-points\"><li>The middle number is green.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Yellow and black",
+     "task": "<p>Draw <strong>90</strong> up with <code>[255 255 0]</code>. Turn right. Draw <strong>90</strong> with <code>[0 0 0]</code>. What colours do you see?</p>",
+     "starter": ["SETPC [255 255 0]"],
+     "solution": ["SETPC [255 255 0]", "FD 90", "RT 90", "SETPC [0 0 0]", "FD 90"],
+     "explain": "<ul class=\"pc-points\"><li>Red light and green light make yellow.</li><li>No light at all is black.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three greys",
+     "task": "<p>Draw three lines of <strong>60</strong> going up, one after another. Use <code>[50 50 50]</code>, then <code>[128 128 128]</code>, then <code>[200 200 200]</code>.</p>",
+     "starter": ["SETPC [50 50 50]", "FD 60"],
+     "solution": ["SETPC [50 50 50]", "FD 60", "SETPC [128 128 128]", "FD 60", "SETPC [200 200 200]", "FD 60"],
+     "explain": "<ul class=\"pc-points\"><li>Three equal numbers make a grey.</li><li>Bigger numbers make a lighter grey.</li></ul>"
+    }
+   ],
+   "remember": ["An RGB list has three numbers: red, green and blue.", "Each number is from 0 to 255."]
+  },
+  {
+   "id": "pen-size",
+   "lesson": "pen-size",
+   "title": "Pen size",
+   "intro": "<p><code>SETPENSIZE</code> sets how thick the lines are. It is like swapping a pencil for a fat marker. The pen starts at size 1.</p>",
+   "terms": [
+    {"term": "SETPENSIZE", "say": "Sets the thickness of the next lines, from 1 to 50.", "eg": "SETPENSIZE 8", "mark": "8"}
+   ],
+   "steps": [
+    "Write <code>SETPENSIZE</code> and a number.",
+    "Use a small number for thin lines.",
+    "Use a big number for thick lines.",
+    "Change it again whenever you need to."
+   ],
+   "images": [{"src": "logo-course/logo-pen-size.svg", "alt": "Five lines, one above the other. SETPENSIZE 1 is very thin, 3 is thin, 6 is medium, 10 is thick and 20 is very thick.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a road",
+    "intro": "<p>Draw a thick black road, then walk back down it with a thin white line.</p>",
+    "code": ["SETPENSIZE 30", "FD 150", "SETPC white", "SETPENSIZE 4", "BK 150"],
+    "explain": [
+     "The size 30 pen makes a wide road.",
+     "The thin white line is drawn on top of it.",
+     "<code>BK</code> draws too, because the pen is down."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "SETPENSIZE 80\nFD 50", "why": "The biggest size is <code>50</code>. Logo shows a message.", "right": "SETPENSIZE 50\nFD 50"},
+    {"wrong": "SETPENSIZE 0\nFD 50", "why": "The smallest size is <code>1</code>. To draw nothing, lift the pen.", "right": "PU\nFD 50"},
+    {"wrong": "FD 50\nSETPENSIZE 9", "why": "The size changed after the line was drawn, so the line stays thin.", "right": "SETPENSIZE 9\nFD 50"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A fat line",
+     "task": "<p>Draw a line of <strong>120</strong> with pen size <strong>15</strong>.</p>",
+     "starter": ["FD 120"],
+     "solution": ["SETPENSIZE 15", "FD 120"],
+     "explain": "<ul class=\"pc-points\"><li>Set the size before you walk.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A signpost",
+     "task": "<p>Draw <strong>100</strong> up with size <strong>12</strong>. Change to size <strong>2</strong>, turn right, walk <strong>50</strong> and go back <strong>100</strong>.</p>",
+     "starter": ["SETPENSIZE 12", "FD 100"],
+     "solution": ["SETPENSIZE 12", "FD 100", "SETPENSIZE 2", "RT 90", "FD 50", "BK 100"],
+     "explain": "<ul class=\"pc-points\"><li>The post is thick and the arms are thin.</li><li><code>BK 100</code> draws through the middle to the other side.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Thick and thin square",
+     "task": "<p>Draw a square with sides of <strong>100</strong>, turning right. Use size <strong>10</strong>, <strong>2</strong>, <strong>10</strong> and <strong>2</strong> for the four sides.</p>",
+     "starter": ["SETPENSIZE 10", "FD 100"],
+     "solution": ["SETPENSIZE 10", "FD 100", "RT 90", "SETPENSIZE 2", "FD 100", "RT 90", "SETPENSIZE 10", "FD 100", "RT 90", "SETPENSIZE 2", "FD 100", "RT 90"],
+     "explain": "<ul class=\"pc-points\"><li>The left and right sides are thick.</li><li>The top and bottom are thin.</li></ul>"
+    }
+   ],
+   "remember": ["<strong>SETPENSIZE</strong> sets how thick the lines are.", "Use a number from 1 (thin) to 50 (very thick).", "The size stays the same until you change it."]
+  },
+  {
+   "id": "hide-show",
+   "lesson": "hide-and-show-the-turtle",
+   "title": "Hide and show the turtle",
+   "intro": "<p>The turtle can cover part of your picture. You can hide it to see everything, then bring it back. A hidden turtle still draws.</p>",
+   "terms": [
+    {"term": "HIDETURTLE (HT)", "say": "Hides the turtle from view.", "eg": "HT", "mark": "HT"},
+    {"term": "SHOWTURTLE (ST)", "say": "Makes the turtle show again.", "eg": "ST", "mark": "ST"}
+   ],
+   "steps": [
+    "Use <code>HT</code> to hide the turtle.",
+    "Draw as you normally do.",
+    "Look at your picture without the turtle on it.",
+    "Use <code>ST</code> to show the turtle again."
+   ],
+   "images": [{"src": "logo-course/logo-hide-show.svg", "alt": "Two drawing areas with the same L-shaped line. In the first, the turtle is shown at the end of the line. In the second, HT has hidden the turtle, but the line is still drawn.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a clean arrow",
+    "intro": "<p>Hide the turtle so the tip of the arrow is easy to see.</p>",
+    "code": ["HT", "FD 100", "RT 150", "FD 30", "BK 30", "RT 60", "FD 30", "BK 30"],
+    "explain": [
+     "<code>FD 100</code> draws the long part of the arrow.",
+     "Each short <code>FD 30</code> draws one side of the tip.",
+     "<code>BK 30</code> returns to the point."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "HT\nFD 50", "why": "This still draws a line. To move without drawing, you need <code>PU</code>.", "right": "PU\nFD 50"},
+    {"wrong": "FD 50\nST", "why": "<code>ST</code> does not hide anything. To hide the turtle, use <code>HT</code>.", "right": "FD 50\nHT"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "An invisible artist",
+     "task": "<p>Hide the turtle. Then draw a line of <strong>130</strong>.</p>",
+     "starter": ["HT"],
+     "solution": ["HT", "FD 130"],
+     "explain": "<ul class=\"pc-points\"><li>The line appears even though the turtle is hidden.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Hide, draw, show",
+     "task": "<p>Hide the turtle. Draw a square with sides of <strong>60</strong>, turning left. Show the turtle at the end.</p>",
+     "starter": ["HT", "FD 60", "LT 90"],
+     "solution": ["HT", "FD 60", "LT 90", "FD 60", "LT 90", "FD 60", "LT 90", "FD 60", "LT 90", "ST"],
+     "explain": "<ul class=\"pc-points\"><li><code>ST</code> goes on the last line.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Step away from the picture",
+     "task": "<p>Hide the turtle and draw a square with sides of <strong>80</strong>, turning right. Lift the pen, turn left and walk <strong>60</strong>. Then show the turtle.</p>",
+     "starter": ["HT", "FD 80", "RT 90"],
+     "solution": ["HT", "FD 80", "RT 90", "FD 80", "RT 90", "FD 80", "RT 90", "FD 80", "RT 90", "PU", "LT 90", "FD 60", "ST"],
+     "explain": "<ul class=\"pc-points\"><li>The turtle shows up away from the square.</li><li><code>PU</code> stops the walk from drawing a line.</li></ul>"
+    }
+   ],
+   "remember": ["<strong>HT</strong> hides the turtle. <strong>ST</strong> shows it again.", "A hidden turtle still draws lines."]
+  },
+  {
+   "id": "fill-a-shape",
+   "lesson": "fill-a-shape",
+   "title": "Fill a shape with colour",
+   "intro": "<p><code>FILL</code> colours in a shape, like using a paint pot. First you choose the fill colour. Then the turtle must stand inside the shape.</p>",
+   "terms": [
+    {"term": "SETFILLCOLOR (SETFC)", "say": "Picks the colour that FILL will use.", "eg": "SETFC cyan", "mark": "cyan"},
+    {"term": "FILL", "say": "Colours the space round the turtle, up to the lines.", "eg": "FILL", "mark": "FILL"}
+   ],
+   "steps": [
+    "Pick a colour with <code>SETFC</code>.",
+    "Draw all the sides of your shape.",
+    "Lift the pen with <code>PU</code>.",
+    "Turn and walk to a spot inside the shape.",
+    "Use <code>FILL</code>."
+   ],
+   "images": [{"src": "logo-course/logo-fill-steps.svg", "alt": "Three drawing areas. 1: a square is drawn and the turtle is on its corner. 2: the turtle steps inside the square with PU, RT 45 and FD 50. 3: FILL colours the inside of the square yellow.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a pink rectangle",
+    "intro": "<p>Draw the rectangle, step inside and fill it.</p>",
+    "code": ["SETFC pink", "FD 60 RT 90", "FD 120 RT 90", "FD 60 RT 90", "FD 120 RT 90", "PU", "RT 45", "FD 40", "FILL"],
+    "explain": [
+     "Two commands can share a line.",
+     "After the four sides, the turtle is back at its corner.",
+     "<code>RT 45</code> and <code>FD 40</code> take it inside.",
+     "<code>FILL</code> colours the inside pink."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "RT 45\nFD 40\nFILL", "why": "The pen is still down, so a line is drawn inside your shape. Lift the pen first.", "right": "PU\nRT 45\nFD 40\nFILL"},
+    {"wrong": "PU\nRT 45\nFD 190\nFILL", "why": "The turtle walks right out of a small shape. The colour goes outside it.", "right": "PU\nRT 45\nFD 40\nFILL"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A green square",
+     "task": "<p>Draw a square with sides of <strong>80</strong>, turning right. Fill it with <strong>green</strong>.</p>",
+     "starter": ["SETFC green", "FD 80 RT 90"],
+     "solution": ["SETFC green", "FD 80 RT 90", "FD 80 RT 90", "FD 80 RT 90", "FD 80 RT 90", "PU", "RT 45", "FD 40", "FILL"],
+     "explain": "<ul class=\"pc-points\"><li><code>PU</code>, <code>RT 45</code> and <code>FD 40</code> take the turtle inside.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A purple tower",
+     "task": "<p>Draw a rectangle <strong>140</strong> tall and <strong>60</strong> wide, turning right. Fill it with <strong>purple</strong>.</p>",
+     "starter": ["SETFC purple"],
+     "solution": ["SETFC purple", "FD 140 RT 90", "FD 60 RT 90", "FD 140 RT 90", "FD 60 RT 90", "PU", "RT 45", "FD 40", "FILL"],
+     "explain": "<ul class=\"pc-points\"><li>Draw all four sides before you step inside.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two colour twins",
+     "task": "<p>Draw and fill a <strong>red</strong> square with sides of <strong>70</strong>, turning right. Go <code>HOME</code> with the pen up. Then draw a square to the left and fill it <strong>yellow</strong>.</p>",
+     "starter": ["SETFC red", "FD 70 RT 90"],
+     "solution": ["SETFC red", "FD 70 RT 90", "FD 70 RT 90", "FD 70 RT 90", "FD 70 RT 90", "PU RT 45 FD 40", "FILL", "HOME", "PD", "SETFC yellow", "FD 70 LT 90", "FD 70 LT 90", "FD 70 LT 90", "FD 70 LT 90", "PU LT 45 FD 40", "FILL"],
+     "explain": "<ul class=\"pc-points\"><li><code>HOME</code> takes the turtle back, facing up.</li><li>Remember <code>PD</code> before the second square.</li></ul>"
+    }
+   ],
+   "remember": ["<strong>SETFC</strong> chooses the fill colour. <strong>FILL</strong> colours the space round the turtle.", "Lift the pen and step <strong>inside</strong> the shape before you use FILL."]
+  },
+  {
+   "id": "closed-shapes",
+   "lesson": "fill-a-shape",
+   "title": "Close the shape first",
+   "intro": "<p>Paint spreads until it meets a line. A shape with a gap lets the paint leak out, like water from a cracked cup.</p>",
+   "terms": [
+    {"term": "Closed shape", "say": "A shape whose lines join all the way round."}
+   ],
+   "steps": [
+    "Count the sides your shape needs.",
+    "Check that every side is there.",
+    "Check that the last side ends where the first began.",
+    "Only then step inside and use <code>FILL</code>."
+   ],
+   "images": [{"src": "logo-course/logo-fill-leak.svg", "alt": "On the left, a closed square is filled yellow and the colour stays inside. On the right, a square with a gap in one side is filled, and the colour leaks out over the whole drawing area.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a closed triangle",
+    "intro": "<p>All three sides are drawn, so the paint stays inside.</p>",
+    "code": ["SETFC cyan", "FD 120 RT 120", "FD 120 RT 120", "FD 120 RT 120", "PU", "RT 30", "FD 60", "FILL"],
+    "explain": [
+     "Three sides of 120 and three turns close the shape.",
+     "<code>RT 30</code> points the turtle into the triangle.",
+     "<code>FILL</code> colours only the inside."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "FD 90 RT 90\nFD 90 RT 90\nFD 90", "why": "One side is missing. If you fill this, the colour leaks out.", "right": "FD 90 RT 90\nFD 90 RT 90\nFD 90 RT 90\nFD 90"},
+    {"wrong": "FD 90 RT 90\nFD 90 RT 90\nFD 90 RT 90\nFD 70", "why": "The last side is too short. It leaves a small gap.", "right": "FD 90 RT 90\nFD 90 RT 90\nFD 90 RT 90\nFD 90"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Mend the leak",
+     "task": "<p>This square has sides of <strong>90</strong>, but one is missing. Add it so that only the inside turns <strong>blue</strong>.</p>",
+     "starter": ["SETFC blue", "FD 90 RT 90", "FD 90 RT 90", "FD 90 RT 90", "PU RT 45 FD 40", "FILL"],
+     "solution": ["SETFC blue", "FD 90 RT 90", "FD 90 RT 90", "FD 90 RT 90", "FD 90 RT 90", "PU RT 45 FD 40", "FILL"],
+     "explain": "<ul class=\"pc-points\"><li>Add <code>FD 90 RT 90</code> before the pen goes up.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A side that is too short",
+     "task": "<p>One side of this square is too short. Make all sides <strong>100</strong> so that the <strong>orange</strong> stays inside.</p>",
+     "starter": ["SETFC orange", "FD 100 RT 90", "FD 100 RT 90", "FD 100 RT 90", "FD 60 RT 90", "PU RT 45 FD 40", "FILL"],
+     "solution": ["SETFC orange", "FD 100 RT 90", "FD 100 RT 90", "FD 100 RT 90", "FD 100 RT 90", "PU RT 45 FD 40", "FILL"],
+     "explain": "<ul class=\"pc-points\"><li>The fourth <code>FD</code> was only 60, which left a gap.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A triangle on the left",
+     "task": "<p>Draw a triangle with sides of <strong>140</strong>, turning left. Step inside with <code>PU</code>, <code>LT 30</code> and <code>FD 70</code>. Fill it with <strong>magenta</strong>.</p>",
+     "starter": ["SETFC magenta"],
+     "solution": ["SETFC magenta", "FD 140 LT 120", "FD 140 LT 120", "FD 140 LT 120", "PU", "LT 30", "FD 70", "FILL"],
+     "explain": "<ul class=\"pc-points\"><li>Turning left puts the triangle on the left.</li><li>So the turn to get inside is <code>LT</code> too.</li></ul>"
+    }
+   ],
+   "remember": ["Draw every side first. A gap lets the colour leak out."]
+  }
+ ]
+}

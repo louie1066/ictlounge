@@ -1,0 +1,355 @@
+{
+ "title": "Section 4 Notes: REPEAT",
+ "summary": "Detailed notes for Section 4 of Logo Basic: REPEAT, square brackets, polygons, circles, ARC and patterns with nested REPEAT, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "repeat",
+   "lesson": "why-repeat",
+   "title": "REPEAT: do it again",
+   "intro": "<p><code>REPEAT</code> does some commands again and again. It is like a song chorus that you sing several times. Your code gets shorter, with fewer chances to slip.</p>",
+   "terms": [
+    {"term": "REPEAT", "say": "Does the commands in [ ] as many times as the number says.", "eg": "REPEAT 3 [FD 20]", "mark": "REPEAT"},
+    {"term": "Loop", "say": "Code that runs again and again.", "eg": "REPEAT 4 [FD 30 RT 90]"}
+   ],
+   "steps": [
+    "Find the lines that happen again and again.",
+    "Count how many times they happen.",
+    "Write <code>REPEAT</code> and that number.",
+    "Put the lines inside <code>[ ]</code>."
+   ],
+   "images": [{"src": "logo-course/logo-repeat-long-short.svg", "alt": "On the left, 8 lines of code: FD 100 and RT 90, four times. On the right, one line: REPEAT 4 [FD 100 RT 90]. Both draw the same blue square.", "width": 640, "height": 480}, {"src": "logo-course/logo-repeat-parts.svg", "alt": "REPEAT 4 [FD 100 RT 90] in three parts. REPEAT means do again. 4 is how many times. FD 100 RT 90 in square brackets is the part to do again. Four small pictures show one more side of the square drawn each time round.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a long staircase",
+    "intro": "<p>One stair is four commands. REPEAT builds four stairs.</p>",
+    "code": ["REPEAT 4 [", "  FD 30 RT 90", "  FD 30 LT 90", "]"],
+    "explain": [
+     "<code>FD 30 RT 90</code> goes up and turns to the right.",
+     "<code>FD 30 LT 90</code> goes across and turns to face up.",
+     "The number <code>4</code> makes four stairs."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "REPEAT 4 FD 50 RT 90", "why": "The square brackets are missing. Logo asks for them.", "right": "REPEAT 4 [FD 50 RT 90]"},
+    {"wrong": "REPEAT 3 [FD 50 RT 90]", "why": "No message shows, but a square needs <code>4</code> sides. This draws only three.", "right": "REPEAT 4 [FD 50 RT 90]"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A square in one line",
+     "task": "<p>Use <code>REPEAT</code> to draw a square with sides of <strong>110</strong>. Turn right.</p>",
+     "starter": ["REPEAT 4 [FD 110]"],
+     "solution": ["REPEAT 4 [FD 110 RT 90]"],
+     "explain": "<ul class=\"pc-points\"><li>One side and one turn go inside the brackets.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Five dashes",
+     "task": "<p>Draw <strong>5</strong> dashes going up with <code>REPEAT</code>. Each time, draw <strong>20</strong>, lift the pen, walk <strong>15</strong> and put the pen down.</p>",
+     "starter": ["REPEAT 5 [FD 20]"],
+     "solution": ["REPEAT 5 [FD 20 PU FD 15 PD]"],
+     "explain": "<ul class=\"pc-points\"><li><code>PU</code> and <code>PD</code> can go inside a REPEAT too.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Wheel spokes",
+     "task": "<p>Draw <strong>8</strong> spokes. For each one, walk <strong>80</strong>, go back <strong>80</strong> and turn right <strong>45</strong>.</p>",
+     "starter": ["REPEAT 8 [FD 80]"],
+     "solution": ["REPEAT 8 [FD 80 BK 80 RT 45]"],
+     "explain": "<ul class=\"pc-points\"><li><code>BK 80</code> returns to the middle.</li><li>8 turns of 45 make 360.</li></ul>"
+    }
+   ],
+   "remember": ["<strong>REPEAT</strong> does the commands in <code>[ ]</code> again and again.", "The number after REPEAT says <strong>how many times</strong>."]
+  },
+  {
+   "id": "brackets",
+   "lesson": "square-brackets",
+   "title": "Inside the square brackets",
+   "intro": "<p>The brackets <code>[ ]</code> work like a lunch box. Only what is inside the box gets repeated. Anything outside runs one time.</p>",
+   "terms": [
+    {"term": "Square brackets [ ]", "say": "Hold the commands that REPEAT does again.", "eg": "REPEAT 2 [FD 30]", "mark": "[FD 30]"},
+    {"term": "Repeat count", "say": "The number after REPEAT. It says how many times.", "eg": "REPEAT 7 [FD 20]", "mark": "7"}
+   ],
+   "steps": [
+    "Open the brackets with <code>[</code>.",
+    "Write every command that must happen each time.",
+    "Close with <code>]</code>.",
+    "Put commands that happen once before or after."
+   ],
+   "images": [{"src": "logo-course/logo-repeat-inside-outside.svg", "alt": "On the left, REPEAT 4 [FD 50 RT 90] has the turn inside the brackets and draws a green square. On the right, REPEAT 4 [FD 50] RT 90 has the turn outside, so the turtle draws one long red line and turns only at the end.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a castle wall",
+    "intro": "<p>Draw one bump of the wall, then repeat it.</p>",
+    "code": ["REPEAT 3 [", "  FD 30 RT 90", "  FD 30 RT 90", "  FD 30 LT 90", "  FD 30 LT 90", "]"],
+    "explain": [
+     "The first two lines go up and across the top.",
+     "The last two lines go down and across the bottom.",
+     "Each time round draws one bump. There are three."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "REPEAT 4 [FD 40] RT 90", "why": "The turn is outside, so you get one long line. Then the turtle turns once.", "right": "REPEAT 4 [FD 40 RT 90]"},
+    {"wrong": "REPEAT 4 [FD 40 RT 90", "why": "The closing <code>]</code> is missing. Logo shows a message.", "right": "REPEAT 4 [FD 40 RT 90]"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Move the turn inside",
+     "task": "<p>This code draws a long line. Change it to draw a square with sides of <strong>70</strong>.</p>",
+     "starter": ["REPEAT 4 [FD 70] RT 90"],
+     "solution": ["REPEAT 4 [FD 70 RT 90]"],
+     "explain": "<ul class=\"pc-points\"><li>The turn must be inside the brackets.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A bench",
+     "task": "<p>Use <code>REPEAT 2</code> to draw a rectangle <strong>40</strong> tall and <strong>150</strong> wide. Turn right.</p>",
+     "starter": ["REPEAT 2 [FD 40]"],
+     "solution": ["REPEAT 2 [", "  FD 40 RT 90", "  FD 150 RT 90", "]"],
+     "explain": "<ul class=\"pc-points\"><li>Each time round draws one short side and one long side.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Dashes, then a post",
+     "task": "<p>Turn right. Repeat <strong>6</strong> times: draw <strong>15</strong>, pen up, walk <strong>10</strong>, pen down. After the loop, turn left and draw <strong>50</strong>.</p>",
+     "starter": ["RT 90"],
+     "solution": ["RT 90", "REPEAT 6 [FD 15 PU FD 10 PD]", "LT 90", "FD 50"],
+     "explain": "<ul class=\"pc-points\"><li>The turns at the start and end happen once.</li><li>Only the dash and gap repeat.</li></ul>"
+    }
+   ],
+   "remember": ["Only the commands <strong>inside</strong> the <code>[ ]</code> are repeated.", "Every <code>[</code> needs a <code>]</code> to close it."]
+  },
+  {
+   "id": "polygons",
+   "lesson": "any-polygon",
+   "title": "Polygons and the turn rule",
+   "intro": "<p>A polygon is a flat shape with straight sides. One trip round it is one full turn. So you can work out the turn for any shape with equal sides.</p>",
+   "terms": [
+    {"term": "Polygon", "say": "A flat shape with straight sides.", "eg": "REPEAT 9 [FD 40 RT 40]"},
+    {"term": "Turn rule", "say": "Turn 360 ÷ the number of sides.", "eg": "RT 360 / 9", "mark": "360 / 9"}
+   ],
+   "steps": [
+    "Count the sides of your shape.",
+    "Divide <code>360</code> by that number.",
+    "Use the number of sides as the repeat count.",
+    "Use your answer as the turn."
+   ],
+   "images": [{"src": "logo-course/logo-turn-rule.svg", "alt": "A hexagon with a red turn arrow at each of its 6 corners. Each turn is 60, and 6 times 60 is 360, one full turn. The rule: turn equals 360 divided by the number of sides.", "width": 640, "height": 480}, {"src": "logo-course/logo-polygon-table.svg", "alt": "A table of shapes with equal sides. Triangle: 3 sides, RT 120. Square: 4 sides, RT 90. Pentagon: 5 sides, RT 72. Hexagon: 6 sides, RT 60. Octagon: 8 sides, RT 45.", "width": 640, "height": 480}],
+   "example": {
+    "title": "nine sides",
+    "intro": "<p>360 ÷ 9 = 40, so each turn is 40.</p>",
+    "code": ["REPEAT 9 [FD 40 RT 40]"],
+    "explain": [
+     "There are 9 sides, so the repeat count is 9.",
+     "Each side is 40 steps.",
+     "9 turns of 40 make 360."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "REPEAT 6 [FD 50 RT 72]", "why": "<code>72</code> is the turn for 5 sides. A hexagon needs <code>60</code>.", "right": "REPEAT 6 [FD 50 RT 60]"},
+    {"wrong": "REPEAT 4 [FD 50 RT 72]", "why": "A pentagon has 5 sides. With a count of 4, one side is missing.", "right": "REPEAT 5 [FD 50 RT 72]"},
+    {"wrong": "REPEAT 3 [FD 80 RT 60]", "why": "The turtle turns the outside of the corner. For a triangle that is <code>120</code>.", "right": "REPEAT 3 [FD 80 RT 120]"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A pentagon to the left",
+     "task": "<p>Draw a pentagon with sides of <strong>90</strong>, turning <strong>left</strong>.</p>",
+     "starter": ["REPEAT 5 [FD 90]"],
+     "solution": ["REPEAT 5 [FD 90 LT 72]"],
+     "explain": "<ul class=\"pc-points\"><li>360 ÷ 5 = 72.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Ten sides",
+     "task": "<p>Draw a shape with <strong>10</strong> equal sides of <strong>35</strong>, turning right.</p>",
+     "starter": ["REPEAT 10 [FD 35]"],
+     "solution": ["REPEAT 10 [FD 35 RT 36]"],
+     "explain": "<ul class=\"pc-points\"><li>360 ÷ 10 = 36.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A red twelve sider",
+     "task": "<p>Use a <strong>red</strong> pen of size <strong>3</strong>. Draw <strong>12</strong> sides of <strong>30</strong>. Let Logo work out the turn with <code>/</code>.</p>",
+     "starter": ["SETPC red"],
+     "solution": ["SETPC red", "SETPENSIZE 3", "REPEAT 12 [FD 30 RT 360 / 12]"],
+     "explain": "<ul class=\"pc-points\"><li><code>360 / 12</code> is 30.</li><li>With so many sides, it looks almost round.</li></ul>"
+    }
+   ],
+   "remember": ["For equal sides: <strong>turn = 360 ÷ sides</strong>.", "The repeat count is the number of sides."]
+  },
+  {
+   "id": "circles",
+   "lesson": "circles-and-arcs",
+   "title": "Circles from tiny steps",
+   "intro": "<p>A circle can be made from many tiny lines with tiny turns. It is like walking round a tree, a small step at a time.</p>",
+   "terms": [
+    {"term": "Circle", "say": "A round shape, made here from many tiny steps and turns.", "eg": "REPEAT 36 [FD 7 RT 10]"}
+   ],
+   "steps": [
+    "Repeat <code>36</code> times.",
+    "Walk a short step.",
+    "Turn <code>10</code> degrees.",
+    "Use a longer step for a bigger circle."
+   ],
+   "images": [{"src": "logo-course/logo-circle-steps.svg", "alt": "Three shapes. REPEAT 6 makes a hexagon. REPEAT 12 makes a rounder shape with 12 sides. REPEAT 36 with turns of 10 looks like a circle.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a circle to the left",
+    "intro": "<p>Turn left each time, and the circle grows on the left side.</p>",
+    "code": ["REPEAT 36 [FD 12 LT 10]"],
+    "explain": [
+     "Each step is 12, with a small left turn.",
+     "36 turns of 10 make 360.",
+     "The turtle ends where it began."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "REPEAT 36 [FD 8 RT 5]", "why": "36 turns of 5 only make 180. You get half a circle.", "right": "REPEAT 36 [FD 8 RT 10]"},
+    {"wrong": "REPEAT 36 [FD 3] RT 10", "why": "The turn is outside the brackets, so you get one straight line.", "right": "REPEAT 36 [FD 3 RT 10]"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A small circle",
+     "task": "<p>Draw a circle with <strong>36</strong> steps of <strong>6</strong>. Turn right <strong>10</strong> each time.</p>",
+     "starter": ["REPEAT 36 [FD 6]"],
+     "solution": ["REPEAT 36 [FD 6 RT 10]"],
+     "explain": "<ul class=\"pc-points\"><li>A short step gives a small circle.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A rainbow shape",
+     "task": "<p>Draw the top half of a circle. Use steps of <strong>15</strong> and right turns of <strong>10</strong>.</p>",
+     "starter": ["REPEAT 36 [FD 15 RT 10]"],
+     "solution": ["REPEAT 18 [FD 15 RT 10]"],
+     "explain": "<ul class=\"pc-points\"><li>Half a circle is 180 degrees.</li><li>18 turns of 10 make 180.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A pair of glasses",
+     "task": "<p>Draw a circle to the right with <strong>36</strong> steps of <strong>8</strong>. Then draw one the same size to the left.</p>",
+     "starter": ["REPEAT 36 [FD 8 RT 10]"],
+     "solution": ["REPEAT 36 [FD 8 RT 10]", "REPEAT 36 [FD 8 LT 10]"],
+     "explain": "<ul class=\"pc-points\"><li><code>RT</code> makes the right circle.</li><li><code>LT</code> makes the left one.</li></ul>"
+    }
+   ],
+   "remember": ["Lots of tiny steps and turns make a <strong>circle</strong>.", "The turns of a whole circle add up to 360."]
+  },
+  {
+   "id": "arc",
+   "lesson": "circles-and-arcs",
+   "title": "ARC: curves round the turtle",
+   "intro": "<p><code>ARC</code> draws a curve round the turtle, while the turtle stays still. It works like a compass in your pencil case.</p>",
+   "terms": [
+    {"term": "ARC", "say": "Draws part of a circle: how far round, then the radius.", "eg": "ARC 90 60", "mark": "90"},
+    {"term": "Radius", "say": "The distance from the middle of a circle to its edge.", "eg": "ARC 90 60", "mark": "60"}
+   ],
+   "steps": [
+    "Choose how far round, up to <code>360</code>.",
+    "Choose the radius.",
+    "Write <code>ARC</code> and the two numbers in that order.",
+    "To start somewhere else on the circle, turn first."
+   ],
+   "images": [{"src": "logo-course/logo-arc.svg", "alt": "ARC 90 70 draws a quarter of a circle, ARC 180 70 draws half a circle, and ARC 360 70 draws a whole circle. The turtle stays in the middle of each one. A dashed line from the middle to the edge shows the radius, 70.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a smiling face",
+    "intro": "<p>Draw the face and a nose. Then turn and draw the smile.</p>",
+    "code": ["ARC 360 90", "ARC 360 10", "RT 135", "ARC 90 50"],
+    "explain": [
+     "<code>ARC 360 90</code> draws the big round face.",
+     "<code>ARC 360 10</code> draws a small nose in the middle.",
+     "The curve starts where the turtle points and goes clockwise.",
+     "So after <code>RT 135</code>, the curve sits low down."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "ARC 70", "why": "<code>ARC</code> needs two numbers. Logo asks for the second one.", "right": "ARC 360 70"},
+    {"wrong": "ARC 80 180", "why": "The numbers are swapped. This gives a short, wide curve.", "right": "ARC 180 80"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A large circle",
+     "task": "<p>Draw a whole circle with a radius of <strong>100</strong>.</p>",
+     "starter": ["ARC 360 50"],
+     "solution": ["ARC 360 100"],
+     "explain": "<ul class=\"pc-points\"><li>360 means all the way round.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A bowl",
+     "task": "<p>Turn right <strong>90</strong>. Then draw half a circle with a radius of <strong>90</strong>.</p>",
+     "starter": ["RT 90"],
+     "solution": ["RT 90", "ARC 180 90"],
+     "explain": "<ul class=\"pc-points\"><li>The curve starts on the right.</li><li>It goes round under the turtle to the left.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three colour rings",
+     "task": "<p>Draw three whole circles round the middle. Use radius <strong>30</strong> in red, <strong>60</strong> in blue and <strong>90</strong> in green.</p>",
+     "starter": ["SETPC red", "ARC 360 30"],
+     "solution": ["SETPC red", "ARC 360 30", "SETPC blue", "ARC 360 60", "SETPC green", "ARC 360 90"],
+     "explain": "<ul class=\"pc-points\"><li>The turtle never moves, so the circles share a middle.</li></ul>"
+    }
+   ],
+   "remember": ["<code>ARC 360 50</code> draws a circle round the turtle. The turtle stays still.", "The <strong>radius</strong> is how far it is from the middle to the edge."]
+  },
+  {
+   "id": "nested-repeat",
+   "lesson": "repeat-inside-repeat",
+   "title": "A REPEAT inside a REPEAT",
+   "intro": "<p>You can put one <code>REPEAT</code> inside another. The inside one draws a shape. The outside one draws it again with a turn, to make a pattern.</p>",
+   "terms": [
+    {"term": "Nested REPEAT", "say": "A REPEAT inside another REPEAT.", "eg": "REPEAT 5 [REPEAT 3 [FD 40]]"},
+    {"term": "Pattern", "say": "A shape drawn again and again, turning a little each time."}
+   ],
+   "steps": [
+    "Write the inside REPEAT for one shape.",
+    "Choose how many shapes you want.",
+    "Divide <code>360</code> by that number for the turn.",
+    "Wrap the shape and the turn in the outside REPEAT."
+   ],
+   "images": [{"src": "logo-course/logo-nested-repeat.svg", "alt": "The code REPEAT 8 [ REPEAT 4 [FD 50 RT 90] RT 45 ] over four lines. The inside REPEAT 4 draws one green square. The outside REPEAT 8 draws 8 squares, turning 45 after each one, to make a ring of squares.", "width": 640, "height": 480}],
+   "example": {
+    "title": "five pentagons",
+    "intro": "<p>Five shapes need an outside turn of 360 ÷ 5 = 72.</p>",
+    "code": ["REPEAT 5 [", "  REPEAT 5 [FD 45 RT 72]", "  RT 72", "]"],
+    "explain": [
+     "The inside line draws one pentagon.",
+     "<code>RT 72</code> turns before the next one.",
+     "The outside count of 5 finishes the ring."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "REPEAT 8 [\nREPEAT 4 [FD 50 RT 90]\nRT 30\n]", "why": "8 turns of 30 make only 240, so there is a space in the ring.", "right": "REPEAT 8 [\nREPEAT 4 [FD 50 RT 90]\nRT 45\n]"},
+    {"wrong": "REPEAT 8 [\nREPEAT 4 [FD 50 RT 90]\nRT 45", "why": "The outside <code>[</code> is never closed. Logo shows a message.", "right": "REPEAT 8 [\nREPEAT 4 [FD 50 RT 90]\nRT 45\n]"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Four squares",
+     "task": "<p>Draw a ring of <strong>4</strong> squares with sides of <strong>70</strong>. Turn <strong>90</strong> between them.</p>",
+     "starter": ["REPEAT 4 [FD 70 RT 90]"],
+     "solution": ["REPEAT 4 [", "  REPEAT 4 [FD 70 RT 90]", "  RT 90", "]"],
+     "explain": "<ul class=\"pc-points\"><li>The four squares make a window shape.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Nine triangles",
+     "task": "<p>Draw a ring of <strong>9</strong> triangles with sides of <strong>80</strong>. Work out the outside turn.</p>",
+     "starter": ["REPEAT 3 [FD 80 RT 120]"],
+     "solution": ["REPEAT 9 [", "  REPEAT 3 [FD 80 RT 120]", "  RT 40", "]"],
+     "explain": "<ul class=\"pc-points\"><li>360 ÷ 9 = 40.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A purple flower",
+     "task": "<p>With a <strong>purple</strong> pen, draw a ring of <strong>6</strong> hexagons with sides of <strong>40</strong>.</p>",
+     "starter": ["SETPC purple"],
+     "solution": ["SETPC purple", "REPEAT 6 [", "  REPEAT 6 [FD 40 RT 60]", "  RT 60", "]"],
+     "explain": "<ul class=\"pc-points\"><li>Both turns are 60 here.</li><li>The inside turn makes the shape. The outside turn makes the ring.</li></ul>"
+    }
+   ],
+   "remember": ["The inside REPEAT draws the shape. The outside REPEAT draws it again and turns.", "For a full ring: outside turn = 360 ÷ number of shapes."]
+  }
+ ]
+}
