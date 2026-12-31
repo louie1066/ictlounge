@@ -32,7 +32,9 @@ for (let b = 0; b < N; b++) {
   ok(board.snakes.some((s) => rows(s) >= 5 && s[0] >= 81) && board.snakes.filter((s) => rows(s) >= 4 && s[0] >= 81).length >= 2, why + "big snakes are not near the end");
   ok(board.snakes.some((s) => s[0] >= 96 && s[0] <= 99), why + "no snake head on 96 to 99");
   const quarter = (n) => (inRow(n) <= 5 ? 0 : 2) + ((((inRow(n) % 2) ? (n - 1) % 10 : 9 - ((n - 1) % 10))) < 5 ? 0 : 1), tips = [...board.snakes, ...board.ladders].flatMap((x) => [x[0], x[1]]);
-  ok([0, 1, 2, 3].every((k) => tips.filter((n) => quarter(n) === k).length >= 3), why + "a quarter has fewer than 3 ends");
+  ok([0, 1, 2, 3].every((k) => tips.filter((n) => quarter(n) === k).length >= 4), why + "a quarter has fewer than 4 ends");
+  ok([board.snakes, board.ladders].every((list) => [0, 1, 2, 3].every((k) => list.some((x) => quarter(x[0]) === k || quarter(x[1]) === k))), why + "a quarter has no snake or no ladder");
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) ok([...on].some((n) => inRow(n) - 1 >= r && inRow(n) - 1 < r + 4 && E.colOf(n) >= c && E.colOf(n) < c + 4), why + "an empty 4 by 4 block");
   [board.snakes, board.ladders].forEach((list) => { const rows = list.map((x) => Math.abs(inRow(x[0]) - inRow(x[1])) + 1);
     ok(rows.filter((r) => r >= 5).length === 1 && rows.every((r) => r >= 2 && r <= 7), why + "lengths: " + rows); });
   ok(Array.from({ length: 10 }, (_, r) => board.cards.filter((n) => inRow(n) === r + 1).length).every((k) => k >= 2), why + "a row is short of Question squares");

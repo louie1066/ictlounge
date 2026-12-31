@@ -8,7 +8,7 @@
    of the snake's body. The screen draws the same shapes that are measured here, so a drawing can never touch a Question square. */
 (function (g) {
   "use strict";
-  const LIMITS = { least: 5, most: 7, covered: 50, share: 0.8, cards: 38, row: 2, topHeads: 2, climb: 3, long: 5, short: 2, quarter: 7, quarterEnds: 3,
+  const LIMITS = { least: 5, most: 7, covered: 50, share: 0.8, cards: 38, row: 2, topHeads: 2, climb: 3, long: 5, short: 2, quarter: 9, quarterEnds: 4, blank: 4,
     early: 2, earlyTop: 30, lateHead: 81, lateRows: 4, finish: [96, 99],   // early ladders, late snakes and the snake near 100
     longest: 7, second: [30, 30], lean: 3 };   // most rows for the long ones; % chance of a second diagonal snake and ladder (there is always one of each), and the most columns a diagonal leans. All others are straight up
 
@@ -16,6 +16,7 @@
   const rowOf = (n) => Math.floor((n - 1) / 10);   // 0 is the bottom row
   const colOf = (n) => (rowOf(n) % 2 ? 9 - ((n - 1) % 10) : (n - 1) % 10);
   const centre = (n) => ({ x: colOf(n) + 0.5, y: 9.5 - rowOf(n) });
+  const squareNo = (row, col) => row * 10 + (row % 2 ? 9 - col : col) + 1;   // row 0 is the bottom, column 0 the left
   const squareAt = (x, y) => { const row = 9 - Math.floor(y), col = Math.floor(x); return row < 0 || row > 9 || col < 0 || col > 9 ? 0 : row * 10 + (row % 2 ? 9 - col : col) + 1; };
 
   /* ---------- 2. Shapes ---------- */
@@ -74,6 +75,10 @@
     const quarter = (n) => (rowOf(n) < 5 ? 0 : 2) + (colOf(n) < 5 ? 0 : 1), inQuarters = (list) => [0, 1, 2, 3].map((k) => list.filter((n) => quarter(n) === k).length);
     say(inQuarters([...on]).every((k) => k >= LIMITS.quarter), "a quarter of the board is nearly empty");
     say(inQuarters(ends).every((k) => k >= LIMITS.quarterEnds), "a quarter has too few heads, tails or ladder ends");
+    say([board.snakes, board.ladders].every((list) => inQuarters(list.flatMap((x) => [x[0], x[1]])).every((k) => k > 0)), "a quarter has no snake or no ladder");
+    // No large hole anywhere, including across the middle: every block of 4 by 4 squares has part of a snake or ladder in it.
+    const n4 = LIMITS.blank, empty = (r, c) => !Array.from({ length: n4 * n4 }, (_, k) => squareNo(r + Math.floor(k / n4), c + k % n4)).some((n) => on.has(n));
+    say(!Array.from({ length: (11 - n4) * (11 - n4) }, (_, k) => empty(Math.floor(k / (11 - n4)), k % (11 - n4))).some(Boolean), "a large part of the board is empty");
     say(board.cards.length >= LIMITS.cards, "too few Question squares");
     const heads = board.snakes.filter((s) => rowOf(s[0]) === 9).length;
     say(heads >= 1, "no snake head on the top row"); say(heads <= LIMITS.topHeads, "too many snake heads on the top row");
