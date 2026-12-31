@@ -3323,18 +3323,35 @@ def unit_jump(unit, items, back):
             f'{unit_list_html(items)}{back}</details>\n')
 
 
+@lru_cache(maxsize=None)
+def key_word_meanings(unit):
+    """Key word meanings from content/key_words/<unit>.json. Each must be wording found on one of the unit's lesson
+    pages; one that is not (the lesson has since changed) is left out with a warning."""
+    source = ROOT / "content" / "key_words" / f"{unit}.json"
+    if not source.exists():
+        return {}
+    def plain(text):
+        text = re.sub(r"<(svg|script|style).*?</\1>", "", text, flags=re.S)
+        text = html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\u2019", "'").replace("\u2018", "'")
+        return " ".join(text.split()).lower()
+    pages = " ".join(plain((ROOT / "content" / "lessons" / "body" / f'{i["id"]}.html').read_text(encoding="utf-8"))
+                     for i in load_lessons() if i["unit"] == unit
+                     and (ROOT / "content" / "lessons" / "body" / f'{i["id"]}.html').exists())
+    found = {}
+    for word, meaning in json.loads(source.read_text(encoding="utf-8")).items():
+        if plain(meaning) in pages:
+            found[word] = meaning
+        else:
+            print(f"WARNING: key word '{word}' ({unit}): this meaning is no longer on a lesson page")
+    return found
+
+
 def key_word_panel(lesson, lessons):
     """The floating "Key words" button and panel on a lesson page: the key words of this lesson and the ones before it,
-    grouped by lesson, with meanings taken from the unit summary's key words table. Uses the popover attribute, so no script."""
+    grouped by lesson, with meanings quoted from the lesson pages. Uses the popover attribute, so no script."""
     if lesson["unit"] not in LESSON_MENU_UNITS or lesson.get("is_test") or lesson.get("is_summary"):
         return ""
-    meanings = {}
-    summary = ROOT / "content" / "summaries" / f'{lesson["unit"]}.json'
-    if summary.exists():
-        for term, meaning in json.loads(summary.read_text(encoding="utf-8")).get("keywords", []):
-            short = re.search(r"\(([^)]*)\)", term)   # "Random access memory (RAM)" also answers to "RAM"
-            for name in (term, re.sub(r"\s*\([^)]*\)", "", term), short.group(1) if short else term):
-                meanings.setdefault(name.lower(), meaning)
+    meanings = key_word_meanings(lesson["unit"])
     unit_lessons = [i for i in lessons if i["course_key"] == lesson["course_key"] and i["unit"] == lesson["unit"]
                     and not i.get("hidden") and not i.get("is_test") and not i.get("is_summary")]
     seen, groups = set(), []
