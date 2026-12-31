@@ -3314,13 +3314,25 @@ def unit_tools_card(key, topic, built):
 LESSON_MENU_UNITS = {"types-of-computers"}
 
 
-def unit_jump(unit, items, back):
-    """The unit's lesson links as a closed drop-down above "Study for this unit". Shown only below 1024px,
-    where the "In this unit" box drops to the bottom of the page (css .unit-jump)."""
-    if unit not in LESSON_MENU_UNITS or not items:
+def unit_jump(unit, built, back):
+    """"Lessons in this Unit" above "Study for this unit": the same drop-down card as on the course page, open when the
+    page loads (js/main.js closes and opens it). Shown only below 1024px, in place of the "In this unit" box."""
+    if unit not in LESSON_MENU_UNITS or not built:
         return ""
-    return (f'<details class="unit-box unit-jump">\n<summary class="unit-box-title">Lessons in this unit</summary>\n'
-            f'{unit_list_html(items)}{back}</details>\n')
+    rows, n = [], 0
+    for i in built:
+        number = ""
+        if not i.get("is_test") and not i.get("is_summary"):
+            n += 1
+            number = f"{n}. "
+        rows.append(f'{li_open(i)}<a href="../lessons/{esc(i["id"])}.html">{number}{esc(i["title"])}</a></li>')
+    return (f'<div class="course-card course-card--tiles unit-jump"><div class="card card-unit is-open">\n'
+            f'<h2 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="true" aria-controls="unit-jump-lessons">'
+            f'<span class="unit-icon">{unit_icon(unit)}</span><span class="unit-text"><span class="card-title">Lessons in this Unit</span>'
+            f'<span class="card-label">{n} lesson{"" if n == 1 else "s"}</span></span>'
+            f'<span class="unit-toggle" aria-hidden="true"></span></button></h2>\n'
+            f'<div class="unit-panel" id="unit-jump-lessons"><ul class="unit-lessons">{"".join(rows)}</ul>{back}</div>\n'
+            f'</div></div>\n')
 
 
 @lru_cache(maxsize=None)
@@ -3470,7 +3482,7 @@ def unit_page(key, topic, lessons, preview):
         f'{intro}\n'
         '</section>\n'
         f'{booklet_card(unit)}'
-        f'{unit_jump(unit, link_items, back)}'
+        f'{unit_jump(unit, built, back)}'
         f'{unit_tools_card(key, topic, built)}'
         f'{syllabus}\n'
         f'{foot}'
