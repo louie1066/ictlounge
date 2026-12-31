@@ -3234,7 +3234,7 @@ def guides_index():
     sections = ('<section class="lx-sec lx-sec--paper" id="categories" aria-labelledby="guide-cats"><div class="lx-in"><h2 id="guide-cats">Categories</h2>'
                 f'<div class="shelves">{categories}</div></div></section>')
     for key, name, *_, items in groups:
-        sections += (f'<section class="lx-sec lx-guides" id="{key}" aria-labelledby="{key}-title"><div class="lx-in"><h2 id="{key}-title">{esc(name)} guides</h2>'
+        sections += (f'<section class="lx-sec lx-guides" id="{key}" aria-labelledby="{key}-title"><div class="lx-in"><h2 id="{key}-title"><span class="cat {SHELF_CLASS[name]}">{esc(name)} guides</span></h2>'
                      f'{listing(items)}</div></section>')
     sections += ('<section class="lx-sec lx-guides" id="paid" aria-labelledby="paid-title"><div class="lx-in"><h2 id="paid-title">Paid guides</h2>'
                  + (listing(paid) if paid else '<p class="lx-note">Paid guides are coming soon.</p>') + '</div></section>')
