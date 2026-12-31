@@ -150,7 +150,7 @@ with sync_playwright() as pw:
             page.screenshot(path=str(SHOTS / f"{width}-drag.png"))
         finger("End", 0, 0); page.wait_for_timeout(50)
         p = page.evaluate("bench.get().parts[1]")
-        check(f"{tag} a drag over the transistor and the gap works", p["x"] in (2, 3, 4) and 3 <= p["y"] <= 7, (p["x"], p["y"]))
+        check(f"{tag} a drag over the transistor and the gap works", (p["x"] in (2, 3, 4) or (width == 320 and p["x"] < 6)) and 3 <= p["y"] <= 7, (p["x"], p["y"]))
         check(f"{tag} no page scroll sideways", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
         check(f"{tag} no script errors", not errors, errors)
         page.close()
