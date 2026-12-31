@@ -9,21 +9,15 @@
   const RAILS = ["#e9f3f5", "#f7d774", "#ffb0a0", "#c9ecb4", "#cfe4ff", "#f8efcf", "#ffd2ee"];
   const f = (n) => (n * 100).toFixed(1);
 
-  function square(n, card) {
+  function square(n) {
     const c = E.centre(n), x = (c.x - 0.5) * 100, y = (c.y - 0.5) * 100, tint = TINTS[ORDER[(E.colOf(n) + E.rowOf(n) * 2) % 5]];
     return '<rect x="' + x + '" y="' + y + '" width="100" height="100" fill="' + tint[0] + '" stroke="' + INK + '" stroke-width="2"/>' +
-      (n === 1 || n === 100 ? '<text class="sl-word" x="' + (x + 50) + '" y="' + (y + 90) + '" fill="' + tint[1] + '">' + (n === 1 ? "START" : "FINISH") + "</text>" : "") +
-      (card ? '<g transform="translate(' + (x + 56) + " " + (y + 57) + ') rotate(6)"><rect x="-24" y="-31" width="48" height="62" rx="8" fill="' + INK + '" opacity=".35" transform="translate(3 4)"/><rect x="-24" y="-31" width="48" height="62" rx="8" fill="#fff" stroke="' + INK + '" stroke-width="3.500"/><rect x="-18" y="-25" width="36" height="50" rx="4" fill="#6a35e8"/><text class="sl-q" y="16">?</text></g>' : "");
+      (n === 1 || n === 100 ? '<text class="sl-word" x="' + (x + 50) + '" y="' + (y + 90) + '" fill="' + tint[1] + '">' + (n === 1 ? "START" : "FINISH") + "</text>" : "");
   }
-  // The squares where a snake or ladder runs across the middle, so that it would hide a full card. One that only clips a corner does not count.
-  function hidden(board) {
-    const lines = board.snakes.map((s) => [E.snakeLine(s, 90), E.thick]).concat(board.ladders.map((l) => [E.ladderLine(l, 90), () => E.LADDER]));
-    return new Set(board.cards.filter((n) => { const c = E.centre(n); return lines.some(([line, half]) => line.some((p) => Math.hypot(p.x - c.x, p.y - c.y) < half(p.t) + 0.22)); }));
-  }
-  // A Question square with part of a snake or ladder across it gets a small card on top, in the bottom right corner, so it can be seen.
-  function smallCard(n) {
-    const c = E.centre(n);
-    return '<g transform="translate(' + (c.x * 100 + 24) + " " + (c.y * 100 + 22) + ') rotate(6)"><rect x="-17" y="-22" width="34" height="44" rx="6" fill="#6a35e8" stroke="#fff" stroke-width="4"/><text class="sl-q" y="12" style="font-size:34px">?</text></g>';
+  // The Question cards are drawn over the snakes and ladders, so every one is the same size and can be seen.
+  function card(n) {
+    const c = E.centre(n), x = (c.x - 0.5) * 100, y = (c.y - 0.5) * 100;
+    return '<g transform="translate(' + (x + 56) + " " + (y + 57) + ') rotate(6)"><rect x="-24" y="-31" width="48" height="62" rx="8" fill="' + INK + '" opacity=".35" transform="translate(3 4)"/><rect x="-24" y="-31" width="48" height="62" rx="8" fill="#fff" stroke="' + INK + '" stroke-width="3.500"/><rect x="-18" y="-25" width="36" height="50" rx="4" fill="#6a35e8"/><text class="sl-q" y="16">?</text></g>';
   }
   // Numbers sit in the top left corner, above the snakes and ladders, with an edge in the square's colour so they can always be read.
   function number(n) {
@@ -51,11 +45,11 @@
       '<path d="M-20-13C-10-24 14-20 24-8c4 5 4 11 0 16C14 20-10 24-20 13z" fill="' + pair[0] + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/><circle cx="4" cy="-10" r="6.500" fill="#fff" stroke="' + INK + '" stroke-width="2"/><circle cx="4" cy="10" r="6.500" fill="#fff" stroke="' + INK + '" stroke-width="2"/><circle cx="6" cy="-10" r="3" fill="' + INK + '"/><circle cx="6" cy="10" r="3" fill="' + INK + '"/></g>';
   }
   function svg(board) {
-    const cards = new Set(board.cards), covered = hidden(board), all = Array.from({ length: 100 }, (_, i) => i + 1); let edge = "";
+    const all = Array.from({ length: 100 }, (_, i) => i + 1); let edge = "";
     for (let i = 0; i < 40; i++) { const x = i * 25, c = i % 2 ? "#ab3a36" : "#35484b"; edge += '<path fill="' + c + '" d="M' + x + "-4h25l-12.500-17zM" + x + " 1004h25l-12.500 17zM-4 " + x + "v25l-17-12.500zM1004 " + x + 'v25l17-12.500z"/>'; }
     return '<svg class="sl-svg" viewBox="-30 -30 1060 1060" role="img" aria-label="Board with squares 1 to 100, ' + board.snakes.length + " snakes, " + board.ladders.length + " ladders and " + board.cards.length + ' Question squares">' +
-      '<rect x="-29" y="-29" width="1058" height="1058" rx="22" fill="#f6eeca" stroke="' + INK + '" stroke-width="2"/>' + edge + all.map((n) => square(n, cards.has(n) && !covered.has(n))).join("") + '<rect width="1000" height="1000" fill="none" stroke="' + INK + '" stroke-width="5"/>' +
-      board.ladders.map(ladder).join("") + board.snakes.map(snake).join("") + board.cards.filter((n) => covered.has(n)).map(smallCard).join("") + all.map(number).join("") + "</svg>";
+      '<rect x="-29" y="-29" width="1058" height="1058" rx="22" fill="#f6eeca" stroke="' + INK + '" stroke-width="2"/>' + edge + all.map(square).join("") + '<rect width="1000" height="1000" fill="none" stroke="' + INK + '" stroke-width="5"/>' +
+      board.ladders.map(ladder).join("") + board.snakes.map(snake).join("") + board.cards.map(card).join("") + all.map(number).join("") + "</svg>";
   }
   // Where a playing piece stands, as a share of the picture's width and height.
   const place = (p) => ({ x: (p.x * 100 + 30) / 1060, y: (p.y * 100 + 30) / 1060 });
