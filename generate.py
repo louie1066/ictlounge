@@ -724,13 +724,11 @@ HEADER_TIPS = {
     "Computer and Gaming History": "Stories of the computers, companies and games that made history",
     "Historical Timelines": "Computing and gaming history, shown in date order",
     "Video Game Articles": "Top 10 best-selling games and other game articles",
-    "PDF Tools": "Merge, split, edit, compress, convert and protect PDF files",
-    "Number and data tools": "Convert numbers, text and file sizes, and make practice data",
-    "Coding and logic tools": "Block coding, code editors, flowcharts, truth tables and logic circuits",
-    "Media tools": "Convert images, video and e-books, and make QR codes",
-    "Teacher tools": "Name picker, group maker, past papers and a live quiz",
-    "Design tools": "Pick colours, make a CV and build 3D shapes",
-    "Codes and ciphers": "Caesar cipher, Morse code and Base64",
+    "PDF tools": "Merge, split, edit, compress, convert and protect PDF files",
+    "Classroom and revision tools": "Name picker, group maker, live quizzes, flash cards and revision games",
+    "Coding and logic tools": "Block coding, code editors, flowcharts, logic circuits and truth tables",
+    "Number, data and code tools": "Convert numbers and text, make practice data, and use Morse code and ciphers",
+    "Design and media tools": "Pick colours, make 3D shapes, CVs and QR codes, and convert images, video and e-books",
 }
 HEADER_TIP_LINK = re.compile(r'<(a|button) (class="(?:nav-chip nav-group-btn|nav-split-tab)[^"]*"[^>]*)>(.*?)</\1>', re.S)
 
@@ -7716,18 +7714,14 @@ def load_tools():
 
 # Sub-headings for the rows of the desktop Tools menu (like the PDF groups). Two for each row, so they sit side by side.
 TOOL_SUBGROUPS = {
-    "Number and data tools": [("Converters", ("number-base-converter", "twos-complement-converter", "text-to-binary-converter")),
-                              ("Files and data", ("file-size-calculator", "random-data-generator"))],
-    "Coding and logic tools": [("Code editors", ("html-css-js-editor", "python-editor", "markdown-editor")),
-                               ("Logic and blocks", ("truth-table", "logic-gate-simulator", "flowchart-creator", "clackety"))],
-    "Media tools": [("Images and codes", ("image-converter", "qr-code-generator")),
-                    ("Video and books", ("ebook-converter", "video-converter"))],
-    "Design tools": [("Colour", ("colour-converter", "accessible-colour-finder")),
-                     ("Make and build", ("cv-maker", "3d-designer"))],
-    "Teacher tools": [("In the classroom", ("name-picker", "group-maker")),
-                      ("Quizzes and papers", ("blast-off-quiz", "snakes-and-ladders", "penalty-shootout", "flash-cards", "past-paper-finder"))],
-    "Codes and ciphers": [("Ciphers", ("caesar-cipher",)),
-                          ("Codes", ("morse-code", "base64"))],
+    "Classroom and revision tools": [("In the classroom", ("name-picker", "group-maker", "blast-off-quiz")),
+                                     ("Revision", ("flash-cards", "past-paper-finder", "snakes-and-ladders", "penalty-shootout"))],
+    "Coding and logic tools": [("Code editors", ("clackety", "python-editor", "html-css-js-editor", "markdown-editor")),
+                               ("Logic and flowcharts", ("flowchart-creator", "logic-gate-simulator", "truth-table"))],
+    "Number, data and code tools": [("Numbers and data", ("number-base-converter", "twos-complement-converter", "file-size-calculator", "random-data-generator")),
+                                    ("Text codes", ("text-to-binary-converter", "morse-code", "caesar-cipher", "base64"))],
+    "Design and media tools": [("Design and make", ("colour-converter", "accessible-colour-finder", "3d-designer", "cv-maker", "qr-code-generator")),
+                               ("Convert media", ("image-converter", "video-converter", "ebook-converter"))],
 }
 
 
@@ -7759,7 +7753,7 @@ def tools_nav_group(root, nav_active):
     items = []
     if pdf_groups:
         body = "".join(group_block(g, t) for g, t in pdf_groups)
-        items.append(("nav-tools-pdf", "PDF Tools", True, body))
+        items.append(("nav-tools-pdf", "PDF tools", True, body))
     for number, (group, tools) in enumerate(other_groups, 1):
         body = "".join(group_block(sub, t) for sub, t in tool_subgroups(group, tools))
         items.append((f"nav-tools-{number}", group, False, body))
@@ -7790,7 +7784,7 @@ def tools_drawer_group(root, nav_active):
         else:
             inner.append(drawer_sublist(group, links))
     if pdf_groups:
-        inner.insert(1, drawer_sublist("PDF Tools", "".join(pdf_groups)))
+        inner.insert(1, drawer_sublist("PDF tools", "".join(pdf_groups)))
     return drawer_main("tools", "Tools", "".join(inner))
 
 
@@ -7837,7 +7831,7 @@ def tool_categories():
     "PDF Tools"; every other group is a category of its own. The anchor is the id of the category on the Tools landing page."""
     pdf_groups = [(g, t) for g, t in tool_groups() if all(tool.get("pdf", True) for tool in t)]
     other_groups = [(g, t) for g, t in tool_groups() if not all(tool.get("pdf", True) for tool in t)]
-    cats = [("PDF Tools", slug("PDF Tools"), pdf_groups, True)] if pdf_groups else []
+    cats = [("PDF tools", slug("PDF Tools"), pdf_groups, True)] if pdf_groups else []
     return cats + [(group, slug(group), [(group, tools)], False) for group, tools in other_groups]
 
 
@@ -7885,7 +7879,7 @@ def tools_index_content():
     """The Tools landing page, built like the course landing pages (course_content): one white card with the breadcrumb, title
     and introduction, then a section for each category with the tool tiles (home page tile style, .course-card--tiles), and
     the menus on the right (tools_home_side). The PDF groups sit under one "PDF Tools" section with a
-    small heading for each group. Each section has an id (#pdf-tools, #number-and-data-tools ...) that the header Tools menu and
+    small heading for each group. Each section has an id (#pdf-tools, #coding-and-logic-tools ...) that the header Tools menu and
     the phone menu link to."""
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Tools</span>'
     pdf_groups = [(g, t) for g, t in tool_groups() if all(tool.get("pdf", True) for tool in t)]
@@ -7896,7 +7890,7 @@ def tools_index_content():
             f'<h3 class="section-subtitle">{esc(group)}</h3><div class="grid">{"".join(tool_card(tool) for tool in tools)}</div>'
             for group, tools in pdf_groups)
         sections.append(f'<section class="course-section tools-cat" id="{slug("PDF Tools")}">'
-                        f'<h2 class="section-title">PDF Tools</h2>{inner}</section>')
+                        f'<h2 class="section-title">PDF tools</h2>{inner}</section>')
     for group, tools in other_groups:
         sections.append(f'<section class="course-section tools-cat" id="{slug(group)}"><h2 class="section-title">{esc(group)}</h2>'
                         f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div></section>')
