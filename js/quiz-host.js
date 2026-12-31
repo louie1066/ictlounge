@@ -13,7 +13,7 @@
     box = document.createElement("div");
     box.className = "bq-game"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Live quiz"); box.setAttribute("aria-modal", "true"); box.tabIndex = -1;
     box.innerHTML = '<header class="bq-top"><span class="bq-logo">Live <b>Quiz</b></span><span class="bq-top-code" data-code></span><span class="bq-tools"><button type="button" class="bq-icon" data-sound></button>' +
-      '<button type="button" class="bq-icon" data-full aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>' +
+      '<button type="button" class="bq-icon" data-door hidden></button><button type="button" class="bq-icon" data-full aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>' +
       '<button type="button" class="bq-icon" data-exit aria-label="End the game" title="End the game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></span></header>' +
       '<p class="bq-offline" data-offline role="status" hidden>Connection lost. Reconnecting...</p><main class="bq-stage" data-stage></main><footer class="bq-foot" data-foot></footer>';
     document.body.appendChild(box); document.documentElement.classList.add("bq-open");
@@ -22,6 +22,7 @@
     BQ.stars(box); BQ.soundButton($("[data-sound]"));
     box.addEventListener("keydown", keys);
     box.addEventListener("click", (e) => { const li = e.target.closest(".bq-answers.is-mine > li"); if (li) pick([...li.parentNode.children].indexOf(li)); });
+    $("[data-door]").addEventListener("click", () => link.send({ t: "lock", on: !locked }));
     $("[data-full]").addEventListener("click", () => { if (document.fullscreenElement) document.exitFullscreen(); else if (box.requestFullscreen) box.requestFullscreen(); });
     $("[data-exit]").addEventListener("click", () => { if (phase === "end" || !players.length) return quit(); ask("End the game for everyone?", "End the game", quit); });
     box.focus();
@@ -49,8 +50,16 @@
   function show(html, name, buttons) {
     if (stopTimer) { stopTimer(); stopTimer = null; }
     phase = name; box.dataset.phase = name; stage.innerHTML = html; stage.scrollTop = 0; foot.innerHTML = buttons || "";
-    $("[data-code]").innerHTML = name === "lobby" || name === "end" || !code ? "" : "Join: <b>" + code + "</b>";
+    drawCode();
     const go = foot.querySelector("[data-main]"); if (go) go.focus({ preventScroll: true });
+  }
+  // The join address and code stay at the top of the screen during the game, so players can join late. The padlock closes and opens
+  // the doors. Both go once the last question has been answered, because there is nothing left to join.
+  function drawCode() {
+    const on = phase === "question" || ((phase === "reveal" || phase === "map") && last && last.n + 1 < last.total), door = $("[data-door]"), says = locked ? "Open the doors" : "Close the doors";
+    $("[data-code]").innerHTML = !on ? "" : locked ? '<span class="bq-late">Doors closed</span>' : '<span class="bq-late"><span class="bq-late-url">Join at <b>' + esc(location.host.replace(/^www\./, "")) + '/play</b></span><span class="bq-late-code">Code <b>' + code.slice(0, 3) + " " + code.slice(3) + "</b></span></span>";
+    door.hidden = !on; door.title = says; door.setAttribute("aria-label", says);
+    door.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V7a4 4 0 0 1 ' + (locked ? "8 0v4" : "7.500-2") + '"/></svg>';
   }
   const press = (sel, fn) => { const b = foot.querySelector(sel); if (b) b.addEventListener("click", fn); };
 
@@ -169,26 +178,27 @@
   /* ---------- The end: the class rocket, the top five and what to teach again ---------- */
   function end(m, again) {   // again: coming back from the full report, so no second launch
     finalData = m; const won = m.fuel >= m.mission, played = m.questions.filter((q) => q.played), n = m.results.length;
-    const hard = played.map((q, i) => ({ q: q, i: i })).filter((x) => x.q.right < n).sort((a, b) => a.q.right - b.q.right).slice(0, 3);
+    const hard = played.map((q, i) => ({ q: q, i: i })).filter((x) => x.q.right < x.q.of).sort((a, b) => a.q.right / a.q.of - b.q.right / b.q.of).slice(0, 3);
     show('<div class="bq-final ' + (won ? "is-won" : "is-lost") + (again ? " is-again" : "") + '"><div class="bq-launch" aria-hidden="true"><span class="bq-moon"></span><span class="bq-rocket">' + BQ.ship(0) + '</span></div><h2 class="bq-mission">' + (won ? "Mission complete!" : "So close to the Moon!") + "</h2><p>The class got " + Math.round(m.fuel * 100) + "% of answers right. " + (won ? "That is enough fuel to reach the Moon." : "The Moon needs " + Math.round(m.mission * 100) + "%. Try again to get there.") + "</p>" +
       '<ol class="bq-podium">' + m.results.slice(0, 5).map((p, i) => '<li class="bq-p' + (i + 1) + '">' + BQ.ship(p.ship) + "<b>" + esc(p.name) + "</b><span>" + BQ.points(p.score) + '</span><i>' + BQ.place(i + 1) + "</i></li>").join("") + "</ol>" +
       (saved.me ? m.results.map((p, i) => (p.id === saved.me.id ? "<p>You finished <b>" + BQ.place(i + 1) + "</b> of " + n + ".</p>" : "")).join("") : "") +
-      (hard.length ? '<section class="bq-hard"><h3>Worth going over again</h3><ul>' + hard.map((x) => "<li><b>" + x.q.right + " of " + n + " right</b> " + esc(x.q.q) + "<br>Answer: " + esc(x.q.options[x.q.correct]) + "</li>").join("") + "</ul></section>" : "") + "</div>", "end",
+      (hard.length ? '<section class="bq-hard"><h3>Worth going over again</h3><ul>' + hard.map((x) => "<li><b>" + x.q.right + " of " + x.q.of + " right</b> " + esc(x.q.q) + "<br>Answer: " + esc(x.q.options[x.q.correct]) + "</li>").join("") + "</ul></section>" : "") + "</div>", "end",
       '<button type="button" class="bq-btn bq-btn--plain" data-save>Download the results</button><button type="button" class="bq-btn bq-btn--plain" data-report>Full report</button><button type="button" class="bq-btn bq-btn--go" data-main>Close the game</button>');
     press("[data-save]", save); press("[data-report]", report); press("[data-main]", quit);
     if (again) return;
     BQ.sound.music(null); BQ.sound.play("launch"); setTimeout(() => { if (box && phase === "end") { BQ.sound.play("win"); BQ.confetti(box, 120); } }, BQ.calm ? 0 : 2200);
   }
   // The full report: the share of right and wrong answers across all players, then everyone by number of right answers.
+  // A player who joined late is only marked on the questions they were there for.
   function report() {
-    const m = finalData, asked = m.questions.filter((q) => q.played).length, all = asked * m.results.length;
+    const m = finalData, asked = m.questions.filter((q) => q.played).length, had = (p) => m.questions.filter((q, i) => q.played && p.answers[i] !== -2).length, all = m.results.reduce((t, p) => t + had(p), 0);
     const right = m.results.reduce((t, p) => t + p.right, 0), pc = all ? Math.round(100 * right / all) : 0;
     const list = m.results.slice().sort((a, b) => b.right - a.right || b.score - a.score);
     let place = 0;   // players with the same number right share a place
     show('<div class="bq-report"><h2 class="bq-mission">Full report</h2><p class="bq-facts">' + BQ.plural(m.results.length, "player") + ", " + BQ.plural(asked, "question") + "</p>" +
-      '<div class="bq-shares"><p><b>' + pc + '%</b>correct on average</p><p><b>' + (all ? 100 - pc : 0) + '%</b>incorrect on average</p></div><p class="bq-note">A question with no answer counts as incorrect.</p>' +
+      '<div class="bq-shares"><p><b>' + pc + '%</b>correct on average</p><p><b>' + (all ? 100 - pc : 0) + '%</b>incorrect on average</p></div><p class="bq-note">A question with no answer counts as incorrect.' + (all < asked * m.results.length ? " Questions asked before a player joined are not counted." : "") + "</p>" +
       '<table><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Correct</th><th scope="col">Score</th></tr></thead><tbody>' +
-      list.map((p, i) => { if (!i || p.right !== list[i - 1].right) place = i + 1; return "<tr" + (saved.me && p.id === saved.me.id ? ' class="is-me"' : "") + "><td>" + place + "</td><td>" + esc(p.name) + "</td><td>" + p.right + " of " + asked + "</td><td>" + BQ.points(p.score) + "</td></tr>"; }).join("") + "</tbody></table></div>", "end",
+      list.map((p, i) => { if (!i || p.right !== list[i - 1].right) place = i + 1; return "<tr" + (saved.me && p.id === saved.me.id ? ' class="is-me"' : "") + "><td>" + place + "</td><td>" + esc(p.name) + "</td><td>" + p.right + " of " + had(p) + (had(p) < asked ? " (joined late)" : "") + "</td><td>" + BQ.points(p.score) + "</td></tr>"; }).join("") + "</tbody></table></div>", "end",
       '<button type="button" class="bq-btn bq-btn--plain" data-save>Download the results</button><button type="button" class="bq-btn bq-btn--go" data-main>Back to final scores</button>');
     press("[data-save]", save); press("[data-main]", () => end(m, true));
   }
@@ -196,7 +206,7 @@
   function save() {
     const cell = (v) => { v = String(v); if (/^[=+\-@\t]/.test(v) && isNaN(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, m = finalData;
     const played = m.questions.filter((q) => q.played);
-    const rows = [["Place", "Name", "Score", "Right answers"].concat(played.map((q, i) => (i + 1) + ". " + q.q))].concat(m.results.map((p, i) => [i + 1, p.name, p.score, p.right].concat(played.map((q, k) => (p.answers[k] < 0 ? "No answer" : (p.answers[k] === q.correct ? "Right" : "Wrong: " + q.options[p.answers[k]]))))));
+    const rows = [["Place", "Name", "Score", "Right answers"].concat(played.map((q, i) => (i + 1) + ". " + q.q))].concat(m.results.map((p, i) => [i + 1, p.name, p.score, p.right].concat(played.map((q, k) => (p.answers[k] === -2 ? "Joined later" : p.answers[k] < 0 ? "No answer" : (p.answers[k] === q.correct ? "Right" : "Wrong: " + q.options[p.answers[k]]))))));
     rows.push(["", "Number right", "", ""].concat(played.map((q) => q.right)));
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
     a.download = (m.title.replace(/[^A-Za-z0-9 _-]+/g, "").trim() || "Quiz") + " results.csv"; box.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -216,7 +226,7 @@
         quiz.questions.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); });
         link.send({ t: "ready" });
       } else { if (m.phase === "lobby") lobby(); if (m.phase !== "end") joinMe(); }
-    } else if (m.t === "crew") { players = m.players; locked = m.locked; if (phase === "lobby") crew(); }
+    } else if (m.t === "crew") { players = m.players; locked = m.locked; if (phase === "lobby") crew(); else drawCode(); }
     else if (m.t === "q") ask1(m);
     else if (m.t === "count") { if (phase === "question") { $("[data-a]").textContent = m.a; $("[data-of]").textContent = m.of; } }
     else if (m.t === "reveal") { if (phase === "map" && last && last.n === m.n) return; reveal(m); }   // a reconnect on the flight map stays there

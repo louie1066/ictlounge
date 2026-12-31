@@ -159,6 +159,8 @@ html.bq-open { overflow: hidden; }
 .bq-top { justify-content: space-between; }
 .bq-logo { font-size: 1.15em; white-space: nowrap; } .bq-logo b { color: var(--sun); }
 .bq-top-code b { color: var(--sun); letter-spacing: 0.08em; }
+.bq-late { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 1.2em; padding: 4px 18px; border-radius: 14px; background: rgba(12, 5, 48, 0.55); font-weight: 700; text-align: center; }   /* join address and code during the game */
+.bq-late-url b { color: var(--mint); letter-spacing: 0; } .bq-late-code { white-space: nowrap; } .bq-late-code b { font-size: 1.5em; line-height: 1.2; }
 .bq-tools { display: flex; gap: 8px; }
 .bq-foot { justify-content: flex-end; flex-wrap: wrap; min-height: 72px; background: rgba(12, 5, 48, 0.55); }
 .bq-game .bq-offline { position: relative; z-index: 3; padding: 6px; background: #ffd84d; color: #1b1057 !important; text-align: center; font-weight: 700; }
@@ -190,7 +192,7 @@ html.bq-open { overflow: hidden; }
   .bq-stage > .bq-img { max-width: 42vw; max-height: 36vh; }
 }
 .bq-ready { min-height: 1.2em; font-size: 2em; } .bq-ready b { display: inline-block; font-size: 2em; color: var(--sun); }
-.bq-live { display: grid; gap: clamp(10px, 2vh, 24px); width: 100%; max-width: 1500px; }
+.bq-live { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 2vh, 24px); width: 100%; max-width: 1500px; }
 .bq-fuel--big { height: 38px; } .bq-secs { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; text-shadow: 0 0 5px #1b1057, 0 0 5px #1b1057, 0 0 5px #1b1057; }
 .bq-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr)); gap: clamp(10px, 1.6vh, 20px); width: 100%; max-width: 1500px; }
 .bq-answers .bq-answer { min-height: 3.6em; font-size: 1.15em; animation: bq-pop 0.4s ease-out both; }
@@ -252,6 +254,7 @@ html.bq-open { overflow: hidden; }
 .bq-ask > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 560px; padding: 26px; border-radius: 22px; background: #3a1b9c; text-align: center; } .bq-ask p { width: 100%; font-size: 1.2em; font-weight: 700; }
 @media (max-width: 767.98px) {
   .bq-logo { font-size: 1rem; } .bq-icon { width: 44px; height: 44px; }
+  .bq-top:has(.bq-late) { flex-wrap: wrap; justify-content: center; gap: 8px; } .bq-top:has(.bq-late) .bq-logo { margin-right: auto; } .bq-top:has(.bq-late) .bq-tools { gap: 4px; } .bq-top:has(.bq-late) .bq-top-code { order: 3; width: 100%; } .bq-late { padding: 2px 10px; }
   .bq-foot { justify-content: center; } .bq-foot .bq-btn { min-height: 48px; padding: 6px 16px; font-size: 1rem; }
   .bq-map { grid-template-columns: 1fr; } .bq-sky { min-height: 380px; } .bq-lanes li:nth-child(n+6) { display: none; }
   .bq-tank { width: 100%; } .bq-tank-tube { flex: none; width: 100%; min-height: 0; height: 40px; } .bq-tank-tube i { right: auto; top: 0; height: auto; width: calc(var(--to) * 100%); animation: none; } .bq-tank-tube span { display: none; }
