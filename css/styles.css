@@ -12544,3 +12544,29 @@ a.tq-set:hover { background: var(--current-row); color: var(--link); }
   /* The picture on the unit page floats beside the introduction. */
   .tablet-pics .unit-hero { float: right; width: 40%; margin: 4px 0 16px 24px; }
 }
+
+/* "Lessons in this unit" drop-down on a unit page: only where the "In this unit" box has dropped to the bottom. */
+.unit-jump { margin: 0 0 16px; }
+.unit-jump > summary { margin: -16px; padding: 12px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+.unit-jump[open] > summary { margin-bottom: 12px; border-radius: 8px 8px 0 0; }
+.unit-jump > summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+@media (min-width: 1024px) { .unit-jump { display: none; } }
+/* Below 1024px the drop-down takes the place of the open "In this unit" box, straight above "Study for this unit". */
+@media (max-width: 1023.98px) {
+  .lesson-layout:has(.unit-jump) .unit-jump { order: 4; }
+  .lesson-layout:has(.unit-jump) > .lesson-side > .unit-box:has(#unit-box-title) { display: none; }
+}
+
+/* Floating "Key words" button and panel on lessons (popover, so no script). Same look as the course cheat sheets. */
+.kw-panel.calc-panel { position: fixed; inset: auto 16px 76px auto; width: 340px; }
+.kw-panel:not(:popover-open) { display: none; }
+.kw-panel .calc-panel-head { position: sticky; top: -16px; z-index: 1; }
+.kw-group > summary { padding: 8px 0; cursor: pointer; font-weight: 700; color: var(--title); border-bottom: 1px solid var(--border); }
+.kw-panel .kw-group { text-align: left; }
+.kw-group ul { margin: 0; padding: 0; list-style: none; }
+.kw-panel .kw-group li { margin: 0; padding: 6px 0; }
+.kw-group li + li { border-top: 1px dashed var(--border); }
+.kw-meaning { display: block; font-size: 0.92rem; line-height: 1.4; }
+@media (max-width: 480px) { .kw-panel.calc-panel { inset: auto 12px 68px 12px; width: auto; } }
+@supports not selector(:popover-open) { .kw-fab, .kw-panel { display: none !important; } }
+@media print { .kw-fab, .kw-panel, .unit-jump { display: none !important; } }

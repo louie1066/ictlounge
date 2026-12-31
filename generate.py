@@ -3310,6 +3310,75 @@ def unit_tools_card(key, topic, built):
     return f'<section class="lesson-card unit-practise">\n<h2>Study for this unit</h2>\n<p class="quiz-buttons">{links}</p>\n{player}</section>\n'
 
 
+# Trial (Mark, 1 Jan 2027): units that get the "Lessons in this unit" drop-down and the floating Key words panel.
+LESSON_MENU_UNITS = {"types-of-computers"}
+
+
+def unit_jump(unit, items, back):
+    """The unit's lesson links as a closed drop-down above "Study for this unit". Shown only below 1024px,
+    where the "In this unit" box drops to the bottom of the page (css .unit-jump)."""
+    if unit not in LESSON_MENU_UNITS or not items:
+        return ""
+    return (f'<details class="unit-box unit-jump">\n<summary class="unit-box-title">Lessons in this unit</summary>\n'
+            f'{unit_list_html(items)}{back}</details>\n')
+
+
+@lru_cache(maxsize=None)
+def key_word_meanings(unit):
+    """Key word meanings from content/key_words/<unit>.json. Each must be wording found on one of the unit's lesson
+    pages; one that is not (the lesson has since changed) is left out with a warning."""
+    source = ROOT / "content" / "key_words" / f"{unit}.json"
+    if not source.exists():
+        return {}
+    def plain(text):
+        text = re.sub(r"<(svg|script|style).*?</\1>", "", text, flags=re.S)
+        text = html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\u2019", "'").replace("\u2018", "'")
+        return " ".join(text.split()).lower()
+    pages = " ".join(plain((ROOT / "content" / "lessons" / "body" / f'{i["id"]}.html').read_text(encoding="utf-8"))
+                     for i in load_lessons() if i["unit"] == unit
+                     and (ROOT / "content" / "lessons" / "body" / f'{i["id"]}.html').exists())
+    found = {}
+    for word, meaning in json.loads(source.read_text(encoding="utf-8")).items():
+        if plain(meaning) in pages:
+            found[word] = meaning
+        else:
+            print(f"WARNING: key word '{word}' ({unit}): this meaning is no longer on a lesson page")
+    return found
+
+
+def key_word_panel(lesson, lessons):
+    """The floating "Key words" button and panel on a lesson page: the key words of this lesson and the ones before it,
+    grouped by lesson, with meanings quoted from the lesson pages. Uses the popover attribute, so no script."""
+    if lesson["unit"] not in LESSON_MENU_UNITS or lesson.get("is_test") or lesson.get("is_summary"):
+        return ""
+    meanings = key_word_meanings(lesson["unit"])
+    unit_lessons = [i for i in lessons if i["course_key"] == lesson["course_key"] and i["unit"] == lesson["unit"]
+                    and not i.get("hidden") and not i.get("is_test") and not i.get("is_summary")]
+    seen, groups = set(), []
+    for n, item in enumerate(unit_lessons, 1):
+        here = item["id"] == lesson["id"]
+        rows = []
+        for word in (w.strip(" .") for w in item.get("keywords", "").split(",")):
+            if not word or word.lower() in seen:
+                continue
+            seen.add(word.lower())
+            meaning = meanings.get(word.lower(), "")
+            say = f'<span class="kw-meaning">{esc(meaning)}</span>' if meaning else ""
+            rows.append(f'<li><strong>{esc(word[0].upper() + word[1:])}</strong>{say}</li>')
+        if rows:
+            groups.append(f'<details class="kw-group"{" open" if here else ""}><summary>{n}. {esc(item["title"])}</summary>'
+                          f'<ul>{"".join(rows)}</ul></details>')
+        if here:
+            break
+    if not groups:
+        return ""
+    return (f'<button type="button" class="calc-fab kw-fab" popovertarget="kw-panel">{PC_CHEAT_ICON}<span>Key words</span></button>\n'
+            '<div class="unit-box calc-panel kw-panel" id="kw-panel" popover role="dialog" aria-labelledby="kw-panel-title">\n'
+            '<div class="calc-panel-head"><h2 class="unit-box-title" id="kw-panel-title">Key words</h2>'
+            '<button type="button" class="calc-close" popovertarget="kw-panel" popovertargetaction="hide" aria-label="Close the key words">×</button></div>\n'
+            f'{"".join(groups)}\n</div>\n')
+
+
 def unit_page(key, topic, lessons, preview):
     """Overview page for one unit: breadcrumb, title, lead text from content/units, and the list of its
     built lessons. Returns (page_title, description, content) or None when the unit has no built lessons."""
@@ -3371,11 +3440,12 @@ def unit_page(key, topic, lessons, preview):
     # Same layout as a lesson page: white cards on the left (desktop) and the course menu and unit box on
     # the right. The picture follows the lead paragraph so it floats beside the text on desktop.
     intro = hero + body  # the picture starts the card, so on desktop it floats at the top right beside the heading and lead
+    back = f'<p class="unit-back"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> All {esc(name)} units</a></p>\n'
     if link_items:
         box = ('<div class="unit-box">\n'
                '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
                f'{unit_list_html(link_items)}'
-               f'<p class="unit-back"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> All {esc(name)} units</a></p>\n'
+               f'{back}'
                '</div>\n')
         side_class = "lesson-side"
     else:
@@ -3400,6 +3470,7 @@ def unit_page(key, topic, lessons, preview):
         f'{intro}\n'
         '</section>\n'
         f'{booklet_card(unit)}'
+        f'{unit_jump(unit, link_items, back)}'
         f'{unit_tools_card(key, topic, built)}'
         f'{syllabus}\n'
         f'{foot}'
@@ -5099,6 +5170,7 @@ def lesson_content(lesson, lessons, preview=False):
         f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n'
         '</section>\n'
         '</article>\n'
+        f'{key_word_panel(lesson, lessons)}'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
         f'{quick_links(lesson, lessons, preview)}'
         # IGCSE ICT: "On this page" then "In this unit", in one wrapper so both stick to the screen together (desktop).
