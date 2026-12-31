@@ -181,8 +181,8 @@ window.PenaltyArt = function (E) {
       limb([[on(0.12, e * 0.075), h, 0.115, 0.122, k.shorts], [h, between(h, kn, 0.6), 0.122, 0.122, k.shorts]]);
       line(c, [px(between(on(0, e * 0.19), [kn[0] + v[0] * e * 0.115, kn[1] + v[1] * e * 0.115], 0.1)), px(between(on(0, e * 0.19), [kn[0] + v[0] * e * 0.115, kn[1] + v[1] * e * 0.115], 0.55))], Math.max(0.8, m * 0.022), k.shirt);
     };
+    part(on(0.03, -0.085), on(0.03, 0.085), 0.122, 0.122, k.shorts);   // the seat of the shorts, shaded like the legs and drawn under them, so it only fills the gap when he sits or falls
     leg("L", -1); leg("R", 1);
-    part(on(0.03, -0.085), on(0.03, 0.085), 0.122, 0.122, k.shorts, true);   // the seat of the shorts, in one piece, so no skin shows when he sits or falls
     const arm = (s, e) => {   // the elbow bends so that the arm keeps its length
       const sh = on(0.97, e * 0.175), h = q["hand" + s], dx = h[0] - sh[0], dy = h[1] - sh[1], D = Math.hypot(dx, dy) || 0.01, bend = Math.sqrt(Math.max(0, 0.092 - D * D / 4)), w = [-dy / D, dx / D], way = w[0] * e * (faces ? 1.6 : 0.7) - w[1] > 0 ? 1 : -1, el = [sh[0] + dx / 2 + w[0] * bend * way, sh[1] + dy / 2 + w[1] * bend * way], wrist = between(el, h, 0.86);
       if (faces) { limb([[sh, el, 0.078, 0.062, k.shirt], [el, wrist, 0.062, 0.047, k.shirt]]); band(el, h, 0.4, 0.056, 0.03); glove(el, h, e); }
