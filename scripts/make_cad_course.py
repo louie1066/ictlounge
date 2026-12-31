@@ -362,6 +362,10 @@ COURSE = {
         {"number": 3, "title": "Four Small Projects", "summary": "Make a key ring, a pencil pot, a medal and an object of your own.", "file": "section-3.json", "notes": "notes-3.json"},
         {"number": 4, "title": "From Screen to 3D Printer", "summary": "See how a 3D printer works, check your design, export it, slice it and print it safely.", "file": "section-4.json", "notes": "notes-4.json"},
     ],
+    # The free guide, shown on the last lesson and at the end of the course page
+    "bonus": {"href": "../guides/five-3d-models.html", "title": "Five Fun 3D Models",
+              "text": "Ready to build more? Make a snowman, a racing car, a castle, a space rocket and a trophy in the 3D CAD Designer. Every step has a picture.",
+              "label": "Start the free guide", "image": "../images/guides/five-3d-models/castle-finished.webp"},
 }
 
 if __name__ == "__main__":
