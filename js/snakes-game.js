@@ -14,7 +14,7 @@
   const rnd = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
   const same = (a, b) => a.normalize("NFKC").toLowerCase().replace(/\s+/g, "") === b.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
-  const character = (i, cls) => C.svg(i, cls);
+  const character = (i, cls) => KIND.plain ? "" : C.svg(i, cls);   // plain: a game with names only (Penalty Shootout)
   // Each player has a colour of their own, whatever their character looks like: orange, blue, lime and pink. Used for borders, glows and names.
   const COLOURS = ["#ffa02e", "#3fd8ff", "#a6f04a", "#ff86c8"], ring = (p) => "--ring:" + COLOURS[p.col % 4];
   const names = (list) => (list.length > 1 ? list.slice(0, -1).join(", ") + " and " : "") + list[list.length - 1];
@@ -101,14 +101,15 @@
   // opts = { title, name, char, taken: () => a list of the other players' characters, top: html, pick(c), ready(name, char) => "" or what is wrong }
   const WRONG = { rude: "Please choose a different name.", name: "Use letters or numbers in your name.", same: "Another player has that name. Please choose a different one.", taken: "Another player has just taken that character. Choose another one." };
   let form = null;
+  const PICK = KIND.plain ? "Enter your name" : "Choose your player";
   // The menu order is shuffled once each time the page loads, so it does not jump about while players are choosing.
   const order = C.LIST.map((c, i) => i);
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   function choose(opts) {
     form = opts;
     screen("choose", (opts.top || "") + '<form class="sl-card sl-choose" novalidate><h2 tabindex="-1">' + esc(opts.title) + '</h2><label for="sl-name">Your name</label><input id="sl-name" aria-label="Your name" maxlength="' + NAME + '" autocomplete="off" autocapitalize="words" spellcheck="false" value="' + esc(opts.name || "") + '" aria-describedby="sl-name-help sl-error"><p id="sl-name-help" class="sl-small">Up to ' + NAME + ' letters. Leave it empty for a surprise name.</p>' +
-      '<fieldset><legend>Your character</legend><div class="sl-grid">' + order.map((i) => '<label class="sl-pick" data-c="' + i + '"><input type="radio" name="sl-char" value="' + i + '"><span>' + character(i) + "</span><b>" + esc(C.LIST[i].name) + "</b><em hidden>Taken</em></label>").join("") + '</div></fieldset><p id="sl-error" class="sl-error" role="alert"></p><button class="bq-btn bq-btn--go">' + esc(opts.button || "Ready") + "</button></form>");
-    const el = $(".sl-choose"); if (opts.char >= 0) el.elements["sl-char"].value = String(opts.char);
+      (KIND.plain ? "" : '<fieldset><legend>Your character</legend><div class="sl-grid">' + order.map((i) => '<label class="sl-pick" data-c="' + i + '"><input type="radio" name="sl-char" value="' + i + '"><span>' + character(i) + "</span><b>" + esc(C.LIST[i].name) + "</b><em hidden>Taken</em></label>").join("") + '</div></fieldset>') + '<p id="sl-error" class="sl-error" role="alert"></p><button class="bq-btn bq-btn--go">' + esc(opts.button || "Ready") + "</button></form>");
+    const el = $(".sl-choose"); if (!KIND.plain && opts.char >= 0) el.elements["sl-char"].value = String(opts.char);
     el.addEventListener("change", (e) => { if (e.target.name === "sl-char") { BQ.sound.play("pop"); $("#sl-error").textContent = ""; opts.char = Number(e.target.value); if (opts.pick) opts.pick(opts.char); marks(); } });
     el.addEventListener("submit", (e) => { e.preventDefault(); $("#sl-error").textContent = ""; const why = opts.ready($("#sl-name").value, opts.char); if (why) problem(why); });
     marks(); $("h2").focus();
@@ -345,7 +346,7 @@
   /* ---------- 7. One screen ---------- */
   let people = [];   // names and characters, kept for the next game on this page
   function local(count, questions, limit, each, bounce) {   // each: questions for each player (Penalty Shootout)
-    const setup = (i) => choose({ title: count > 1 ? "Player " + (i + 1) : "Choose your player", name: people[i] ? people[i].name : "", char: people[i] ? people[i].char : -1, button: i + 1 < count ? "Next player" : "Start the game", taken: () => people.slice(0, i).map((p) => p.char), ready: (raw, char) => {
+    const setup = (i) => choose({ title: count > 1 ? "Player " + (i + 1) : PICK, name: people[i] ? people[i].name : "", char: people[i] ? people[i].char : -1, button: i + 1 < count ? "Next player" : "Start the game", taken: () => people.slice(0, i).map((p) => p.char), ready: (raw, char) => {
       const t = N.check(raw, NAME), before = people.slice(0, i), has = (c) => before.some((p) => p.char === c); if (t.why) return t.why;
       if (t.name && before.some((p) => same(t.name, p.name))) return "same";
       if (char >= 0 && has(char)) return "taken";
@@ -423,10 +424,10 @@
         if (me.char >= 0 && form.char < 0) { form.char = me.char; const r = stage.querySelector('input[value="' + me.char + '"]'); if (r) r.checked = true; }
         return marks();
       }
-      return choose({ title: "Choose your player", top: code, char: me.char, taken: () => view.seats.filter((x, i) => i !== view.me).map((x) => x.char), pick: driver.pick, ready: (name) => { const t = N.check(name, NAME); if (t.why) return t.why; driver.ready(name); } });
+      return choose({ title: PICK, top: code, char: me.char, taken: () => view.seats.filter((x, i) => i !== view.me).map((x) => x.char), pick: driver.pick, ready: (name) => { const t = N.check(name, NAME); if (t.why) return t.why; driver.ready(name); } });
     }
     const slow = s.seats.filter((x) => !x.ready && x.on), can = s.loaded && n > 1 && !slow.length && s.seats.filter((x) => x.ready).length > 1;
-    const line = (x, i) => '<li class="' + (x.ready ? "is-ready" : "") + '" style="' + ring(x) + '">' + (x.char >= 0 ? character(x.char) : '<span class="sl-blank">?</span>') + "<b>" + esc(x.name || "Player " + (i + 1)) + "</b><span>" + (x.ready ? "Ready" : x.on ? "Choosing..." : "Lost connection") + "</span></li>";
+    const line = (x, i) => '<li class="' + (x.ready ? "is-ready" : "") + '" style="' + ring(x) + '">' + (KIND.plain ? "" : x.char >= 0 ? character(x.char) : '<span class="sl-blank">?</span>') + "<b>" + esc(x.name || "Player " + (i + 1)) + "</b><span>" + (x.ready ? "Ready" : x.on ? "Choosing..." : "Lost connection") + "</span></li>";
     const title = !host ? "Waiting for " + (s.seats[0].name || "the host") + " to start the game" : n < 2 ? "Waiting for players to join" : slow.length ? "Waiting for everyone to be ready" : !s.loaded ? "Getting the questions..." : "Ready to play!";
     screen("wait", code + '<div class="sl-card"><h2 tabindex="-1">' + esc(title) + '</h2><ul class="sl-ready">' + s.seats.map(line).join("") + "</ul>" + (host ? '<button type="button" class="bq-btn bq-btn--go" data-begin' + (can ? "" : " disabled") + ">Start the game</button>" + (can && n < MOST ? '<p class="sl-small">Up to 4 can play. Nobody can join once the game has started.</p>' : "") : "") + "</div>");
     tell(title); const go = $("[data-begin]"); if (go) { go.addEventListener("click", () => { go.disabled = true; driver.begin(); }); if (can) go.focus({ preventScroll: true }); }
