@@ -23,7 +23,7 @@ for (let b = 0; b < N; b++) {
   ok(new Set(ends).size === ends.length && !ends.includes(1), why + "ends");
   const tipSet = new Set([...board.snakes, ...board.ladders].flatMap((x) => [x[0], x[1]]));
   ok(board.cards.every((n) => n > 1 && n < 100 && !tipSet.has(n)), why + "Question square on an end square");
-  ok(board.cards.length === [40, 40, 45, 50][players - 1], why + "Question squares " + board.cards.length);
+  ok(board.cards.length === [45, 45, 50, 50][players - 1], why + "Question squares " + board.cards.length);
   ok(board.snakes.some((s) => inRow(s[0]) === 10), why + "no snake head on the top row");
   ok(board.snakes.filter((s) => inRow(s[0]) === 10).length <= 2, why + "more than two snake heads on the top row");
   ok(board.ladders.some((l) => inRow(l[1]) >= 9 && inRow(l[1]) - inRow(l[0]) >= 3), why + "no medium or long ladder to the top two rows");

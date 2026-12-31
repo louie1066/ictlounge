@@ -1,0 +1,2499 @@
+{
+ "lessons": [
+  {
+   "id": "capitals-and-commas",
+   "title": "Capitals and Commas",
+   "summary": "Teach your bot to read CAT, cat! and Cat as the same word, and to stop finding cats inside other words.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Try to confuse Biscuit",
+     "html": "<p>This is your bot from Lesson 4. Click <strong>Try it</strong> and type the messages in the table to catch it out.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Type this</th><th scope=\"col\">What might go wrong?</th></tr></thead><tbody><tr><td>CAT</td><td>Capital letters</td></tr><tr><td>Concatenate</td><td>The letters c, a, t are hiding inside</td></tr><tr><td>PIZZA!</td><td>Capitals and a mark</td></tr><tr><td>I like endgames</td><td>Another word hiding inside</td></tr></tbody></table></div>",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    elif \"cat\" in msg:",
+      "        print(bot, \"Meow!\")",
+      "    elif \"game\" in msg:",
+      "        print(bot, \"I win at tag.\")",
+      "    elif \"pizza\" in msg:",
+      "        print(bot, \"Save me a slice!\")",
+      "    else:",
+      "        print(bot, \"Try cat or game.\")"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Your name? Zoe\nBiscuit: Hi Zoe\nYou: Concatenate\nBiscuit: Meow!\nYou: CAT\nBiscuit: Try cat or game.\nYou: bye\nBiscuit: Bye Zoe</code></pre><ul><li><code>Concatenate</code> fooled it. The word holds the letters <code>cat</code>.</li><li><code>CAT</code> fooled it too. To Python, <code>C</code> and <code>c</code> are different letters.</li><li>The bot is not being rude. It does exactly what the code says.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Clean the message",
+     "html": "<p>Before looking for keywords, tidy the message up. This is called <strong>cleaning</strong> it.</p><!--term-->",
+     "code": [
+      "msg = \"CAT, please!\"",
+      "msg = msg.lower()",
+      "for mark in \"!?.,'\":",
+      "    msg = msg.replace(mark, \"\")",
+      "print(msg)"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>cat please</code></pre><ul><li><code>msg.lower()</code> makes a copy of the text in small letters.</li><li>You must store the copy with <code>msg =</code>, or it is lost.</li><li>The <code>for</code> loop takes one mark at a time: first <code>!</code>, then <code>?</code>, and so on.</li><li><code>msg.replace(mark, \"\")</code> swaps that mark for nothing.</li><li>The last mark inside the quotes is <code>'</code>, so <code>don't</code> becomes <code>dont</code>.</li></ul>",
+     "terms": [
+      {
+       "word": "Clean",
+       "say": "Change a message to a simple form, so it is easier to match.",
+       "eg": "msg = msg.lower()",
+       "mark": "lower()"
+      }
+     ],
+     "image": {
+      "src": "chatbot-course/clean-the-message.svg",
+      "alt": "A message being cleaned in three boxes from top to bottom. First box: CAT, please! An arrow labelled lower() leads to the second box: cat, please! An arrow labelled remove marks leads to the third box: cat please.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "msg = msg.lower()",
+       "say": "Makes every letter small."
+      },
+      {
+       "code": "msg = msg.replace(\"!\", \"\")",
+       "say": "Removes every ! from the text."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Whole words, not parts",
+     "html": "<p><code>in</code> finds letters anywhere in a text, even in the middle of a word. <code>split()</code> cuts the text into words, so you can check whole words.</p><!--term-->",
+     "code": [
+      "msg = \"i like this hat\"",
+      "words = msg.split()",
+      "print(words)",
+      "print(\"hi\" in msg)",
+      "print(\"hi\" in words)"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>['i', 'like', 'this', 'hat']\nTrue\nFalse</code></pre><ul><li><code>msg.split()</code> cuts the text at the spaces and gives back a <strong>list</strong>.</li><li>Python shows a list in square brackets, with commas between the values.</li><li><code>\"hi\" in msg</code> is <code>True</code>, because <code>this</code> has <code>hi</code> inside it.</li><li><code>\"hi\" in words</code> is <code>False</code>. No word in the list is exactly <code>hi</code>.</li></ul>",
+     "terms": [
+      {
+       "word": "List",
+       "say": "Many values kept in order under one name.",
+       "eg": "words = [\"my\", \"hat\"]",
+       "mark": "[\"my\", \"hat\"]"
+      }
+     ],
+     "image": {
+      "src": "chatbot-course/part-or-word.svg",
+      "alt": "Two boxes side by side. Left box, titled Part of a word: the word this, with the letters hi highlighted, and the answer True. Right box, titled Whole words: the four words i, like, this, hat in separate tiles, and the answer to hi: False.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "words = msg.split()",
+       "say": "Cuts a text into a list of words."
+      },
+      {
+       "code": "if \"hi\" in words:",
+       "say": "True only if hi is a whole word."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "options": [
+      "No cat here.",
+      "Meow!",
+      "concatenate!",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "The list holds one word, concatenate! with its mark. That is not exactly cat, so the else part runs.",
+     "pos": 2,
+     "code": [
+      "msg = \"Concatenate!\"",
+      "msg = msg.lower()",
+      "words = msg.split()",
+      "if \"cat\" in words:",
+      "    print(\"Meow!\")",
+      "else:",
+      "    print(\"No cat here.\")"
+     ],
+     "predict": true
+    },
+    {
+     "type": "learn",
+     "title": "Biscuit learns to clean",
+     "html": "<p>Here is the whole bot with cleaning added.</p>",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    elif \"cat\" in words:",
+      "        print(bot, \"Meow!\")",
+      "    elif \"game\" in words:",
+      "        print(bot, \"I win at tag.\")",
+      "    elif \"pizza\" in words:",
+      "        print(bot, \"Save me a slice!\")",
+      "    else:",
+      "        print(bot, \"Try cat or game.\")"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Your name? Zoe\nBiscuit: Hi Zoe\nYou: CAT!\nBiscuit: Meow!\nYou: Pizza, please.\nBiscuit: Save me a slice!\nYou: BYE!\nBiscuit: Bye Zoe</code></pre><ul><li><code>input(\"You: \").lower()</code> makes the message small as soon as it arrives.</li><li>The loop removes the marks, then <code>split()</code> makes the list <code>words</code>.</li><li>Every rule now checks <code>words</code>, so only whole words count.</li><li><code>BYE!</code> now ends the chat, and so does <code>ok bye</code>.</li></ul>",
+     "new": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      14,
+      16
+     ],
+     "cheat": [
+      {
+       "code": "msg = input(\"You: \").lower()",
+       "say": "Reads a message and makes it small."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the capitals still win",
+     "html": "<p>Run this and type <code>CAT</code>. Biscuit says <code>Try cat.</code>, which is not helpful when you just did.</p><p>Fix it so that <code>CAT</code>, <code>Cat</code> and <code>cat</code> all get <code>Meow!</code>. Other words should still get <code>Try cat.</code></p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "msg = input(\"You: \")",
+      "msg.lower()",
+      "if \"cat\" in msg:",
+      "    print(bot, \"Meow!\")",
+      "else:",
+      "    print(bot, \"Try cat.\")"
+     ],
+     "hint": "lower() gives back a new text. It does not change msg by itself. Where does the new text go?",
+     "tests": [
+      {
+       "name": "Big letters",
+       "inputs": [
+        "CAT"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Meow",
+         "label": "CAT gets Meow!",
+         "fail": "Store the small letters version in msg before the if."
+        }
+       ]
+      },
+      {
+       "name": "One capital",
+       "inputs": [
+        "Cat"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Meow",
+         "label": "Cat gets Meow!",
+         "fail": "Cat should match too. Make the message small before the if."
+        }
+       ]
+      },
+      {
+       "name": "Another word",
+       "inputs": [
+        "dog"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Try cat",
+         "label": "dog gets Try cat.",
+         "fail": "Keep the else reply: Try cat."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "msg = input(\"You: \")",
+      "msg = msg.lower()",
+      "if \"cat\" in msg:",
+      "    print(bot, \"Meow!\")",
+      "else:",
+      "    print(bot, \"Try cat.\")"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Fill the gaps so that CAT! is cleaned and matched.",
+     "code": [
+      "msg = input(\"You: \")",
+      "msg = msg.[[lower]]()",
+      "msg = msg.[[replace]](\"!\", \"\")",
+      "words = msg.[[split]]()",
+      "if \"cat\" in words:",
+      "    print(\"Biscuit: Meow!\")"
+     ],
+     "extra": [
+      "upper",
+      "remove",
+      "cut"
+     ],
+     "explain": "lower() makes small letters, replace() removes the mark and split() makes a list of words."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does the bot check words instead of msg?",
+     "options": [
+      "So parts of words do not match",
+      "So the loop can run much faster",
+      "So capital letters are kept",
+      "So the bot can shout back"
+     ],
+     "answer": 0,
+     "explain": "words is a list, so in looks for a whole word. In a plain text, in also finds letters inside other words.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a tidy bot that says hello",
+     "html": "<p>Give Biscuit its cleaning powers, then a new rule.</p><ol><li>Clean <code>msg</code>: small letters, no marks. Then split it into <code>words</code>.</li><li>Change every check, including <code>bye</code>, to use <code>words</code>.</li><li>Add a rule: the word <code>hello</code> gets the reply <code>Hello to you!</code></li></ol>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    # Clean msg and split it here",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    # Add a hello rule below",
+      "    elif \"cat\" in msg:",
+      "        print(bot, \"Meow!\")",
+      "    elif \"game\" in msg:",
+      "        print(bot, \"I win at tag.\")",
+      "    elif \"pizza\" in msg:",
+      "        print(bot, \"Save me a slice!\")",
+      "    else:",
+      "        print(bot, \"Try cat or game.\")"
+     ],
+     "hint": "Look back at the step called Biscuit learns to clean. A rule has two lines: an elif line, then an indented print line.",
+     "tests": [
+      {
+       "name": "Shouting hello",
+       "inputs": [
+        "Zoe",
+        "HELLO!",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Hello to you",
+         "label": "HELLO! gets Hello to you!",
+         "fail": "Clean the message, and add the hello rule with the reply Hello to you!"
+        }
+       ]
+      },
+      {
+       "name": "A cat in disguise",
+       "inputs": [
+        "Zoe",
+        "Concatenate",
+        "BYE!"
+       ],
+       "checks": [
+        {
+         "type": "output_lacks",
+         "text": "Meow",
+         "label": "Concatenate gets no Meow!",
+         "fail": "Check words, not msg, so that part of a word does not match."
+        },
+        {
+         "type": "output_has",
+         "text": "Bye Zoe",
+         "label": "BYE! ends the chat",
+         "fail": "Clean the message before you check for bye."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    elif \"hello\" in words:",
+      "        print(bot, \"Hello to you!\")",
+      "    elif \"cat\" in words:",
+      "        print(bot, \"Meow!\")",
+      "    elif \"game\" in words:",
+      "        print(bot, \"I win at tag.\")",
+      "    elif \"pizza\" in words:",
+      "        print(bot, \"Save me a slice!\")",
+      "    else:",
+      "        print(bot, \"Try cat or game.\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Bonus challenge (optional): more marks to remove",
+     "html": "<p>This task is extra. You can go on without it.</p><p>People decorate messages like <code>*cat*</code> and <code>-pizza-</code>. Make Biscuit remove <code>*</code> and <code>-</code> as well.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    # Remove * and - too",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    elif \"cat\" in words:",
+      "        print(bot, \"Meow!\")",
+      "    elif \"game\" in words:",
+      "        print(bot, \"I win at tag.\")",
+      "    elif \"pizza\" in words:",
+      "        print(bot, \"Save me a slice!\")",
+      "    else:",
+      "        print(bot, \"Try cat or game.\")"
+     ],
+     "hint": "The loop removes every mark in the text after the word in. You can add to that text.",
+     "tests": [
+      {
+       "name": "Stars",
+       "inputs": [
+        "Zoe",
+        "*cat*",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Meow",
+         "label": "*cat* gets Meow!",
+         "fail": "Remove the * mark before you split."
+        }
+       ]
+      },
+      {
+       "name": "Dashes",
+       "inputs": [
+        "Zoe",
+        "-pizza-",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Save me a slice",
+         "label": "-pizza- gets Save me a slice!",
+         "fail": "Remove the - mark before you split."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'*-\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    elif \"cat\" in words:",
+      "        print(bot, \"Meow!\")",
+      "    elif \"game\" in words:",
+      "        print(bot, \"I win at tag.\")",
+      "    elif \"pizza\" in words:",
+      "        print(bot, \"Save me a slice!\")",
+      "    else:",
+      "        print(bot, \"Try cat or game.\")"
+     ],
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Biscuit can now cope with shouting, commas and sneaky words like <code>Concatenate</code>.</p><ul><li><code>lower()</code> makes a copy in small letters.</li><li><code>replace()</code> can remove marks you do not want.</li><li><code>split()</code> turns a text into a list of words.</li></ul>",
+     "remember": [
+      "Clean the message before you look for keywords. Compare whole words, not parts of words.",
+      "<code>lower()</code> and <code>replace()</code> give back a new text. Store it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules-in-a-dictionary",
+   "title": "Rules in a Dictionary",
+   "summary": "Keep your rules as pairs of keywords and replies, so a new rule takes one line instead of a new elif.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look it up",
+     "html": "<p>A long chain of <code>elif</code> lines gets tiring. Click <strong>Try it</strong>, type <code>cat</code> or <code>dog</code>, then change a reply.</p>",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "my_rules = {",
+      "    \"cat\": \"Meow!\",",
+      "    \"dog\": \"Woof!\",",
+      "}",
+      "word = input(\"cat or dog? \")",
+      "print(bot, my_rules[word])"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>cat or dog? cat\nBiscuit: Meow!</code></pre><ul><li><code>my_rules</code> holds two pairs inside curly brackets <code>{ }</code>.</li><li>Each pair is a word, a colon <code>:</code> and a reply. A comma ends the pair.</li><li><code>my_rules[word]</code> finds the reply that goes with your word.</li><li>Type a word that is not there, such as <code>fish</code>, and Python stops with a <code>KeyError</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "my_rules = {\"cat\": \"Meow!\"}",
+       "say": "Makes a dictionary with one pair."
+      },
+      {
+       "code": "my_rules[word]",
+       "say": "Gets the value for that key."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keys and values",
+     "html": "<p><code>my_rules</code> is called a <strong>dictionary</strong>. It works like a real one: you look up a word and get what goes with it.</p><!--term--><!--term--><!--term-->",
+     "code": [
+      "my_rules = {",
+      "    \"cat\": \"Meow!\",",
+      "    \"dog\": \"Woof!\",",
+      "}",
+      "for key in my_rules:",
+      "    print(key, my_rules[key])"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>cat Meow!\ndog Woof!</code></pre><ul><li>The words <code>cat</code> and <code>dog</code> are the <strong>keys</strong>.</li><li>The replies are the <strong>values</strong>.</li><li><code>for key in my_rules:</code> takes the keys one at a time, in the order you wrote them.</li><li><code>my_rules[key]</code> gets the value for the key in hand.</li></ul>",
+     "terms": [
+      {
+       "word": "Dictionary",
+       "say": "Pairs of keys and values. You look up the key to get the value.",
+       "eg": "{\"cat\": \"Meow!\"}",
+       "mark": "{"
+      },
+      {
+       "word": "Key",
+       "say": "The word you look up.",
+       "eg": "{\"cat\": \"Meow!\"}",
+       "mark": "\"cat\""
+      },
+      {
+       "word": "Value",
+       "say": "What you get back.",
+       "eg": "{\"cat\": \"Meow!\"}",
+       "mark": "\"Meow!\""
+      }
+     ],
+     "image": {
+      "src": "chatbot-course/dictionary-pairs.svg",
+      "alt": "A table titled my_rules with two columns, Key and Value. The first row has cat, an arrow, and Meow! The second row has dog, an arrow, and Woof!",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "for key in my_rules:",
+       "say": "Goes through every key in the dictionary."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A value can be a list",
+     "html": "<p>A value can be a list, so one keyword can keep more than one reply.</p>",
+     "code": [
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\", \"Purr.\"],",
+      "    \"dog\": [\"Woof!\"],",
+      "}",
+      "print(my_rules[\"cat\"])",
+      "print(my_rules[\"cat\"][0])"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>['Meow!', 'Purr.']\nMeow!</code></pre><ul><li>The square brackets make a list, even when it holds one reply.</li><li><code>my_rules[\"cat\"]</code> gives the whole list.</li><li><code>[0]</code> picks the first item. Python starts counting at 0.</li><li><code>[1]</code> would pick the second item, <code>Purr.</code></li></ul>",
+     "cheat": [
+      {
+       "code": "my_rules[\"cat\"][0]",
+       "say": "The first reply in the list for cat."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "options": [
+      "I win at tag.",
+      "Beep.",
+      "Both of the replies",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "The loop follows the dictionary, not the message. game comes first in my_rules, so it wins and break stops the search.",
+     "pos": 3,
+     "code": [
+      "my_rules = {",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"robot\": [\"Beep.\"],",
+      "}",
+      "words = \"a robot game\".split()",
+      "for key in my_rules:",
+      "    if key in words:",
+      "        print(my_rules[key][0])",
+      "        break"
+     ],
+     "predict": true
+    },
+    {
+     "type": "learn",
+     "title": "Biscuit gets a rule book",
+     "html": "<p>The whole chain of <code>elif</code> lines is gone.</p>",
+     "code": [
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "}",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in my_rules:",
+      "        if key in words:",
+      "            reply = my_rules[key][0]",
+      "            break",
+      "    print(bot, reply)"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Your name? Zoe\nBiscuit: Hi Zoe\nYou: A robot game?\nBiscuit: I win at tag.\nYou: Space!\nBiscuit: I get spacesick.\nYou: bye\nBiscuit: Bye Zoe</code></pre><ul><li><code>reply</code> starts as the fallback reply.</li><li>The <code>for</code> loop checks each key. A match puts a better reply in <code>reply</code>.</li><li>The <code>break</code> inside the <code>for</code> loop stops the search, not the chat.</li><li><code>A robot game?</code> has two keywords. <code>game</code> wins because it comes first in <code>my_rules</code>.</li></ul>",
+     "new": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+     ],
+     "cheat": [
+      {
+       "code": "reply = my_rules[key][0]",
+       "say": "Takes the first reply for that keyword."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the missing comma",
+     "html": "<p>This program stops before it asks anything. Python reports a <code>SyntaxError</code>, which means it cannot read the code.</p><p>Fix it so that <code>cat</code> gets <code>Meow!</code> and <code>dog</code> gets <code>Woof!</code></p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"]",
+      "    \"dog\": [\"Woof!\"],",
+      "}",
+      "word = input(\"cat or dog? \")",
+      "print(bot, my_rules[word][0])"
+     ],
+     "hint": "Look at the end of each line inside the curly brackets. What goes between two pairs?",
+     "tests": [
+      {
+       "name": "Ask for the cat",
+       "inputs": [
+        "cat"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Meow",
+         "label": "cat gets Meow!",
+         "fail": "Check the punctuation between the two rules."
+        }
+       ]
+      },
+      {
+       "name": "Ask for the dog",
+       "inputs": [
+        "dog"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Woof",
+         "label": "dog gets Woof!",
+         "fail": "Check the punctuation between the two rules."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"dog\": [\"Woof!\"],",
+      "}",
+      "word = input(\"cat or dog? \")",
+      "print(bot, my_rules[word][0])"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In the pair \"sun\": [\"Hot.\"], what is \"sun\"?",
+     "options": [
+      "The key",
+      "The value",
+      "The list",
+      "The loop"
+     ],
+     "answer": 0,
+     "explain": "The key is the word you look up. The value is what you get back, here a list with one reply.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Fill the gaps to finish the dictionary and the loop.",
+     "code": [
+      "my_rules = {",
+      "    \"sun\"[[:]] [\"Too bright.\"][[,]]",
+      "    \"rain\": [\"Soggy.\"],",
+      "}",
+      "for key [[in]] my_rules:",
+      "    print(key, my_rules[key])"
+     ],
+     "extra": [
+      "=",
+      ";",
+      "of"
+     ],
+     "explain": "A colon joins a key to its value, a comma separates the pairs, and for ... in goes through the keys."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write your own rule book",
+     "html": "<p>Fill <code>my_rules</code> with 5 rules of your own. Each rule looks like this: <code>\"moon\": [\"Cheesy!\"],</code></p><ul><li>Each key is one word in small letters, with no marks.</li><li>Each value is a list in square brackets.</li><li>Change the fallback reply too, so it suggests your words.</li></ul>",
+     "starter": [
+      "my_rules = {",
+      "    # Write 5 rules here",
+      "}",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in my_rules:",
+      "        if key in words:",
+      "            reply = my_rules[key][0]",
+      "            break",
+      "    print(bot, reply)"
+     ],
+     "hint": "Write one rule on each line between the curly brackets. Put a comma at the end of each one.",
+     "tests": [
+      {
+       "name": "A short chat",
+       "inputs": [
+        "Zoe",
+        "Hmm?",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Bye Zoe",
+         "label": "The chat ends with bye",
+         "fail": "Keep the code under my_rules as it was, apart from the fallback reply."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "[\"'][^\"'\\n]+[\"']\\s*:\\s*\\[",
+       "min": 5,
+       "label": "At least 5 rules with lists",
+       "fail": "Write 5 rules like this one, each with a list: \"moon\": [\"Cheesy!\"],"
+      }
+     ],
+     "solution": [
+      "my_rules = {",
+      "    \"dog\": [\"Woof!\"],",
+      "    \"moon\": [\"I hear it is cheesy.\"],",
+      "    \"tea\": [\"Do not dunk me!\"],",
+      "    \"rain\": [\"I hate going soggy.\"],",
+      "    \"sleep\": [\"Bots just reboot.\"],",
+      "}",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in my_rules:",
+      "        if key in words:",
+      "            reply = my_rules[key][0]",
+      "            break",
+      "    print(bot, reply)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Bonus challenge (optional): a rule with a twist",
+     "html": "<p>This task is extra. You can go on without it.</p><p>Add a sixth rule with the key <code>secret</code> and two replies: <code>Psst.</code> and <code>Look under the sofa.</code></p><p>When the message has the word <code>secret</code>, Biscuit should say both replies, one after the other.</p>",
+     "starter": [
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "    # Add the secret rule here",
+      "}",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in my_rules:",
+      "        if key in words:",
+      "            reply = my_rules[key][0]",
+      "            break",
+      "    print(bot, reply)",
+      "    # Say the second part here"
+     ],
+     "hint": "The loop already says the first reply. After print(bot, reply), use an if to print item [1] of the secret list.",
+     "tests": [
+      {
+       "name": "Ask for a secret",
+       "inputs": [
+        "Zoe",
+        "Secret?",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Psst",
+         "label": "The first reply is Psst.",
+         "fail": "Add the secret rule with Psst. as its first reply."
+        },
+        {
+         "type": "output_has",
+         "text": "under the sofa",
+         "label": "The second reply appears too",
+         "fail": "When secret is in words, print the second reply as well."
+        }
+       ]
+      },
+      {
+       "name": "No secret asked",
+       "inputs": [
+        "Zoe",
+        "cat",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_lacks",
+         "text": "under the sofa",
+         "label": "The secret stays hidden",
+         "fail": "Only say the second reply when secret is in words."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "    \"secret\": [",
+      "        \"Psst.\",",
+      "        \"Look under the sofa.\",",
+      "    ],",
+      "}",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in my_rules:",
+      "        if key in words:",
+      "            reply = my_rules[key][0]",
+      "            break",
+      "    print(bot, reply)",
+      "    if \"secret\" in words:",
+      "        more = my_rules[\"secret\"][1]",
+      "        print(bot, more)"
+     ],
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Biscuit has a rule book. To teach it something new, you add one pair.</p><ul><li>A dictionary keeps pairs inside <code>{ }</code>.</li><li>A list inside it can hold several replies.</li><li>The keys are checked in the order you wrote them.</li></ul>",
+     "remember": [
+      "In a dictionary, the keyword is the key and the replies are the value.",
+      "<code>[0]</code> gets the first item in a list."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "import-ready-made-rules",
+   "title": "Import Ready-made Rules",
+   "summary": "Give your bot ten more rules in one go by importing them from another Python file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Borrow some rules",
+     "html": "<p>Someone has written ten rules for you in a file called <code>starter_rules.py</code>. Click <strong>Try it</strong>, then change <code>joke</code> to <code>music</code>.</p><!--term--><!--term-->",
+     "code": [
+      "import starter_rules",
+      "",
+      "bot = \"Biscuit:\"",
+      "joke = starter_rules.rules[\"joke\"]",
+      "print(bot, joke[0])"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Biscuit: I had a RAM joke. I forgot it.</code></pre><ul><li><code>import starter_rules</code> brings the file into your program. Leave off the <code>.py</code>.</li><li><code>starter_rules.rules</code> means: the dictionary <code>rules</code> inside that file.</li><li>Look in the <strong>Files</strong> panel under the output to read the whole file.</li><li>Its keys are hi, hello, joke, weather, music, food, homework, bored, name and help.</li></ul>",
+     "vfiles": {
+      "starter_rules.py": [
+       "# starter_rules.py",
+       "# 10 ready-made rules for your chatbot",
+       "# A keyword, then a list of replies",
+       "rules = {",
+       "    \"hi\": [\"Hi, {name}!\", \"Oh, hi!\"],",
+       "    \"hello\": [\"Hello, {name}!\"],",
+       "    \"joke\": [",
+       "        \"I had a RAM joke. I forgot it.\",",
+       "        \"My dog ate my code.\",",
+       "    ],",
+       "    \"weather\": [\"Sunny in my laptop.\"],",
+       "    \"music\": [\"I love heavy metal.\"],",
+       "    \"food\": [\"I only eat microchips.\"],",
+       "    \"homework\": [\"Bots never get homework.\"],",
+       "    \"bored\": [\"Count to a million.\"],",
+       "    \"name\": [\"You are {name}.\"],",
+       "    \"help\": [\"Try joke, food or music.\"],",
+       "}"
+      ]
+     },
+     "terms": [
+      {
+       "word": "Module",
+       "say": "A Python file whose code you can use in your program.",
+       "eg": "starter_rules.py",
+       "mark": ".py"
+      },
+      {
+       "word": "Import",
+       "say": "Bring a module into your program.",
+       "eg": "import starter_rules",
+       "mark": "import"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "import starter_rules",
+       "say": "Brings in the file starter_rules.py."
+      },
+      {
+       "code": "starter_rules.rules[\"joke\"]",
+       "say": "Gets the joke replies from that file."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Pour one set into another",
+     "html": "<p>Now you have two dictionaries of rules. <code>update()</code> copies the pairs from one into the other.</p>",
+     "code": [
+      "rules = {\"cat\": \"Meow!\"}",
+      "new = {\"cat\": \"Purr.\", \"dog\": \"Woof!\"}",
+      "rules.update(new)",
+      "print(rules[\"cat\"])",
+      "print(rules[\"dog\"])"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Purr.\nWoof!</code></pre><ul><li><code>rules.update(new)</code> adds every pair from <code>new</code> to <code>rules</code>.</li><li><code>dog</code> was not in <code>rules</code>, so it is added.</li><li><code>cat</code> was there already, so the new value replaces the old one.</li><li>The dictionary <code>new</code> stays as it was.</li></ul>",
+     "image": {
+      "src": "chatbot-course/two-sets-one-bot.svg",
+      "alt": "Two boxes at the top, labelled starter_rules and my_rules. An arrow from each leads down into one box labelled rules. The arrow from starter_rules is numbered 1 and the arrow from my_rules is numbered 2. Under the rules box: same keyword? Number 2 wins.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "rules.update(new)",
+       "say": "Adds the pairs from new to rules."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "options": [
+      "Knock.",
+      "I had a RAM joke. I forgot it.",
+      "My dog ate my code.",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "Both sets have the key joke. my_rules is added last, so its value replaces the imported one.",
+     "pos": 2,
+     "code": [
+      "import starter_rules",
+      "my_rules = {\"joke\": [\"Knock.\"]}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "print(rules[\"joke\"][0])"
+     ],
+     "predict": true,
+     "vfiles": {
+      "starter_rules.py": [
+       "# starter_rules.py",
+       "# 10 ready-made rules for your chatbot",
+       "# A keyword, then a list of replies",
+       "rules = {",
+       "    \"hi\": [\"Hi, {name}!\", \"Oh, hi!\"],",
+       "    \"hello\": [\"Hello, {name}!\"],",
+       "    \"joke\": [",
+       "        \"I had a RAM joke. I forgot it.\",",
+       "        \"My dog ate my code.\",",
+       "    ],",
+       "    \"weather\": [\"Sunny in my laptop.\"],",
+       "    \"music\": [\"I love heavy metal.\"],",
+       "    \"food\": [\"I only eat microchips.\"],",
+       "    \"homework\": [\"Bots never get homework.\"],",
+       "    \"bored\": [\"Count to a million.\"],",
+       "    \"name\": [\"You are {name}.\"],",
+       "    \"help\": [\"Try joke, food or music.\"],",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Biscuit with two sets of rules",
+     "html": "<p>Here is the whole bot. It makes an empty dictionary, <code>rules = {}</code>, and pours both sets into it.</p>",
+     "code": [
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in rules:",
+      "        if key in words:",
+      "            reply = rules[key][0]",
+      "            break",
+      "    print(bot, reply)"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Your name? Zoe\nBiscuit: Hi Zoe\nYou: Hello!\nBiscuit: Hello, {name}!\nYou: joke\nBiscuit: I had a RAM joke. I forgot it.\nYou: bye\nBiscuit: Bye Zoe</code></pre><ul><li>The starter rules go in first and yours go in second, so yours win.</li><li>The loop now searches <code>rules</code>, which holds everything.</li><li>Biscuit says <code>Hello, {name}!</code> word for word. It is very pleased to meet you, whoever <code>{name}</code> is.</li><li>You will fix that in the next lesson.</li></ul>",
+     "new": [
+      1,
+      10,
+      11,
+      12,
+      25,
+      27
+     ],
+     "vfiles": {
+      "starter_rules.py": [
+       "# starter_rules.py",
+       "# 10 ready-made rules for your chatbot",
+       "# A keyword, then a list of replies",
+       "rules = {",
+       "    \"hi\": [\"Hi, {name}!\", \"Oh, hi!\"],",
+       "    \"hello\": [\"Hello, {name}!\"],",
+       "    \"joke\": [",
+       "        \"I had a RAM joke. I forgot it.\",",
+       "        \"My dog ate my code.\",",
+       "    ],",
+       "    \"weather\": [\"Sunny in my laptop.\"],",
+       "    \"music\": [\"I love heavy metal.\"],",
+       "    \"food\": [\"I only eat microchips.\"],",
+       "    \"homework\": [\"Bots never get homework.\"],",
+       "    \"bored\": [\"Count to a million.\"],",
+       "    \"name\": [\"You are {name}.\"],",
+       "    \"help\": [\"Try joke, food or music.\"],",
+       "}"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "rules = {}",
+       "say": "Makes an empty dictionary."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the rules that never answer",
+     "html": "<p>Run this and type <code>joke</code>. The starter rules were imported and joined, yet Biscuit says <code>Try cat or game.</code></p><p>Find out which dictionary the bot searches, and fix it.</p>",
+     "starter": [
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in my_rules:",
+      "        if key in words:",
+      "            reply = my_rules[key][0]",
+      "            break",
+      "    print(bot, reply)"
+     ],
+     "hint": "Look at the for loop and the line that picks the reply. Which dictionary holds both sets?",
+     "tests": [
+      {
+       "name": "A joke",
+       "inputs": [
+        "Zoe",
+        "joke",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "RAM joke",
+         "label": "joke gets the RAM joke",
+         "fail": "The loop should search the dictionary that holds both sets."
+        }
+       ]
+      },
+      {
+       "name": "Some music",
+       "inputs": [
+        "Zoe",
+        "music",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "heavy metal",
+         "label": "music gets I love heavy metal.",
+         "fail": "Take the reply from the joined dictionary too."
+        }
+       ]
+      },
+      {
+       "name": "Your own rule",
+       "inputs": [
+        "Zoe",
+        "cat",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Meow",
+         "label": "cat still gets Meow!",
+         "fail": "Keep your own rules joined in."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in rules:",
+      "        if key in words:",
+      "            reply = rules[key][0]",
+      "            break",
+      "    print(bot, reply)"
+     ],
+     "vfiles": {
+      "starter_rules.py": [
+       "# starter_rules.py",
+       "# 10 ready-made rules for your chatbot",
+       "# A keyword, then a list of replies",
+       "rules = {",
+       "    \"hi\": [\"Hi, {name}!\", \"Oh, hi!\"],",
+       "    \"hello\": [\"Hello, {name}!\"],",
+       "    \"joke\": [",
+       "        \"I had a RAM joke. I forgot it.\",",
+       "        \"My dog ate my code.\",",
+       "    ],",
+       "    \"weather\": [\"Sunny in my laptop.\"],",
+       "    \"music\": [\"I love heavy metal.\"],",
+       "    \"food\": [\"I only eat microchips.\"],",
+       "    \"homework\": [\"Bots never get homework.\"],",
+       "    \"bored\": [\"Count to a million.\"],",
+       "    \"name\": [\"You are {name}.\"],",
+       "    \"help\": [\"Try joke, food or music.\"],",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: rules.update(my_rules) removes all the old pairs from rules.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "update() keeps the old pairs. It only replaces a value when the same key is in both dictionaries."
+    },
+    {
+     "type": "fill",
+     "ask": "Fill the gaps to import the starter rules and copy them into rules.",
+     "code": [
+      "[[import]] starter_rules",
+      "",
+      "rules = {}",
+      "rules.[[update]](starter_rules.[[rules]])",
+      "print(rules[\"food\"][0])"
+     ],
+     "extra": [
+      "include",
+      "append",
+      "file"
+     ],
+     "explain": "import brings in the module, update() copies the pairs, and starter_rules.rules is the dictionary inside the file."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: join both sets",
+     "html": "<p>Give Biscuit all the rules.</p><ol><li>Import <code>starter_rules</code> at the top.</li><li>Make an empty dictionary called <code>rules</code>.</li><li>Add the starter rules, then add <code>my_rules</code>.</li><li>Make the chat loop use <code>rules</code>.</li></ol>",
+     "starter": [
+      "# Import the starter rules here",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "}",
+      "# Join both sets into rules here",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in my_rules:",
+      "        if key in words:",
+      "            reply = my_rules[key][0]",
+      "            break",
+      "    print(bot, reply)"
+     ],
+     "hint": "You need one import line, three lines to join, and two changes inside the loop.",
+     "tests": [
+      {
+       "name": "An imported rule",
+       "inputs": [
+        "Zoe",
+        "weather",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Sunny in my laptop",
+         "label": "weather gets Sunny in my laptop.",
+         "fail": "Add the starter rules to rules, and search rules in the loop."
+        }
+       ]
+      },
+      {
+       "name": "Your own rule",
+       "inputs": [
+        "Zoe",
+        "pizza",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Save me a slice",
+         "label": "pizza gets Save me a slice!",
+         "fail": "Add my_rules to rules as well."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^\\s*(import|from)\\s+starter_rules",
+       "min": 1,
+       "label": "Imports starter_rules",
+       "fail": "Put import starter_rules at the top."
+      }
+     ],
+     "solution": [
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in rules:",
+      "        if key in words:",
+      "            reply = rules[key][0]",
+      "            break",
+      "    print(bot, reply)"
+     ],
+     "vfiles": {
+      "starter_rules.py": [
+       "# starter_rules.py",
+       "# 10 ready-made rules for your chatbot",
+       "# A keyword, then a list of replies",
+       "rules = {",
+       "    \"hi\": [\"Hi, {name}!\", \"Oh, hi!\"],",
+       "    \"hello\": [\"Hello, {name}!\"],",
+       "    \"joke\": [",
+       "        \"I had a RAM joke. I forgot it.\",",
+       "        \"My dog ate my code.\",",
+       "    ],",
+       "    \"weather\": [\"Sunny in my laptop.\"],",
+       "    \"music\": [\"I love heavy metal.\"],",
+       "    \"food\": [\"I only eat microchips.\"],",
+       "    \"homework\": [\"Bots never get homework.\"],",
+       "    \"bored\": [\"Count to a million.\"],",
+       "    \"name\": [\"You are {name}.\"],",
+       "    \"help\": [\"Try joke, food or music.\"],",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Bonus challenge (optional): your idea of food",
+     "html": "<p>This task is extra. You can go on without it.</p><p>The imported <code>food</code> rule says <code>I only eat microchips.</code> Biscuit has other ideas.</p><p>Make the message <code>food</code> get the reply <code>Biscuits, obviously.</code> Do not change the file <code>starter_rules.py</code>.</p>",
+     "starter": [
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "    # Add your food rule here",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in rules:",
+      "        if key in words:",
+      "            reply = rules[key][0]",
+      "            break",
+      "    print(bot, reply)"
+     ],
+     "hint": "If two sets have the same key, the one added last wins. Which set is added last?",
+     "tests": [
+      {
+       "name": "Snack time",
+       "inputs": [
+        "Zoe",
+        "food",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Biscuits obviously",
+         "label": "food gets Biscuits, obviously.",
+         "fail": "Add a food rule to my_rules with that reply."
+        },
+        {
+         "type": "output_lacks",
+         "text": "microchips",
+         "label": "No more microchips",
+         "fail": "Your food rule must be added after the starter rules."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "    \"food\": [\"Biscuits, obviously.\"],",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in rules:",
+      "        if key in words:",
+      "            reply = rules[key][0]",
+      "            break",
+      "    print(bot, reply)"
+     ],
+     "vfiles": {
+      "starter_rules.py": [
+       "# starter_rules.py",
+       "# 10 ready-made rules for your chatbot",
+       "# A keyword, then a list of replies",
+       "rules = {",
+       "    \"hi\": [\"Hi, {name}!\", \"Oh, hi!\"],",
+       "    \"hello\": [\"Hello, {name}!\"],",
+       "    \"joke\": [",
+       "        \"I had a RAM joke. I forgot it.\",",
+       "        \"My dog ate my code.\",",
+       "    ],",
+       "    \"weather\": [\"Sunny in my laptop.\"],",
+       "    \"music\": [\"I love heavy metal.\"],",
+       "    \"food\": [\"I only eat microchips.\"],",
+       "    \"homework\": [\"Bots never get homework.\"],",
+       "    \"bored\": [\"Count to a million.\"],",
+       "    \"name\": [\"You are {name}.\"],",
+       "    \"help\": [\"Try joke, food or music.\"],",
+       "}"
+      ]
+     },
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "On your own computer",
+     "html": "<p>The <code>import</code> line needs the file <code>starter_rules.py</code> to be there. To run your bot on your own computer:</p><ol><li>Download <a href=\"../files/chatbot-course/starter_rules.py\" download>starter_rules.py</a>.</li><li>Save it in the same folder as your program.</li><li>Keep the name exactly as it is, then run your program.</li></ol><p>The site's <a href=\"../tools/python-editor.html\">Python Editor</a> holds only one file, so this <code>import</code> does not work there. It works in these lessons and on your own computer.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Biscuit gained ten rules, and you typed only a few lines. That is a good swap.</p><ul><li><code>import</code> brings in another Python file.</li><li><code>module.name</code> reaches something inside it.</li><li><code>update()</code> copies pairs from one dictionary into another.</li></ul>",
+     "remember": [
+      "If two sets have the same keyword, the set you add last wins.",
+      "A module must be where your program can find it, such as in the same folder."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "random-replies-and-memory",
+   "title": "Random Replies and a Memory",
+   "summary": "Stop your bot repeating itself, and let it use your name in its replies.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A bot with moods",
+     "html": "<p>A bot that always says the same thing gets dull fast. Click <strong>Try it</strong> and run this a few times.</p>",
+     "code": [
+      "import random",
+      "",
+      "bot = \"Biscuit:\"",
+      "cat = [\"Meow!\", \"Purr.\", \"Hiss!\"]",
+      "print(bot, random.choice(cat))"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Biscuit: Purr.</code></pre><ul><li><code>random</code> is a module that comes with Python.</li><li><code>random.choice(cat)</code> picks one item from the list <code>cat</code>.</li><li>Add your own cat noise to the list, inside the square brackets.</li></ul>",
+     "image": {
+      "src": "chatbot-course/random-choice.svg",
+      "alt": "A list shown as three tiles: Meow!, Purr. and Hiss! An arrow labelled random.choice leads from the list to one box below, which holds Purr. A note reads: a different run may pick another.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "import random",
+       "say": "Brings in Python's random module."
+      },
+      {
+       "code": "random.choice(cat)",
+       "say": "Picks one item from a list."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A fallback with variety",
+     "html": "<p>The fallback reply is heard a lot, so give it a list of its own. A long list can go over several lines.</p><!--term-->",
+     "code": [
+      "import random",
+      "",
+      "bot = \"Biscuit:\"",
+      "fallback = [",
+      "    \"Tell me more.\",",
+      "    \"Try cat or joke.\",",
+      "]",
+      "for turn in range(4):",
+      "    reply = random.choice(fallback)",
+      "    print(bot, reply)"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Biscuit: Tell me more.\nBiscuit: Tell me more.\nBiscuit: Try cat or joke.\nBiscuit: Try cat or joke.</code></pre><ul><li>The list starts at <code>[</code> and ends at <code>]</code>.</li><li>The loop runs 4 times and picks again each time.</li><li>The same reply can come up twice in a row. Random means random.</li></ul>",
+     "terms": [
+      {
+       "word": "Fallback reply",
+       "say": "What the bot says when no rule matches.",
+       "eg": "fallback = [",
+       "mark": "fallback"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "random.choice(fallback)",
+       "say": "Picks one of the fallback replies."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A memory for names",
+     "html": "<p>Your bot already remembers your name in the variable <code>name</code>. Now it can put that name inside a reply.</p>",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "reply = \"You are {name}.\"",
+      "tag = \"{name}\"",
+      "reply = reply.replace(tag, name)",
+      "print(bot, reply)"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Your name? Zoe\nBiscuit: You are Zoe.</code></pre><ul><li><code>{name}</code> is a placeholder. It marks where the real name goes.</li><li><code>replace()</code> swaps the placeholder for what you typed.</li><li>This is the fix for the odd <code>Hello, {name}!</code> in the last lesson.</li></ul>",
+     "cheat": [
+      {
+       "code": "reply = reply.replace(tag, name)",
+       "say": "Puts the name where {name} was."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which reply can this program never show?",
+     "options": [
+      "Snowy.",
+      "Sunny.",
+      "Rainy.",
+      "Windy."
+     ],
+     "answer": 0,
+     "explain": "random.choice only picks items that are in the list. Snowy. is not there.",
+     "pos": 3,
+     "code": [
+      "import random",
+      "sky = [\"Sunny.\", \"Rainy.\", \"Windy.\"]",
+      "print(random.choice(sky))"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "options": [
+      "Bye Zoe.",
+      "Bye {name}.",
+      "Bye name.",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "The list holds one reply, so choice must pick it. Then replace puts Zoe where {name} was.",
+     "pos": 1,
+     "code": [
+      "import random",
+      "name = \"Zoe\"",
+      "replies = [\"Bye {name}.\"]",
+      "reply = random.choice(replies)",
+      "print(reply.replace(\"{name}\", name))"
+     ],
+     "predict": true
+    },
+    {
+     "type": "learn",
+     "title": "Biscuit stops repeating itself",
+     "html": "<p>Here is the whole bot.</p>",
+     "code": [
+      "import random",
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\", \"Purr.\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "fallback = [",
+      "    \"Tell me more.\",",
+      "    \"Try cat or joke.\",",
+      "]",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    options = fallback",
+      "    for key in rules:",
+      "        if key in words:",
+      "            options = rules[key]",
+      "            break",
+      "    reply = random.choice(options)",
+      "    tag = \"{name}\"",
+      "    reply = reply.replace(tag, name)",
+      "    print(bot, reply)"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Your name? Zoe\nBiscuit: Hi Zoe\nYou: Hello!\nBiscuit: Hello, Zoe!\nYou: cat\nBiscuit: Meow!\nYou: bye\nBiscuit: Bye Zoe</code></pre><ul><li><code>cat</code> now has two replies, and there is a <code>fallback</code> list.</li><li><code>options</code> starts as the fallback list. A matching keyword swaps in its own list.</li><li><code>random.choice(options)</code> picks one reply from that list.</li><li>The last two changes put your name where <code>{name}</code> was.</li></ul>",
+     "new": [
+      1,
+      5,
+      14,
+      15,
+      16,
+      17,
+      29,
+      32,
+      34,
+      35,
+      36
+     ],
+     "vfiles": {
+      "starter_rules.py": [
+       "# starter_rules.py",
+       "# 10 ready-made rules for your chatbot",
+       "# A keyword, then a list of replies",
+       "rules = {",
+       "    \"hi\": [\"Hi, {name}!\", \"Oh, hi!\"],",
+       "    \"hello\": [\"Hello, {name}!\"],",
+       "    \"joke\": [",
+       "        \"I had a RAM joke. I forgot it.\",",
+       "        \"My dog ate my code.\",",
+       "    ],",
+       "    \"weather\": [\"Sunny in my laptop.\"],",
+       "    \"music\": [\"I love heavy metal.\"],",
+       "    \"food\": [\"I only eat microchips.\"],",
+       "    \"homework\": [\"Bots never get homework.\"],",
+       "    \"bored\": [\"Count to a million.\"],",
+       "    \"name\": [\"You are {name}.\"],",
+       "    \"help\": [\"Try joke, food or music.\"],",
+       "}"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "reply = random.choice(options)",
+       "say": "Picks one reply from the matching list."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one letter at a time",
+     "html": "<p>Run this a few times. Biscuit says one letter, such as <code>e</code>. <code>random.choice</code> picks from a text one letter at a time.</p><p>Make <code>cat</code> a list with two replies, and put <code>Meow</code> in both of them.</p><p>An empty list <code>[]</code> is no good either: <code>random.choice</code> stops with an error.</p>",
+     "starter": [
+      "import random",
+      "",
+      "bot = \"Biscuit:\"",
+      "cat = \"Meow!\"",
+      "print(bot, random.choice(cat))"
+     ],
+     "hint": "A list needs square brackets, with a comma between the two replies.",
+     "tests": [
+      {
+       "name": "First try",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Meow",
+         "label": "Biscuit says a whole Meow",
+         "fail": "Make cat a list, and put Meow in both replies."
+        }
+       ]
+      },
+      {
+       "name": "Second try",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Meow",
+         "label": "It works a second time",
+         "fail": "Put Meow in every reply in the list."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "random\\.choice",
+       "min": 1,
+       "label": "Uses random.choice",
+       "fail": "Keep random.choice to pick the reply."
+      }
+     ],
+     "solution": [
+      "import random",
+      "",
+      "bot = \"Biscuit:\"",
+      "cat = [\"Meow!\", \"Meow meow!\"]",
+      "print(bot, random.choice(cat))"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Fill the gaps to pick a reply and put a name in it.",
+     "code": [
+      "[[import]] random",
+      "replies = [\"Hi {name}!\", \"Yo!\"]",
+      "reply = random.[[choice]](replies)",
+      "print(reply.[[replace]](\"{name}\", \"Bo\"))"
+     ],
+     "extra": [
+      "pick",
+      "swap",
+      "open"
+     ],
+     "explain": "import brings in random, choice picks one reply and replace swaps {name} for Bo."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: pick and personalise",
+     "html": "<p>This bot has the lists ready, but it always takes the first reply and never fills in <code>{name}</code>.</p><ol><li>Use <code>random.choice</code> to pick the reply from <code>options</code>.</li><li>Swap <code>{name}</code> in the reply for the name that was typed.</li></ol>",
+     "starter": [
+      "import random",
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\", \"Purr.\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "fallback = [",
+      "    \"Tell me more.\",",
+      "    \"Try cat or joke.\",",
+      "]",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    options = fallback",
+      "    for key in rules:",
+      "        if key in words:",
+      "            options = rules[key]",
+      "            break",
+      "    # Pick one reply from options",
+      "    # Swap {name} for the real name",
+      "    reply = options[0]",
+      "    print(bot, reply)"
+     ],
+     "hint": "Replace the line reply = options[0]. Then use reply.replace with the placeholder and the variable name.",
+     "tests": [
+      {
+       "name": "A friendly hello",
+       "inputs": [
+        "Zoe",
+        "hello",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Hello Zoe",
+         "label": "hello gets Hello, Zoe!",
+         "fail": "Replace {name} with the variable name before you print."
+        }
+       ]
+      },
+      {
+       "name": "Who am I?",
+       "inputs": [
+        "Sam",
+        "name?",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "You are Sam",
+         "label": "name gets You are Sam.",
+         "fail": "Replace {name} with the variable name before you print."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "random\\.choice\\s*\\(",
+       "min": 1,
+       "label": "Uses random.choice",
+       "fail": "Pick the reply with random.choice(options)."
+      }
+     ],
+     "solution": [
+      "import random",
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\", \"Purr.\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "fallback = [",
+      "    \"Tell me more.\",",
+      "    \"Try cat or joke.\",",
+      "]",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    options = fallback",
+      "    for key in rules:",
+      "        if key in words:",
+      "            options = rules[key]",
+      "            break",
+      "    reply = random.choice(options)",
+      "    tag = \"{name}\"",
+      "    reply = reply.replace(tag, name)",
+      "    print(bot, reply)"
+     ],
+     "vfiles": {
+      "starter_rules.py": [
+       "# starter_rules.py",
+       "# 10 ready-made rules for your chatbot",
+       "# A keyword, then a list of replies",
+       "rules = {",
+       "    \"hi\": [\"Hi, {name}!\", \"Oh, hi!\"],",
+       "    \"hello\": [\"Hello, {name}!\"],",
+       "    \"joke\": [",
+       "        \"I had a RAM joke. I forgot it.\",",
+       "        \"My dog ate my code.\",",
+       "    ],",
+       "    \"weather\": [\"Sunny in my laptop.\"],",
+       "    \"music\": [\"I love heavy metal.\"],",
+       "    \"food\": [\"I only eat microchips.\"],",
+       "    \"homework\": [\"Bots never get homework.\"],",
+       "    \"bored\": [\"Count to a million.\"],",
+       "    \"name\": [\"You are {name}.\"],",
+       "    \"help\": [\"Try joke, food or music.\"],",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Bonus challenge (optional): remember a snack",
+     "html": "<p>This task is extra. You can go on without it.</p><p>Make Biscuit remember a snack too.</p><ol><li>After saying hi, ask <code>Best snack? </code> and store the answer in <code>snack</code>.</li><li>Add a rule with the key <code>snack</code> and the reply <code>I love {snack} too.</code></li><li>Swap <code>{snack}</code> for the stored snack before printing.</li></ol>",
+     "starter": [
+      "import random",
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\", \"Purr.\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "    # Add the snack rule here",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "fallback = [",
+      "    \"Tell me more.\",",
+      "    \"Try cat or joke.\",",
+      "]",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "# Ask for their best snack here",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    options = fallback",
+      "    for key in rules:",
+      "        if key in words:",
+      "            options = rules[key]",
+      "            break",
+      "    reply = random.choice(options)",
+      "    tag = \"{name}\"",
+      "    reply = reply.replace(tag, name)",
+      "    # Swap {snack} for the snack",
+      "    print(bot, reply)"
+     ],
+     "hint": "Do the same for {snack} as you did for {name}, with two lines just under the name swap.",
+     "tests": [
+      {
+       "name": "Toast lover",
+       "inputs": [
+        "Zoe",
+        "toast",
+        "snack",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "I love toast too",
+         "label": "Biscuit remembers the toast",
+         "fail": "Ask for the snack after saying hi, then swap {snack} in the reply."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "import random",
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\", \"Purr.\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "    \"snack\": [\"I love {snack} too.\"],",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "fallback = [",
+      "    \"Tell me more.\",",
+      "    \"Try cat or joke.\",",
+      "]",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "snack = input(\"Best snack? \")",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    options = fallback",
+      "    for key in rules:",
+      "        if key in words:",
+      "            options = rules[key]",
+      "            break",
+      "    reply = random.choice(options)",
+      "    tag = \"{name}\"",
+      "    reply = reply.replace(tag, name)",
+      "    tag = \"{snack}\"",
+      "    reply = reply.replace(tag, snack)",
+      "    print(bot, reply)"
+     ],
+     "vfiles": {
+      "starter_rules.py": [
+       "# starter_rules.py",
+       "# 10 ready-made rules for your chatbot",
+       "# A keyword, then a list of replies",
+       "rules = {",
+       "    \"hi\": [\"Hi, {name}!\", \"Oh, hi!\"],",
+       "    \"hello\": [\"Hello, {name}!\"],",
+       "    \"joke\": [",
+       "        \"I had a RAM joke. I forgot it.\",",
+       "        \"My dog ate my code.\",",
+       "    ],",
+       "    \"weather\": [\"Sunny in my laptop.\"],",
+       "    \"music\": [\"I love heavy metal.\"],",
+       "    \"food\": [\"I only eat microchips.\"],",
+       "    \"homework\": [\"Bots never get homework.\"],",
+       "    \"bored\": [\"Count to a million.\"],",
+       "    \"name\": [\"You are {name}.\"],",
+       "    \"help\": [\"Try joke, food or music.\"],",
+       "}"
+      ]
+     },
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Biscuit can surprise you, and it remembers who you are until the program ends.</p><ul><li><code>import random</code> brings in the random module.</li><li>A placeholder such as <code>{name}</code> marks a space to fill.</li><li>A variable is the bot's memory. It is forgotten when the program ends.</li></ul>",
+     "remember": [
+      "<code>random.choice</code> picks one item from a list. The list must not be empty.",
+      "<code>replace()</code> can put a stored name into a reply."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Check what you know about cleaning, dictionaries, modules and random replies, then build a museum guide bot.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 2 review",
+     "html": "<p>This little program uses the big ideas of Section 2. Click <strong>Try it</strong>, then type <code>MOON!</code> or anything else.</p><!--term-->",
+     "code": [
+      "import random",
+      "",
+      "bot = \"Biscuit:\"",
+      "my_rules = {",
+      "    \"moon\": [\"Cheesy.\", \"So round.\"],",
+      "}",
+      "msg = input(\"You: \").lower()",
+      "words = msg.replace(\"!\", \"\").split()",
+      "options = [\"Pardon?\"]",
+      "for key in my_rules:",
+      "    if key in words:",
+      "        options = my_rules[key]",
+      "print(bot, random.choice(options))"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>You: MOON!\nBiscuit: Cheesy.</code></pre><ul><li><code>lower()</code>, <code>replace()</code> and <code>split()</code> clean the message and cut it into words.</li><li>The dictionary links the keyword <code>moon</code> to a list of replies.</li><li><code>random.choice</code> picks one reply from <code>options</code>.</li></ul>",
+     "terms": [
+      {
+       "word": "Dictionary",
+       "say": "Pairs of keys and values. You look up the key to get the value.",
+       "eg": "{\"moon\": [\"Cheesy.\"]}",
+       "mark": "\"moon\""
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "options": [
+      "['no', 'way']",
+      "['NO', 'WAY']",
+      "['no', 'way!']",
+      "['no way']"
+     ],
+     "answer": 0,
+     "explain": "lower() makes the letters small, replace() removes the ! and split() cuts at the space.",
+     "pos": 2,
+     "code": [
+      "msg = \"NO WAY!\"",
+      "msg = msg.lower()",
+      "msg = msg.replace(\"!\", \"\")",
+      "print(msg.split())"
+     ],
+     "predict": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "options": [
+      "Cold.",
+      "Hot.",
+      "Yum.",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "The second tea value replaces the first. Adding pie does not change tea.",
+     "pos": 0,
+     "code": [
+      "rules = {\"tea\": \"Hot.\"}",
+      "rules.update({\"tea\": \"Cold.\"})",
+      "rules.update({\"pie\": \"Yum.\"})",
+      "print(rules[\"tea\"])"
+     ],
+     "predict": true
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: \"hi\" in \"this\" is True.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "In a plain text, in finds letters inside a word. The letters hi are inside this."
+    },
+    {
+     "type": "quiz",
+     "ask": "rules = {\"sun\": [\"Hot.\"]}. Which code gets the text Hot.?",
+     "options": [
+      "rules[\"sun\"][0]",
+      "rules[\"sun\"][1]",
+      "rules[\"Hot.\"][0]",
+      "rules[0][\"sun\"]"
+     ],
+     "answer": 0,
+     "explain": "rules[\"sun\"] gives the list, and [0] picks its first item.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line stops with an error?",
+     "options": [
+      "random.choice([])",
+      "random.choice([\"a\"])",
+      "random.choice(\"ab\")",
+      "random.choice([\"a\", \"b\"])"
+     ],
+     "answer": 0,
+     "explain": "There is nothing to pick from an empty list. A text gives one letter, which is odd but not an error.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Your latest bot finds no keyword in a message. What does it do?",
+     "options": [
+      "Picks a fallback reply",
+      "Stops with an error",
+      "Says nothing at all",
+      "Ends the chat"
+     ],
+     "answer": 0,
+     "explain": "options starts as the fallback list. If no key matches, random.choice picks from that list.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Fill the gaps to clean a message and check for a whole word.",
+     "code": [
+      "msg = input(\"You: \").[[lower]]()",
+      "for mark in \"!?\":",
+      "    msg = msg.[[replace]](mark, \"\")",
+      "words = msg.[[split]]()",
+      "if \"map\" in words:",
+      "    print(\"Biscuit: Here!\")"
+     ],
+     "extra": [
+      "upper",
+      "remove",
+      "join"
+     ],
+     "explain": "lower() makes small letters, replace() removes each mark and split() makes the list of words."
+    },
+    {
+     "type": "code",
+     "title": "Project: Museum Guide Bot",
+     "html": "<p>Biscuit has a new job as a museum guide. It promises not to drop crumbs on the exhibits.</p><p><strong>Build a bot that:</strong></p><ul><li>imports <code>starter_rules</code> and joins them with <code>my_rules</code></li><li>cleans each message and checks whole words</li><li>picks every reply with <code>random.choice</code></li><li>swaps <code>{name}</code> for the name that was typed</li><li>ends with <code>Bye</code> and the name when someone types <code>bye</code></li></ul><p>Write 5 museum rules in <code>my_rules</code>. Give each one <strong>at least two replies</strong>. <strong>Every</strong> reply in a rule must hold the checked words, because the bot picks at random.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">Each reply must hold</th></tr></thead><tbody><tr><td><code>dinosaur</code></td><td><code>bones</code></td></tr><tr><td><code>mummy</code></td><td><code>Egypt</code></td></tr><tr><td><code>painting</code></td><td><code>frame</code></td></tr><tr><td><code>ticket</code></td><td><code>free for {name}</code></td></tr><tr><td><code>cafe</code></td><td><code>cake</code></td></tr></tbody></table></div><p>Make a <code>fallback</code> list too. Each fallback reply must hold the word <code>map</code>.</p>",
+     "starter": [
+      "# 1. Import random and the rules",
+      "",
+      "my_rules = {",
+      "    # 2. Write 5 museum rules",
+      "}",
+      "# 3. Join both sets into rules",
+      "# 4. Make the fallback list",
+      "",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    # 5. Clean msg and split it",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    # 6. Pick a reply and print it"
+     ],
+     "hint": "Work through the numbered comments in order. Your bot from the last lesson has every part you need.",
+     "tests": [
+      {
+       "name": "Dinosaurs and mummies",
+       "inputs": [
+        "Zoe",
+        "Dinosaur?",
+        "MUMMY!!!",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "bones",
+         "label": "Dinosaur? gets a reply with bones",
+         "fail": "Every dinosaur reply needs the word bones. Clean the message too."
+        },
+        {
+         "type": "output_has",
+         "text": "Egypt",
+         "label": "MUMMY!!! gets a reply with Egypt",
+         "fail": "Every mummy reply needs the word Egypt. Clean the message too."
+        }
+       ]
+      },
+      {
+       "name": "Art and cake",
+       "inputs": [
+        "Zoe",
+        "painting",
+        "cafe",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "frame",
+         "label": "painting gets a reply with frame",
+         "fail": "Every painting reply needs the word frame."
+        },
+        {
+         "type": "output_has",
+         "text": "cake",
+         "label": "cafe gets a reply with cake",
+         "fail": "Every cafe reply needs the word cake."
+        }
+       ]
+      },
+      {
+       "name": "A ticket",
+       "inputs": [
+        "Zoe",
+        "ticket",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "free for Zoe",
+         "label": "The ticket reply uses the name",
+         "fail": "Every ticket reply needs free for {name}, and the bot must swap in the name."
+        }
+       ]
+      },
+      {
+       "name": "An imported rule",
+       "inputs": [
+        "Zoe",
+        "weather",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Sunny in my laptop",
+         "label": "weather still works",
+         "fail": "Import starter_rules and add its rules to rules."
+        }
+       ]
+      },
+      {
+       "name": "Nonsense, then goodbye",
+       "inputs": [
+        "Zoe",
+        "blorp",
+        "BYE!"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "map",
+         "label": "blorp gets a fallback with map",
+         "fail": "Every fallback reply needs the word map."
+        },
+        {
+         "type": "output_has",
+         "text": "Bye Zoe",
+         "label": "BYE! ends the chat",
+         "fail": "Clean the message before you check for bye, and say Bye with the name."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^\\s*(import|from)\\s+starter_rules",
+       "min": 1,
+       "label": "Imports starter_rules",
+       "fail": "Put import starter_rules at the top."
+      },
+      {
+       "type": "code_has",
+       "pattern": "random\\.choice\\s*\\(",
+       "min": 1,
+       "label": "Uses random.choice",
+       "fail": "Pick replies with random.choice."
+      },
+      {
+       "type": "code_has",
+       "pattern": "[\"']\\w+[\"']\\s*(:|\\]\\s*=)\\s*\\[\\s*[\"'][^\\]]*[\"']\\s*,\\s*[\"']",
+       "min": 5,
+       "label": "5 rules with two or more replies",
+       "fail": "Give each of your 5 museum rules a list with at least two replies."
+      }
+     ],
+     "solution": [
+      "import random",
+      "import starter_rules",
+      "",
+      "my_rules = {",
+      "    \"dinosaur\": [",
+      "        \"Big bones! Do not lick.\",",
+      "        \"Those bones are very old.\",",
+      "    ],",
+      "    \"mummy\": [",
+      "        \"The mummy is from Egypt.\",",
+      "        \"Egypt is in Room 2.\",",
+      "    ],",
+      "    \"painting\": [",
+      "        \"Mind the gold frame.\",",
+      "        \"I like this frame.\",",
+      "    ],",
+      "    \"ticket\": [",
+      "        \"It is free for {name}.\",",
+      "        \"Good news: free for {name}!\",",
+      "    ],",
+      "    \"cafe\": [",
+      "        \"The cake is downstairs.\",",
+      "        \"Try the carrot cake.\",",
+      "    ],",
+      "}",
+      "rules = {}",
+      "rules.update(starter_rules.rules)",
+      "rules.update(my_rules)",
+      "fallback = [",
+      "    \"Check your map.\",",
+      "    \"My map says: hmm.\",",
+      "]",
+      "",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    options = fallback",
+      "    for key in rules:",
+      "        if key in words:",
+      "            options = rules[key]",
+      "            break",
+      "    reply = random.choice(options)",
+      "    tag = \"{name}\"",
+      "    reply = reply.replace(tag, name)",
+      "    print(bot, reply)"
+     ],
+     "vfiles": {
+      "starter_rules.py": [
+       "# starter_rules.py",
+       "# 10 ready-made rules for your chatbot",
+       "# A keyword, then a list of replies",
+       "rules = {",
+       "    \"hi\": [\"Hi, {name}!\", \"Oh, hi!\"],",
+       "    \"hello\": [\"Hello, {name}!\"],",
+       "    \"joke\": [",
+       "        \"I had a RAM joke. I forgot it.\",",
+       "        \"My dog ate my code.\",",
+       "    ],",
+       "    \"weather\": [\"Sunny in my laptop.\"],",
+       "    \"music\": [\"I love heavy metal.\"],",
+       "    \"food\": [\"I only eat microchips.\"],",
+       "    \"homework\": [\"Bots never get homework.\"],",
+       "    \"bored\": [\"Count to a million.\"],",
+       "    \"name\": [\"You are {name}.\"],",
+       "    \"help\": [\"Try joke, food or music.\"],",
+       "}"
+      ]
+     },
+     "project": true
+    }
+   ]
+  }
+ ]
+}

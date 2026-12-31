@@ -8,7 +8,7 @@
    of the snake's body. The screen draws the same shapes that are measured here, so what you see is what was checked. */
 (function (g) {
   "use strict";
-  const LIMITS = { least: 5, most: 7, covered: 50, cards: [40, 40, 45, 50], topHeads: 2, climb: 3, long: 5, short: 2, quarter: 9, quarterEnds: 4, blank: 4,
+  const LIMITS = { least: 5, most: 7, covered: 50, cards: [45, 45, 50, 50], topHeads: 2, climb: 3, long: 5, short: 2, quarter: 9, quarterEnds: 4, blank: 4,
     early: 2, earlyTop: 30, lateHead: 81, lateRows: 4, finish: [96, 99],   // early ladders, late snakes and the snake near 100
     longest: 7, second: [30, 30], lean: 3 };   // most rows for the long ones; % chance of a second diagonal snake and ladder (there is always one of each), and the most columns a diagonal leans. All others are straight up
 
