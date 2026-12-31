@@ -10,6 +10,8 @@ function clean(path) {
   return path.replace(/\.html$/, "").replace(/\/(index)?$/, "") || "/";   // "/x-course/index.html" counts as "/x-course", the home page as "/"
 }
 
+const GAMES = ["/tools/blast-off-quiz", "/tools/snakes-and-ladders", "/tools/penalty-shootout"];   // games started are counted as "<page>#play"
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -30,9 +32,11 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "page not counted" }, 400);
   }
 
+  if (body.play && !GAMES.includes(page)) return json({ error: "not a game" }, 400);
+
   const row = await env.DB.prepare(
     "INSERT INTO views (page, total) VALUES (?1, 1) " +
     "ON CONFLICT(page) DO UPDATE SET total = total + 1 RETURNING total"
-  ).bind(page).first();
+  ).bind(body.play ? page + "#play" : page).first();
   return json({ count: row.total });
 }

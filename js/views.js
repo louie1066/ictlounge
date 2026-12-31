@@ -7,6 +7,15 @@
   var el = document.querySelector("[data-view-count]");
   if (!window.fetch) return;
 
+  // The quiz games call this each time a game starts. It is kept apart from the page views and never shown.
+  window.countPlay = function () {
+    fetch("/api/views", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: location.pathname, play: true })
+    }).catch(function () { /* offline: the game carries on */ });
+  };
+
   fetch("/api/views", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
