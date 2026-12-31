@@ -498,8 +498,8 @@ def add_explore_row(path, text):
     return text[:found.end()] + row + text[found.end():]
 
 
-# Course start pages and tool pages are counted without showing the number (js/views.js, functions/api/views.js).
-SILENT_COUNT = re.compile(r"([a-z]+-course(-\d)?|excel-(igcse|advanced|expert))/index\.html|tools/(?!index\.)[a-z0-9-]+\.html")
+# Course start pages, tool pages and guide pages are counted without showing the number (js/views.js, functions/api/views.js).
+SILENT_COUNT = re.compile(r"([a-z]+-course(-\d)?|excel-(igcse|advanced|expert))/index\.html|(tools|guides)/(?!index\.)[a-z0-9-]+\.html")
 
 
 def add_silent_count(path, text):
