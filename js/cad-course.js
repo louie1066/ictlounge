@@ -6,11 +6,13 @@
      name     the file name in the tool, such as "phone-stand"
      start    the shapes at the beginning (leave it out for an empty plate)
      answer   the finished shapes. The help ladder puts them in the tool, and the tests mark them
-     stand    3: this task makes stage 3 of the phone stand. It begins with the learner's own stage 2 when there is one, or else with "start" }
+     stand    3: this task makes stage 3 of the phone stand. It begins with the learner's own stage 2 when there is one, or else with "start"
+     run      "penblock": "stand" counts the stages of this project, not of the phone stand (Intermediate and Advanced have several projects) }
    Shapes are short lists, read by build():
      { t: "box", size: [60, 80, 5], at: [0, 0], above: 0, turn: [0, 45, 0], hole: true, color: "#1c7ed6", name: "Base", params: { round: 2 } }
      { t: "text", letter: 8, thick: 2, params: { text: "ALEX" } }   letter: the letter height
      { t: "sketch", strokes: [[[x, y], ...]], fill: true, high: 3 }
+     flip: [1, 1, -1] turns a shape upside down (1 or -1 for left / right, front / back and up / down)
      { group: [shapes], turn, at, above }                            the shapes inside have their own places first, then the group is turned and moved
      at is the middle, from left to right and from front to back. above is the height of the lowest point over the base plate. All in mm.
 
@@ -23,6 +25,8 @@
      words     there is text, and it is not the word "Text" that the tool starts with
      thick     no solid shape is thinner than "min" mm
      shapes    at least "min" shapes, counting those in groups
+     match     the finished solid is the same as "answer", in the same place. "tol": the part of it that may differ (default 0.001).
+               "holes": true compares the holes that are not in a group with a solid shape yet
      exported  Export STL was pressed, and nothing has changed since
 
    Parts: 1. Building shapes   2. Loading the tool   3. Marking   4. The task   5. Things to try: 1D 2D 3D, and layers   6. Certificate and start */
@@ -61,7 +65,7 @@
         }
         if (s.size) { o.size = s.size.map(function (v, i) { return v == null ? o.size[i] : v; }); }
       }
-      ["hole", "color", "name"].forEach(function (k) { if (s[k] !== undefined) { o[k] = s[k]; } });
+      ["hole", "color", "name", "flip"].forEach(function (k) { if (s[k] !== undefined) { o[k] = s[k]; } });
       if (s.turn) { o.rot = s.turn.slice(); }
       if (s.at) { o.pos[0] = s.at[0]; o.pos[1] = s.at[1]; }
       if (s.above !== undefined || s.turn || s.size || s.letter) { o.pos[2] += (s.above || 0) - boxOf(core, o).min[2]; }
@@ -103,6 +107,12 @@
       tool.view.fit();
       quiet = false;
     });
+  }
+
+  function letters(specs) {               // loads the fonts that these short lists of shapes use, such as Stencil, before build() needs them
+    const list = [];
+    (function walk(items) { (items || []).forEach(function (s) { if (s.group) { walk(s.group); } else if (s.t === "text") { list.push({ type: "text", params: Object.assign({}, tool.core.TYPES.text.params, s.params) }); } }); }(specs));
+    return tool.loadFonts(list);
   }
 
   /* ---------- 3. Marking ---------- */
@@ -171,6 +181,17 @@
     return why;
   }
 
+  // "" when the design is the same solid as the model answer. Both solids laid over each other show how much is only in one of them.
+  function differs(core, shapes, solid, size, answer, tol) {
+    const goal = core.stl(answer), want = [0, 1, 2].map(function (i) { return goal.box.max[i] - goal.box.min[i]; });
+    if (2 * core.stl(shapes.concat(answer)).volume - solid.volume - goal.volume <= goal.volume * tol) { return ""; }
+    if (size.some(function (v, i) { return !near(v, want[i], 0.3); })) { return "The whole design is " + dims(size) + ". It should be " + dims(want) + ". Check each size and place in the steps."; }
+    if ([0, 1, 2].some(function (i) { return !near(solid.box.min[i], goal.box.min[i], 0.3); })) { return "The design has the right size, but it is not in the right place. Check the Position numbers."; }
+    if (solid.volume > goal.volume * (1 + tol)) { return "Something still has to be cut away. Is every hole made with Make hole, and grouped with the right shape?"; }
+    if (solid.volume < goal.volume * (1 - tol)) { return "Too much is cut away, or a part is missing. Check the size and the place of each hole."; }
+    return "One of the shapes is in the wrong place, or turned the wrong way. Check the Position and Turn numbers in the steps.";
+  }
+
   // One line for each check: { ok, message }
   function mark(core, design, checks, state) {
     const shapes = design.shapes, solid = shapes.some(function (o) { return !o.hole; }) ? core.stl(shapes) : null;
@@ -190,6 +211,10 @@
       else if (c.type === "overall") {
         const ok = size.every(function (v, i) { return (!c.size || c.size[i] === null || near(v, c.size[i], c.tol || 1)) && (!c.max || v <= c.max[i] + 0.1) && (!c.min || v >= c.min[i] - 0.1); });
         bad = ok ? "" : "The whole design is " + dims(size) + ". " + c.fail;
+      } else if (c.type === "match" && c.holes) {   // the cutters that are not grouped yet, laid over those of the model answer
+        const loose = function (list) { return list.filter(function (o) { return o.hole; }).map(function (o) { return Object.assign({}, o, { hole: false }); }); }, mine = loose(shapes), cutter = mine.length ? core.stl(mine) : null;
+        bad = cutter ? differs(core, mine, cutter, [0, 1, 2].map(function (i) { return cutter.box.max[i] - cutter.box.min[i]; }), loose(build(core, state.answer)), c.tol || 0.001).replace("The whole design is", "Together, the holes are").replace("The design has", "Together, the holes have") : c.fail;
+      } else if (c.type === "match") { bad = differs(core, shapes, solid, size, build(core, (state && state.answer) || c.answer), c.tol || 0.001);
       } else if (c.type === "thick") {
         const thin = leaves(shapes).filter(function (x) { return !x.o.hole && x.o.type !== "text" && Math.min.apply(null, x.o.size) < c.min - 0.01; })[0];
         bad = thin ? "“" + thin.o.name + "” is only " + round(Math.min.apply(null, thin.o.size)) + " mm thick at its thinnest. Make it at least " + c.min + " mm." : "";
@@ -206,7 +231,8 @@
     const place = el("div", "cdc-tool", null, mount), wait = el("p", "cdc-wait", "The 3D tool is loading…", place);
     const bar = el("div", "pc-toolbar cdc-bar", null, mount), submit = el("button", "quiz-button pc-submit", "\u2713 Submit", bar), result = el("div", "pc-result", null, mount);
     const row = el("p", "pc-reset-row", null, mount), undo = el("button", "py-linkbtn", "Undo reset", row), reset = el("button", "py-linkbtn", "Start this task again", row);
-    const state = { exported: "", given: [] };
+    const state = { exported: "", given: [], answer: cad.answer };
+    const stage = function (n) { return "cad-" + (cad.run || "stand") + "-" + n; }, what = cad.run ? "work" : "stand";   // where the finished stages are kept
     let before = null;
     submit.type = undo.type = reset.type = "button";
     submit.setAttribute("data-pc-action", "");
@@ -226,9 +252,9 @@
     }
     function read(text) { const d = JSON.parse(text); return { shapes: tool.core.clean(d.shapes, tool.core.loadMeshes(d.meshes)), name: d.name, plate: d.plate }; }
     function begin() {                    // the learner's own stand from the last lesson, or the shapes in "start"
-      const mine = cad.stand > 1 ? kit.progress.code["cad-stand-" + (cad.stand - 1)] : null;
-      if (mine) { try { const d = read(mine); d.note = "Here is your own stand, as you left it."; return d; } catch (e) { /* use ours */ } }
-      return { shapes: build(tool.core, cad.start), name: cad.name, note: cad.stand > 1 ? "Here is our stand so far, because yours is not in this browser." : cad.start ? "The shapes for this task are on the plate." : "The plate is empty. Press a shape to begin." };
+      const mine = cad.stand > 1 ? kit.progress.code[stage(cad.stand - 1)] : null;
+      if (mine) { try { const d = read(mine); d.note = "Here is your own " + what + ", as you left it."; return d; } catch (e) { /* use ours */ } }
+      return { shapes: build(tool.core, cad.start), name: cad.name, note: cad.stand > 1 ? "Here is our " + what + " so far, because yours is not in this browser." : cad.start ? "The shapes for this task are on the plate." : "The plate is empty. Press a shape to begin." };
     }
     function show(d, note) { clear(); return put(d.shapes, d.name, d.plate).then(function () { if (note) { tool.say(note); } }); }
 
@@ -243,7 +269,7 @@
       if (node) { place.appendChild(node); }
       const ready = boot(place);
       wait.remove();
-      ready.then(function () {
+      ready.then(function () { return letters((cad.start || []).concat(cad.answer || [])); }).then(function () {
         if (active !== me) { return; }
         state.given = leaves(build(tool.core, cad.start)).map(function (x) { return plain(x.o); });
         let d = null;
@@ -271,7 +297,7 @@
       p.appendChild(document.createTextNode(pass ? task.done || "Your design passes every check." : first.message));
       if (pass) {
         keep(true);
-        if (cad.stand) { kit.progress.code["cad-stand-" + cad.stand] = opts.code; kit.saveProgress(); }
+        if (cad.stand) { kit.progress.code[stage(cad.stand)] = opts.code; kit.saveProgress(); }
         if (opts.onPass) { opts.onPass(); }
         if (kit.revealFinish) { kit.revealFinish(result); }
       } else if (kit.reveal) { kit.reveal(result, false); }
@@ -439,7 +465,7 @@
   document.querySelectorAll("[data-lc-cert-box]").forEach(certificate);
 
   window.CadCourse = {
-    editor: editor, mark: mark, build: build, slice: slice, put: put, tool: function () { return tool; },
+    editor: editor, mark: mark, build: build, slice: slice, put: put, letters: letters, tool: function () { return tool; },
     colour: function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }   // js/py-course.js asks for this: there is no code to colour
   };
 }());
