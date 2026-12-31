@@ -3323,59 +3323,32 @@ def unit_jump(unit, items, back):
             f'{unit_list_html(items)}{back}</details>\n')
 
 
-@lru_cache(maxsize=None)
-def key_word_meanings(unit):
-    """Key word meanings from content/key_words/<unit>.json. Each must be wording found on one of the unit's lesson
-    pages; one that is not (the lesson has since changed) is left out with a warning."""
-    source = ROOT / "content" / "key_words" / f"{unit}.json"
-    if not source.exists():
-        return {}
-    def plain(text):
-        text = re.sub(r"<(svg|script|style).*?</\1>", "", text, flags=re.S)
-        text = html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\u2019", "'").replace("\u2018", "'")
-        return " ".join(text.split()).lower()
-    pages = " ".join(plain((ROOT / "content" / "lessons" / "body" / f'{i["id"]}.html').read_text(encoding="utf-8"))
-                     for i in load_lessons() if i["unit"] == unit
-                     and (ROOT / "content" / "lessons" / "body" / f'{i["id"]}.html').exists())
-    found = {}
-    for word, meaning in json.loads(source.read_text(encoding="utf-8")).items():
-        if plain(meaning) in pages:
-            found[word] = meaning
-        else:
-            print(f"WARNING: key word '{word}' ({unit}): this meaning is no longer on a lesson page")
-    return found
-
-
-def key_word_panel(lesson, lessons):
-    """The floating "Key words" button and panel on a lesson page: the key words of this lesson and the ones before it,
-    grouped by lesson, with meanings quoted from the lesson pages. Uses the popover attribute, so no script."""
-    if lesson["unit"] not in LESSON_MENU_UNITS or lesson.get("is_test") or lesson.get("is_summary"):
+def lesson_summary_panel(lesson, lessons):
+    """The floating "Summary" button and panel on a lesson page: a short summary of this lesson and the ones before it,
+    grouped by lesson, from content/cheat_sheets/<unit>.json ({lesson id: [[heading, [points]]]}). The summaries are
+    written from the lesson pages, so update them when a lesson changes. Uses the popover attribute, so no script."""
+    source = ROOT / "content" / "cheat_sheets" / f'{lesson["unit"]}.json'
+    if lesson["unit"] not in LESSON_MENU_UNITS or lesson.get("is_test") or lesson.get("is_summary") or not source.exists():
         return ""
-    meanings = key_word_meanings(lesson["unit"])
+    sheets = json.loads(source.read_text(encoding="utf-8"))
     unit_lessons = [i for i in lessons if i["course_key"] == lesson["course_key"] and i["unit"] == lesson["unit"]
                     and not i.get("hidden") and not i.get("is_test") and not i.get("is_summary")]
-    seen, groups = set(), []
+    groups = []
     for n, item in enumerate(unit_lessons, 1):
         here = item["id"] == lesson["id"]
-        rows = []
-        for word in (w.strip(" .") for w in item.get("keywords", "").split(",")):
-            if not word or word.lower() in seen:
-                continue
-            seen.add(word.lower())
-            meaning = meanings.get(word.lower(), "")
-            say = f'<span class="kw-meaning">{esc(meaning)}</span>' if meaning else ""
-            rows.append(f'<li><strong>{esc(word[0].upper() + word[1:])}</strong>{say}</li>')
-        if rows:
+        topics = "".join(f'<h3 class="kw-topic">{esc(head)}</h3><ul>{"".join(f"<li>{esc(point)}</li>" for point in points)}</ul>'
+                         for head, points in sheets.get(item["id"], []))
+        if topics:
             groups.append(f'<details class="kw-group"{" open" if here else ""}><summary>{n}. {esc(item["title"])}</summary>'
-                          f'<ul>{"".join(rows)}</ul></details>')
+                          f'{topics}</details>')
         if here:
             break
     if not groups:
         return ""
-    return (f'<button type="button" class="calc-fab kw-fab" popovertarget="kw-panel">{PC_CHEAT_ICON}<span>Key words</span></button>\n'
+    return (f'<button type="button" class="calc-fab kw-fab" popovertarget="kw-panel">{PC_CHEAT_ICON}<span>Summary</span></button>\n'
             '<div class="unit-box calc-panel kw-panel" id="kw-panel" popover role="dialog" aria-labelledby="kw-panel-title">\n'
-            '<div class="calc-panel-head"><h2 class="unit-box-title" id="kw-panel-title">Key words</h2>'
-            '<button type="button" class="calc-close" popovertarget="kw-panel" popovertargetaction="hide" aria-label="Close the key words">×</button></div>\n'
+            '<div class="calc-panel-head"><h2 class="unit-box-title" id="kw-panel-title">Summary so far</h2>'
+            '<button type="button" class="calc-close" popovertarget="kw-panel" popovertargetaction="hide" aria-label="Close the summary">×</button></div>\n'
             f'{"".join(groups)}\n</div>\n')
 
 
@@ -5170,7 +5143,7 @@ def lesson_content(lesson, lessons, preview=False):
         f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n'
         '</section>\n'
         '</article>\n'
-        f'{key_word_panel(lesson, lessons)}'
+        f'{lesson_summary_panel(lesson, lessons)}'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
         f'{quick_links(lesson, lessons, preview)}'
         # IGCSE ICT: "On this page" then "In this unit", in one wrapper so both stick to the screen together (desktop).

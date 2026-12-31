@@ -1,0 +1,376 @@
+{
+ "computer-systems": [
+  [
+   "What a computer system is",
+   [
+    "Four categories of hardware, plus software, all working together",
+    "All work the same way, e.g. desktop PCs, laptops, tablets, mobile phones"
+   ]
+  ],
+  [
+   "The four jobs",
+   [
+    "Input: data and commands are sent into the computer",
+    "Processing: data is turned into useful information",
+    "Memory and storage: where data and information are held",
+    "Output: the useful information is presented to the user"
+   ]
+  ],
+  [
+   "Hardware",
+   [
+    "The physical parts you can see, touch and pick up",
+    "Carries out jobs such as showing images, making sound and moving the pointer",
+    "Examples: system case, monitor, mouse, keyboard, internal components, external storage, cables"
+   ]
+  ],
+  [
+   "Software",
+   [
+    "Coded programs that tell the hardware what to do; it cannot be touched",
+    "Used for image editing, creating documents, system maintenance and more"
+   ]
+  ],
+  [
+   "Working together",
+   [
+    "Each is useless without the other",
+    "Hardware does the physical job; software provides the instructions"
+   ]
+  ],
+  [
+   "Performance",
+   [
+    "Some systems store more, work faster or have better screens",
+    "Components improve with each version to handle newer software, so older systems seem slow"
+   ]
+  ]
+ ],
+ "hardware-and-software": [
+  [
+   "Hardware",
+   [
+    "Physical parts that can be seen, touched and picked up",
+    "System case: keeps the system cool and the parts safe",
+    "Monitor/screen: outputs an image",
+    "Mouse and keyboard: send commands into the computer",
+    "Camera: inputs still images and video",
+    "Internal components: CPU, RAM, ROM, hard disk drive, graphics card, motherboard, sound card, NIC, USB port",
+    "External storage: memory stick, secure digital (SD) cards",
+    "Cables: connect external hardware",
+    "Input devices send data in; output devices send results out"
+   ]
+  ],
+  [
+   "Software",
+   [
+    "Coded instructions that tell hardware what to do; it cannot be touched",
+    "Two types: application software and system software"
+   ]
+  ],
+  [
+   "Application software",
+   [
+    "Produces something useful or solves a task",
+    "Word processing (documents), spreadsheets (calculations), databases (organised, searchable data), presentations",
+    "Control software (runs devices such as washing machines), measuring software (reads sensors)",
+    "Photo, video, graphics and audio editing",
+    "CAD: accurate designs such as building plans and machine parts",
+    "Applets: small programs for one or two tasks; apps: mainly for smartphones and tablets",
+    "In exams use generic names (word processor), not brand names"
+   ]
+  ],
+  [
+   "System software",
+   [
+    "Provides the services the computer needs to operate",
+    "Operating system: lets people command the computer",
+    "Compilers: change code (e.g. Python, C++) into binary",
+    "Linkers: combine sections of code into one program",
+    "Device drivers: tell hardware such as mice and printers how to work"
+   ]
+  ],
+  [
+   "Utility software",
+   [
+    "System software that keeps the computer running efficiently and correctly",
+    "Antivirus (prevents or removes viruses), firewall (blocks hackers and malicious software)",
+    "Junk/disk cleaner (removes unnecessary files), defragmenter (rearranges data so files open faster), file compression"
+   ]
+  ],
+  [
+   "Working together",
+   [
+    "Inputs, processors, storage devices and output devices work with software",
+    "One is useless without the other"
+   ]
+  ]
+ ],
+ "computer-components": [
+  [
+   "Internal components",
+   [
+    "Protected by the system case; essential parts are needed for the computer to work"
+   ]
+  ],
+  [
+   "Motherboard",
+   [
+    "Essential; all parts plug into it directly or through ports",
+    "The System BUS is the circuit of wires letting the CPU and other hardware communicate"
+   ]
+  ],
+  [
+   "CPU (the brain)",
+   [
+    "Does calculations, runs programs, handles input/output, processes data and controls data flow",
+    "Gets very hot, so needs a fan",
+    "Clock rate: cycles per second, measured in hertz (MHz, GHz); higher is generally faster",
+    "Instructions per second = clock rate × instructions per cycle; multi-core CPUs do more than single-core"
+   ]
+  ],
+  [
+   "RAM and ROM (primary memory)",
+   [
+    "Accessed directly by the CPU",
+    "RAM: temporary, read/write, very fast, volatile (lost when power is off); more RAM means more programs run smoothly",
+    "ROM: permanent, read only, non-volatile; holds the boot program that starts the computer and loads the OS",
+    "ROM is also used in CD/DVD/Blu-ray ROMs and printer fonts"
+   ]
+  ],
+  [
+   "Cards",
+   [
+    "Graphics card: displays images; needs software; higher-end cards have a GPU, freeing the CPU",
+    "Sound card: inputs (microphone) and outputs (speakers) sound, converting analogue and digital",
+    "Network interface card (NIC): connects to a network by cable or Wi-Fi; often built into the motherboard"
+   ]
+  ],
+  [
+   "Secondary (backing) storage",
+   [
+    "Keeps data and programs permanently (non-volatile); used for back-ups",
+    "Compared with RAM and ROM: larger, cheaper per amount stored, but slower",
+    "Internal: connected to the motherboard inside the case; external (removable): connects from outside, often by USB"
+   ]
+  ],
+  [
+   "Peripherals",
+   [
+    "Connect from outside through ports; non-essential",
+    "Input devices (keyboard, mouse, camera, scanner) send data in",
+    "Output devices (monitor, printer, speakers) send results out"
+   ]
+  ]
+ ],
+ "analogue-and-digital-data": [
+  [
+   "Analogue data",
+   [
+    "Changes smoothly and cannot be stored in a computer in its present form",
+    "Stored on paper, film, tape and vinyl",
+    "Examples: voice, music, temperature, speed, light, analogue clock",
+    "Analogue devices: headphones, microphone, cassette player"
+   ]
+  ],
+  [
+   "Digital data",
+   [
+    "Stored as binary (1s and 0s); changes in jumps",
+    "Examples: MP3 music, digital video, typed text, digital photos, digital clock",
+    "Digital devices: laptop, smartphone, MP3 player"
+   ]
+  ],
+  [
+   "ADC (analogue to digital converter)",
+   [
+    "Lets analogue input, such as a microphone, be stored and processed"
+   ]
+  ],
+  [
+   "DAC (digital to analogue converter)",
+   [
+    "Lets a computer drive analogue devices: speakers, headphones, MP3 players",
+    "Used in control systems such as heaters and greenhouses"
+   ]
+  ],
+  [
+   "Sound card",
+   [
+    "Does both: ADC when recording, DAC when playing"
+   ]
+  ]
+ ],
+ "computer-types": [
+  [
+   "Computers",
+   [
+    "Devices that accept data and manipulate it to produce a result",
+    "Five types: desktop PC, laptop, tablet, smartphone, phablet"
+   ]
+  ],
+  [
+   "Desktop PC",
+   [
+    "Standalone (one user) or networked (sharing printers, programs and information)",
+    "Uses: school and office work, communication, online shopping, entertainment, gaming, networks",
+    "Positive: cheaper for the same power, easy to upgrade, comfortable, larger keyboard, stays cool",
+    "Negative: bulky, not portable, needs constant power, files must be copied or sent to use elsewhere"
+   ]
+  ],
+  [
+   "Laptop",
+   [
+    "Screen, keyboard and touchpad in one unit; low-power LCD screen; built-in Wi-Fi and battery",
+    "Uses: similar to a desktop PC",
+    "Positive: portable, almost as powerful as a desktop, works without mains power",
+    "Negative: battery needs recharging, small keyboard, can overheat or be stolen"
+   ]
+  ],
+  [
+   "Tablet",
+   [
+    "Touchscreen, on-screen keyboard, power/volume buttons, Wi-Fi, Bluetooth, sensors, biometric security",
+    "Uses: apps, communication, entertainment, stylus drawing, satnav, remote control, voice calls (with SIM)",
+    "Compared with laptops, positive: lighter, longer battery life, cameras, stylus",
+    "Negative: less power and storage, harder typing and detailed work"
+   ]
+  ],
+  [
+   "Smartphone",
+   [
+    "Small touchscreen (under 6.5 inches), sensors, Wi-Fi, Bluetooth, biometric security",
+    "Uses: calls, texts, calendar, entertainment, photos and video, satnav, checking door cameras",
+    "Compared with tablets, positive: smallest, cheaper, better for calls, battery lasts longer",
+    "Negative: small screen, less power, easier to lose or have stolen"
+   ]
+  ],
+  [
+   "Phablet",
+   [
+    "Between smartphone and tablet: 6.5 to 7 inches; many large phones are now this size",
+    "Uses: similar to tablets, including satnav and calls",
+    "Compared with smartphones, positive: faster, bigger screen, split-screen, longer battery life",
+    "Negative: bulkier, less portable, awkward for calls"
+   ]
+  ],
+  [
+   "Portability and expandability",
+   [
+    "Portability: how easy a computer is to carry; more portable usually means less power",
+    "Expandability: how easily parts can be added: desktop easy, laptop limited, tablets and phones very limited"
+   ]
+  ],
+  [
+   "3G, 4G and 5G",
+   [
+    "SIM cards give internet access through phone masts, without Wi-Fi",
+    "Each generation is faster; 5G has less delay and connects more devices"
+   ]
+  ]
+ ],
+ "operating-systems": [
+  [
+   "Operating system (OS)",
+   [
+    "System software that manages the computer and lets people give it commands",
+    "The interface is the part used to give commands"
+   ]
+  ],
+  [
+   "OS tasks",
+   [
+    "Accepts inputs, manages outputs, recognises peripherals, links software with hardware",
+    "Loads and runs programs, shares out memory (multitasking)",
+    "Manages files, folders, stored data and security; alerts the user to problems"
+   ]
+  ],
+  [
+   "Command line interface (CLI)",
+   [
+    "Commands typed with a keyboard; no mouse or graphics; white text on black",
+    "Examples: md, cd, rename, del, format",
+    "Positive: little computer power, direct control, more commands",
+    "Negative: commands hard to remember; one spelling mistake causes an error"
+   ]
+  ],
+  [
+   "Graphical user interface (GUI)",
+   [
+    "WIMP: windows, icons, menus, pointers",
+    "Developed by Xerox in the 1970s, made popular by Apple",
+    "Positive: easy to use, fewer errors",
+    "Negative: needs more computer power, fewer commands"
+   ]
+  ],
+  [
+   "Gesture-based: touchscreen",
+   [
+    "Input and output; gestures: tap, swipe, pinch, rotate; on-screen keyboard",
+    "Positive: easy, fast, more portable",
+    "Negative: fewer shortcuts, dirty screens and germs"
+   ]
+  ],
+  [
+   "Gesture-based: kinetic",
+   [
+    "Cameras and sensors read body movements",
+    "Uses: video control, gaming, robots, turning surfaces into touchscreens",
+    "Positive: touch-free, natural, works from a distance",
+    "Negative: special costly equipment, needs space, may miss movements, tiring"
+   ]
+  ],
+  [
+   "Dialogue-based",
+   [
+    "Spoken commands: virtual assistants, cars, smart homes",
+    "Positive: hands-free, helps people with physical disabilities",
+    "Negative: limited commands, affected by noise or a cold"
+   ]
+  ]
+ ],
+ "emerging-technologies": [
+  [
+   "Key ideas",
+   [
+    "New technologies: being developed now or in the next 5 to 10 years; they change business and society",
+    "Impact: an effect that results in some form of change"
+   ]
+  ],
+  [
+   "Artificial intelligence (AI)",
+   [
+    "Computer systems that behave like humans; term first used in 1955",
+    "Areas: game playing (Deep Blue), expert systems (decisions from experts' knowledge, e.g. diagnosis), languages, robotics",
+    "Positive: accurate forecasts, more leisure time, safer transport and homes, better medical care, easier learning (generative AI)",
+    "Negative: job losses, wrong or unfair results, loss of privacy, too much reliance"
+   ]
+  ],
+  [
+   "Extended reality",
+   [
+    "Virtual reality and augmented reality together"
+   ]
+  ],
+  [
+   "Virtual reality (VR)",
+   [
+    "A computer-generated environment you can interact with",
+    "Uses: architecture, military training, training surgeons, gaming",
+    "Equipment: goggles, gloves or controllers, headphones, powerful computer",
+    "Positive: safer surgery and dangerous-situation training, safer buildings, treating phobias, better education",
+    "Negative: sickness and eye strain, high cost, isolation, trips and bumps"
+   ]
+  ],
+  [
+   "Augmented reality (AR)",
+   [
+    "Adds computer-generated content to the real world",
+    "Equipment: smartphone, AR glasses, head-up display (HUD)",
+    "Uses: shopping, home design, games, social media filters, navigation, military, measuring",
+    "Positive: efficient shopping and travel, interactive games, new jobs, social and immersive experiences",
+    "Negative: distraction, loss of privacy, high cost, too much screen time"
+   ]
+  ]
+ ]
+}

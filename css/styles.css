@@ -12567,10 +12567,9 @@ a.tq-set:hover { background: var(--current-row); color: var(--link); }
 .kw-panel .calc-panel-head { position: sticky; top: -16px; z-index: 1; }
 .kw-group > summary { padding: 8px 0; cursor: pointer; font-weight: 700; color: var(--title); border-bottom: 1px solid var(--border); }
 .kw-panel .kw-group { text-align: left; }
-.kw-group ul { margin: 0; padding: 0; list-style: none; }
-.kw-panel .kw-group li { margin: 0; padding: 6px 0; }
-.kw-group li + li { border-top: 1px dashed var(--border); }
-.kw-meaning { display: block; font-size: 0.92rem; line-height: 1.4; }
+.kw-topic { margin: 10px 0 4px; font-size: 0.95rem; }
+.kw-group ul { margin: 0; padding-left: 18px; }
+.kw-panel .kw-group li { margin: 0 0 4px; font-size: 0.92rem; line-height: 1.4; }
 @media (max-width: 480px) { .kw-panel.calc-panel { inset: auto 12px 68px 12px; width: auto; } }
 @supports not selector(:popover-open) { .kw-fab, .kw-panel { display: none !important; } }
 @media print { .kw-fab, .kw-panel, .unit-jump { display: none !important; } }
