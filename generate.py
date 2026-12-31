@@ -4970,8 +4970,8 @@ def lesson_byline(lesson):
     return f'<p class="lesson-byline">Written and checked by a practising IT teacher.{when}</p>\n'
 
 
-# Units whose pictures follow the desktop layout on tablets too (css .tablet-pics). Unit 1 is the trial (30 Dec 2026).
-TABLET_PICTURE_UNITS = {"types-of-computers"}
+# Units whose pictures follow the desktop layout on tablets too (css .tablet-pics). Unit 1 was the trial (30 Dec 2026); Unit 2 added 31 Dec 2026.
+TABLET_PICTURE_UNITS = {"types-of-computers", "input-and-output"}
 
 
 def lesson_content(lesson, lessons, preview=False):
