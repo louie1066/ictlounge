@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Bench test page</title>
+<meta name="claude:search" content="A test page for a battery circuit simulator. Build circuits with a battery, buzzer, LEDs, resistors and switches, on a loose board or a breadboard, and measure them with a virtual multimeter.">
+<!-- Test page for js/circuit-bench.js. It is not part of the site. Open it from the repo folder with: python3 -m http.server -->
+<script>(function (r) { if (!r.getAttribute("data-theme")) { r.setAttribute("data-theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } })(document.documentElement);</script>
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/circuit-bench.css">
+<style>
+body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+main { max-width: 820px; margin: 0 auto; padding: 14px; background: var(--surface); }
+main h1 { margin: 0 0 8px; font-size: 1.6rem; }
+main li { margin: 4px 0; }
+.demo-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.demo-tabs .quiz-button[aria-pressed="true"] { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+</style>
+</head>
+<body>
+<main>
+<h1>Circuit Bench</h1>
+<div class="demo-tabs" id="tabs"></div>
+<div id="todo"></div>
+<div id="bench"></div>
+</main>
+<script src="../js/circuit-solve.js"></script>
+<script src="../js/circuit-bench.js"></script>
+<script>
+{
+  const rails = [{ id: "W1", a: "p:B1:0", b: "h:2,16", color: "red" }, { id: "W2", a: "p:B1:1", b: "h:4,17", color: "black" }];
+  const battery = { id: "B1", type: "battery", x: 2, y: 19, turn: 0 }, h = (x, y) => "h:" + x + "," + y;
+  const demos = [
+    { name: "1. Loose parts", todo: ["Tap a dot on the battery, then a dot on the buzzer. Make a full loop.", "Tap Sound to hear the buzzer. Add a switch and put it in the loop.", "Tap Show symbols."],
+      options: { board: "loose", rows: 13, parts: ["battery", "buzzer", "switch", "button", "resistor", "led", { name: "Coin", ohms: 0.1 }, { name: "Rubber", ohms: 1e12 }], meter: true, modes: ["V", "mA", "ohm"], numbers: true,
+        start: { parts: [{ id: "B1", type: "battery", x: 2, y: 3, turn: 0 }, { id: "Z1", type: "buzzer", x: 8, y: 7, turn: 0 }] } } },
+    { name: "2. Breadboard", todo: ["Tap a hole: the holes that are joined to it turn blue. Tap another hole to add a wire.", "Light the LED. It needs a wire from the red rail, and one back to the blue rail.", "Put the meter's probes on both sides of the LED. It should read about 2 V."],
+      options: { board: "breadboard", cols: 15, parts: ["resistor", "led", "button", "slide", "buzzer", "diode", "capacitor", "npn"], meter: true, modes: ["V", "mA", "ohm"], numbers: true,
+        start: { parts: [battery, { id: "R1", type: "resistor", x: 3, y: 12, turn: 0, value: 470 }, { id: "D1", type: "led", x: 7, y: 13, turn: 0, value: "red" }], wires: rails } } },
+    { name: "3. Goodnight Light", todo: ["Hold the red button for 2 seconds, then let go.", "The LED stays bright for about 25 seconds, then fades out.", "Tap the capacitor and change it to 100 µF. Try again."],
+      options: { board: "breadboard", cols: 21, parts: ["resistor", "led", "capacitor"], meter: true, modes: ["V", "mA"], numbers: true,
+        start: { parts: [battery, { id: "L1", type: "slide", x: 1, y: 13, turn: 0, on: true }, { id: "P1", type: "diode", x: 3, y: 12, turn: 0 }, { id: "K1", type: "button", x: 8, y: 7, turn: 0 }, { id: "R1", type: "resistor", x: 10, y: 5, turn: 0, value: 470 },
+          { id: "C1", type: "capacitor", x: 14, y: 7, turn: 0, value: 1000 }, { id: "R2", type: "resistor", x: 14, y: 4, turn: 0, value: 10000 }, { id: "T1", type: "npn", x: 17, y: 7, turn: 0 },
+          { id: "D1", type: "led", x: 20, y: 5, turn: 2, value: "red" }, { id: "R3", type: "resistor", x: 20, y: 0, turn: 1, value: 470 }],
+          wires: [{ id: "W1", a: "p:B1:0", b: h(2, 14), color: "red" }, { id: "W2", a: "p:B1:1", b: h(4, 17), color: "black" }, { id: "W3", a: h(6, 10), b: h(6, 0), color: "red" }, { id: "W4", a: h(8, 0), b: h(8, 4), color: "red" },
+            { id: "W5", a: h(15, 3), b: h(15, 1), color: "black" }, { id: "W6", a: h(17, 3), b: h(17, 1), color: "black" }, { id: "W7", a: h(21, 1), b: h(21, 17), color: "black" }] } } }
+  ];
+  const tabs = document.getElementById("tabs"), todo = document.getElementById("todo"), bench = document.getElementById("bench");
+  const show = k => {
+    [...tabs.children].forEach((b, n) => b.setAttribute("aria-pressed", n === k));
+    todo.innerHTML = "<ol>" + demos[k].todo.map(t => "<li>" + t + "</li>").join("") + "</ol>";
+    bench.textContent = ""; window.bench = CircuitBench.make(bench, demos[k].options);
+  };
+  demos.forEach((d, k) => { const b = document.createElement("button"); b.type = "button"; b.className = "quiz-button pdf-secondary"; b.textContent = d.name; b.onclick = () => show(k); tabs.append(b); });
+  show(0);
+}
+</script>
+</body>
+</html>

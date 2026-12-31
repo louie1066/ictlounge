@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronics Basic test page</title>
+<meta name="claude:search" content="A test page with five short electronics tasks: make a buzzer loop, test objects, light an LED on a breadboard, build a touch light and repair a night light. Each has numbered steps and is marked.">
+<!-- Test page for js/electronics-course.js, with the real lesson player (js/py-course.js). It is not part of the site, and these are not the course's lessons.
+     Open it from the repo folder with: python3 -m http.server. Tests: scripts/test_electronics_course.py -->
+<script>(function (r) { if (!r.getAttribute("data-theme")) { r.setAttribute("data-theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } })(document.documentElement);</script>
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/circuit-bench.css">
+<link rel="stylesheet" href="../css/electronics-course.css">
+<link rel="stylesheet" href="../css/full-steps.css">
+<style>
+body { margin: 0; padding: 0; }
+.demo-page { max-width: 960px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<main class="demo-page"><article class="lesson">
+<section class="lesson-card lesson-head pc-lesson" data-pc-lesson="bench-test">
+<h1>Electronics test page</h1>
+<p class="lead no-clamp">Five short tasks to try the steps and the marking.</p>
+<div class="pc-steps" data-pc-steps id="steps"></div>
+<div class="pc-done" data-pc-done hidden tabindex="-1">
+<h2 class="pc-done-title">All five done!</h2>
+<p class="pc-ladder-summary" data-pc-ladder-summary hidden></p>
+<p class="quiz-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-restart>Start again from the beginning</button></p>
+</div>
+</section>
+</article></main>
+<script>
+{
+  const h = (x, y) => "h:" + x + "," + y, wire = (id, a, b, color) => ({ id, a, b, color });
+  const battery = { id: "B1", type: "battery", x: 2, y: 19, turn: 0 }, rails = [wire("W1", "p:B1:0", h(2, 16), "red"), wire("W2", "p:B1:1", h(4, 17), "black")];
+  const loop = [{ id: "B1", type: "battery", x: 2, y: 2, turn: 0 }, { id: "Z1", type: "buzzer", x: 8, y: 6, turn: 0 }];
+  const tester = [{ id: "B1", type: "battery", x: 2, y: 2, turn: 0 }, { id: "Z1", type: "buzzer", x: 9, y: 2, turn: 0 }, { id: "O1", type: "thing", x: 2, y: 5, turn: 0, name: "Coin", value: 0.1 }, { id: "O2", type: "thing", x: 9, y: 7, turn: 0, name: "Rubber", value: 1e12 }];
+  const ledParts = [battery, { id: "R1", type: "resistor", x: 3, y: 12, turn: 0, value: 470 }, { id: "D1", type: "led", x: 7, y: 13, turn: 0, value: "red" }];
+  const touchParts = [battery, { id: "F1", type: "touch", x: 6, y: 12, turn: 0 }, { id: "R2", type: "resistor", x: 9, y: 11, turn: 0, value: 10000 }, { id: "T1", type: "npn", x: 12, y: 12, turn: 0 },
+    { id: "D1", type: "led", x: 15, y: 13, turn: 2, value: "red" }, { id: "R1", type: "resistor", x: 15, y: 10, turn: 0, value: 470 }];
+  const night = led => [battery, { id: "L1", type: "slide", x: 1, y: 13, turn: 0, on: true }, { id: "P1", type: "diode", x: 3, y: 12, turn: 0 }, { id: "K1", type: "button", x: 8, y: 7, turn: 0 }, { id: "R1", type: "resistor", x: 10, y: 5, turn: 0, value: 470 },
+    { id: "C1", type: "capacitor", x: 14, y: 7, turn: 0, value: 1000 }, { id: "R2", type: "resistor", x: 14, y: 4, turn: 0, value: 10000 }, { id: "T1", type: "npn", x: 17, y: 7, turn: 0 }, led, { id: "R3", type: "resistor", x: 20, y: 0, turn: 1, value: 470 }];
+  const nightWires = [wire("W1", "p:B1:0", h(2, 14), "red"), wire("W2", "p:B1:1", h(4, 17), "black"), wire("W3", h(6, 10), h(6, 0), "red"), wire("W5", h(15, 3), h(15, 1), "black"), wire("W6", h(17, 3), h(17, 1), "black"), wire("W7", h(21, 1), h(21, 17), "black")];
+
+  window.TASKS = [
+    { title: "1. Make the buzzer sound", html: "<p>Join the battery to the buzzer. Follow the steps. The orange ring shows where to tap.</p>",
+      hint: "Current goes out of the + side, through the buzzer and back to the − side. So you need two wires.",
+      elec: { board: "loose", rows: 9, parts: ["battery", "buzzer", "switch"], start: { parts: loop },
+        answer: { parts: loop, wires: [wire("W1", "p:B1:0", "p:Z1:0", "red"), wire("W2", "p:B1:1", "p:Z1:1", "black")] },
+        steps: [
+          { say: "Tap the round dot at the <strong>+</strong> side of the <strong>battery</strong>. Then tap the dot at the <strong>+</strong> side of the <strong>buzzer</strong>. A wire joins them.", tap: ["p:B1:0", "p:Z1:0"] },
+          { say: "Now tap the dot at the <strong>−</strong> side of the <strong>buzzer</strong>. Then tap the dot at the <strong>−</strong> side of the <strong>battery</strong>.", tap: ["p:Z1:1", "p:B1:1"], word: ["circuit", "A circuit is a full loop that current can flow round. You are making one now."] },
+          { say: "Tap the <strong>Sound</strong> button under the board to hear the buzzer.", tap: ["do:sound"] }] },
+      checks: [{ type: "works", on: ["buzzer"], label: "Makes the buzzer sound", fail: "The buzzer is silent. Check that both wires go from the battery to the buzzer." }, { type: "safe", label: "Is safe", fail: "" }],
+      solution: ["Join battery + to buzzer +.", "Join buzzer − to battery −."], done: "The current goes round the loop, so the buzzer sounds." },
+
+    { title: "2. Which one lets current through?", html: "<p>Test a coin and a piece of rubber. If the buzzer sounds, current goes through the object.</p>",
+      hint: "Join the coin first. Then move the wires to the rubber.",
+      elec: { board: "loose", rows: 10, parts: [], start: { parts: tester, wires: [wire("W1", "p:B1:1", "p:Z1:1", "black")] },
+        answer: { parts: tester, wires: [wire("W1", "p:B1:1", "p:Z1:1", "black"), wire("W2", "p:B1:0", "p:O2:0", "red"), wire("W3", "p:O2:1", "p:Z1:0", "blue")] },
+        steps: [
+          { say: "Test the coin. Tap the <strong>+ dot</strong> of the <strong>battery</strong>, then the <strong>left dot</strong> of the <strong>coin</strong>.", tap: ["p:B1:0", "p:O1:0"], once: true },
+          { say: "Tap the <strong>right dot</strong> of the <strong>coin</strong>, then the <strong>+ dot</strong> of the <strong>buzzer</strong>.", tap: ["p:O1:1", "p:Z1:0"], once: true },
+          { say: "Look at the buzzer. Orange lines mean that it sounds. Answer question 1 under the board.", done: "next" },
+          { say: "Now the rubber. Tap the <strong>+ dot</strong> of the <strong>battery</strong>, then the <strong>left dot</strong> of the <strong>rubber</strong>.", tap: ["p:B1:0", "p:O2:0"], once: true },
+          { say: "Tap the <strong>red wire</strong> that goes to the coin. Then tap <strong>Delete</strong>. Now only the rubber is being tested.", tap: ["W2", "do:delete"] },
+          { say: "Tap the <strong>right dot</strong> of the <strong>rubber</strong>, then the <strong>+ dot</strong> of the <strong>buzzer</strong>. Look at the buzzer and answer question 2.", tap: ["p:O2:1", "p:Z1:0"], once: true }],
+        ask: [{ say: "The coin:", options: ["lets current through", "blocks current"], answer: 0 }, { say: "The rubber:", options: ["lets current through", "blocks current"], answer: 1 }] },
+      checks: [{ type: "asks", label: "Has the right answers", fail: "" }], solution: ["The coin lets current through.", "The rubber blocks current."], done: "Metal lets current through. Rubber blocks it." },
+
+    { title: "3. Light an LED on a breadboard", html: "<p>The parts are in place. Add two wires, then measure the LED.</p>",
+      hint: "The holes in one short line of five are joined under the board. Tap a hole to see which ones.",
+      elec: { board: "breadboard", cols: 15, parts: ["resistor", "led"], meter: true, modes: ["V", "mA", "ohm"], start: { parts: ledParts, wires: rails },
+        answer: { parts: ledParts, wires: rails.concat([wire("W3", h(3, 16), h(3, 14), "red"), wire("W4", h(8, 14), h(8, 17), "black")]), probes: [h(7, 11), h(8, 11)], mode: "V" },
+        steps: [
+          { say: "Tap hole 3 in the <strong>red + line</strong> at the bottom. Then tap hole <strong>a3</strong>, just above it.", tap: [h(3, 16), h(3, 14)], word: ["breadboard", "A breadboard is a board with holes. It joins parts without glue or solder."] },
+          { say: "Tap hole <strong>a8</strong>. Then tap hole 8 in the <strong>blue − line</strong>. The LED lights.", tap: [h(8, 14), h(8, 17)] },
+          { say: "Tap the <strong>red probe</strong>. Then tap hole <strong>d7</strong>, on the long-leg side of the LED.", tap: ["probe0", h(7, 11)] },
+          { say: "Tap the <strong>black probe</strong>. Then tap hole <strong>d8</strong>.", tap: ["probe1", h(8, 11)] },
+          { say: "Read the yellow meter. It shows how many volts the LED uses.", done: "next" }] },
+      checks: [{ type: "works", on: ["led"], label: "Lights the LED", fail: "The LED is off. Check both wires." }, { type: "amps", of: "led", min: 5, max: 20, label: "Keeps the current under 20 mA", fail: "It should be between 5 and 20 mA." },
+        { type: "meter", mode: "V", of: "led", min: 1.8, max: 2.2, label: "Measures the volts across the LED", fail: "It should be about 2 V." }],
+      solution: ["Join the + line to a3.", "Join a8 to the − line.", "Put the red probe in d7 and the black probe in d8."], done: "The LED uses about 2 V. The resistor uses the rest." },
+
+    { title: "4. Touch Light", html: "<p>Your finger lets a tiny current through. The transistor uses it to switch on a bigger one.</p>",
+      hint: "The left leg of the transistor (E) goes to the − line.",
+      elec: { board: "breadboard", cols: 20, parts: ["resistor", "led", "touch", "npn"], numbers: true, start: { parts: touchParts, wires: rails },
+        answer: { parts: touchParts, wires: rails.concat([wire("W3", h(6, 16), h(6, 14), "red"), wire("W4", h(19, 16), h(19, 14), "red"), wire("W5", h(12, 14), h(12, 17), "black")]) },
+        steps: [
+          { say: "Join the <strong>red + line</strong> to the touch pad: tap hole 6 in the + line, then hole <strong>a6</strong>.", tap: [h(6, 16), h(6, 14)] },
+          { say: "Join the <strong>red + line</strong> to the LED's resistor: tap hole 19 in the + line, then hole <strong>a19</strong>.", tap: [h(19, 16), h(19, 14)] },
+          { say: "Join the transistor's left leg to the <strong>blue − line</strong>: tap hole <strong>a12</strong>, then hole 12 in the − line.", tap: [h(12, 14), h(12, 17)], word: ["transistor", "A transistor is a part that uses a small current to control a bigger one."] },
+          { say: "Hold your finger on the <strong>touch pad</strong>. The LED lights.", tap: ["F1"] },
+          { say: "Move the <strong>finger slider</strong> under the board. A firmer touch makes the LED brighter.", tap: ["do:touch"] }] },
+      checks: [{ type: "works", on: ["led"], when: { touch: true }, label: "Lights the LED when you touch the pad", fail: "Check the three wires." }, { type: "works", off: ["led"], when: { touch: false }, label: "Is off when you let go", fail: "The current must go through the touch pad." }, { type: "safe", label: "Is safe", fail: "" }],
+      solution: ["Join the + line to a6.", "Join the + line to a19.", "Join a12 to the − line."], done: "A tiny current through your finger controls the current through the LED." },
+
+    { title: "5. Repair the Goodnight Light", html: "<p>Something is wrong with this night light. Two things need fixing. Hold the red button, then let go: the LED should stay on for at least 15 seconds. Tap Submit for a clue.</p>",
+      hint: "One wire is missing, near the push button. One part is the wrong way round.",
+      elec: { board: "breadboard", cols: 21, parts: ["resistor", "led", "capacitor"], start: { parts: night({ id: "D1", type: "led", x: 19, y: 5, turn: 0, value: "red" }), wires: nightWires },
+        answer: { parts: night({ id: "D1", type: "led", x: 20, y: 5, turn: 2, value: "red" }), wires: nightWires.concat([wire("W4", h(8, 0), h(8, 4), "red")]) },
+        steps: [
+          { say: "Hold the <strong>red push button</strong> on the board. Nothing lights up.", tap: ["K1"] },
+          { say: "Join the push button to the <strong>top + line</strong>: tap hole 8 in the + line, then hole <strong>i8</strong>.", tap: [h(8, 0), h(8, 4)] },
+          { say: "Look at the LED's legs. Tap the <strong>LED</strong>, then tap <strong>Turn</strong> until its + leg is on the resistor's side.", tap: ["D1", "do:turn"], done: { type: "works", on: ["led"], fail: "" } },
+          { say: "Hold the <strong>red push button</strong> for 2 seconds, then let go. The LED stays on, then slowly fades.", tap: ["K1"] }] },
+      checks: [{ type: "stays_on", of: "led", hold: "button", seconds: 2, bright: 15, out: 100, label: "Stays bright for 15 seconds, then goes out", fail: "Try a capacitor with more µF." }, { type: "safe", flip: true, label: "Is safe, even with the battery the wrong way round", fail: "" }],
+      solution: ["Join the top + line to i8.", "Turn the LED round."], done: "The capacitor fills up while you hold the button. Then it keeps the LED on." }
+  ];
+
+  const esc = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  document.getElementById("steps").innerHTML = window.TASKS.map((t, k) => `<section class="pc-step pc-step--code" data-pc-step="code" aria-labelledby="t${k}"><h2 class="pc-step-title" id="t${k}">${t.title}</h2>${t.html}
+    <div class="pc-task" data-pc-task="bench-test-${k + 1}" data-task="${esc(JSON.stringify({ elec: t.elec, checks: t.checks, done: t.done, solution: t.solution.join("\n"), starter: "" }))}">
+    <p class="pc-checks-title">Submit checks that your circuit:</p><ul class="pc-checks">${t.checks.map(c => `<li data-pc-check>${c.label}</li>`).join("")}</ul>
+    <details class="pc-hint"><summary>Click to show a hint</summary><p>${t.hint}</p></details><div data-pc-editor></div></div></section>`).join("");
+}
+</script>
+<script src="../js/circuit-solve.js"></script>
+<script src="../js/circuit-bench.js"></script>
+<script src="../js/electronics-course.js"></script>
+<script src="../js/full-steps.js"></script>
+<script src="../js/py-course.js" data-course="electronics-course"></script>
+</body>
+</html>

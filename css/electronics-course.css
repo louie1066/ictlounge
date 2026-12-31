@@ -1,0 +1,48 @@
+/* Electronics Basic (js/electronics-course.js): the numbered steps beside the Circuit Bench, and the questions under it. The bench: css/circuit-bench.css. */
+.elc { container: elc / inline-size; margin: 14px 0 0; }
+.elc .cb { margin-top: 0; }
+.elc-guide { box-sizing: border-box; padding: 10px 14px 12px; border: 2px solid #1d4ed8; border-radius: 10px; background: var(--surface); }
+.elc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; }
+.lesson .elc-count, .elc-count { margin: 0; font-weight: 700; color: var(--title); }
+.elc-all { min-height: 32px; }
+.lesson .lesson-card ol.elc-steps, ol.elc-steps { margin: 0; padding: 0; list-style: none; }
+.lesson .lesson-card ol.elc-steps > li, ol.elc-steps > li { position: relative; margin: 8px 0 0; padding: 2px 0 2px 38px; min-height: 28px; line-height: 1.45; }
+.lesson .lesson-card ol.elc-steps > li::before, ol.elc-steps > li::before { content: attr(data-n); position: absolute; left: 0; top: 0; box-sizing: border-box; width: 28px; height: 28px; margin: 0; border: 2px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); font-size: 0.95rem; font-weight: 700; line-height: 24px; text-align: center; }
+.lesson .lesson-card ol.elc-steps > li.is-now::before, ol.elc-steps > li.is-now::before { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+.lesson .lesson-card ol.elc-steps > li.is-done::before, ol.elc-steps > li.is-done::before { content: "\2713"; border-color: #15803d; background: #15803d; color: #fff; }
+.elc-steps > li.is-done .elc-say { color: var(--text-muted); }
+.elc-steps > li:focus { outline: none; }
+.lesson .elc-word, .elc-word { margin: 8px 0 0; padding: 8px 12px; border-radius: 6px; background: var(--panel-yellow-bg); font-size: 0.95rem; }
+.elc-steps > li:not(.is-now) :is(.elc-next, .elc-note) { display: none; }
+.elc-steps > li:not(.is-now, .is-done) .elc-word { display: none; }   /* a new word shows when its step comes */
+.elc-next { min-height: 44px; margin: 8px 0 0; }
+.lesson .elc-note, .elc-note { margin: 6px 0 0; color: var(--ce-err); font-weight: 700; }
+.elc-note:empty { display: none; }
+.lesson .elc-end, .elc-end { display: none; margin: 8px 0 0; font-weight: 700; }
+.elc-guide.is-end .elc-end { display: block; }
+.elc-asks { margin: 14px 0 0; }
+.elc-ask { min-width: 0; margin: 0 0 10px; padding: 10px 14px; border: 1px solid var(--border); border-left-width: 5px; border-radius: 6px; }
+.elc-ask legend { float: left; width: 100%; padding: 0; font-weight: 700; }
+.elc-ask.is-pass { border-left-color: #16a34a; }
+.elc-ask.is-fail { border-left-color: #dc2626; }
+.elc-options { clear: both; display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 4px; }
+.elc-option { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.elc-option input { width: 20px; height: 20px; }
+.elc-ask > label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; }
+.elc-number { box-sizing: border-box; width: 8em; min-height: 44px; padding: 6px 10px; border: 2px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-weight: 400; }
+.elc-number:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+/* Phones and narrow columns: one step at a time, and it stays in view over the board */
+@container elc (max-width: 659.98px) {
+  .elc-side { position: sticky; z-index: 5; top: calc(var(--brand-h, 68px) + 4px); margin: 0 0 10px; }
+  .elc-guide { box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18); }
+  .elc-guide:not(.is-all) .elc-steps > li:not(.is-now) { display: none; }
+  .elc-guide.is-all .elc-steps { max-height: 40vh; overflow-y: auto; }
+}
+/* Wide: the steps on the left, the board on the right */
+@container elc (min-width: 660px) {
+  .elc-side { float: left; width: 236px; position: sticky; top: calc(var(--brand-h, 68px) + var(--nav-h, 48px) + 6px); }
+  .hc-full .elc-side { top: 6px; }
+  .elc-side + .elc-main { margin-left: 252px; }
+  .elc-all { display: none; }
+}
