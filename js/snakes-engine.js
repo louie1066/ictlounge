@@ -3,12 +3,12 @@
    1. Squares   2. Shapes of snakes and ladders, and the squares they touch   3. Making and checking a board   4. Playing a game
    Tested by scripts/test_snakes.js.
 
-   Values to change: LIMITS (how many snakes, ladders and Question squares), just below.
+   Values to change: LIMITS (how many snakes, ladders and Question squares (by number of players)), just below.
    A board is { snakes: [[head, tail, bend], ...], ladders: [[bottom, top], ...], cards: [Question squares] }. "bend" is the shape
-   of the snake's body. The screen draws the same shapes that are measured here, so a drawing can never touch a Question square. */
+   of the snake's body. The screen draws the same shapes that are measured here, so what you see is what was checked. */
 (function (g) {
   "use strict";
-  const LIMITS = { least: 5, most: 7, covered: 50, share: 0.8, cards: 38, row: 2, topHeads: 2, climb: 3, long: 5, short: 2, quarter: 9, quarterEnds: 4, blank: 4,
+  const LIMITS = { least: 5, most: 7, covered: 50, cards: [40, 40, 45, 50], topHeads: 2, climb: 3, long: 5, short: 2, quarter: 9, quarterEnds: 4, blank: 4,
     early: 2, earlyTop: 30, lateHead: 81, lateRows: 4, finish: [96, 99],   // early ladders, late snakes and the snake near 100
     longest: 7, second: [30, 30], lean: 3 };   // most rows for the long ones; % chance of a second diagonal snake and ladder (there is always one of each), and the most columns a diagonal leans. All others are straight up
 
@@ -57,6 +57,39 @@
   const occupied = (board) => { const on = new Set(); board.snakes.forEach((s) => snakeSquares(s).forEach((n) => on.add(n))); board.ladders.forEach((l) => ladderSquares(l).forEach((n) => on.add(n))); return on; };
 
   /* ---------- 3. Making a board ---------- */
+  // How evenly the Question squares lie: much the same number in every row and column, no 3 by 3 block without one
+  // and no 2 by 2 block full of them. There are more of them with more players: see LIMITS.cards.
+  const cardCount = (players) => LIMITS.cards[Math.max(1, Math.min(4, players || 1)) - 1];
+  const block = (on, row, col, size) => Array.from({ length: size * size }, (_, k) => on.has(squareNo(row + Math.floor(k / size), col + k % size)));
+  const solid = (on, row) => [0, 1, 2, 3, 4, 5, 6, 7, 8].some((col) => block(on, row, col, 2).every(Boolean));   // a full 2 by 2 block on rows "row" and "row + 1"
+  function cardProblems(cards) {
+    const bad = [], say = (ok, what) => { if (!ok) bad.push(what); }, on = new Set(cards), ten = Array.from({ length: 10 }, (_, i) => i), share = cards.length / 10;
+    say(LIMITS.cards.includes(cards.length), "wrong number of Question squares");
+    say(ten.every((row) => { const k = cards.filter((n) => rowOf(n) === row).length; return k >= Math.floor(share) && k <= Math.ceil(share); }), "a row has the wrong number of Question squares");
+    say(ten.every((col) => Math.abs(cards.filter((n) => colOf(n) === col).length - share) <= 2), "a column has too few or too many Question squares");
+    say(ten.slice(0, 8).every((row) => ten.slice(0, 8).every((col) => block(on, row, col, 3).some(Boolean))), "a 3 by 3 block has no Question square");
+    say(ten.slice(0, 9).every((row) => !solid(on, row)), "a 2 by 2 block is all Question squares");
+    return bad;
+  }
+  // Chooses the Question squares, one row at a time, away from the ends of the snakes and ladders. Null if no even spread was found.
+  function dealCards(random, ends, total) {
+    for (let i = 0; i < 100; i++) {
+      const each = mix(Array.from({ length: 10 }, (_, row) => Math.floor(total / 10) + (row < total % 10 ? 1 : 0)), random), on = new Set();
+      let fits = true;
+      for (let row = 0; row < 10 && fits; row++) {
+        const free = Array.from({ length: 10 }, (_, k) => row * 10 + k + 1).filter((n) => n > 1 && n < 100 && !ends.has(n));
+        fits = false;
+        for (let k = 0; k < 30 && !fits && free.length >= each[row]; k++) {
+          const pick = mix(free, random).slice(0, each[row]); pick.forEach((n) => on.add(n));
+          if (row && solid(on, row - 1)) pick.forEach((n) => on.delete(n)); else fits = true;
+        }
+      }
+      const cards = Array.from(on).sort((a, b) => a - b);
+      if (fits && !cardProblems(cards).length) return cards;
+    }
+    return null;
+  }
+
   // Gives a list of the rules this board breaks. An empty list means it is ready to play.
   function problems(board) {
     const bad = [], say = (ok, what) => { if (!ok) bad.push(what); }, ends = [], between = (n) => n >= LIMITS.least && n <= LIMITS.most;
@@ -69,7 +102,7 @@
     // Rows are counted with both ends: one snake and one ladder cover 5 to 7 rows (LIMITS.long to LIMITS.longest), all the others 2 to 4.
     [board.snakes, board.ladders].forEach((list) => { const rows = spans(list).map((n) => n + 1), big = rows.filter((n) => n >= LIMITS.long);
       say(big.length === 1 && big[0] <= LIMITS.longest, "there must be one long one, of 5 to 7 rows"); say(rows.every((n) => n >= LIMITS.short), "one is too short"); });
-    const on = occupied(board), free = []; for (let n = 2; n < 100; n++) if (!on.has(n)) free.push(n);
+    const on = occupied(board);
     say(on.size <= LIMITS.covered, "too many squares covered");
     // Spread out, but not evenly: each quarter of the board (5 by 5) has some of the drawings and some of their ends.
     const quarter = (n) => (rowOf(n) < 5 ? 0 : 2) + (colOf(n) < 5 ? 0 : 1), inQuarters = (list) => [0, 1, 2, 3].map((k) => list.filter((n) => quarter(n) === k).length);
@@ -79,7 +112,6 @@
     // No large hole anywhere, including across the middle: every block of 4 by 4 squares has part of a snake or ladder in it.
     const n4 = LIMITS.blank, empty = (r, c) => !Array.from({ length: n4 * n4 }, (_, k) => squareNo(r + Math.floor(k / n4), c + k % n4)).some((n) => on.has(n));
     say(!Array.from({ length: (11 - n4) * (11 - n4) }, (_, k) => empty(Math.floor(k / (11 - n4)), k % (11 - n4))).some(Boolean), "a large part of the board is empty");
-    say(board.cards.length >= LIMITS.cards, "too few Question squares");
     const heads = board.snakes.filter((s) => rowOf(s[0]) === 9).length;
     say(heads >= 1, "no snake head on the top row"); say(heads <= LIMITS.topHeads, "too many snake heads on the top row");
     say(board.ladders.some((l) => rowOf(l[1]) >= 8 && rowOf(l[1]) - rowOf(l[0]) >= LIMITS.climb), "no medium or long ladder to the top two rows");
@@ -92,9 +124,9 @@
     say(board.snakes.some((s) => s[0] >= LIMITS.finish[0] && s[0] <= LIMITS.finish[1]), "no snake head just before 100");
     [board.snakes, board.ladders].forEach((list) => { const lean = list.map((x) => Math.abs(colOf(x[0]) - colOf(x[1]))).filter((n) => n > 0);
       say(lean.length >= 1 && lean.length <= 2 && lean.every((n) => n <= LIMITS.lean), "there must be one or two diagonals of each kind"); });
-    say(Array.from({ length: 10 }, (_, row) => board.cards.filter((n) => rowOf(n) === row).length).every((k) => k >= LIMITS.row), "a row has too few Question squares");
-    say(Math.abs(board.cards.length / free.length - LIMITS.share) < 0.03, "wrong share of Question squares");
-    say(new Set(board.cards).size === board.cards.length && board.cards.every((n) => free.includes(n)), "a Question square is on 1, 100 or an occupied square");
+    // Question squares are spread over the whole board. They may be under part of a snake or ladder, but never on one of its ends.
+    cardProblems(board.cards).forEach((what) => bad.push(what));
+    say(new Set(board.cards).size === board.cards.length && board.cards.every((n) => Number.isInteger(n) && n > 1 && n < 100 && !ends.includes(n)), "a Question square is on 1, 100 or the end of a snake or ladder");
     return bad;
   }
 
@@ -102,7 +134,7 @@
   const mix = (list, random) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = random(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   // One try at a layout, or null when it runs out of room.
-  function attempt(random, snakes, ladders) {
+  function attempt(random, snakes, ladders, total) {
     const board = { snakes: [], ladders: [], cards: [] };
     // How far each one climbs (rows covered, less one). One snake and one ladder are long (5 to 7 rows), the rest are 2 to 4 rows.
     // Each job also says where it may start, so that the board keeps the placement rules in problems().
@@ -138,18 +170,14 @@
       }
       if (!done) return null;
     }
-    // About one free square in five stays empty. The free squares are cut into equal stretches and each stretch gets one empty square,
-    // so the empty ones are spread along the whole path.
-    const free = []; for (let n = 2; n < 100; n++) if (!all.has(n)) free.push(n);
-    const empty = Math.round(free.length * (1 - LIMITS.share)), gaps = new Set();
-    for (let i = 0; i < empty; i++) { const from = Math.floor(i * free.length / empty), to = Math.floor((i + 1) * free.length / empty); gaps.add(free[from + random(to - from)]); }
-    board.cards = free.filter((n) => !gaps.has(n));
+    board.cards = dealCards(random, ends, total);
+    if (!board.cards) return null;
     return board;
   }
-  function makeBoard(random) {
+  function makeBoard(random, players) {   // players: how many will play, which sets the number of Question squares
     random = random || inBrowser;
     const count = () => LIMITS.least + random(LIMITS.most - LIMITS.least + 1), snakes = count(), ladders = count();
-    for (let i = 0; i < 20000; i++) { const board = attempt(random, snakes, ladders); if (board && !problems(board).length) return board; }
+    for (let i = 0; i < 20000; i++) { const board = attempt(random, snakes, ladders, cardCount(players)); if (board && !problems(board).length) return board; }
     throw new Error("No board could be made");
   }
 
@@ -159,7 +187,7 @@
   // which answer is shown in each place. The right answer is only given in the result of answer().
   function newGame(players, count, random, now, old, limit, each, bounce) {   // limit: seconds to answer, 0 for none. each: Penalty Shootout only. bounce: an exact roll is needed to finish
     random = random || inBrowser;
-    return { board: makeBoard(random), players: players.map((p, i) => ({ name: p.name, char: p.char, col: p.col === undefined ? i : p.col, pos: 1, right: 0, wrong: 0, turns: 0 })), turn: random(players.length), phase: "roll", bonus: false,
+    return { board: makeBoard(random, players.length), players: players.map((p, i) => ({ name: p.name, char: p.char, col: p.col === undefined ? i : p.col, pos: 1, right: 0, wrong: 0, turns: 0 })), turn: random(players.length), phase: "roll", bonus: false,
       bounce: bounce === undefined ? !!(old && old.bounce) : !!bounce,
       limit: limit === undefined ? (old && old.limit) || 0 : limit,
       count: count, deck: old ? old.deck : [], places: (old && old.places) || {}, last: old ? old.last : -1, ask: null, dice: 1, winner: -1, started: now, ended: 0 };

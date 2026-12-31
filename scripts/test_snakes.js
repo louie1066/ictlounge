@@ -9,7 +9,7 @@ const inRow = (n) => Math.ceil(n / 10);
 /* ---------- Boards ---------- */
 const cards = [], covered = [], snakes = {}, ladders = {}, seen = new Set(); let slowest = 0, all = 0, slanted = 0;
 for (let b = 0; b < N; b++) {
-  const t = performance.now(), board = E.makeBoard(); slowest = Math.max(slowest, performance.now() - t);
+  const t = performance.now(), players = 1 + b % 4, board = E.makeBoard(undefined, players); slowest = Math.max(slowest, performance.now() - t);
   // every point of a 0.02 grid that is inside a snake or ladder marks its square
   const on = new Set(), dots = [];
   board.snakes.forEach((s) => { const line = E.snakeLine(s, 300), a = line[0], c = line[12], d = Math.hypot(a.x - c.x, a.y - c.y); line.forEach((p) => dots.push([p.x, p.y, E.thick(p.t)])); dots.push([a.x, a.y, E.HEAD]); for (let k = 0; k <= 10; k++) dots.push([a.x + (a.x - c.x) / d * E.TONGUE * k / 10, a.y + (a.y - c.y) / d * E.TONGUE * k / 10, 0.01]); });
@@ -21,8 +21,9 @@ for (let b = 0; b < N; b++) {
   ok(on.size <= 50, why + "covers " + on.size);
   ok(board.snakes.every((s) => inRow(s[0]) > inRow(s[1]) && s[0] !== 100) && board.ladders.every((l) => inRow(l[1]) > inRow(l[0])), why + "direction");
   ok(new Set(ends).size === ends.length && !ends.includes(1), why + "ends");
-  ok(board.cards.every((n) => n > 1 && n < 100 && !on.has(n)), why + "Question square on an occupied square");
-  ok(board.cards.length >= 38 && board.cards.length / free.length > 0.75 && board.cards.length / free.length < 0.85, why + "share " + board.cards.length + "/" + free.length);
+  const tipSet = new Set([...board.snakes, ...board.ladders].flatMap((x) => [x[0], x[1]]));
+  ok(board.cards.every((n) => n > 1 && n < 100 && !tipSet.has(n)), why + "Question square on an end square");
+  ok(board.cards.length === [40, 40, 45, 50][players - 1], why + "Question squares " + board.cards.length);
   ok(board.snakes.some((s) => inRow(s[0]) === 10), why + "no snake head on the top row");
   ok(board.snakes.filter((s) => inRow(s[0]) === 10).length <= 2, why + "more than two snake heads on the top row");
   ok(board.ladders.some((l) => inRow(l[1]) >= 9 && inRow(l[1]) - inRow(l[0]) >= 3), why + "no medium or long ladder to the top two rows");
@@ -37,8 +38,8 @@ for (let b = 0; b < N; b++) {
   for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) ok([...on].some((n) => inRow(n) - 1 >= r && inRow(n) - 1 < r + 4 && E.colOf(n) >= c && E.colOf(n) < c + 4), why + "an empty 4 by 4 block");
   [board.snakes, board.ladders].forEach((list) => { const rows = list.map((x) => Math.abs(inRow(x[0]) - inRow(x[1])) + 1);
     ok(rows.filter((r) => r >= 5).length === 1 && rows.every((r) => r >= 2 && r <= 7), why + "lengths: " + rows); });
-  ok(Array.from({ length: 10 }, (_, r) => board.cards.filter((n) => inRow(n) === r + 1).length).every((k) => k >= 2), why + "a row is short of Question squares");
-  const gaps = free.filter((n) => !board.cards.includes(n)); ok([[2, 34], [35, 67], [68, 99]].every(([a, z]) => gaps.some((n) => n >= a && n <= z)), why + "empty squares are bunched");
+  ok(Array.from({ length: 10 }, (_, r) => board.cards.filter((n) => inRow(n) === r + 1).length).every((k) => k >= Math.floor(board.cards.length / 10) && k <= Math.ceil(board.cards.length / 10)), why + "a row has the wrong number of Question squares");
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) ok(board.cards.some((n) => inRow(n) - 1 >= r && inRow(n) - 1 < r + 3 && E.colOf(n) >= c && E.colOf(n) < c + 3), why + "a 3 by 3 block has no Question square");
   ok([board.snakes, board.ladders].every((l) => l.filter((x) => E.colOf(x[0]) !== E.colOf(x[1])).length >= 1 && l.filter((x) => E.colOf(x[0]) !== E.colOf(x[1])).length <= 2), why + "not one or two diagonals of each kind");
   [...board.snakes, ...board.ladders].forEach((x) => { all++; if (Math.abs(E.colOf(x[0]) - E.colOf(x[1])) > 0) slanted++; });
   cards.push(board.cards.length); covered.push(on.size); snakes[board.snakes.length] = (snakes[board.snakes.length] || 0) + 1; ladders[board.ladders.length] = (ladders[board.ladders.length] || 0) + 1; seen.add(JSON.stringify(board));
