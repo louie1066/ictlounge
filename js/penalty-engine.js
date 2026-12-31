@@ -83,6 +83,13 @@
     return out;
   }
 
+  // Time ran out: the ball is kicked for the player and always hits the woodwork, whichever of the post or the bar is nearer the aim.
+  function woodwork(out) {
+    const x = out.aim.x, side = x < 0 ? -1 : 1, post = POST - Math.abs(x) < BAR - out.aim.y;
+    return Object.assign(out, { result: "missed", why: post ? "post" : "bar", touch: "", weak: false, seconds: flight(S.power.strong),
+      ball: post ? { x: side * POST, y: clamp(out.aim.y, 0.4, BAR - 0.3) } : { x: clamp(x, -POST + 0.4, POST - 0.4), y: BAR } });
+  }
+
   /* ---------- 4. The game ---------- */
   // game = { players: [{ name, char, col, right, wrong, goals, shots, marks }], turn, phase: "roll" | "question" | "shot" | "end", ... }
   // "roll" means the next question can be shown. It has the same name as in Snakes and Ladders, so both games use the same messages.
@@ -124,7 +131,9 @@
     if (game.phase !== "shot") return null;
     const end = S.timeLimit, time = (t) => (Number.isFinite(t) && t >= 0 && t < end ? t : end), p = game.players[game.turn], shot = game.shot, tp = time(powered), ta = Math.min(time(aimed), tp);
     const out = Object.assign({ kind: "shot", who: game.turn }, judge(aimAt(shot.start, ta), powerAt(tp), shot.dive), { late: tp === end });
-    p.shots += 1; p.side = (p.side || 0) + Math.sign(out.ball.x); if (out.result === "goal") p.goals += 1; p.marks.push(out.result); pass(game, now);
+    if (out.late) woodwork(out);
+    p.shots += 1; p.side = (p.side || 0) + (out.late ? 0 : Math.sign(out.ball.x));   // a late shot says nothing about the side a player likes
+    if (out.result === "goal") p.goals += 1; p.marks.push(out.result); pass(game, now);
     return out;
   }
 
