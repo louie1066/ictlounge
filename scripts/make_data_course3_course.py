@@ -19,7 +19,8 @@ SECTIONS = [   # title, summary, CSV files, picture file, alt text
      "A chart with five bars, one of them in a strong colour, beside a small scatter plot with dots of two shapes and a rising line"),
     ("Test an Idea", "Find out if a difference is real or only chance, with shuffling, a t-test and an A/B test.", "trips.csv.gz weather.csv bikes.csv repairs.csv app.csv", "section-7-test-an-idea",
      "A group of round dots and a group of square dots with a question mark between them. Below them is a small bell-shaped chart with coloured ends"),
-    ("Predict", "Draw the best line through your data, measure how wrong it is, and make a simple forecast."),
+    ("Predict", "Draw the best line through your data, measure how wrong it is, and make a simple forecast.", "trips.csv.gz weather.csv", "section-8-predict",
+     "Round dots rising from left to right with a straight line through them. The line goes on as dashes to a question mark"),
     ("Save Time with Automation", "Read a whole folder of files, stop bad data, and let a script write the monthly report."),
     ("Final Project: Where Should the New Station Go?", "Plan, clean, join, test and report. Then take the final quiz and get your certificate."),
 ]
