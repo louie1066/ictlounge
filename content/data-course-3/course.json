@@ -151,7 +151,16 @@
   {
    "number": 4,
    "title": "Group, Join and Reshape",
-   "summary": "Get one answer for each group, join two tables safely, and change the shape of a table."
+   "summary": "Get one answer for each group, join two tables safely, and change the shape of a table.",
+   "picture": {
+    "src": "data-course-3/section-4-group-join-and-reshape.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A table with rows of two colours is split into two small groups, which are then joined into one new table with a tick"
+   },
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "db": "trips.csv.gz stations.csv repairs.csv jobs_oct.csv bikes.csv docks.csv targets.csv weather.csv"
   },
   {
    "number": 5,

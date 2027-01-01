@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ARGS = [a for a in sys.argv[1:] if a.isdigit()]
 WIDTH, SECTION = int(ARGS[0]) if ARGS else 1280, int(ARGS[1]) if len(ARGS) > 1 else 1
 SHOTS = Path(sys.argv[sys.argv.index("--shots") + 1]) if "--shots" in sys.argv else None
-PLANNED = {"Two arrays need the same length": "ValueError", "Turn text into numbers": "ValueError"}   # examples that stop on purpose
+PLANNED = {"Two arrays need the same length": "ValueError", "Turn text into numbers": "ValueError", "Let pandas stop you": "MergeError", "Text on one side, numbers on the other": "ValueError"}   # examples that stop on purpose
 bad = []
 
 

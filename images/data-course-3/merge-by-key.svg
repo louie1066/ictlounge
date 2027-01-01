@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A merge on bike_id. The bikes table has bike 1 Red and bike 2 Blue. The repairs table has bike 2 Chain, bike 1 Brakes and bike 2 Lights. After bikes.merge(repairs, on="bike_id"), each repair stands next to the colour of its bike: 1 Red Brakes, 2 Blue Chain and 2 Blue Lights. Bike 1 is there once and bike 2 twice.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">merge puts the same key side by side</text>
+  <text x="150" y="78" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <rect x="54" y="90" width="190" height="108" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="55" y="91" width="188" height="35" fill="#f1f5f9"/>
+  <text x="62" y="114.48" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bike_id</text>
+  <text x="166" y="114.48" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">colour</text>
+  <rect x="56" y="128" width="100" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="62" y="150.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="166" y="150.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Red</text>
+  <rect x="56" y="164" width="100" height="32" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="62" y="186.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="166" y="186.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Blue</text>
+  <path d="M158 90V198" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M54 126H244" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M54 162H244" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="478" y="78" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">repairs</text>
+  <rect x="382" y="90" width="204" height="144" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="383" y="91" width="202" height="35" fill="#f1f5f9"/>
+  <text x="390" y="114.48" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bike_id</text>
+  <text x="494" y="114.48" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">problem</text>
+  <rect x="384" y="128" width="100" height="32" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="390" y="150.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="494" y="150.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Chain</text>
+  <rect x="384" y="164" width="100" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="390" y="186.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="494" y="186.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Brakes</text>
+  <rect x="384" y="200" width="100" height="32" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="390" y="222.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="494" y="222.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Lights</text>
+  <path d="M486 90V234" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M382 126H586" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M382 162H586" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M382 198H586" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M150 204L250 268" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M476 240L400 268" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="80" y="272" width="480" height="44" rx="10" fill="#0b1220"/>
+  <text x="116.0 128.0 140.0 152.0 164.0 176.0 188.0 200.0 212.0 224.0 236.0 248.0 260.0 272.0 284.0 296.0 308.0 320.0 332.0 344.0 356.0 368.0 380.0 392.0 404.0 416.0 428.0 440.0 452.0 464.0 476.0 488.0 500.0 512.0" y="301.2" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">bikes.merge(repairs, on=</tspan><tspan fill="#86efac">"bike_id"</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <rect x="140" y="326" width="360" height="136" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="141" y="327" width="358" height="33" fill="#f1f5f9"/>
+  <text x="148" y="349.12" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bike_id</text>
+  <text x="268" y="349.12" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">colour</text>
+  <text x="388" y="349.12" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">problem</text>
+  <rect x="142" y="362" width="116" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="148" y="383.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="268" y="383.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Red</text>
+  <text x="388" y="383.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Brakes</text>
+  <rect x="142" y="396" width="116" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="148" y="417.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="268" y="417.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Blue</text>
+  <text x="388" y="417.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Chain</text>
+  <rect x="142" y="430" width="116" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="148" y="451.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="268" y="451.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Blue</text>
+  <text x="388" y="451.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Lights</text>
+  <path d="M260 326V462" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M380 326V462" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M140 360H500" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M140 394H500" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M140 428H500" stroke="#cbd5e1" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,873 @@
+{
+ "title": "Section 4 notes: Group, Join and Reshape",
+ "summary": "Step-by-step notes for Section 4: groupby, agg, merge, checking a merge, pivot_table and melt in pandas, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "groups",
+   "lesson": "groupby",
+   "title": "Groups",
+   "intro": "<p><strong>groupby</strong> puts equal values into one group, so that you get one answer for each.</p>",
+   "terms": [
+    {
+     "term": "groupby",
+     "say": "Puts the rows with the same value into one group. You then get one answer for each group."
+    },
+    {
+     "term": "size",
+     "say": "Counts the rows in each group."
+    },
+    {
+     "term": "reset_index",
+     "say": "Turns the row labels into a normal column."
+    }
+   ],
+   "steps": [
+    "Find the words “for each” in your question. The word after them is the column to group by.",
+    "Make the groups with <code>df.groupby(...)</code>.",
+    "Count with <code>size()</code>, or name a column and a tool.",
+    "Check that the groups add up to all the rows.",
+    "Use <code>reset_index</code> if you need a normal table."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/groupby-split.svg",
+     "alt": "Groupby in three steps, with a small example. A table of five trips has the columns rider and min: Member 10, Visitor 40, Member 14, Visitor 30 and Member 12. Step 1, split: the rows go into a Member group with 10, 14 and 12, and a Visitor group with 40 and 30. Step 2, work out: the mean of each group is 12 and 35. Step 3, put together: one row for each group."
+    },
+    {
+     "src": "data-course-3/size-and-count.svg",
+     "alt": "size and count on the member trips. A small group of four rows has the minutes 12, 9, an empty value and 15. size counts all the rows and gives 4. count of the minutes leaves out the empty value and gives 3. In trips.csv, size gives 61,396 member trips and count gives 61,086."
+    }
+   ],
+   "example": {
+    "title": "trips for each station",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change “station” into “rider”.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"trips.csv\"",
+     "trips = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "g = trips.groupby(\"station\")",
+     "n = g.size().reset_index(",
+     "    name=\"trips\"",
+     ")",
+     "n.sort_values(",
+     "    \"trips\", ascending=False",
+     ")"
+    ],
+    "explain": [
+     "Harbour is first, with 21,842 trips.",
+     "reset_index makes the column trips, so that you can sort by it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "df.groupby[\"rider\"]",
+     "why": "groupby needs round brackets.",
+     "right": "df.groupby(\"rider\")"
+    },
+    {
+     "wrong": "g[\"minutes\"].count()",
+     "why": "To count all rows, this is too small if there are gaps.",
+     "right": "g.size()"
+    },
+    {
+     "wrong": "df.groupby(\"Rider\")",
+     "why": "The capital letter is different.",
+     "right": "df.groupby(\"rider\")"
+    }
+   ],
+   "remember": [
+    "Look for the words “for each” in a question. They tell you to use groupby.",
+    "size counts all the rows. count leaves out the missing values.",
+    "A row with a missing value in the group column is left out, without a warning. Check that the groups add up to all the rows."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Repairs for each problem",
+     "task": "<p>How many repairs were there for each <code>problem</code>? Use repairs.csv.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "# Cell 2",
+      "r.groupby(\"problem\").size()"
+     ],
+     "explain": "<ul><li>One row for each kind of problem.</li><li>The numbers add up to 1,500.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Money for each problem",
+     "task": "<p>Which kind of repair cost the most money <strong>in all</strong>? Sum the column <code>cost</code> for each problem, and sort.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "# Cell 2",
+      "g = r.groupby(\"problem\")",
+      "total = g[\"cost\"].sum()",
+      "total.sort_values(",
+      "    ascending=False",
+      ")"
+     ],
+     "explain": "<ul><li>The first row is the answer.</li><li>A Series needs no column name in sort_values.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz repairs.csv"
+  },
+  {
+   "id": "summaries",
+   "lesson": "many-summaries-with-agg",
+   "title": "Many summaries",
+   "intro": "<p><strong>agg</strong> makes one column for each question, all in one table.</p>",
+   "terms": [
+    {
+     "term": "agg",
+     "say": "Works out several answers for each group at once. It is short for “aggregate”."
+    },
+    {
+     "term": "Named summary",
+     "say": "Your name for the new column, then the old column and the tool."
+    },
+    {
+     "term": "Mean of a mask",
+     "say": "The share of True values. True counts as 1 and False as 0."
+    }
+   ],
+   "steps": [
+    "Make the groups.",
+    "Write one named summary for each column that you want.",
+    "Always include the number of rows.",
+    "Compare the mean with the median.",
+    "For a share, make a mask column first, then take its mean."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/named-summary.svg",
+     "alt": "A named summary in agg has three parts. In top=(\"minutes\", \"max\"), top is your name for the new column, \"minutes\" is the old column and \"max\" is the tool. The result is a table with the group, station, and a new column called top."
+    }
+   ],
+   "example": {
+    "title": "four answers for each rider",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then add a fifth line with <code>low=(\"minutes\", \"min\")</code>.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"trips.csv\"",
+     "trips = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "g = trips.groupby(\"rider\")",
+     "g.agg(",
+     "    trips=(\"minutes\", \"size\"),",
+     "    mean=(\"minutes\", \"mean\"),",
+     "    mid=(\"minutes\", \"median\"),",
+     "    top=(\"minutes\", \"max\")",
+     ")"
+    ],
+    "explain": [
+     "Visitors ride much longer than members.",
+     "Both kinds of riders have a few very long trips."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "g.agg(top=\"max\")",
+     "why": "A named summary needs the column and the tool in brackets.",
+     "right": "g.agg(\n    top=(\"minutes\", \"max\")\n)"
+    },
+    {
+     "wrong": "(\"minutes\", \"average\")",
+     "why": "There is no tool with this name.",
+     "right": "(\"minutes\", \"mean\")"
+    },
+    {
+     "wrong": "g[\"station\"].mean()",
+     "why": "A column of text has no mean.",
+     "right": "g[\"minutes\"].mean()"
+    }
+   ],
+   "remember": [
+    "Show the number of rows next to every mean.",
+    "If the mean is much higher than the median, look at the biggest value.",
+    "For a share, make a mask first. Then take its mean."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Costs of repairs",
+     "task": "<p>For each <code>problem</code> in repairs.csv, show the number of repairs <code>n</code> and the mean cost <code>mean</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "# Cell 2",
+      "g = r.groupby(\"problem\")",
+      "g.agg(",
+      "    n=(\"cost\", \"size\"),",
+      "    mean=(\"cost\", \"mean\")",
+      ")"
+     ],
+     "explain": "<ul><li>Two columns, made by your two lines.</li><li>n shows how many repairs are behind each mean.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Short trips",
+     "task": "<p>What percentage of each station's trips is <strong>under 10 minutes</strong>? Leave out the trips with no minutes first.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "full = trips.dropna(",
+      "    subset=[\"minutes\"]",
+      ")",
+      "short = full[\"minutes\"] < 10",
+      "full[\"short\"] = short",
+      "g = full.groupby(\"station\")",
+      "g[\"short\"].mean() * 100"
+     ],
+     "explain": "<ul><li>The mean of True and False is the share of True.</li><li>Times 100 gives percent.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz repairs.csv"
+  },
+  {
+   "id": "merge",
+   "lesson": "join-with-merge",
+   "title": "Join tables",
+   "intro": "<p><strong>merge</strong> puts the rows of two tables side by side where the key is the same.</p>",
+   "terms": [
+    {
+     "term": "merge",
+     "say": "Joins two tables. It puts the rows with the same key side by side."
+    },
+    {
+     "term": "left_on and right_on",
+     "say": "The names of the key when each table has its own name for it."
+    },
+    {
+     "term": "how=\"left\"",
+     "say": "Keeps every row of the first table, even with no match."
+    }
+   ],
+   "steps": [
+    "Find the column that both tables share: the key.",
+    "Decide which table must keep all its rows, and put it first.",
+    "Write <code>on</code>, or <code>left_on</code> and <code>right_on</code>.",
+    "Add <code>how=\"left\"</code> if the first table must be complete.",
+    "Check the number of rows."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/merge-by-key.svg",
+     "alt": "A merge on bike_id. The bikes table has bike 1 Red and bike 2 Blue. The repairs table has bike 2 Chain, bike 1 Brakes and bike 2 Lights. After bikes.merge(repairs, on=\"bike_id\"), each repair stands next to the colour of its bike: 1 Red Brakes, 2 Blue Chain and 2 Blue Lights. Bike 1 is there once and bike 2 twice."
+    },
+    {
+     "src": "data-course-3/inner-or-left.svg",
+     "alt": "Two kinds of merge. Bikes 74, 75 and 76 are on the left, and only bikes 74 and 76 have a repair. A normal merge keeps bikes 74 and 76. With how=\"left\", bike 75 stays too, and its repair is NaN."
+    }
+   ],
+   "example": {
+    "title": "repairs with their colours",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then take away <code>how=\"left\"</code> and compare the number of rows.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "b = pd.read_csv(\"bikes.csv\")",
+     "r = pd.read_csv(\"repairs.csv\")",
+     "",
+     "# Cell 2",
+     "both = b.merge(",
+     "    r, on=\"bike_id\",",
+     "    how=\"left\"",
+     ")",
+     "print(len(both))",
+     "both.head()"
+    ],
+    "explain": [
+     "1,501 rows with how=\"left\", and 1,500 without.",
+     "The difference is bike 75."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "b.merge(r, on=bike_id)",
+     "why": "The name of the key needs quote marks.",
+     "right": "b.merge(r, on=\"bike_id\")"
+    },
+    {
+     "wrong": "s.merge(t, on=\"station\")",
+     "why": "The station table calls it name. Give both names.",
+     "right": "s.merge(\n    t,\n    left_on=\"name\",\n    right_on=\"station\"\n)"
+    },
+    {
+     "wrong": "how=\"Left\"",
+     "why": "The word must be in small letters.",
+     "right": "how=\"left\""
+    }
+   ],
+   "remember": [
+    "A normal merge keeps only the rows that match in both tables.",
+    "Ask which list must be complete. Put this table first and write <code>how=\"left\"</code>.",
+    "Group first, then join. A small table is easier to check."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "New bikes, old bikes",
+     "task": "<p>Join the repairs to the bikes. How many repairs did the bikes bought <strong>in 2024 or later</strong> have? Compare the text of <code>bought</code> with <code>\"2024\"</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "both = b.merge(",
+      "    r, on=\"bike_id\"",
+      ")",
+      "new = both[\"bought\"] >= \"2024\"",
+      "new.sum()"
+     ],
+     "explain": "<ul><li>Dates written year first can be compared as text.</li><li>The mask counts each repair of a newer bike.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Trips for each colour",
+     "task": "<p>How many trips were made on red bikes and on blue bikes?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "# Cell 2",
+      "both = trips.merge(",
+      "    b, on=\"bike_id\"",
+      ")",
+      "both[\"colour\"].value_counts()"
+     ],
+     "explain": "<ul><li>Every trip finds its bike.</li><li>The two numbers add up to 100,000.</li></ul>"
+    }
+   ],
+   "db": "bikes.csv repairs.csv trips.csv.gz"
+  },
+  {
+   "id": "check-merge",
+   "lesson": "check-a-merge",
+   "title": "Check a merge",
+   "intro": "<p>A merge can lose rows or copy them without any error. Always check.</p>",
+   "terms": [
+    {
+     "term": "Row check",
+     "say": "Comparing the number of rows you get with the number you expect."
+    },
+    {
+     "term": "indicator=True",
+     "say": "Adds a column called _merge. It says where each row comes from."
+    },
+    {
+     "term": "validate",
+     "say": "Stops the merge if a key is there more often than you allow."
+    }
+   ],
+   "steps": [
+    "Write down the rows that you expect.",
+    "Join, then count the rows with <code>len</code>.",
+    "Look for rows with no match: <code>indicator=True</code>.",
+    "Add <code>validate</code>, so that a repeated key stops the code.",
+    "Do not add up a number that the merge repeats."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/rows-multiply.svg",
+     "alt": "A list with a repeat makes rows multiply. The trips table has one trip from Harbour. The docks list has two rows for Harbour, with 44 and with 52 docks. After the merge, the one trip is there twice, once with 44 and once with 52."
+    },
+    {
+     "src": "data-course-3/merge-marks.svg",
+     "alt": "With indicator=True, the column _merge says where each row comes from. Station names on the left are Harbour and Station Road, and on the right Harbour and Station road. Harbour is in both. Station Road is left_only and Station road is right_only, because the capital letter is different."
+    }
+   ],
+   "example": {
+    "title": "find the rows with no match",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "s = pd.read_csv(",
+     "    \"stations.csv\"",
+     ")",
+     "d = pd.read_csv(\"docks.csv\")",
+     "",
+     "# Cell 2",
+     "both = s.merge(",
+     "    d,",
+     "    left_on=\"name\",",
+     "    right_on=\"station\",",
+     "    how=\"outer\",",
+     "    indicator=True",
+     ")",
+     "odd = both[\"_merge\"] != \"both\"",
+     "both[odd]"
+    ],
+    "explain": [
+     "Three rows: Northgate, Station Road and Station road.",
+     "Each of them is in only one of the tables."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "validate=one_to_one",
+     "why": "The words need quote marks.",
+     "right": "validate=\"one_to_one\""
+    },
+    {
+     "wrong": "both[\"merge\"]",
+     "why": "The new column starts with a low line.",
+     "right": "both[\"_merge\"]"
+    },
+    {
+     "wrong": "both[\"bikes\"].sum()",
+     "why": "After a merge with trips, each station is there many times.",
+     "right": "s[\"bikes\"].sum()"
+    }
+   ],
+   "remember": [
+    "Count the rows before and after. Know which number you expect.",
+    "The right number of rows can still be wrong. Look at the rows with no match too.",
+    "Never add up a number that the merge repeats."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Is the key unique?",
+     "task": "<p>Before a merge, check the dock list: how many <code>station</code> names are there twice?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "d = pd.read_csv(\"docks.csv\")",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "d = pd.read_csv(\"docks.csv\")",
+      "# Cell 2",
+      "name = d[\"station\"]",
+      "name.duplicated().sum()"
+     ],
+     "explain": "<ul><li>1: Harbour.</li><li>“Station road” is not a repeat, but it will not match “Station Road”.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Old checks",
+     "task": "<p>In the repaired dock list, which stations were checked <strong>before 2026</strong>? Join them to the stations and show the names.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "name = d[\"station\"]",
+      "name = name.str.replace(",
+      "    \"road\", \"Road\"",
+      ")",
+      "d[\"station\"] = name",
+      "d = d.drop_duplicates(",
+      "    subset=\"station\",",
+      "    keep=\"last\"",
+      ")",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "name = d[\"station\"]",
+      "name = name.str.replace(",
+      "    \"road\", \"Road\"",
+      ")",
+      "d[\"station\"] = name",
+      "d = d.drop_duplicates(",
+      "    subset=\"station\",",
+      "    keep=\"last\"",
+      ")",
+      "",
+      "# Cell 3",
+      "both = s.merge(",
+      "    d,",
+      "    left_on=\"name\",",
+      "    right_on=\"station\"",
+      ")",
+      "old = both[\"checked\"] < \"2026\"",
+      "both[old][[\"name\", \"checked\"]]"
+     ],
+     "explain": "<ul><li>No rows. The only old date was the old Harbour row.</li><li>An empty table can be the right answer.</li></ul>"
+    }
+   ],
+   "db": "stations.csv docks.csv"
+  },
+  {
+   "id": "pivot",
+   "lesson": "pivot-table",
+   "title": "Pivot tables",
+   "intro": "<p><strong>pivot_table</strong> puts one group down the side and another along the top.</p>",
+   "terms": [
+    {
+     "term": "pivot_table",
+     "say": "Makes a table with one group down the side and another group along the top."
+    },
+    {
+     "term": "index and columns",
+     "say": "index makes the rows, and columns makes the columns."
+    },
+    {
+     "term": "aggfunc",
+     "say": "The tool for each box of the table. Without it, you get the mean."
+    }
+   ],
+   "steps": [
+    "Choose the rows: <code>index</code>.",
+    "Choose the columns: <code>columns</code>.",
+    "Choose what to work with: <code>values</code>.",
+    "Say how: <code>aggfunc</code>.",
+    "Check the empty boxes and the totals."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/pivot-shape.svg",
+     "alt": "A pivot table turns a long list into a grid. The list has the columns day and rider, with one row for each trip. index=\"day\" makes the rows of the grid and columns=\"rider\" makes its columns. In each box is the count of trips: Sunday, 6608 members and 6040 visitors, and Monday, 9457 members and 5346 visitors."
+    }
+   ],
+   "example": {
+    "title": "weekdays and riders",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change count into mean and think: does it make sense?</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"trips.csv\"",
+     "trips = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "d = pd.to_datetime(",
+     "    trips[\"trip_date\"]",
+     ")",
+     "trips[\"day\"] = d.dt.day_name()",
+     "trips[\"month\"] = d.dt.month",
+     "trips[\"year\"] = d.dt.year",
+     "",
+     "# Cell 3",
+     "trips.pivot_table(",
+     "    index=\"day\",",
+     "    columns=\"rider\",",
+     "    values=\"trip_id\",",
+     "    aggfunc=\"count\"",
+     ")"
+    ],
+    "explain": [
+     "Each box is the number of trips.",
+     "Sunday is quiet for members, not for visitors."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "aggfunc=count",
+     "why": "The name of the tool needs quote marks.",
+     "right": "aggfunc=\"count\""
+    },
+    {
+     "wrong": "values=\"trip_id\"",
+     "why": "With no aggfunc, you get the mean of the trip numbers.",
+     "right": "values=\"trip_id\",\naggfunc=\"count\""
+    },
+    {
+     "wrong": "column=\"rider\"",
+     "why": "The word is columns, with s.",
+     "right": "columns=\"rider\""
+    }
+   ],
+   "remember": [
+    "Always write aggfunc, so that everybody can see what the numbers are.",
+    "An empty box shows NaN. Usually there are no rows for it.",
+    "Compare fairly: check that each group has the same number of days."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Repairs by colour and problem",
+     "task": "<p>Join bikes and repairs. Count the repairs with <code>problem</code> down the side and <code>colour</code> along the top.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "both = b.merge(",
+      "    r, on=\"bike_id\"",
+      ")",
+      "both.pivot_table(",
+      "    index=\"problem\",",
+      "    columns=\"colour\",",
+      "    values=\"repair_id\",",
+      "    aggfunc=\"count\"",
+      ")"
+     ],
+     "explain": "<ul><li>One row for each problem, one column for each colour.</li><li>All boxes add up to 1,500.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Mean cost",
+     "task": "<p>Make the same table with the <strong>mean cost</strong> of a repair.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "both = b.merge(",
+      "    r, on=\"bike_id\"",
+      ")",
+      "both.pivot_table(",
+      "    index=\"problem\",",
+      "    columns=\"colour\",",
+      "    values=\"cost\",",
+      "    aggfunc=\"mean\"",
+      ")"
+     ],
+     "explain": "<ul><li>The colour makes little difference.</li><li>Check the number of repairs too, before you say more.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz bikes.csv repairs.csv"
+  },
+  {
+   "id": "melt",
+   "lesson": "tidy-data-melt",
+   "title": "Tidy data",
+   "intro": "<p>In a tidy table, each row is one record and each column is one kind of fact. <strong>melt</strong> gets you there.</p>",
+   "terms": [
+    {
+     "term": "Wide table",
+     "say": "A table with one kind of value spread over many columns."
+    },
+    {
+     "term": "Tidy table",
+     "say": "Each row is one record, and each column is one kind of fact."
+    },
+    {
+     "term": "melt",
+     "say": "Turns many columns into rows. id_vars names the columns that stay."
+    },
+    {
+     "term": "var_name and value_name",
+     "say": "Your names for the two new columns."
+    }
+   ],
+   "steps": [
+    "Find the columns that hold the same kind of value.",
+    "Name the columns that stay in <code>id_vars</code>.",
+    "Name the two new columns with <code>var_name</code> and <code>value_name</code>.",
+    "Check the number of rows: rows times melted columns.",
+    "Now group, filter or join."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/wide-and-tidy.svg",
+     "alt": "A wide table becomes a tidy table with melt. The wide table has one row for each station and the columns June, July and August. The tidy table has the columns station, month and target, with one row for each station and month. For Harbour: June 1200, July 1300 and August 1400."
+    },
+    {
+     "src": "data-course-3/melt-counts.svg",
+     "alt": "Rows times month columns gives the new number of rows. 10 stations and 3 months are shown as a grid of 10 by 3 boxes. 10 times 3 gives 30 rows in the tidy table."
+    }
+   ],
+   "example": {
+    "title": "from wide to tidy",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"targets.csv\"",
+     "tg = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "long = tg.melt(",
+     "    id_vars=\"station\",",
+     "    var_name=\"month\",",
+     "    value_name=\"target\"",
+     ")",
+     "print(len(long))",
+     "long.tail()"
+    ],
+    "explain": [
+     "30 rows.",
+     "The last rows are the August targets."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "tg.melt()",
+     "why": "Without id_vars, the station names are melted too.",
+     "right": "tg.melt(\n    id_vars=\"station\"\n)"
+    },
+    {
+     "wrong": "id_vars=\"Station\"",
+     "why": "The capital letter is different.",
+     "right": "id_vars=\"station\""
+    },
+    {
+     "wrong": "long[\"June\"]",
+     "why": "After melt, June is a value, not a column.",
+     "right": "long[\n    long[\"month\"] == \"June\"\n]"
+    }
+   ],
+   "remember": [
+    "Rows times month columns gives the new number of rows: 10 × 3 = 30.",
+    "A tidy table is easy to group and to join. A wide table is easy to read.",
+    "With two keys, give merge a list: <code>on=[\"station\", \"month\"]</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Total for each station",
+     "task": "<p>What is the total target of each station for the three months?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "long = tg.melt(",
+      "    id_vars=\"station\",",
+      "    var_name=\"month\",",
+      "    value_name=\"target\"",
+      ")",
+      "g = long.groupby(\"station\")",
+      "g[\"target\"].sum()"
+     ],
+     "explain": "<ul><li>Harbour has the biggest total, 3,900.</li><li>In the wide table, you would have had to add three columns.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A tidy test table",
+     "task": "<p>Make this small table tidy, with the columns <code>name</code>, <code>test</code> and <code>mark</code>.</p>",
+     "starter": [
+      "import pandas as pd",
+      "m = pd.DataFrame({",
+      "    \"name\": [\"Ann\", \"Ben\"],",
+      "    \"test1\": [7, 5],",
+      "    \"test2\": [9, 6]",
+      "})"
+     ],
+     "solution": [
+      "import pandas as pd",
+      "m = pd.DataFrame({",
+      "    \"name\": [\"Ann\", \"Ben\"],",
+      "    \"test1\": [7, 5],",
+      "    \"test2\": [9, 6]",
+      "})",
+      "m.melt(",
+      "    id_vars=\"name\",",
+      "    var_name=\"test\",",
+      "    value_name=\"mark\"",
+      ")"
+     ],
+     "explain": "<ul><li>2 names times 2 tests gives 4 rows.</li></ul>"
+    }
+   ],
+   "db": "targets.csv"
+  }
+ ]
+}

@@ -11,7 +11,7 @@
   /* ---------- 1. The engine ---------- */
 
   var LIMIT = 30000;   // ms for one job, not counting the start of Python
-  var SRC = new URL("data-worker.js?v=4", document.currentScript.src).href;
+  var SRC = new URL("data-worker.js?v=5", document.currentScript.src).href;
   var worker = null, ready = null, settle = null, jobs = {}, nextId = 1, wanted = ["pandas"], folder = {};
   var api = { onstate: null, startMs: 0 };
 
@@ -90,11 +90,14 @@
       return "Python does not know the name " + e.name + "." + (did || " If you make it in another cell, run that cell first. If not, check the spelling.");
     case "KeyError":
       if (/^\('/.test(e.name)) { return "To choose more than one column, use two pairs of square brackets: df[[\"name\", \"bikes\"]]"; }
+      if (e.near === e.name && !/not found in axis/.test(m)) { return "This table has no column called " + e.name + ", but another table has one. Check the table name. In a merge, use left_on and right_on when the two tables have different names for the key."; }
       if (/not found in axis/.test(m) && e.near === e.name) { return "drop looks for a row called " + e.name + ". To leave out a column, write: columns=\"" + e.name + "\""; }
       return "There is no column or label called " + e.name + "." + (did || " Check the spelling and the capital letters.");
     case "FileNotFoundError": return "There is no file called " + e.name + "." + (did || " Check the file name.");
     case "ModuleNotFoundError": return "There is no library called " + e.name + " here." + did;
     case "AttributeError":
+      var tool = /GroupBy' object has no attribute '(\w+)'|^'(\w+)' is not a valid function/.exec(m);
+      if (tool) { return "Groups have no tool called " + (tool[1] || tool[2]) + ". Use a name such as mean, median, sum, min, max, count or size."; }
       if (/\.dt accessor/.test(m)) { return "This column holds text, not real dates. Change it with pd.to_datetime first."; }
       if (/\.str accessor/.test(m)) { return ".str works only on a column of text. This column has another type."; }
       if (/'NoneType'/.test(m)) { return "There is nothing here (None). If it comes from your own function, check that the function ends with return."; }
@@ -111,13 +114,20 @@
     case "ZeroDivisionError": return "You cannot divide by zero.";
     case "IndexError": return "There is no value at this position. Positions start at 0.";
     case "TypeError":
+      var op = /does not support operation '(\w+)'|reduction '(\w+)' with string/.exec(m);
+      if (op) { return "This column holds text, so pandas cannot work out its " + (op[1] || op[2]) + ". Choose a column of numbers."; }
       if (/for [&|]:|'r?(and|or)_'/.test(m)) { return "Python works out & and | first. Put round brackets around each test: (test 1) & (test 2)"; }
       if (/^ufunc|did not contain a loop/.test(m)) { return "This array holds text, so Python cannot do maths with it. Look for quote marks around a number."; }
       if (/between instances of 'list'/.test(m)) { return "You cannot compare a whole list with a number. Turn the list into an array first: np.array(...)"; }
       if (/must be str|concatenate str|unsupported operand/.test(m)) { return "Text and numbers cannot be used together here. Check the type of each value."; }
       return "One of the values has the wrong type for this.";
+    case "MergeError":
+      if (/not unique/.test(m)) { return "The merge stopped, because validate found the same key more than once" + (/in right/.test(m) ? " in the second table" : /in left/.test(m) ? " in the first table" : "") + ". Look for repeats with duplicated()."; }
+      if (/No common columns/.test(m)) { return "The two tables have no column with the same name. Say which columns hold the key, with left_on and right_on."; }
+      return "These two tables cannot be joined like this. Check the keys.";
     case "IntCastingNaNError": return "Whole numbers cannot hold missing values. Leave out those rows with dropna first, or keep the decimals.";
     case "ValueError":
+      if (/trying to merge on/.test(m)) { return "The key is text in one table and a number in the other. Change one of them with astype, so that both have the same type."; }
       if (/Unable to parse string|could not convert string to float|invalid literal for int/.test(m)) { return "This text is not a number. Take out signs such as £ first. With pd.to_numeric, errors=\"coerce\" makes a value that is not a number empty."; }
       if (/match format|unconverted data/.test(m)) { return "A date does not fit this order of day, month and year. Say the right order with format, such as format=\"%d/%m/%Y\"."; }
       if (/broadcast|lengths must match|same length/i.test(m)) { return "The two arrays do not have the same length."; }

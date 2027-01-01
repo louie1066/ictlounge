@@ -1,0 +1,2926 @@
+{
+ "lessons": [
+  {
+   "id": "groupby",
+   "title": "groupby",
+   "summary": "Get one answer for each group: trips for each rider, or minutes for each station.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One answer for each group",
+     "html": "<p>How many trips did members make, and how many did visitors make? You could filter twice. There is a shorter way.</p><!--term--><p>The tool puts the rows into groups. Then you say what to work out for each group.</p><!--term-->",
+     "terms": [
+      {
+       "word": "groupby",
+       "say": "Puts the rows with the same value into one group. You then get one answer for each group.",
+       "eg": "trips.groupby(\"rider\")",
+       "mark": "groupby"
+      },
+      {
+       "word": "size",
+       "say": "Counts the rows in each group.",
+       "eg": "g.size()",
+       "mark": "size"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"rider\")",
+      "g.size()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Members made 61,396 trips and visitors made 38,604.</li><li>The line with <code>groupby</code> shows nothing by itself. It only makes the groups. <code>size()</code> then gives the answer.</li></ul>",
+     "cheat": [
+      {
+       "code": "g = trips.groupby(\"rider\")",
+       "say": "One group for each rider."
+      },
+      {
+       "code": "g.size()",
+       "say": "The number of rows in each group."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/groupby-split.svg",
+      "alt": "Groupby in three steps, with a small example. A table of five trips has the columns rider and min: Member 10, Visitor 40, Member 14, Visitor 30 and Member 12. Step 1, split: the rows go into a Member group with 10, 14 and 12, and a Visitor group with 40 and 30. Step 2, work out: the mean of each group is 12 and 35. Step 3, put together: one row for each group.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A mean for each group",
+     "html": "<p>To work something out from one column, name the column after <code>g</code>. Then choose the tool: <code>mean</code>, <code>median</code>, <code>sum</code>, <code>min</code> or <code>max</code>.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"rider\")",
+      "g[\"minutes\"].mean()",
+      "",
+      "# Cell 3",
+      "g[\"minutes\"].median()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Visitors ride for 41.6 minutes on average. Members ride for only 15.3 minutes.</li><li>The medians are 38 and 14 minutes. Members often ride to get somewhere. Visitors often ride for fun.</li></ul>",
+     "cheat": [
+      {
+       "code": "g[\"minutes\"].mean()",
+       "say": "The mean of each group."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which question needs groupby?",
+     "options": [
+      "How long is the mean trip at each station?",
+      "How many trips are there in all?",
+      "What is the longest trip of all?",
+      "Which columns does the table have?"
+     ],
+     "answer": 0,
+     "explain": "“At each station” means one answer for each group. The other questions need one answer for the whole table."
+    },
+    {
+     "type": "learn",
+     "title": "size or count?",
+     "html": "<p>There are two ways to count, and they can give different answers. <code>size()</code> counts rows. <code>count()</code> counts the values that are there in one column.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"rider\")",
+      "print(g.size())",
+      "print(g[\"minutes\"].count())"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>For members, size gives 61,396 and count gives 61,086.</li><li>The difference is the trips with no minutes. You met them in Section 3.</li></ul>",
+     "cheat": [
+      {
+       "code": "g[\"minutes\"].count()",
+       "say": "Counts the values that are not missing."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/size-and-count.svg",
+      "alt": "size and count on the member trips. A small group of four rows has the minutes 12, 9, an empty value and 15. size counts all the rows and gives 4. count of the minutes leaves out the empty value and gives 3. In trips.csv, size gives 61,396 member trips and count gives 61,086.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: which number will this code show? Choose, then run it to check.",
+     "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "Group a has three rows, but one of them has no number. count leaves it out. size would give 3.",
+     "predict": true,
+     "code": [
+      "import pandas as pd",
+      "k = [\"a\", \"b\", \"a\", \"a\"]",
+      "n = [1, 2, None, 4]",
+      "df = pd.DataFrame(",
+      "    {\"k\": k, \"n\": n}",
+      ")",
+      "g = df.groupby(\"k\")",
+      "g[\"n\"].count()[\"a\"]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Back to a normal table",
+     "html": "<p>The result of <code>size()</code> is a Series. The station names are its row labels. To sort, join or save it, a normal table with two columns is easier.</p><!--term--><p><code>name=\"trips\"</code> gives the column of numbers its name.</p>",
+     "terms": [
+      {
+       "word": "reset_index",
+       "say": "Turns the row labels into a normal column.",
+       "eg": "n.reset_index(name=\"trips\")",
+       "mark": "reset_index"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"station\")",
+      "n = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "n",
+      "",
+      "# Cell 3",
+      "n.sort_values(",
+      "    \"trips\", ascending=False",
+      ")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Cell 2 shows a table with the columns <code>station</code> and <code>trips</code>.</li><li>Cell 3 sorts it. Harbour is the busiest station, with 21,842 trips.</li></ul>",
+     "cheat": [
+      {
+       "code": "n.reset_index(name=\"trips\")",
+       "say": "A table with a column trips."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The row that disappears",
+     "html": "<p>In the workshop notebook, one job has no problem written down. What does groupby do with it?</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = jobs.groupby(\"problem\")",
+      "print(g.size().sum())",
+      "print(len(jobs))",
+      "",
+      "# Cell 3",
+      "g = jobs.groupby(",
+      "    \"problem\", dropna=False",
+      ")",
+      "g.size()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>The groups add up to 19, but the table has 20 rows. pandas left one job out, without a warning.</li><li>In cell 3, <code>dropna=False</code> keeps it. It has its own group, NaN.</li><li>There are many groups here because the text is still untidy. In a report, you clean the text first.</li></ul>",
+     "cheat": [
+      {
+       "code": "dropna=False",
+       "say": "In groupby: keep the gaps."
+      }
+     ],
+     "remember": [
+      "Look for the words “for each” in a question. They tell you to use groupby.",
+      "size counts all the rows. count leaves out the missing values.",
+      "A row with a missing value in the group column is left out, without a warning. Check that the groups add up to all the rows."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Count the trips at each station and make a normal table.",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.[[groupby]](\"station\")",
+      "n = g.[[size]]()",
+      "n.[[reset_index]](name=\"trips\")"
+     ],
+     "extra": [
+      "count",
+      "merge",
+      "sort_values"
+     ],
+     "explain": "groupby makes the groups, size counts the rows, and reset_index turns the labels into a column."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: trips at each station",
+     "html": "<p>How many trips started at <strong>each station</strong>? Show the numbers on the last line, with <code>size()</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "g = trips.groupby(\"station\"), then g.size() on the last line.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows one number for each of the 10 stations",
+       "test": "type(_last).__name__ == \"Series\" and len(_last) == 10 and int(_last[\"Harbour\"]) == 21842 and int(_last.sum()) == 100000",
+       "fail": "Group by <code>\"station\"</code> and use <code>size()</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"station\")",
+      "g.size()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the longest trip of each rider",
+     "html": "<p>What is the longest trip of a member, and of a visitor? Show both on the last line.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"rider\")"
+     ],
+     "hint": "Name the column after g, then use max(): g[\"minutes\"].max().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows 1433 for members and 1326 for visitors",
+       "test": "type(_last).__name__ == \"Series\" and _last.to_dict() == {\"Member\": 1433, \"Visitor\": 1326}",
+       "fail": "Write <code>g[\"minutes\"].max()</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"rider\")",
+      "g[\"minutes\"].max()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: some trips are lost",
+     "html": "<p>This code should give the number of all trips, 100,000. It says 99,500, and there is no error. Fix cell 2.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"rider\")",
+      "n = g[\"minutes\"].count()",
+      "n.sum()"
+     ],
+     "hint": "count leaves out the trips with no minutes. Which tool counts every row?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The last line shows 100000",
+       "test": "int(_last) == 100000",
+       "fail": "Use <code>g.size()</code>. It counts every row."
+      },
+      {
+       "type": "code_has",
+       "label": "Counts with size",
+       "pattern": "\\.size\\(",
+       "fail": "Use <code>g.size()</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"rider\")",
+      "n = g.size()",
+      "n.sum()"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz jobs_oct.csv"
+  },
+  {
+   "id": "many-summaries-with-agg",
+   "title": "Many Summaries with agg",
+   "summary": "Count, mean, median and maximum for every group, in one table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Several answers at once",
+     "html": "<p>A mean alone does not say much. How many trips is it from? What is the biggest one? You can ask for all of this in one table.</p><!--term--><p>In the brackets, you write one line for each new column. Each line has the same pattern.</p><!--term-->",
+     "terms": [
+      {
+       "word": "agg",
+       "say": "Works out several answers for each group at once. It is short for “aggregate”.",
+       "eg": "g.agg(top=(\"minutes\", \"max\"))",
+       "mark": "agg"
+      },
+      {
+       "word": "Named summary",
+       "say": "Your name for the new column, then the old column and the tool.",
+       "eg": "top=(\"minutes\", \"max\")",
+       "mark": "top=(\"minutes\", \"max\")"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"station\")",
+      "g.agg(",
+      "    trips=(\"minutes\", \"size\"),",
+      "    mean=(\"minutes\", \"mean\"),",
+      "    top=(\"minutes\", \"max\")",
+      ")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>One row for each station, with the columns that you named.</li><li>Look at Market. Its longest trip is 1,433 minutes. That is almost a whole day.</li></ul>",
+     "cheat": [
+      {
+       "code": "g.agg(",
+       "say": "Starts several summaries."
+      },
+      {
+       "code": "top=(\"minutes\", \"max\")",
+       "say": "A column top: the biggest value."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/named-summary.svg",
+      "alt": "A named summary in agg has three parts. In top=(\"minutes\", \"max\"), top is your name for the new column, \"minutes\" is the old column and \"max\" is the tool. The result is a table with the group, station, and a new column called top.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Mean and median together",
+     "html": "<p>The median is the value in the middle. A few very big values move the mean, but they hardly move the median.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"station\")",
+      "g.agg(",
+      "    mean=(\"minutes\", \"mean\"),",
+      "    mid=(\"minutes\", \"median\"),",
+      "    top=(\"minutes\", \"max\")",
+      ")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Market has a mean of 26.4 minutes, but a median of only 19.</li><li>No other station has a trip of more than 274 minutes. Something strange happens at Market. You find the reason in Section 5.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A station has a mean of 26 minutes and a median of 19. What should you look at next?",
+     "options": [
+      "The biggest values",
+      "The names of the columns",
+      "The smallest station",
+      "The number of bikes"
+     ],
+     "answer": 0,
+     "explain": "The mean is much higher than the median. A few very long trips can do this."
+    },
+    {
+     "type": "learn",
+     "title": "What share is True?",
+     "html": "<p>Which riders make long trips, of more than 60 minutes? First make a mask. The mean of a mask gives the share of True values.</p><!--term--><p>A missing value counts as False in a mask. So take out the trips with no minutes first.</p>",
+     "terms": [
+      {
+       "word": "Mean of a mask",
+       "say": "The share of True values. True counts as 1 and False as 0.",
+       "eg": "0.13 means 13 percent",
+       "mark": "13 percent"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "full = trips.dropna(",
+      "    subset=[\"minutes\"]",
+      ")",
+      "long = full[\"minutes\"] > 60",
+      "full[\"long\"] = long",
+      "",
+      "# Cell 3",
+      "g = full.groupby(\"rider\")",
+      "g[\"long\"].mean() * 100"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>About 13 percent of the visitors' trips are longer than 60 minutes.</li><li>For members it is only 0.02 percent. That is 2 trips in every 10,000.</li></ul>",
+     "cheat": [
+      {
+       "code": "g[\"long\"].mean() * 100",
+       "say": "Percent of True in each group."
+      }
+     ],
+     "remember": [
+      "Show the number of rows next to every mean.",
+      "If the mean is much higher than the median, look at the biggest value.",
+      "For a share, make a mask first. Then take its mean."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: which number will this code show? Choose, then run it to check.",
+     "options": [
+      "0.5",
+      "2",
+      "0.25",
+      "0.75"
+     ],
+     "answer": 0,
+     "explain": "The mask is True, False, False, True. The missing value counts as False. Two of four is 0.5.",
+     "predict": true,
+     "code": [
+      "import pandas as pd",
+      "s = pd.Series(",
+      "    [70, 20, None, 90]",
+      ")",
+      "(s > 60).mean()"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Show the number of trips and the longest trip of each rider.",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"rider\")",
+      "g.[[agg]](",
+      "    n=(\"minutes\", \"[[size]]\"),",
+      "    top=(\"minutes\", \"[[max]]\")",
+      ")"
+     ],
+     "extra": [
+      "count",
+      "mean",
+      "sum"
+     ],
+     "explain": "agg takes one named summary for each column. size counts the rows, and max gives the biggest value."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a table about riders",
+     "html": "<p>Make one table for members and visitors, with three columns called <code>trips</code>, <code>mean</code> and <code>mid</code>. <code>trips</code> counts all the rows, and <code>mid</code> is the median. Show the table on the last line.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"rider\")"
+     ],
+     "hint": "Inside g.agg, write one line for each column, such as trips=(\"minutes\", \"size\").",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Has the columns trips, mean and mid",
+       "test": "type(_last).__name__ == \"DataFrame\" and list(_last.columns) == [\"trips\", \"mean\", \"mid\"]",
+       "fail": "Use these three names, in this order."
+      },
+      {
+       "type": "py",
+       "label": "The numbers are right",
+       "test": "type(_last).__name__ == \"DataFrame\" and int(_last.loc[\"Member\", \"trips\"]) == 61396 and abs(_last.loc[\"Visitor\", \"mean\"] - 41.65) < 0.05 and _last.loc[\"Member\", \"mid\"] == 14",
+       "fail": "Use <code>size</code>, <code>mean</code> and <code>median</code> on the column <code>minutes</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"rider\")",
+      "g.agg(",
+      "    trips=(\"minutes\", \"size\"),",
+      "    mean=(\"minutes\", \"mean\"),",
+      "    mid=(\"minutes\", \"median\")",
+      ")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: shortest and longest",
+     "html": "<p>For each station, show the shortest and the longest trip. Call the columns <code>low</code> and <code>top</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"station\")"
+     ],
+     "hint": "Two named summaries: one with \"min\" and one with \"max\".",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows low and top for the 10 stations",
+       "test": "type(_last).__name__ == \"DataFrame\" and list(_last.columns) == [\"low\", \"top\"] and len(_last) == 10 and int(_last.loc[\"Market\", \"top\"]) == 1433 and int(_last.loc[\"Harbour\", \"top\"]) == 274",
+       "fail": "Use <code>low=(\"minutes\", \"min\")</code> and <code>top=(\"minutes\", \"max\")</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"station\")",
+      "g.agg(",
+      "    low=(\"minutes\", \"min\"),",
+      "    top=(\"minutes\", \"max\")",
+      ")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a tool that does not exist",
+     "html": "<p>This code should show the mean minutes of each station. It stops with an error. Press <strong>Run all</strong>, read the yellow box and fix cell 2.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"station\")",
+      "g.agg(",
+      "    mean=(\"minutes\", \"avg\")",
+      ")"
+     ],
+     "hint": "Excel says AVERAGE. What is the name of the tool in pandas?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows the mean for each station",
+       "test": "type(_last).__name__ == \"DataFrame\" and abs(_last.loc[\"Market\", \"mean\"] - 26.37) < 0.05",
+       "fail": "The tool is called <code>\"mean\"</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"station\")",
+      "g.agg(",
+      "    mean=(\"minutes\", \"mean\")",
+      ")"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz"
+  },
+  {
+   "id": "join-with-merge",
+   "title": "Join with merge",
+   "summary": "Put two tables side by side, so that you can ask a question that needs both.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two tables, one question",
+     "html": "<p>Do red bikes need more repairs than blue ones? The colour is in <strong>bikes.csv</strong>. The repairs are in <strong>repairs.csv</strong>. Both tables have the column <code>bike_id</code>, so this is the <strong>key</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "merge",
+       "say": "Joins two tables. It puts the rows with the same key side by side.",
+       "eg": "a.merge(b, on=\"bike_id\")",
+       "mark": "merge"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "both = b.merge(",
+      "    r, on=\"bike_id\"",
+      ")",
+      "both"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>The new table has 1,500 rows, one for each repair.</li><li>Each repair now shows the colour of its bike. A bike with many repairs is in many rows.</li></ul>",
+     "cheat": [
+      {
+       "code": "b.merge(r, on=\"bike_id\")",
+       "say": "Joins the tables b and r."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/merge-by-key.svg",
+      "alt": "A merge on bike_id. The bikes table has bike 1 Red and bike 2 Blue. The repairs table has bike 2 Chain, bike 1 Brakes and bike 2 Lights. After bikes.merge(repairs, on=\"bike_id\"), each repair stands next to the colour of its bike: 1 Red Brakes, 2 Blue Chain and 2 Blue Lights. Bike 1 is there once and bike 2 twice.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A fair comparison",
+     "html": "<p>Count the repairs for each colour. But wait: are there as many red bikes as blue bikes?</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "both = b.merge(",
+      "    r, on=\"bike_id\"",
+      ")",
+      "a = both[\"colour\"]",
+      "a = a.value_counts()",
+      "a",
+      "",
+      "# Cell 3",
+      "n = b[\"colour\"]",
+      "n = n.value_counts()",
+      "n",
+      "",
+      "# Cell 4",
+      "a / n"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Red bikes had 768 repairs and blue bikes 732.</li><li>There are 123 red bikes and 122 blue bikes. So it is 6.2 repairs for each red bike and 6.0 for each blue one.</li><li>This small gap can be luck. In Section 7 you learn how to test it.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Keep every bike",
+     "html": "<p>1,500 rows: every repair is there. But is every <strong>bike</strong> there?</p><!--term-->",
+     "terms": [
+      {
+       "word": "how=\"left\"",
+       "say": "Keeps every row of the first table, even with no match.",
+       "eg": "Bike 75 has no repairs",
+       "mark": "Bike 75"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "both = b.merge(",
+      "    r, on=\"bike_id\",",
+      "    how=\"left\"",
+      ")",
+      "len(both)",
+      "",
+      "# Cell 3",
+      "gap = both[\"repair_id\"].isna()",
+      "both[gap]"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Now there are 1,501 rows.</li><li>The extra row is bike 75. It never had a repair, so a normal merge left it out.</li><li>Its repair columns show NaN, which means: nothing found.</li></ul>",
+     "cheat": [
+      {
+       "code": "how=\"left\"",
+       "say": "Keep all rows of the first table."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/inner-or-left.svg",
+      "alt": "Two kinds of merge. Bikes 74, 75 and 76 are on the left, and only bikes 74 and 76 have a repair. A normal merge keeps bikes 74 and 76. With how=\"left\", bike 75 stays too, and its repair is NaN.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You need a list of every station with its number of trips, also a new station with no trips. What do you do?",
+     "options": [
+      "Put the station table first and write how=\"left\"",
+      "Put the trips table first and use a normal merge",
+      "Use a normal merge, in any order",
+      "Delete the new station first"
+     ],
+     "answer": 0,
+     "explain": "how=\"left\" keeps every row of the first table. So the table that must be complete goes first."
+    },
+    {
+     "type": "learn",
+     "title": "Two names for one key",
+     "html": "<p>In <strong>trips.csv</strong> the column is called <code>station</code>. In <strong>stations.csv</strong> it is called <code>name</code>. Tell merge both names.</p><!--term--><p>First count the trips for each station. Then join this small table to the stations, and work out the trips for each bike.</p>",
+     "terms": [
+      {
+       "word": "left_on and right_on",
+       "say": "The names of the key when each table has its own name for it.",
+       "eg": "left_on=\"station\"",
+       "mark": "left_on"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "",
+      "# Cell 2",
+      "g = trips.groupby(\"station\")",
+      "n = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "",
+      "# Cell 3",
+      "both = s.merge(",
+      "    n,",
+      "    left_on=\"name\",",
+      "    right_on=\"station\",",
+      "    how=\"left\"",
+      ")",
+      "n = both[\"trips\"]",
+      "b = both[\"bikes\"]",
+      "both[\"each\"] = n / b",
+      "",
+      "# Cell 4",
+      "both.sort_values(",
+      "    \"each\", ascending=False",
+      ")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Harbour has the most trips. But Park has the most trips <strong>for each bike</strong>: about 562. Harbour has about 546.</li><li>Northgate is at the bottom, with NaN. It has no trips yet.</li></ul>",
+     "cheat": [
+      {
+       "code": "left_on=\"name\"",
+       "say": "The key in the first table."
+      },
+      {
+       "code": "right_on=\"station\"",
+       "say": "The key in the second table."
+      }
+     ],
+     "remember": [
+      "A normal merge keeps only the rows that match in both tables.",
+      "Ask which list must be complete. Put this table first and write <code>how=\"left\"</code>.",
+      "Group first, then join. A small table is easier to check."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Join the bikes and the repairs, and keep every bike.",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "both = b.[[merge]](",
+      "    r, [[on]]=\"bike_id\",",
+      "    how=\"[[left]]\"",
+      ")",
+      "len(both)"
+     ],
+     "extra": [
+      "join",
+      "by",
+      "all"
+     ],
+     "explain": "merge joins the tables, on names the key, and how=\"left\" keeps every row of the first table."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: trips for each area",
+     "html": "<p>Each station is in an area: Centre or Suburb. Join the trips to the stations, then count the trips for each <code>area</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "trips.merge(s, left_on=\"station\", right_on=\"name\"), then both[\"area\"].value_counts().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows the trips of the two areas",
+       "test": "type(_last).__name__ == \"Series\" and len(_last) == 2 and int(_last.sum()) == 100000 and int(_last[\"Suburb\"]) == 31062",
+       "fail": "Join with <code>left_on=\"station\"</code> and <code>right_on=\"name\"</code>. Then count <code>both[\"area\"]</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "",
+      "# Cell 2",
+      "both = trips.merge(",
+      "    s,",
+      "    left_on=\"station\",",
+      "    right_on=\"name\"",
+      ")",
+      "both[\"area\"].value_counts()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: money for each colour",
+     "html": "<p>How much money did the repairs of each colour cost? Join the tables, group by <code>colour</code> and add up the <code>cost</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "First merge on \"bike_id\". Then g = both.groupby(\"colour\") and g[\"cost\"].sum().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows the total cost for Blue and Red",
+       "test": "type(_last).__name__ == \"Series\" and len(_last) == 2 and abs(_last.sum() - __import__(\"pandas\").read_csv(\"repairs.csv\")[\"cost\"].sum()) < 0.05 and _last.index.tolist() == [\"Blue\", \"Red\"]",
+       "fail": "Merge first. Then group by <code>\"colour\"</code> and use <code>sum()</code> on <code>cost</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "both = b.merge(",
+      "    r, on=\"bike_id\"",
+      ")",
+      "g = both.groupby(\"colour\")",
+      "g[\"cost\"].sum()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one bike is missing",
+     "html": "<p>This code should count the bikes in the joined table. The company has 245 bikes, but the code says 244. Fix cell 2.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "both = b.merge(",
+      "    r, on=\"bike_id\"",
+      ")",
+      "both[\"bike_id\"].nunique()"
+     ],
+     "hint": "One bike has no repair. Which word keeps every row of the first table?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The last line shows 245",
+       "test": "int(_last) == 245",
+       "fail": "Add <code>how=\"left\"</code> to the merge."
+      },
+      {
+       "type": "code_has",
+       "label": "Still uses merge",
+       "pattern": "\\.merge\\(",
+       "fail": "Keep the merge and change how it works."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "both = b.merge(",
+      "    r, on=\"bike_id\",",
+      "    how=\"left\"",
+      ")",
+      "both[\"bike_id\"].nunique()"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz bikes.csv repairs.csv stations.csv"
+  },
+  {
+   "id": "check-a-merge",
+   "title": "Check a Merge",
+   "summary": "Find the lost rows and the double rows, before they spoil your answer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "It looks right",
+     "html": "<p>The new list <strong>docks.csv</strong> says how many docks each station has. A dock is a place to park one bike. Join it to the stations. Ten stations have trips, so you expect ten rows.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Row check",
+       "say": "Comparing the number of rows you get with the number you expect.",
+       "eg": "Before 100,000, after 112,327",
+       "mark": "112,327"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "d",
+      "",
+      "# Cell 3",
+      "both = s.merge(",
+      "    d,",
+      "    left_on=\"name\",",
+      "    right_on=\"station\"",
+      ")",
+      "len(both)",
+      "",
+      "# Cell 4",
+      "both[[\"name\", \"docks\"]]"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Cell 3 shows 10. That looks right.</li><li>Cell 4 shows that it is wrong. Harbour is there twice, with an old and a new number of docks.</li><li>Station Road is missing. The list says “Station road”, with a small r.</li></ul>",
+     "cheat": [
+      {
+       "code": "len(both)",
+       "say": "The rows after a merge."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Where does each row come from?",
+     "html": "<p>To find the rows with no match, keep <strong>all</strong> the rows of both tables with <code>how=\"outer\"</code>, and ask merge to mark them.</p><!--term-->",
+     "terms": [
+      {
+       "word": "indicator=True",
+       "say": "Adds a column called _merge. It says where each row comes from.",
+       "eg": "both, left_only, right_only",
+       "mark": "both, left_only, right_only"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "both = s.merge(",
+      "    d,",
+      "    left_on=\"name\",",
+      "    right_on=\"station\",",
+      "    how=\"outer\",",
+      "    indicator=True",
+      ")",
+      "both[\"_merge\"].value_counts()",
+      "",
+      "# Cell 3",
+      "odd = both[\"_merge\"] != \"both\"",
+      "both[odd][[\"name\", \"station\"]]"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>10 rows are in both tables, 2 only in the left one and 1 only in the right one.</li><li>Northgate is not in the dock list at all. “Station Road” and “Station road” are the same place, but the text is not the same.</li></ul>",
+     "cheat": [
+      {
+       "code": "indicator=True",
+       "say": "Adds the column _merge."
+      },
+      {
+       "code": "how=\"outer\"",
+       "say": "Keeps all rows of both tables."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/merge-marks.svg",
+      "alt": "With indicator=True, the column _merge says where each row comes from. Station names on the left are Harbour and Station Road, and on the right Harbour and Station road. Harbour is in both. Station Road is left_only and Station road is right_only, because the capital letter is different.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Rows that multiply",
+     "html": "<p>Now join all 100,000 trips to the same dock list. Before you run it: how many rows do you expect?</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "both = trips.merge(",
+      "    d, on=\"station\"",
+      ")",
+      "print(len(trips))",
+      "print(len(both))"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>100,000 trips became 112,327, and there is no error.</li><li>Every Harbour trip is there twice, because the list has two Harbour rows.</li><li>The trips from Station Road are lost at the same time, so the total does not even show the full damage.</li></ul>",
+     "image": {
+      "src": "data-course-3/rows-multiply.svg",
+      "alt": "A list with a repeat makes rows multiply. The trips table has one trip from Harbour. The docks list has two rows for Harbour, with 44 and with 52 docks. After the merge, the one trip is there twice, once with 44 and once with 52.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A number that repeats",
+     "html": "<p>After a merge of trips and stations, the number of bikes of a station is in every one of its rows. Do not add it up.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "",
+      "# Cell 2",
+      "both = trips.merge(",
+      "    s,",
+      "    left_on=\"station\",",
+      "    right_on=\"name\"",
+      ")",
+      "both[\"bikes\"].sum()",
+      "",
+      "# Cell 3",
+      "s[\"bikes\"].sum()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Cell 2 says 2,740,925 bikes. The company has 255.</li><li>Add up a number in the table where each thing is there only once. Here that is <code>s</code>.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Before a merge, a table has 500 rows. After it, it has 530. What happened?",
+     "options": [
+      "Some keys are in the second table more than once",
+      "30 rows had no match",
+      "The second table has 530 rows",
+      "pandas added empty rows for safety"
+     ],
+     "answer": 0,
+     "explain": "A row is copied for every match. So extra rows mean that a key is repeated in the second table."
+    },
+    {
+     "type": "learn",
+     "title": "Let pandas stop you",
+     "html": "<p>You can tell merge what you expect. <code>\"many_to_one\"</code> means: many trips, but only <strong>one</strong> row for each station in the second table. If this is not true, the merge stops.</p><!--term--><p>This example stops on purpose.</p>",
+     "terms": [
+      {
+       "word": "validate",
+       "say": "Stops the merge if a key is there more often than you allow.",
+       "eg": "validate=\"one_to_one\"",
+       "mark": "validate"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "both = trips.merge(",
+      "    d, on=\"station\",",
+      "    validate=\"many_to_one\"",
+      ")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>. It stops.</li><li>Read the yellow box. The keys in the second table are not unique, which means: one of them is there twice.</li><li>An error is much better than a wrong answer that looks right.</li></ul>",
+     "cheat": [
+      {
+       "code": "validate=\"one_to_one\"",
+       "say": "Each key once in both tables."
+      },
+      {
+       "code": "validate=\"many_to_one\"",
+       "say": "Each key once in the second."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Repair the list, then join",
+     "html": "<p>Repair the two mistakes first: give Station Road its capital R, and keep only the newest Harbour row. <code>keep=\"last\"</code> keeps the later of two equal rows.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "name = d[\"station\"]",
+      "name = name.str.replace(",
+      "    \"road\", \"Road\"",
+      ")",
+      "d[\"station\"] = name",
+      "d = d.drop_duplicates(",
+      "    subset=\"station\",",
+      "    keep=\"last\"",
+      ")",
+      "",
+      "# Cell 3",
+      "both = trips.merge(",
+      "    d, on=\"station\",",
+      "    how=\"left\",",
+      "    validate=\"many_to_one\"",
+      ")",
+      "print(len(both))",
+      "gap = both[\"docks\"].isna()",
+      "print(gap.sum())"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>100,000 rows, and not one trip without docks.</li><li>The row check and the check for gaps both pass.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Text on one side, numbers on the other",
+     "html": "<p>A key must have the same type in both tables. Here somebody changed the bike numbers in one table into text.</p><p>This example stops on purpose.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "",
+      "# Cell 2",
+      "b[\"bike_id\"] = (",
+      "    b[\"bike_id\"].astype(str)",
+      ")",
+      "b.merge(r, on=\"bike_id\")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>. It stops.</li><li>The text “75” and the number 75 are not the same key.</li><li>Change one of them with <code>astype</code>, for example <code>r[\"bike_id\"].astype(str)</code>.</li></ul>",
+     "remember": [
+      "Count the rows before and after. Know which number you expect.",
+      "The right number of rows can still be wrong. Look at the rows with no match too.",
+      "Never add up a number that the merge repeats."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: which number will this code show? Choose, then run it to check.",
+     "options": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "The row with key 1 matches three rows, so it is there three times. The row with key 2 matches nothing and is left out.",
+     "predict": true,
+     "code": [
+      "import pandas as pd",
+      "a = pd.DataFrame(",
+      "    {\"k\": [1, 2]}",
+      ")",
+      "b = pd.DataFrame(",
+      "    {\"k\": [1, 1, 1]}",
+      ")",
+      "len(a.merge(b, on=\"k\"))"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Keep every trip, and mark where each row comes from.",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "both = trips.merge(",
+      "    d, on=\"station\",",
+      "    how=\"[[left]]\",",
+      "    [[indicator]]=True",
+      ")",
+      "both[\"_merge\"].[[value_counts]]()"
+     ],
+     "extra": [
+      "validate",
+      "sum",
+      "right"
+     ],
+     "explain": "how=\"left\" keeps every trip, indicator=True adds the column _merge, and value_counts counts its words."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a safe merge",
+     "html": "<p>The cell below repairs the dock list. Now join <strong>every trip</strong> to it, and save the result as <code>both</code>. The merge must stop if a station is in the list twice. Show the number of rows.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "name = d[\"station\"]",
+      "name = name.str.replace(",
+      "    \"road\", \"Road\"",
+      ")",
+      "d[\"station\"] = name",
+      "d = d.drop_duplicates(",
+      "    subset=\"station\",",
+      "    keep=\"last\"",
+      ")",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "hint": "trips.merge(d, on=\"station\", how=\"left\", validate=\"many_to_one\")",
+     "checks": [
+      {
+       "type": "py",
+       "label": "both keeps all 100,000 trips, each with its docks",
+       "test": "len(both) == 100000 and int(both[\"docks\"].isna().sum()) == 0",
+       "fail": "Join with <code>how=\"left\"</code> on <code>\"station\"</code>."
+      },
+      {
+       "type": "code_has",
+       "label": "Uses validate",
+       "pattern": "validate\\s*=",
+       "fail": "Add <code>validate=\"many_to_one\"</code>."
+      },
+      {
+       "type": "py",
+       "label": "The last line shows 100000",
+       "test": "int(_last) == 100000",
+       "fail": "Write <code>len(both)</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "name = d[\"station\"]",
+      "name = name.str.replace(",
+      "    \"road\", \"Road\"",
+      ")",
+      "d[\"station\"] = name",
+      "d = d.drop_duplicates(",
+      "    subset=\"station\",",
+      "    keep=\"last\"",
+      ")",
+      "",
+      "# Cell 3",
+      "both = trips.merge(",
+      "    d, on=\"station\",",
+      "    how=\"left\",",
+      "    validate=\"many_to_one\"",
+      ")",
+      "len(both)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who is not on the list?",
+     "html": "<p>Which stations of <strong>stations.csv</strong> have no row in the dock list? Join with <code>how=\"left\"</code> and <code>indicator=True</code>. Show only the rows that are <code>left_only</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "After the merge: odd = both[\"_merge\"] != \"both\", then both[odd].",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows the two stations with no match",
+       "test": "type(_last).__name__ == \"DataFrame\" and sorted(_last[\"name\"].tolist()) == [\"Northgate\", \"Station Road\"]",
+       "fail": "Keep the rows where <code>_merge</code> is not <code>\"both\"</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "d = pd.read_csv(\"docks.csv\")",
+      "",
+      "# Cell 2",
+      "both = s.merge(",
+      "    d,",
+      "    left_on=\"name\",",
+      "    right_on=\"station\",",
+      "    how=\"left\",",
+      "    indicator=True",
+      ")",
+      "odd = both[\"_merge\"] != \"both\"",
+      "both[odd]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: 2,740,925 bikes",
+     "html": "<p>This code should show how many bikes the company has. The answer is much too big. Fix cell 2, or add up in a better table.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "",
+      "# Cell 2",
+      "both = trips.merge(",
+      "    s,",
+      "    left_on=\"station\",",
+      "    right_on=\"name\"",
+      ")",
+      "both[\"bikes\"].sum()"
+     ],
+     "hint": "In which table is each station there only once?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The last line shows 255",
+       "test": "int(_last) == 255",
+       "fail": "Add up the column in the station table: <code>s[\"bikes\"].sum()</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "s = pd.read_csv(",
+      "    \"stations.csv\"",
+      ")",
+      "",
+      "# Cell 2",
+      "s[\"bikes\"].sum()"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz stations.csv docks.csv bikes.csv repairs.csv"
+  },
+  {
+   "id": "pivot-table",
+   "title": "pivot_table",
+   "summary": "Make a table with one group down the side and another along the top.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A grid with two groups",
+     "html": "<p>You used PivotTables in Excel. pandas has them too. Here you want the number of trips for each weekday <strong>and</strong> each kind of rider.</p><p>First the code makes real dates and three new columns. Then comes the pivot table.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "pivot_table",
+       "say": "Makes a table with one group down the side and another group along the top.",
+       "eg": "Weekdays down, riders along the top",
+       "mark": "Weekdays down, riders along the top"
+      },
+      {
+       "word": "index and columns",
+       "say": "index makes the rows, and columns makes the columns.",
+       "eg": "index=\"day\", columns=\"rider\"",
+       "mark": "index=\"day\", columns=\"rider\""
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "trips[\"day\"] = d.dt.day_name()",
+      "trips[\"month\"] = d.dt.month",
+      "trips[\"year\"] = d.dt.year",
+      "",
+      "# Cell 3",
+      "p = trips.pivot_table(",
+      "    index=\"day\",",
+      "    columns=\"rider\",",
+      "    values=\"trip_id\",",
+      "    aggfunc=\"count\"",
+      ")",
+      "p"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li><code>values</code> is the column to work with. To count trips, any column without gaps will do.</li><li>Members ride most on Wednesday (9,997) and least on Sunday (6,608). Visitors ride most on Saturday (6,193).</li><li>So the quiet Sunday from Section 3 is true only for members. The days are in ABC order.</li></ul>",
+     "cheat": [
+      {
+       "code": "trips.pivot_table(",
+       "say": "Starts a pivot table."
+      },
+      {
+       "code": "index=\"day\"",
+       "say": "The rows of the pivot table."
+      },
+      {
+       "code": "columns=\"rider\"",
+       "say": "Its columns."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/pivot-shape.svg",
+      "alt": "A pivot table turns a long list into a grid. The list has the columns day and rider, with one row for each trip. index=\"day\" makes the rows of the grid and columns=\"rider\" makes its columns. In each box is the count of trips: Sunday, 6608 members and 6040 visitors, and Monday, 9457 members and 5346 visitors.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Choose the tool",
+     "html": "<p><code>aggfunc</code> says what goes into each box. You know the names already: <code>\"count\"</code>, <code>\"sum\"</code>, <code>\"mean\"</code>, <code>\"max\"</code>.</p><!--term--><p>Now count the trips of each month, with the years along the top.</p>",
+     "terms": [
+      {
+       "word": "aggfunc",
+       "say": "The tool for each box of the table. Without it, you get the mean.",
+       "eg": "aggfunc=\"count\"",
+       "mark": "aggfunc"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "trips[\"day\"] = d.dt.day_name()",
+      "trips[\"month\"] = d.dt.month",
+      "trips[\"year\"] = d.dt.year",
+      "",
+      "# Cell 3",
+      "trips.pivot_table(",
+      "    index=\"month\",",
+      "    columns=\"year\",",
+      "    values=\"trip_id\",",
+      "    aggfunc=\"count\"",
+      ")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>The box for December 2026 shows NaN. There are no rows for it, because the data ends on 30 November.</li><li>This is the “quiet December” from Section 3. Now you can see it at once.</li></ul>",
+     "cheat": [
+      {
+       "code": "aggfunc=\"count\"",
+       "say": "Count the rows in each box."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "If you forget aggfunc",
+     "html": "<p>Without <code>aggfunc</code>, pandas works out the <strong>mean</strong>. That is not always a good idea.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "trips.pivot_table(",
+      "    index=\"rider\",",
+      "    values=\"trip_id\"",
+      ")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Members have 48,862.05. It looks like an answer, but what is it?</li><li>It is the mean of the trip numbers. It means nothing at all.</li></ul>",
+     "remember": [
+      "Always write aggfunc, so that everybody can see what the numbers are.",
+      "An empty box shows NaN. Usually there are no rows for it.",
+      "Compare fairly: check that each group has the same number of days."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: which number will this code show? Choose, then run it to check.",
+     "options": [
+      "3.0",
+      "6.0",
+      "2.0",
+      "4.0"
+     ],
+     "answer": 0,
+     "explain": "There is no aggfunc, so each box holds the mean: (2 + 4) / 2 = 3.",
+     "predict": true,
+     "code": [
+      "import pandas as pd",
+      "df = pd.DataFrame({",
+      "    \"k\": [\"a\", \"a\", \"b\"],",
+      "    \"v\": [2, 4, 10]",
+      "})",
+      "p = df.pivot_table(",
+      "    index=\"k\", values=\"v\"",
+      ")",
+      "p.loc[\"a\", \"v\"]"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A box of a pivot table shows NaN. What is the most likely reason?",
+     "options": [
+      "There are no rows for this box",
+      "The total of this box is zero",
+      "The box is too small for the number",
+      "pandas has not finished yet"
+     ],
+     "answer": 0,
+     "explain": "NaN means that there was nothing to work out. A count of zero rows gives an empty box here."
+    },
+    {
+     "type": "fill",
+     "ask": "Show the mean minutes for each station and rider.",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "trips.pivot_table(",
+      "    [[index]]=\"station\",",
+      "    [[columns]]=\"rider\",",
+      "    values=\"minutes\",",
+      "    [[aggfunc]]=\"mean\"",
+      ")"
+     ],
+     "extra": [
+      "groupby",
+      "rows",
+      "tool"
+     ],
+     "explain": "index gives the rows, columns gives the columns, and aggfunc says what to work out."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the longest trips",
+     "html": "<p>Make a pivot table of the <strong>longest</strong> trip, with one row for each <code>station</code> and one column for each <code>rider</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "index=\"station\", columns=\"rider\", values=\"minutes\" and aggfunc=\"max\".",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Has 10 stations and two kinds of riders",
+       "test": "type(_last).__name__ == \"DataFrame\" and _last.shape == (10, 2) and _last.columns.tolist() == [\"Member\", \"Visitor\"]",
+       "fail": "Stations go in <code>index</code>, riders go in <code>columns</code>."
+      },
+      {
+       "type": "py",
+       "label": "Shows the longest trips",
+       "test": "type(_last).__name__ == \"DataFrame\" and int(_last.loc[\"Market\", \"Member\"]) == 1433 and int(_last.loc[\"Market\", \"Visitor\"]) == 1326",
+       "fail": "Use <code>values=\"minutes\"</code> and <code>aggfunc=\"max\"</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "trips.pivot_table(",
+      "    index=\"station\",",
+      "    columns=\"rider\",",
+      "    values=\"minutes\",",
+      "    aggfunc=\"max\"",
+      ")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: trips at each station in each year",
+     "html": "<p>Count the trips with the stations down the side and the years along the top. The cell below already makes the column <code>year</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "trips[\"day\"] = d.dt.day_name()",
+      "trips[\"month\"] = d.dt.month",
+      "trips[\"year\"] = d.dt.year",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "hint": "index=\"station\", columns=\"year\", values=\"trip_id\" and aggfunc=\"count\".",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Has 10 stations and two years",
+       "test": "type(_last).__name__ == \"DataFrame\" and _last.shape == (10, 2) and _last.columns.tolist() == [2025, 2026]",
+       "fail": "Use <code>columns=\"year\"</code>."
+      },
+      {
+       "type": "py",
+       "label": "The boxes add up to 100,000 trips",
+       "test": "type(_last).__name__ == \"DataFrame\" and int(_last.sum().sum()) == 100000",
+       "fail": "Count with <code>aggfunc=\"count\"</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "trips[\"day\"] = d.dt.day_name()",
+      "trips[\"month\"] = d.dt.month",
+      "trips[\"year\"] = d.dt.year",
+      "",
+      "# Cell 3",
+      "trips.pivot_table(",
+      "    index=\"station\",",
+      "    columns=\"year\",",
+      "    values=\"trip_id\",",
+      "    aggfunc=\"count\"",
+      ")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: 48,862 trips?",
+     "html": "<p>This code should count the trips of members and visitors. The numbers make no sense. Fix cell 2.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "trips.pivot_table(",
+      "    index=\"rider\",",
+      "    values=\"trip_id\"",
+      ")"
+     ],
+     "hint": "Which tool does pivot_table use if you do not say?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows 61396 members and 38604 visitors",
+       "test": "type(_last).__name__ == \"DataFrame\" and int(_last.loc[\"Member\", \"trip_id\"]) == 61396 and int(_last.loc[\"Visitor\", \"trip_id\"]) == 38604",
+       "fail": "Add <code>aggfunc=\"count\"</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "trips.pivot_table(",
+      "    index=\"rider\",",
+      "    values=\"trip_id\",",
+      "    aggfunc=\"count\"",
+      ")"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz"
+  },
+  {
+   "id": "tidy-data-melt",
+   "title": "Tidy Data: melt",
+   "summary": "Turn a wide table into a tidy one, so that you can group it and join it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A table made for people",
+     "html": "<p>The manager set targets: the trips that each station should have in June, July and August 2026. She typed them into <strong>targets.csv</strong>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Wide table",
+       "say": "A table with one kind of value spread over many columns.",
+       "eg": "June, July, August",
+       "mark": "June, July, August"
+      },
+      {
+       "word": "Tidy table",
+       "say": "Each row is one record, and each column is one kind of fact.",
+       "eg": "station, month, target",
+       "mark": "station, month, target"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "tg"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>It is easy to read. But where is the column <code>month</code>? There is none: the months are spread over three column names.</li><li>So you cannot filter by month, and you cannot join on it.</li></ul>",
+     "image": {
+      "src": "data-course-3/wide-and-tidy.svg",
+      "alt": "A wide table becomes a tidy table with melt. The wide table has one row for each station and the columns June, July and August. The tidy table has the columns station, month and target, with one row for each station and month. For Harbour: June 1200, July 1300 and August 1400.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Make it tidy",
+     "html": "<p>The station stays as it is. The three month columns become two new columns: the name of the month, and the target.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "melt",
+       "say": "Turns many columns into rows. id_vars names the columns that stay.",
+       "eg": "df.melt(id_vars=\"station\")",
+       "mark": "melt"
+      },
+      {
+       "word": "var_name and value_name",
+       "say": "Your names for the two new columns.",
+       "eg": "var_name=\"month\"",
+       "mark": "var_name"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "long = tg.melt(",
+      "    id_vars=\"station\",",
+      "    var_name=\"month\",",
+      "    value_name=\"target\"",
+      ")",
+      "long"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>10 stations and 3 months give 30 rows.</li><li>Without <code>var_name</code> and <code>value_name</code>, the new columns are called <code>variable</code> and <code>value</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "tg.melt(",
+       "say": "Turns columns into rows."
+      },
+      {
+       "code": "id_vars=\"station\"",
+       "say": "This column stays."
+      },
+      {
+       "code": "var_name=\"month\"",
+       "say": "Name for the old headings."
+      },
+      {
+       "code": "value_name=\"target\"",
+       "say": "Name for the numbers."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/melt-counts.svg",
+      "alt": "Rows times month columns gives the new number of rows. 10 stations and 3 months are shown as a grid of 10 by 3 boxes. 10 times 3 gives 30 rows in the tidy table.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A table has 12 shops and the columns Q1, Q2, Q3 and Q4. How many rows does melt give, with the shop as id_vars?",
+     "options": [
+      "48",
+      "16",
+      "12",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "Each shop gets one row for each of the four columns: 12 × 4 = 48."
+    },
+    {
+     "type": "learn",
+     "title": "Now you can group",
+     "html": "<p>With a column <code>month</code>, a question for each month is one short line.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "long = tg.melt(",
+      "    id_vars=\"station\",",
+      "    var_name=\"month\",",
+      "    value_name=\"target\"",
+      ")",
+      "",
+      "# Cell 3",
+      "g = long.groupby(\"month\")",
+      "g[\"target\"].sum()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>The targets of June add up to 5,250 trips, July to 5,600 and August to 5,750.</li><li>The months are in ABC order.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Targets and real trips",
+     "html": "<p>Did the stations reach their targets? Count the real trips of 2026 for each station and month. Then join the two tables.</p><p>Here the key has <strong>two</strong> columns, so give <code>on</code> a list.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "m = d.dt.month_name()",
+      "trips[\"month\"] = m",
+      "",
+      "# Cell 3",
+      "new = trips[d.dt.year == 2026]",
+      "g = new.groupby(",
+      "    [\"station\", \"month\"]",
+      ")",
+      "act = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "",
+      "# Cell 4",
+      "long = tg.melt(",
+      "    id_vars=\"station\",",
+      "    var_name=\"month\",",
+      "    value_name=\"target\"",
+      ")",
+      "both = long.merge(",
+      "    act,",
+      "    on=[\"station\", \"month\"],",
+      "    how=\"left\"",
+      ")",
+      "",
+      "# Cell 5",
+      "both[\"ok\"] = (",
+      "    both[\"trips\"]",
+      "    >= both[\"target\"]",
+      ")",
+      "print(len(both))",
+      "both[\"ok\"].sum()",
+      "",
+      "# Cell 6",
+      "name = both[\"station\"]",
+      "both[name == \"Hospital\"]"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>14 of the 30 targets were reached.</li><li>Hospital had exactly 250 trips in July, and its target was 250. With <code>&gt;</code> in place of <code>&gt;=</code>, you would count only 13.</li></ul>",
+     "cheat": [
+      {
+       "code": "on=[\"station\", \"month\"]",
+       "say": "A key of two columns."
+      }
+     ],
+     "remember": [
+      "Rows times month columns gives the new number of rows: 10 × 3 = 30.",
+      "A tidy table is easy to group and to join. A wide table is easy to read.",
+      "With two keys, give merge a list: <code>on=[\"station\", \"month\"]</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A station has a target of 250 and had exactly 250 trips. Which test says that it reached the target?",
+     "options": [
+      "trips >= target",
+      "trips > target",
+      "trips < target",
+      "trips != target"
+     ],
+     "answer": 0,
+     "explain": ">= means “more than or the same”. > would say no."
+    },
+    {
+     "type": "fill",
+     "ask": "Make the targets tidy.",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "long = tg.[[melt]](",
+      "    [[id_vars]]=\"station\",",
+      "    [[var_name]]=\"month\",",
+      "    value_name=\"target\"",
+      ")",
+      "len(long)"
+     ],
+     "extra": [
+      "merge",
+      "index",
+      "columns"
+     ],
+     "explain": "melt turns the month columns into rows. id_vars stays, and var_name names the column of months."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the highest target",
+     "html": "<p>Make the targets tidy. Then show the <strong>highest</strong> target of each station.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "First melt. Then long.groupby(\"station\") and g[\"target\"].max().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows one number for each of the 10 stations",
+       "test": "type(_last).__name__ == \"Series\" and len(_last) == 10 and int(_last[\"Harbour\"]) == 1400 and int(_last[\"Park\"]) == 450 and int(_last.sum()) == 5800",
+       "fail": "Group the tidy table by <code>\"station\"</code> and use <code>max()</code>."
+      },
+      {
+       "type": "code_has",
+       "label": "Uses melt",
+       "pattern": "\\.melt\\(",
+       "fail": "Make the table tidy first."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "long = tg.melt(",
+      "    id_vars=\"station\",",
+      "    var_name=\"month\",",
+      "    value_name=\"target\"",
+      ")",
+      "g = long.groupby(\"station\")",
+      "g[\"target\"].max()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the August targets",
+     "html": "<p>The cells above make the table <code>both</code>. How many stations reached their target in <strong>August</strong>? Show the number.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "m = d.dt.month_name()",
+      "trips[\"month\"] = m",
+      "",
+      "# Cell 3",
+      "new = trips[d.dt.year == 2026]",
+      "g = new.groupby(",
+      "    [\"station\", \"month\"]",
+      ")",
+      "act = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "",
+      "# Cell 4",
+      "long = tg.melt(",
+      "    id_vars=\"station\",",
+      "    var_name=\"month\",",
+      "    value_name=\"target\"",
+      ")",
+      "both = long.merge(",
+      "    act,",
+      "    on=[\"station\", \"month\"],",
+      "    how=\"left\"",
+      ")",
+      "",
+      "# Cell 5",
+      "# Your code here"
+     ],
+     "hint": "Make two masks: one for August, and one with >=. Join them with & and use .sum().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The last line shows 4",
+       "test": "int(_last) == 4",
+       "fail": "Count the rows where the month is August <strong>and</strong> trips reach the target."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "m = d.dt.month_name()",
+      "trips[\"month\"] = m",
+      "",
+      "# Cell 3",
+      "new = trips[d.dt.year == 2026]",
+      "g = new.groupby(",
+      "    [\"station\", \"month\"]",
+      ")",
+      "act = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "",
+      "# Cell 4",
+      "long = tg.melt(",
+      "    id_vars=\"station\",",
+      "    var_name=\"month\",",
+      "    value_name=\"target\"",
+      ")",
+      "both = long.merge(",
+      "    act,",
+      "    on=[\"station\", \"month\"],",
+      "    how=\"left\"",
+      ")",
+      "",
+      "# Cell 5",
+      "mo = both[\"month\"]",
+      "aug = mo == \"August\"",
+      "n = both[\"trips\"]",
+      "met = n >= both[\"target\"]",
+      "(aug & met).sum()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one target is lost",
+     "html": "<p>14 targets were reached, but this code says 13. Fix cell 5.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "m = d.dt.month_name()",
+      "trips[\"month\"] = m",
+      "",
+      "# Cell 3",
+      "new = trips[d.dt.year == 2026]",
+      "g = new.groupby(",
+      "    [\"station\", \"month\"]",
+      ")",
+      "act = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "",
+      "# Cell 4",
+      "long = tg.melt(",
+      "    id_vars=\"station\",",
+      "    var_name=\"month\",",
+      "    value_name=\"target\"",
+      ")",
+      "both = long.merge(",
+      "    act,",
+      "    on=[\"station\", \"month\"],",
+      "    how=\"left\"",
+      ")",
+      "",
+      "# Cell 5",
+      "n = both[\"trips\"]",
+      "met = n > both[\"target\"]",
+      "met.sum()"
+     ],
+     "hint": "What if a station had exactly as many trips as its target?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The last line shows 14",
+       "test": "int(_last) == 14",
+       "fail": "Use <code>&gt;=</code> in place of <code>&gt;</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "file = \"targets.csv\"",
+      "tg = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "m = d.dt.month_name()",
+      "trips[\"month\"] = m",
+      "",
+      "# Cell 3",
+      "new = trips[d.dt.year == 2026]",
+      "g = new.groupby(",
+      "    [\"station\", \"month\"]",
+      ")",
+      "act = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "",
+      "# Cell 4",
+      "long = tg.melt(",
+      "    id_vars=\"station\",",
+      "    var_name=\"month\",",
+      "    value_name=\"target\"",
+      ")",
+      "both = long.merge(",
+      "    act,",
+      "    on=[\"station\", \"month\"],",
+      "    how=\"left\"",
+      ")",
+      "",
+      "# Cell 5",
+      "n = both[\"trips\"]",
+      "met = n >= both[\"target\"]",
+      "met.sum()"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz targets.csv"
+  },
+  {
+   "id": "trips-meet-weather",
+   "title": "Quiz and Project: Trips Meet Weather",
+   "summary": "Check what you know, then find out how much rain changes the number of trips.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 4 in a nutshell",
+     "html": "<ul><li><strong>Groups:</strong> <code>groupby()</code> gives one answer for each group. <code>size()</code> counts rows, and <code>agg()</code> works out several answers.</li><li><strong>Join:</strong> <code>merge()</code> puts two tables side by side. <code>how=\"left\"</code> keeps every row of the first one.</li><li><strong>Check:</strong> count the rows, look for gaps, and use <code>validate</code> and <code>indicator</code>.</li><li><strong>Shape:</strong> <code>pivot_table()</code> makes a grid, and <code>melt()</code> makes a wide table tidy.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which code counts the rows of each station?",
+     "options": [
+      "df.groupby(\"station\").size()",
+      "df[\"station\"].size()",
+      "df.merge(\"station\")",
+      "df.count().station"
+     ],
+     "answer": 0,
+     "explain": "groupby makes one group for each station, and size counts the rows in each."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does g.agg(top=(\"cost\", \"max\")) make?",
+     "options": [
+      "A column top with the biggest cost of each group",
+      "A column cost with the sum of each group",
+      "A column max with all the costs",
+      "A sorted copy of the table"
+     ],
+     "answer": 0,
+     "explain": "In a named summary, you write your name, then the old column and the tool."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does how=\"left\" do in a merge?",
+     "options": [
+      "It keeps every row of the first table",
+      "It keeps every row of the second table",
+      "It keeps only the rows that match",
+      "It puts the columns on the left"
+     ],
+     "answer": 0,
+     "explain": "The first table is the left one. All its rows stay, even without a match."
+    },
+    {
+     "type": "quiz",
+     "ask": "A merge gives more rows than you expected. What do you look for first?",
+     "options": [
+      "A key that is in the second table more than once",
+      "A column with a long name",
+      "A missing value in the first table",
+      "A table that is not sorted"
+     ],
+     "answer": 0,
+     "explain": "Each extra match copies the row."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which tool turns the columns Mon, Tue and Wed into rows?",
+     "options": [
+      "melt",
+      "pivot_table",
+      "groupby",
+      "merge"
+     ],
+     "answer": 0,
+     "explain": "melt turns many columns into rows. pivot_table goes the other way."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A pivot table with no aggfunc counts the rows.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Without aggfunc, pivot_table works out the mean."
+    },
+    {
+     "type": "code",
+     "title": "Trips Meet Weather 1 of 7: look at the weather (1 mark)",
+     "html": "<p>The manager asks: <strong>how much does rain change the number of trips, and is it the same for members and visitors?</strong> A wet day is a day with more than 0 mm of rain.</p><p>The file <strong>weather.csv</strong> has the rain of every day. It is the table <code>w</code>.</p><ul><li>Print the number of rows of <code>w</code>.</li><li>On the last line, show how many rows are duplicates.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "# Step 1"
+     ],
+     "hint": "print(len(w)), then w.duplicated().sum() on the last line.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints 706 rows and shows 7 duplicates (1 mark)",
+       "test": "\"706\" in _out and int(_last) == 7",
+       "fail": "Print <code>len(w)</code>, and end with <code>w.duplicated().sum()</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "print(len(w))",
+      "w.duplicated().sum()"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Trips Meet Weather 2 of 7: one row for each day (1 mark)",
+     "html": "<p>The week from 10 to 16 August 2026 is in the file twice.</p><ul><li>Take the duplicates out of <code>w</code>.</li><li>Make a table called <code>day</code> with the number of trips on each day. Its columns are <code>trip_date</code> and <code>trips</code>.</li><li>Print the number of rows of both tables.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "# Step 2"
+     ],
+     "hint": "w = w.drop_duplicates(). Then group t by \"trip_date\", use size() and reset_index(name=\"trips\").",
+     "checks": [
+      {
+       "type": "py",
+       "label": "w and day both have 699 rows (1 mark)",
+       "test": "len(w) == 699 and len(day) == 699 and list(day.columns) == [\"trip_date\", \"trips\"] and \"699\" in _out",
+       "fail": "Use <code>w.drop_duplicates()</code>, then <code>groupby</code>, <code>size()</code> and <code>reset_index(name=\"trips\")</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "w = w.drop_duplicates()",
+      "g = t.groupby(\"trip_date\")",
+      "day = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "print(len(w), len(day))"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Trips Meet Weather 3 of 7: join, and check (2 marks)",
+     "html": "<p>Join <code>day</code> and <code>w</code> in a table called <code>both</code>. The date is called <code>trip_date</code> in one table and <code>date</code> in the other.</p><ul><li>The merge must stop if a day is there twice.</li><li>Then print the number of rows and the total number of trips.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "w = w.drop_duplicates()",
+      "g = t.groupby(\"trip_date\")",
+      "day = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "print(len(w), len(day))",
+      "",
+      "# Cell 3",
+      "# Step 3"
+     ],
+     "hint": "day.merge(w, left_on=\"trip_date\", right_on=\"date\", validate=\"one_to_one\")",
+     "checks": [
+      {
+       "type": "py",
+       "label": "both has 699 rows and 100,000 trips (1 mark)",
+       "test": "len(both) == 699 and int(both[\"trips\"].sum()) == 100000 and \"699\" in _out and \"100000\" in _out",
+       "fail": "Print <code>len(both)</code> and the sum of <code>trips</code>."
+      },
+      {
+       "type": "code_has",
+       "label": "The merge checks itself with validate (1 mark)",
+       "pattern": "validate\\s*=",
+       "fail": "Add <code>validate=\"one_to_one\"</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "w = w.drop_duplicates()",
+      "g = t.groupby(\"trip_date\")",
+      "day = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "print(len(w), len(day))",
+      "",
+      "# Cell 3",
+      "both = day.merge(",
+      "    w,",
+      "    left_on=\"trip_date\",",
+      "    right_on=\"date\",",
+      "    validate=\"one_to_one\"",
+      ")",
+      "print(len(both))",
+      "print(both[\"trips\"].sum())"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Trips Meet Weather 4 of 7: wet and dry days (2 marks)",
+     "html": "<p>In <code>both</code>, make a column <code>kind</code> with the word <code>Wet</code> or <code>Dry</code>. A wet day has <code>rain_mm</code> over 0.</p><p>Then show one table for the two kinds, with the columns <code>days</code>, <code>total</code> and <code>mean</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "w = w.drop_duplicates()",
+      "g = t.groupby(\"trip_date\")",
+      "day = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "print(len(w), len(day))",
+      "",
+      "# Cell 3",
+      "both = day.merge(",
+      "    w,",
+      "    left_on=\"trip_date\",",
+      "    right_on=\"date\",",
+      "    validate=\"one_to_one\"",
+      ")",
+      "print(len(both))",
+      "print(both[\"trips\"].sum())",
+      "",
+      "# Cell 4",
+      "# Step 4"
+     ],
+     "hint": "np.where(wet, \"Wet\", \"Dry\"), then group by \"kind\" and use agg with size, sum and mean.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows 480 dry days and 219 wet days (1 mark)",
+       "test": "type(_last).__name__ == \"DataFrame\" and int(_last.loc[\"Dry\", \"days\"]) == 480 and int(_last.loc[\"Wet\", \"days\"]) == 219",
+       "fail": "Make <code>kind</code> with <code>np.where</code>, then count the days with <code>\"size\"</code>."
+      },
+      {
+       "type": "py",
+       "label": "Shows the totals and the means (1 mark)",
+       "test": "type(_last).__name__ == \"DataFrame\" and int(_last.loc[\"Dry\", \"total\"]) == 76398 and int(_last.loc[\"Wet\", \"total\"]) == 23602 and abs(_last.loc[\"Wet\", \"mean\"] - 107.8) < 0.1",
+       "fail": "Add <code>total</code> with <code>\"sum\"</code> and <code>mean</code> with <code>\"mean\"</code>, both of the column <code>trips</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "w = w.drop_duplicates()",
+      "g = t.groupby(\"trip_date\")",
+      "day = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "print(len(w), len(day))",
+      "",
+      "# Cell 3",
+      "both = day.merge(",
+      "    w,",
+      "    left_on=\"trip_date\",",
+      "    right_on=\"date\",",
+      "    validate=\"one_to_one\"",
+      ")",
+      "print(len(both))",
+      "print(both[\"trips\"].sum())",
+      "",
+      "# Cell 4",
+      "wet = both[\"rain_mm\"] > 0",
+      "both[\"kind\"] = np.where(",
+      "    wet, \"Wet\", \"Dry\"",
+      ")",
+      "g = both.groupby(\"kind\")",
+      "g.agg(",
+      "    days=(\"trips\", \"size\"),",
+      "    total=(\"trips\", \"sum\"),",
+      "    mean=(\"trips\", \"mean\")",
+      ")"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Trips Meet Weather 5 of 7: members and visitors (1 mark)",
+     "html": "<p>Now count the trips for each day <strong>and</strong> rider. Call the table <code>n</code>, with a column <code>trips</code>. Then add the column <code>kind</code> from <code>both</code>, with a merge. Print the number of rows.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "w = w.drop_duplicates()",
+      "g = t.groupby(\"trip_date\")",
+      "day = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "print(len(w), len(day))",
+      "",
+      "# Cell 3",
+      "both = day.merge(",
+      "    w,",
+      "    left_on=\"trip_date\",",
+      "    right_on=\"date\",",
+      "    validate=\"one_to_one\"",
+      ")",
+      "print(len(both))",
+      "print(both[\"trips\"].sum())",
+      "",
+      "# Cell 4",
+      "wet = both[\"rain_mm\"] > 0",
+      "both[\"kind\"] = np.where(",
+      "    wet, \"Wet\", \"Dry\"",
+      ")",
+      "g = both.groupby(\"kind\")",
+      "g.agg(",
+      "    days=(\"trips\", \"size\"),",
+      "    total=(\"trips\", \"sum\"),",
+      "    mean=(\"trips\", \"mean\")",
+      ")",
+      "",
+      "# Cell 5",
+      "# Step 5"
+     ],
+     "hint": "keys = [\"trip_date\", \"rider\"], then group t by keys. Merge n with both[[\"trip_date\", \"kind\"]].",
+     "checks": [
+      {
+       "type": "py",
+       "label": "n has 1,398 rows with trips and kind (1 mark)",
+       "test": "len(n) == 1398 and {\"trip_date\", \"rider\", \"trips\", \"kind\"} <= set(n.columns) and \"1398\" in _out",
+       "fail": "Group by the list <code>[\"trip_date\", \"rider\"]</code>, then merge on <code>\"trip_date\"</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "w = w.drop_duplicates()",
+      "g = t.groupby(\"trip_date\")",
+      "day = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "print(len(w), len(day))",
+      "",
+      "# Cell 3",
+      "both = day.merge(",
+      "    w,",
+      "    left_on=\"trip_date\",",
+      "    right_on=\"date\",",
+      "    validate=\"one_to_one\"",
+      ")",
+      "print(len(both))",
+      "print(both[\"trips\"].sum())",
+      "",
+      "# Cell 4",
+      "wet = both[\"rain_mm\"] > 0",
+      "both[\"kind\"] = np.where(",
+      "    wet, \"Wet\", \"Dry\"",
+      ")",
+      "g = both.groupby(\"kind\")",
+      "g.agg(",
+      "    days=(\"trips\", \"size\"),",
+      "    total=(\"trips\", \"sum\"),",
+      "    mean=(\"trips\", \"mean\")",
+      ")",
+      "",
+      "# Cell 5",
+      "keys = [\"trip_date\", \"rider\"]",
+      "g = t.groupby(keys)",
+      "n = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "want = [\"trip_date\", \"kind\"]",
+      "n = n.merge(",
+      "    both[want], on=\"trip_date\"",
+      ")",
+      "print(len(n))"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Trips Meet Weather 6 of 7: how many percent fewer? (2 marks)",
+     "html": "<p>Make a pivot table called <code>p</code> of the <strong>mean</strong> trips a day, with the riders down the side and <code>kind</code> along the top.</p><p>Then add a column <code>fewer</code>: how many percent fewer trips a wet day has. Show <code>p</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "w = w.drop_duplicates()",
+      "g = t.groupby(\"trip_date\")",
+      "day = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "print(len(w), len(day))",
+      "",
+      "# Cell 3",
+      "both = day.merge(",
+      "    w,",
+      "    left_on=\"trip_date\",",
+      "    right_on=\"date\",",
+      "    validate=\"one_to_one\"",
+      ")",
+      "print(len(both))",
+      "print(both[\"trips\"].sum())",
+      "",
+      "# Cell 4",
+      "wet = both[\"rain_mm\"] > 0",
+      "both[\"kind\"] = np.where(",
+      "    wet, \"Wet\", \"Dry\"",
+      ")",
+      "g = both.groupby(\"kind\")",
+      "g.agg(",
+      "    days=(\"trips\", \"size\"),",
+      "    total=(\"trips\", \"sum\"),",
+      "    mean=(\"trips\", \"mean\")",
+      ")",
+      "",
+      "# Cell 5",
+      "keys = [\"trip_date\", \"rider\"]",
+      "g = t.groupby(keys)",
+      "n = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "want = [\"trip_date\", \"kind\"]",
+      "n = n.merge(",
+      "    both[want], on=\"trip_date\"",
+      ")",
+      "print(len(n))",
+      "",
+      "# Cell 6",
+      "# Step 6"
+     ],
+     "hint": "pivot_table with index=\"rider\", columns=\"kind\", values=\"trips\", aggfunc=\"mean\". fewer is (1 - p[\"Wet\"] / p[\"Dry\"]) * 100.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows the mean trips a day (1 mark)",
+       "test": "type(_last).__name__ == \"DataFrame\" and abs(_last.loc[\"Member\", \"Dry\"] - 97.7) < 0.1 and abs(_last.loc[\"Visitor\", \"Wet\"] - 41.6) < 0.1",
+       "fail": "Use <code>aggfunc=\"mean\"</code> on the column <code>trips</code>."
+      },
+      {
+       "type": "py",
+       "label": "fewer is about 32 percent for both (1 mark)",
+       "test": "type(_last).__name__ == \"DataFrame\" and \"fewer\" in _last.columns and all(31 < x < 33 for x in _last[\"fewer\"])",
+       "fail": "Work out <code>(1 - p[\"Wet\"] / p[\"Dry\"]) * 100</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "t = pd.read_csv(\"trips.csv\")",
+      "w = pd.read_csv(\"weather.csv\")",
+      "# Cell 2",
+      "w = w.drop_duplicates()",
+      "g = t.groupby(\"trip_date\")",
+      "day = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "print(len(w), len(day))",
+      "",
+      "# Cell 3",
+      "both = day.merge(",
+      "    w,",
+      "    left_on=\"trip_date\",",
+      "    right_on=\"date\",",
+      "    validate=\"one_to_one\"",
+      ")",
+      "print(len(both))",
+      "print(both[\"trips\"].sum())",
+      "",
+      "# Cell 4",
+      "wet = both[\"rain_mm\"] > 0",
+      "both[\"kind\"] = np.where(",
+      "    wet, \"Wet\", \"Dry\"",
+      ")",
+      "g = both.groupby(\"kind\")",
+      "g.agg(",
+      "    days=(\"trips\", \"size\"),",
+      "    total=(\"trips\", \"sum\"),",
+      "    mean=(\"trips\", \"mean\")",
+      ")",
+      "",
+      "# Cell 5",
+      "keys = [\"trip_date\", \"rider\"]",
+      "g = t.groupby(keys)",
+      "n = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "want = [\"trip_date\", \"kind\"]",
+      "n = n.merge(",
+      "    both[want], on=\"trip_date\"",
+      ")",
+      "print(len(n))",
+      "",
+      "# Cell 6",
+      "p = n.pivot_table(",
+      "    index=\"rider\",",
+      "    columns=\"kind\",",
+      "    values=\"trips\",",
+      "    aggfunc=\"mean\"",
+      ")",
+      "part = p[\"Wet\"] / p[\"Dry\"]",
+      "p[\"fewer\"] = (1 - part) * 100",
+      "p"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Trips Meet Weather, step 7 of 7 (1 mark). Which sentence can you send to the manager?",
+     "options": [
+      "A wet day has about 32% fewer trips than a dry day: 108, not 159. The fall is the same for members and visitors.",
+      "A wet day has about 32% fewer trips than a dry day: 108, not 159. Only visitors stay at home. Members ride as usual.",
+      "Wet days have 69% fewer trips than dry days: 23,602, not 76,398. The fall is the same for members and visitors.",
+      "A wet day has about 32% fewer trips than a dry day: 108, not 159. Most of the fall comes from visitors."
+     ],
+     "answer": 0,
+     "explain": "Members also have 32 percent fewer trips. The totals are not a fair comparison, because there are 480 dry days and only 219 wet ones. Members lose more trips a day (32) than visitors (20), because they ride more.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>You joined the trips to the weather, checked the merge and compared fairly. Add up your marks: the project has 10.</p><p>What if you had forgotten step 2? Then the merge would have 706 rows and 101,584 trips. The means change only a little, so nobody would notice without the row check. With <code>validate</code>, the merge stops.</p><p>In Section 5, you explore the data, and you find out what happened at Market.</p>"
+    }
+   ],
+   "db": "trips.csv.gz weather.csv"
+  }
+ ]
+}
