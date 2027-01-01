@@ -99,7 +99,7 @@ def main():
             parts = []
             for n, topics in enumerate(pages, 1):
                 page = browser.new_page(viewport={"width": 1587, "height": 1122}, device_scale_factor=2)
-                page.set_content(page_html(unit, title, topics, f" ({n} of {len(pages)})" if len(pages) > 1 else ""))
+                page.set_content(page_html(unit, title, topics, f" ({n}&nbsp;of&nbsp;{len(pages)})" if len(pages) > 1 else ""))
                 page.evaluate("document.fonts.ready")
                 print(f"Unit {unit} page {n}:", page.evaluate("draw()"))
                 part = f"{name} p{n}" if len(pages) > 1 else str(name)

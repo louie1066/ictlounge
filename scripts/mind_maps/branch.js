@@ -63,7 +63,12 @@ function draw() {
   for (let off = -140; off <= 140; off += 20) {          // best centre: most text size, then fewest wrapped lines
     CX = W / 2 + off;
     let size = MAXPX, sp;
-    while (sp = tryFit(size), (!fits(sp) || wraps().length) && size > MIN) size = Math.max(MIN, size - 0.1);
+    const ok = z => (sp = tryFit(z), fits(sp) && !wraps().length);
+    if (!ok(size)) {                                     // halve the gap between the smallest size and the largest
+      let lo = MIN, hi = MAXPX;
+      if (ok(MIN)) while (hi - lo > 0.1) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+      size = lo; sp = tryFit(size);
+    }
     const score = (fits(sp) ? 1000 : Math.min(sp.R, sp.L)) - wraps().length * 20 + size;
     if (!best || score > best.score) best = { score, size, off };
   }
