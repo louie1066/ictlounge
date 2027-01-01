@@ -4939,18 +4939,18 @@ def example_boxes(html):
     return ''.join(out)
 
 
-CALLOUT_CARD = re.compile(r'(<h2[^>]*>\s*Lesson Objectives\s*</h2>\s*)?<aside class="callout callout-(yellow|blue)">(\s*<p>(?:<strong>)?For example)?', re.I)
+CALLOUT_CARD = re.compile(r'(<h2[^>]*>\s*Lesson Objectives\s*</h2>\s*)?<aside class="callout callout-(yellow|blue)( callout-example)?">(\s*<p>(?:<strong>)?For example)?', re.I)
 
 
 def callout_chips(html):
     """Lesson cards in the key word card style (Mark, 18 Dec 2026): yellow cards get a "Definition" label, blue cards
-    a "Note" label, or "Example" when they start "For example". The Lesson Objectives card is left as it is."""
+    a "Note" label, or "Example" when they start "For example" or have the class callout-example. The Lesson Objectives card is left as it is."""
     def card(m):
         if m.group(1):
             return m.group(0)
-        label = "Definition" if m.group(2) == "yellow" else ("Example" if m.group(3) else "Note")
+        label = "Definition" if m.group(2) == "yellow" else ("Example" if m.group(3) or m.group(4) else "Note")
         return (f'<aside class="callout callout-{m.group(2)} callout-card"><span class="callout-chip">{label}'
-                f'<span class="visually-hidden">: </span></span>' + (m.group(3) or ""))
+                f'<span class="visually-hidden">: </span></span>' + (m.group(4) or ""))
     return CALLOUT_CARD.sub(card, html)
 
 
