@@ -1,0 +1,130 @@
+% lesson item :: words on the map
+% Lesson 1 What is the systems life cycle
+also called systems analysis and design :: Also called systems analysis and design
+series of steps, better system :: Six stages (ADDIDE) in order + new system
+planning minimises faults :: late faults cost more
+well-designed system :: few faults, usable, productive
+house analogy, architect :: house, no architect
+existing systems: paper-based :: Usually paper-based
+existing systems: computer no longer adequate :: computer no longer good enough + slow internet
+design: detailed plans like blueprints :: Plans (blueprints)
+six stages ADDIDE in order :: Six stages (ADDIDE) in order
+stage descriptions :: find improvements + plan new system + create, test + Implementation: install + Documentation: guides + how well it works
+cycle never ends :: never ends + Cycle begins again
+% Lesson 2 Analysis
+analysis definition :: Study the current system + Find what must change
+no current system :: requirements of a proposed one
+data: working well, needs changing :: Find what must change + what works well
+problems with current system :: limitations, bugs
+problem to solve :: calculate pay, invoices
+inputs, processing, outputs, requirements :: inputs, processing, outputs + tasks to handle
+cost-benefit analysis :: Cost-benefit analysis: worth the money
+fact finding, four methods :: Fact finding + Questionnaires + Interviews + Observation + Existing documents
+questionnaires nature :: simple; tick, circle, shade
+questionnaire advantages :: quick, cheap; anonymous: honest + OMR
+questionnaire disadvantages :: often not returned + can't explain: wrong data + poor for detail
+interviews nature, managers, employees :: face to face + managers (new needs), employees (problems)
+interview advantages :: can adapt questions; detailed, fuller data
+interview disadvantages :: slow; costly, staff leave work; not anonymous
+observation nature :: note inputs, outputs, errors
+observation advantages :: shows what works well, badly; cheap, work continues
+observation disadvantages :: users act differently; takes weeks; misses rare problems
+documentation examined :: paperwork, data stored, pay scales, technical documentation
+technical documentation of current system :: technical documentation (keep good features)
+documentation advantages :: reuses earlier analysis; shows tasks, system size
+documentation disadvantages :: slow, costly; may be irrelevant
+system specification and justification :: Justify each hardware and software choice
+specification examples :: barcode scanner + receipt printer + External hard drive + database software + no new computers
+choices must suit :: tasks, users, budget
+% Lesson 3 Design
+design definition :: How it looks and works
+any type of system :: e.g. e-commerce, database, payroll
+why designs matter :: Cuts faults + bankrupt a company
+data flow diagrams :: data flow diagrams
+design tasks :: entry screens, user interface, outputs (payslips), data structures
+file structure properties :: Type, length + coding
+coding benefits :: less storage, fewer errors
+file structure example :: Surname + Patel + Date of birth
+data capture form :: Data capture form (paper)
+capture form features :: title, instructions (BLOCK capitals); one box per character; tick boxes; enough space; same order as screen
+screen layouts :: clear heading; same place + good contrast + easy-to-find menus, buttons; not crowded
+report layouts :: title, column headings, rows, totals, date, page numbers, company name and logo
+validation definition, not correct :: sensible (maybe not correct)
+validation rules and error message :: rules reject bad data
+presence, length, range, limit checks :: Presence + Length + Range + Limit
+format, type, consistency checks :: Format + Type + Consistency
+character check, check digit :: Character + Check digit + ISBN
+verification definition :: exactly matches source
+verification example :: staff forms
+double entry :: typed twice, computer compares (new password)
+visual check :: compares screen with original
+% Lesson 4 Development
+development definition :: Build from designs + code or software
+follows plans, builder analogy :: as a builder does
+design provides :: calculations, screens, data entry
+four parts :: File structure + Validation rules + Input + Output
+file structure parts :: tables, fields, field properties, records
+key fields, relationship :: key fields link tables (relationship) + less data redundancy
+validation rules F or M, tested :: only F or M + good data accepted, bad blocked
+data entry forms :: all fields, clear instructions, easy to use + Form controls
+form controls :: text box + option button + check box + Combo box + command button
+text box for names, combo for limited :: any answer, e.g. name + limited choices, e.g. gender
+output types :: on-screen or printed (print button)
+outputs tested :: correct, clear, complete
+% Lesson 5 Testing
+why test :: before real data is at risk, cheaper to fix + requirements met
+test strategy :: what is tested, in what order
+three levels :: unit testing + Function + integration testing
+module errors fixed by creator and retested :: programmer fixes, retests
+function examples :: calculation, search, sort
+test data structures :: names, data types, length, format; test data in each field
+test validation rules :: good data accepted, bad blocked
+test inputs :: every control captures data; format, e.g. dd/mm/yyyy, currency
+test outputs :: correct, clear, complete; company name, logo, contacts
+test plan contents :: number, data, type, expected and actual outcome, remedial action
+example test plan :: 20, 45, 59 + 17, 70 + Thirty, 16, 71, -10
+four types of test data :: Normal + Extreme + Abnormal + Live
+abnormal examples :: 0, 6, Two, Hello
+integration testing, live data :: all parts together on live data + real data, known results
+why whole system :: date unclear on report
+fully tested more productive :: more productive
+% Lesson 6 Implementation
+implementation definition :: Install the system ready for use
+staff training :: Train staff: ready at once; costly, slow
+file transfer :: Transfer files: scan, type or import
+four methods :: Direct changeover + Parallel running + Pilot running + Phased
+direct advantages :: fastest; used at once; cheap, one set of staff
+direct disadvantages :: high risk: data lost, no fallback; long shutdown; load all first
+parallel description :: data input to both until new proven
+parallel advantages and disadvantages :: low risk: old is back-up, no data lost + compare results + two systems, more staff, electricity
+pilot description and example :: one department first
+pilot advantages and disadvantages :: failure affects one part; easier than direct + gradual training, pilot staff help + cheaper than parallel + slow to reach all; department can lose data
+phased description :: new parts replace old one by one
+phased advantages and disadvantages :: errors easier to find; old parts still usable + test each phase; costs more than direct; must split
+when to use each :: Small or failing system + Banks, hospitals + Several branches + Systems with separate parts
+% Lesson 7 Documentation
+documentation definition :: How it was made and how to use it
+technical: for developers :: developers: maintain, improve
+purpose, requirements, limitations in both :: purpose (problem solved), limitations + Requirements specification
+technical: hardware, software, RAM :: processor, disk, Random Access Memory (RAM), software
+technical: flowcharts and designs :: system flowcharts (data flow); program flowcharts/algorithms + screen designs, form controls
+technical: files, language, code :: file structures, data links + hiring programmers + annotated program listing
+technical: variables, validation, errors, testing, bugs :: variables (name, type, purpose) + validation + error messages, remedies + test plans, results + known bugs
+technical and user: formats, sample runs :: input/output formats, sample runs
+user: training manual :: training manual
+user: OS, install, load, log in :: operating system (e.g. Windows) + install, run; log in, out
+user: data tasks :: search, input, amend, delete, sort data + save, print files
+user: errors, FAQs, troubleshooting :: error messages, solutions + troubleshooting guide + frequently asked questions
+user: help, helpline, glossary :: tutorials, help guides + helpline + glossary
+requirements specification :: Minimum: bare essentials + recommended: runs smoothly
+spec hardware and software :: CPU, RAM, graphics, storage, devices, OS
+% Lesson 8 Evaluation
+why evaluate :: Does its job with few errors + Staff use it properly
+efficiency :: fast; saves time, money, paper
+ease of use :: friendly interface, anyone can use, little training
+appropriateness :: fit for purpose, nothing missing; clients happy
+compare with requirements :: original task requirements
+users' experiences and test results :: Test results as users expect + easy? helps job? glitches + find what testing missed
+limitations and improvements :: List limitations; improve
+improvements types :: fix and test, add functions, upgrade
+cycle repeats :: Cycle begins again with re-analysis

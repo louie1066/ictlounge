@@ -1,0 +1,94 @@
+unit: 3
+title: Storage devices and media
+size: A3
+
+=== page 1 / 1 ^ 1 / 1
+# 3.1a Storage basics | slate
+## Data storage
+- Keeping data in a **known place**: **writing** (saving), **reading** (opening)
+- Data goes from processor (CPU) to storage device and back
+| | **RAM (primary)** | **Backing (secondary)**
+| **Keeps** | Temporary; volatile: erased at power off | Permanent, long term; non-volatile: kept until deleted
+| **Holds** | Data in use: open programs, unsaved files | Documents, photos; operating system (OS), utilities, applications
+| **Speed** | Very fast read/write | Slower
+| **E.g.** | RAM sticks | Hard disk, optical disc, memory (USB) stick
+- **CPU** works on data in RAM: much faster to read
+- **More RAM**: more programs open (graphics, video)
+- No permanent storage: no OS or saved work, so useless
+- **ROM**: permanent; start-up instructions
+- **Device**: reads and writes data, e.g. DVD drive
+- **Medium** (plural media): holds the data, e.g. DVD
+- Secondary storage: **internal** (inside) or **external** (plugged in, e.g. USB stick)
+## Backups and data loss
+- **Backup**: copy files to a **different storage medium**
+- **Recover**: replace a damaged or lost original with a backup
+- **Needs**: device (DVD writer); medium (DVD, memory stick, hard disk)
+- Keep in a **different location**: one fire or flood cannot destroy both
+| Cause | Data lost by
+| **Delete** | Accident, overwriting or on purpose
+| **Virus** | Backup of an infected file is infected too
+| **Device** | Hard disk stops spinning; stolen or misplaced
+| **Other** | Hackers delete or change it; fire, flood
+## Data access: writing and reading
+!serial-direct
+| | **Serial (sequential)** | **Direct (random)**
+| **How** | Older: reads in order until found | Newer: goes straight to location
+| **Media** | Magnetic tape; film reel, cassettes | All others: disks, discs, solid-state
+| **Uses** | Large backups; batch jobs (payroll, bills) | Online booking, point-of-sale (POS) tills, prices, DVD scene jumps
+| **Pros** | No data missed | Very fast; suits large files
+| **Cons** | Very slow | Usually costs more per GB than tape
+
+# 3.1b Capacity | slate
+## Storage capacity
+- **Capacity**: maximum data a medium can hold
+- All data (text, pictures, sound) is **1s and 0s** (binary)
+- **Bit** (binary digit): smallest unit of data
+- **Byte**: 8 bits = one character, e.g. C = 01000011; 2 bytes = 16 bits
+| Unit | Equals | Holds roughly
+| **Kilobyte (KB)** | 1024 bytes | 200 words
+| **Megabyte (MB)** | 1024 KB | 500 pages of text
+| **Gigabyte (GB)** | 1024 MB | 500,000 pages
+| **Terabyte (TB)** | 1024 GB | 1,000,000 thick books
+| **Petabyte (PB)** | 1024 TB | 200,000 high-definition (HD) movies
+| **Exabyte (EB)** | 1024 PB | Video call of 100,000+ years
+- **Floppy disk**: 1.44MB. **2TB hard disk** = 1,500,000 floppies
+- 1TB = many libraries of books. **25GB Blu-ray**: one HD video
+| Disc | Capacity
+| **CD** | 700MB (80 minutes audio)
+| **DVD** | 4.7GB (2+ hours video); **dual-layer** (2 recording layers) 8.5GB. Shorter wavelength than CD, so dots closer
+| **Blu-ray** | 25GB, 50GB, 100GB; dots closer still
+- Newer games need more: Lemmings (1991), few MB, floppies. Red Dead Redemption 2 (2018), 100GB, two dual-layer Blu-ray discs
+
+# 3.5 Comparing storage media | plum
+## Comparing storage media
+| | Low | Medium | High
+| **Capacity** | 700MB to 2GB: CDs, xD | 4.7GB to 8TB: DVD, Blu-ray, cards, pen drives, SSDs, portable hard disks | 8TB to 40TB: fixed hard disks, tape (100TB compressed)
+| **Speed** | Tape (slowest) | Optical, hard disks, xD | SSDs (fastest), pen drives, SD, CFast
+| **Portability** | Fixed hard disks, fixed SSDs | Portable SSDs and hard disks, tape, CFast, xD | Optical discs, SD cards, pen drives
+| **Cost** | CDs, DVDs: £4 to £20 for 25 | Blu-ray, pen drives, SD: £7 to £100 (largest £250+) | Hard disks, SSDs, CFast, xD: £100+ (largest £500+). Tape costs most: drive £3,500+, cartridge £60 to £100
+- Prices are approximate and change
+- **Choose** by job: pen drive to carry files; tape for large backups; tape and hard disks for very large amounts
+
+# 3.2–3.4 Devices and media | blue
+## Magnetic, optical, solid-state
+| Type | How it works
+| **3.2 Magnetic**: disks, tape | Magnetised surface holds bits; device reads and writes them. Moving parts
+| **3.3 Optical** disc drive (burner): laser, disc mount, spin motor | Light reads/writes a disc. High-power laser burns **pits** (grooves), leaving **lands** (flat), like dots under a microscope. Low-power laser reads reflected light: pit/land change = **1**, none = **0**. Moving parts
+| **3.4 Solid-state**: SSD, pen drive, memory and micro cards | **Flash memory**: **electrical transistors**; current = 1, none = 0. **No moving parts**. Beats magnetic and optical: much smaller, faster, more robust; less power; last longer; silent. Making magnetic hard disks obsolete
+!hdd-diagram tape-diagram optical-diagram
+| Device or medium | Uses | Advantages | Disadvantages
+| {hdd}**Fixed hard disk**: magnetic **platters**, **read/write heads**; direct access; 500GB to 32TB | Fragile, so fixed in case. Main PC storage: OS, applications, documents, music. **Real-time** (robots, chemical plants), **online** (airline booking), **file servers**, network **backups** | Fast; huge capacity; easy to update, edit, delete | Disk crash if not shut down properly; not portable
+| **Portable hard disk**: **USB** cable, **protective casing**, direct access | Large files (video, high-resolution images); **off-site** backups; moving data, software | Fast; huge capacity; small, light; fits most computers | Easily lost or stolen; drop can break it (casing stops minor bumps); costs more per GB than tape
+| {tape}**Magnetic tape**: plastic strip, magnetic coating; one of the oldest. **Serial**: fast-forward. LTO-10: 30/40TB (75/100TB compressed) | **Huge backups** (schools, firms, Google); **archives**. **Batch processing**, often overnight: payslips, cheques, bills. Not **real-time** (alarms) | Cheaper than same-size hard disk; very robust; add cartridges: almost unlimited | Very slow to read, add data; change full cartridges; very expensive drive
+| {disc}**CD-ROM, DVD-ROM** (Read Only Memory): data fixed when sold | CD: music, software, audiobooks. DVD: films, modern games, multimedia encyclopaedias | Cheaper than hard disks; far more than floppies; no accidental erasing; portable; magnet-proof | Holds less than hard disks, memory sticks; slow; cannot add own files
+| **CD-R, DVD-R** (recordable): write once; laser marks organic dye (blank: all 0s) | CD: playlists. DVD: camera home video. Backups; moving data | Cheap; no accidental deletion; portable | No updates; failed burn wastes disc; very slow write (to 15 minutes); some players cannot read
+| **CD-RW, DVD-RW** (rewritable): 1000 writes; laser heats **phase-change metal alloy**; other heating erases all or part | CD: editable playlists. DVD: TV recordings, CCTV. Editable backups | Reusable, updatable; less waste (redo failed burn) | Costs more than R; accidental overwriting; far slower write than hard disk (DVD 15 minutes)
+| **Blu-ray**: **blue laser** (not red), hence the name. BD-R once; BD-RE (recordable erasable) many times | HD films (25GB = 2 hours), modern games, hard disk backups | Huge capacity; faster than other discs | Very expensive, and its drive
+| {ssd}**SSD** (solid-state drive): replaces hard disk; to 8TB at home | OS, applications, music, video, school work, photos, games. Portable (USB cable): large backups, fast file transfers | Breaks less; quicker start-up; less heat; portable has hard casing | Smaller capacity than hard disk; costs more
+| {pen-drive}**Pen drive / flash drive** (**memory stick**): small external **USB** storage; mostly up to 1TB (2TB, 4TB sold) | Moving files; quick backups; replacing CDs, DVDs | Small, robust (discs scratch); fits most PCs; fast; cheap; to 4TB | Easily lost; mostly no write protection; costs more per GB than hard disk
+| {memory-card}**Memory cards**: removable, **non-volatile**; extra storage for portable devices | Phones, tablets, cameras, MP3 players; 3D printers (designs), drones (footage), consoles (games, save points). PCs: SD slot or card reader | Very small: move files between devices; robust; easy in mobiles (SD slots) | Costs more per GB, holds less than hard disk or SSD; easily lost; desktops need reader
+**Memory card types**
+| Card | Size, speed | Notes
+| **SD** (Secure Digital), **microSD** | 2TB; 300MB/s | Most common; small, rectangular; microSD is smaller, with SD adapter
+| **xD** (eXtreme Digital) Picture Card | 2GB; 6MB/s | Obsolete camera card (pictures, sound, video): SD replaced it (xD slower, costs more)
+| **CFast** (Compact Fast) | 1TB; 560MB/s | Much faster than most SD; professional cameras (very high resolution, video)

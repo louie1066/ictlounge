@@ -1,0 +1,131 @@
+% lesson item :: words that cover it on the map (" + " joins several phrases)
+% Lesson 1 Data storage and backing up data
+data storage definition :: Keeping data in a known place
+writing and reading :: writing (saving) + reading (opening)
+storage devices in a computer system :: Data goes from processor (CPU) to storage device and back
+RAM temporary, volatile :: Temporary; volatile: erased at power off
+backing storage permanent, non-volatile :: Permanent, long term; non-volatile: kept until deleted
+RAM holds data in use :: Data in use: open programs, unsaved files
+read/write speeds :: Very fast read/write + Slower
+permanent storage examples :: Hard disk, optical disc, memory (USB) stick
+CPU processes data in RAM :: CPU works on data in RAM: much faster to read
+more RAM :: more programs open (graphics, video)
+uses of permanent storage :: Documents, photos; operating system (OS), utilities, applications
+without permanent storage :: no OS or saved work, so useless
+ROM :: start-up instructions
+backup definition :: copy files to a different storage medium
+recovering files :: replace a damaged or lost original with a backup
+hardware needed for backup :: device (DVD writer); medium (DVD, memory stick, hard disk)
+keep backups elsewhere :: different location: one fire or flood cannot destroy both
+deleted, overwritten, erased :: Accident, overwriting or on purpose
+virus :: Backup of an infected file is infected too
+damaged, stolen, misplaced :: Hard disk stops spinning + stolen or misplaced
+hackers, fire :: Hackers delete or change it; fire, flood
+% Lesson 2 How data is stored and read
+data stored as binary :: 1s and 0s (binary) + text, pictures, sound
+data access definition :: writing and reading
+serial access :: reads in order until found + Serial (sequential)
+direct access :: goes straight to location + Direct (random)
+older and newer :: Older: + Newer:
+media using each :: Magnetic tape; film reel, cassettes + All others: disks, discs, solid-state
+serial uses :: Large backups; batch jobs (payroll, bills)
+direct uses :: Online booking, point-of-sale (POS) tills, prices + DVD scene jumps
+speeds :: Very slow + Very fast
+serial advantage :: No data missed
+direct advantages, disadvantage :: suits large files + Usually costs more per GB than tape
+% Lesson 3 Introduction to storage media
+device and medium :: reads and writes data, e.g. DVD drive + holds the data, e.g. DVD
+secondary, permanent :: Secondary storage + Permanent, long term; non-volatile
+internal and external :: internal (inside) or external (plugged in, e.g. USB stick)
+magnetic media :: Magnetised surface holds bits; device reads and writes them
+optical media :: High-power laser burns pits + Low-power laser reads
+solid-state media :: Flash memory + electrical transistors
+capacity definition :: maximum data a medium can hold
+bit, byte :: smallest unit of data + 8 bits = one character
+binary example :: C = 01000011 + 2 bytes = 16 bits
+KB MB GB TB PB EB :: Kilobyte (KB) + Megabyte (MB) + Gigabyte (GB) + Terabyte (TB) + Petabyte (PB) + Exabyte (EB)
+equivalents :: 1024 bytes + 1024 KB + 1024 MB + 1024 GB + 1024 TB + 1024 PB
+how much each holds :: 200 words + 500 pages of text + 500,000 pages + 1,000,000 thick books + 200,000 high-definition (HD) movies + 100,000+ years
+floppy and hard disk :: 1.44MB + 1,500,000 floppies
+library, Blu-ray examples :: many libraries of books + 25GB Blu-ray: one HD video
+% Lesson 4 Magnetic storage media
+platter, magnetic film :: magnetic platters
+read/write heads :: read/write heads
+fixed drive :: fixed in case + Main PC storage
+fixed capacity :: 500GB to 32TB
+fixed uses, files :: applications + documents, music
+real-time and online :: robots, chemical plants + airline booking
+file servers, backups :: file servers + network backups
+fixed advantages :: Fast; huge capacity; easy to update, edit, delete
+fixed disadvantages :: Disk crash if not shut down properly; not portable
+portable drive :: USB cable, protective casing, direct access
+portable uses :: high-resolution images + off-site backups + moving data, software
+portable advantages :: small, light; fits most computers
+portable disadvantages :: Easily lost or stolen + casing stops minor bumps + costs more per GB than tape
+tape definition :: plastic strip, magnetic coating + one of the oldest
+tape serial :: fast-forward
+not real-time :: Not real-time (alarms)
+tape capacity :: 30/40TB (75/100TB compressed)
+tape backups :: Huge backups (schools, firms, Google)
+tape archive :: archives
+tape batch :: often overnight: payslips, cheques, bills
+tape advantages :: Cheaper than same-size hard disk + very robust + add cartridges
+tape disadvantages :: Very slow to read, add data + change full cartridges + very expensive drive
+% Lesson 5 Optical storage media
+optical, light, disc :: Light reads/writes a disc
+disc drive parts :: laser, disc mount, spin motor
+pits, lands, dots :: burns pits (grooves), leaving lands (flat) + like dots under a microscope
+reading :: Low-power laser reads reflected light + pit/land change = 1, none = 0
+ROM discs :: data fixed when sold
+CD-ROM uses :: CD: music, software, audiobooks
+DVD-ROM uses :: films, modern games, multimedia encyclopaedias
+ROM advantages :: far more than floppies + magnet-proof + Cheaper than hard disks
+ROM disadvantages :: Holds less than hard disks, memory sticks + cannot add own files
+R discs :: write once + organic dye + blank: all 0s
+R capacity :: 80 minutes audio + 2+ hours video
+dual-layer :: dual-layer (2 recording layers) 8.5GB
+DVD v CD :: Shorter wavelength than CD, so dots closer
+R uses :: CD: playlists + camera home video + moving data
+R advantages :: Cheap; no accidental deletion + no accidental deletion
+R disadvantages :: failed burn wastes disc + to 15 minutes + some players cannot read
+RW discs :: 1000 writes + phase-change metal alloy + other heating erases all or part
+RW uses :: editable playlists + TV recordings, CCTV + Editable backups
+RW advantages :: Reusable, updatable + redo failed burn
+RW disadvantages :: Costs more than R + accidental overwriting + far slower write than hard disk
+Blu-ray laser :: blue laser (not red), hence the name
+BD-R and BD-RE :: BD-R once; BD-RE (recordable erasable) many times
+Blu-ray capacity :: 25GB, 50GB, 100GB
+Blu-ray uses :: HD films (25GB = 2 hours), modern games, hard disk backups
+newer games :: Lemmings (1991) + Red Dead Redemption 2 (2018) + two dual-layer Blu-ray discs
+Blu-ray advantages and disadvantages :: faster than other discs + Very expensive, and its drive
+% Lesson 6 Solid-state storage media
+flash memory :: electrical transistors; current = 1, none = 0
+no moving parts :: No moving parts
+examples :: SSD, pen drive, memory and micro cards
+advantages over magnetic and optical :: much smaller, faster, more robust; less power; last longer; silent
+obsolete hard disks :: Making magnetic hard disks obsolete
+fixed SSD :: replaces hard disk + to 8TB at home
+SSD uses :: OS, applications, music, video, school work, photos, games
+portable SSD :: portable has hard casing + large backups, fast file transfers
+SSD advantages :: Breaks less + quicker start-up + less heat + less power + silent
+SSD disadvantages :: Smaller capacity than hard disk; costs more
+memory stick :: small external USB storage
+stick uses :: Moving files; quick backups
+stick speed, price, size :: cheap; to 4TB + mostly up to 1TB (2TB, 4TB sold)
+sticks replace discs :: replacing CDs, DVDs
+stick advantages and disadvantages :: to 4TB + mostly no write protection + costs more per GB than hard disk
+memory cards :: removable, non-volatile + extra storage for portable devices
+card devices :: Phones, tablets, cameras, MP3 players
+SD and microSD :: Most common; small, rectangular + with SD adapter + 2TB; 300MB/s
+SD uses :: 3D printers (designs) + drones (footage) + consoles (games, save points) + card reader
+xD :: 2GB; 6MB/s + SD replaced it (xD slower, costs more)
+CFast :: 1TB; 560MB/s + professional cameras
+card advantages :: move files between devices + easy in mobiles (SD slots)
+card disadvantages :: holds less than hard disk or SSD + desktops need reader
+% Lesson 7 Comparison of storage media
+capacity :: 700MB to 2GB: CDs, xD + 4.7GB to 8TB + 8TB to 40TB + 100TB compressed
+access speed :: Tape (slowest) + SSDs (fastest)
+portability :: Fixed hard disks, fixed SSDs + Portable SSDs and hard disks, tape, CFast, xD
+cost :: £4 to £20 for 25 + £7 to £100 (largest £250+) + £100+ (largest £500+) + drive £3,500+, cartridge £60 to £100
+prices change :: Prices are approximate and change
+choosing :: pen drive to carry files; tape for large backups + tape and hard disks for very large amounts

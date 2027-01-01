@@ -1,0 +1,128 @@
+unit: 8
+title: Safety and security
+size: A3
+
+=== page
+# 8.2a Personal data | green
+## Personal and sensitive data
+| Type | Meaning and examples
+| **Personal** | identifies a **living person** ;; name, address, birth date, phone, photo ;; social security, national insurance, licence numbers ;; bank, medical, criminal records
+| **Sensitive** | could cause **serious harm, embarrassment, unfair treatment** ;; medical history, religion, politics ;; ethnic origin, sexual orientation, trade union
+- **Keep confidential**, or risk identity theft, fraud, discrimination, bullying
+- **Keep correct**, or risk wrong treatment, blame for crime (mixed-up fingerprints), refused loan, wrong exam results
+## Data protection act (DPA)
+- Law on how organisations, firms, governments use personal data, e.g. school, medical, tax records
+- Needed: computers make data easy to store, use, transfer
+- **Misuse** illegal: unauthorised viewing, falsifying, stealing, selling
+| Principle | Means
+| **1** Collected lawfully | with permission, told why
+| **2** Lawful purposes | only the stated purpose
+| **3** Relevant, not excessive | only what's needed
+| **4** Accurate, up to date | checked with you
+| **5** Not kept too long | old data deleted
+| **6** Your rights | see, correct, delete; compensation
+| **7** Kept secure | passwords, encryption, back-ups
+| **8** Not sent abroad unprotected | only to countries with DP laws
+
+# 8.2b eSafety | green
+## eSafety
+**Safe, responsible use** of technology (internet, online or web safety)
+- **Dangers**: cyber predators, cyber bullies, data theft, adult content
+- **Anonymity**: hard to trace, so some behave badly
+| Keep data private to stop | How it happens
+| **Identity theft** | someone pretends to be you
+| **Money theft** | card details used for cash, shopping
+| **Burglary** | holiday posts show house is empty
+| **Physical harm** | predators target children; uniform photos attract
+**SMART**: **S**afe: keep details private • **M**eeting is dangerous • **A**ccepting files is risky • **R**eliable? check • **T**ell a trusted adult
+| Using | Stay safe
+| **Internet** | sites adults recommend; search filters; tell parents, especially about strangers
+| **Email** | don't open or reply to unknown senders; attachments only from people you know; no personal data or photos
+| **Social media** | only friends you know; privacy controls; block and report users; never meet online contacts; no uniform photos
+| **Respect** | polite language; no inappropriate images; ask before posting others' data
+| **Gaming** | chat risks: bullying, scams, data loss; nickname; no personal or bank data; anti-virus, anti-spyware; block, report abusers
+
+# 8.1 Physical safety | blue
+## Physical safety
+**Precautions** that stop people being harmed by computers
+| Issue | Causes | Prevention
+| **Electrocution**: harm or death from current through body | spilt drinks ;; bare, damaged cables ;; faulty equipment ;; opening devices | insulate, replace cables ;; keep drinks away ;; report faults, don't use ;; only trained people open
+| **Fire**: mains-powered devices | overloaded sockets ;; left plugged in unattended ;; covered vents: overheating | enough sockets ;; unplug when away ;; keep vents clear ;; CO₂ extinguisher
+| **Tripping**: broken bones, strained ligaments | loose, trailing cables | cable covers ;; tuck under desks ;; use Wi-Fi
+| **Falling heavy equipment**, e.g. screens | near edge ;; flimsy desks | strong, spacious desks ;; keep from edge
+
+# 8.3a Security: threats | purple
+## Hacking
+**Accessing data without permission** to delete, change, copy or steal it: identity theft, fraud
+- **Methods**: password crackers (guess), sniffers (intercept), key loggers (record typing)
+- **Protect**: strong passwords, antivirus, firewall, encryption
+## Tricks to steal data
+| Threat | What happens
+| **Phishing** | fake **email** from "bank" asks for login; signs: bad grammar, urgency, wrong address, too good to be true
+| **Smishing** | **text** with fake link or number; may promise gifts
+| **Vishing** | **call** or voice message from fake bank, tax office asks for details or money
+| **Pharming** | malicious code on computer or server sends you to a **fake website** that takes details
+- **First three**: never give bank details, banks don't ask
+- Ignore unknown contacts, links, promises; don't reply
+- Report to email or phone provider to block sender
+- **Pharming**: check URL, https (fakes can use it), SSL certificate
+!pharming
+
+# 8.3b Malware, card fraud | purple
+## Malware: malicious software
+| Type | What it does
+| **Virus** | replicates; deletes, changes, steals data
+| **Trojan horse** | poses as harmless software
+| **Spyware** | secretly records sites, emails, bank details, key presses
+| **Key logger** | records typing, e.g. passwords
+- **Prevent**: updated anti-malware (blocks, removes, quarantines)
+- Trusted downloads only; scan files and memory sticks
+- No unknown attachments: viruses spread by email
+## Card fraud
+**Buying things** with another person's card details
+| Method | How | Prevention
+| **Key logging** | spyware sends typed card details to fraudster | anti-malware
+| **Shoulder surfing** | watching PIN entry at ATM, shop; card then stolen | cover keypad; don't use if watched
+| **Card cloning** | **skimmer** copies card to a fake; camera gets PIN | check reader; keep card in sight; check statements; cancel card
+
+# 8.3c Protecting data | purple
+## Ways to protect data
+Biometrics, digital certificates, SSL, encryption, firewalls, two-factor, user ids and passwords
+## < Passwords
+**Authentication**: proving you have the right to access data
+- **User id**: who you are, what you can access
+- **Password**: the key; strong = 8+ characters: letters, numbers, symbols
+- Keep secret, change often, one per account
+## > {fingerprint}Biometrics
+Body parts verify you; no password needed
+- Match with stored data gives access
+- Fingerprint, face shape
+- Eye: iris (coloured ring), retina (back)
+- Always with you, can't be forgotten; hard to forge
+## < Two-factor
+**Second check**: a stolen password isn't enough
+- **One-time passcode**: sent to phone, soon expires
+- **Physical token**: device makes the code
+- **Electronic token**: app, e.g. FreeOTP
+## > Digital certificate
+Proves an email or document is authentic, and its owner
+- From a **certificate authority (CA)**
+- Holds owner, serial number, dates, CA name and signature
+- **Public key**: encrypts data sent to owner
+## < Secure Socket Layer (SSL)
+**Encrypts data** between computer and web server: **https**, **padlock**
+!ssl
+- For shopping, cards, passwords; don't buy on http
+- **TLS** (Transport Layer Security): newer SSL
+## > Encryption
+Scrambles data into **ciphertext**; needs **decryption key**
+!encryption
+- Stolen data is **useless**, even if passwords fail
+- Protects laptops, email, cloud, websites
+- Use for bank, medical, ID data, messages, passwords
+- Shared key: pass key securely → encrypt → send → decrypt
+## Firewall
+**Monitors data** to and from internet; **blocks** data that breaks its rules
+!firewall
+- Blocks hackers, malware, unauthorised software
+- Blocks sites (file sharing) and search words

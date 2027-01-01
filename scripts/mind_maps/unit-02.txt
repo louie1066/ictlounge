@@ -1,0 +1,177 @@
+unit: 2
+title: Input and output devices
+size: A3
+
+=== page
+# 2.1a Input devices | blue
+## Input devices
+- **Input device**: hardware that enters data, instructions into a computer; sends them to processor; makes analogue data digital (binary)
+- **Manual**: by hand, user does most; **direct**: by machine
+- **Sensors**: continuous surroundings data, no user work (burglar alarm)
+## Keyboards and keypads
+| Device; //uses// | Advantages | Disadvantages
+| {keyboard}**Keyboard**: text, numbers, symbols, commands; QWERTY (first six top letters). //Documents, spreadsheets, passwords, commands// | Fast, easy; text checkable at once | Hurts wrists; takes space; slower than bar code scanner
+| {keypad}**Numeric keypad** (numbers, simple text); right of keyboard. //PINs, amounts (ATMs, chip and PIN), phone numbers// | Fast for numbers; fits mobiles | Small keys; hard for text
+- **RSI** (repetitive strain injury): painful wrists, fingers; **ergonomic keyboard** (natural shape, hand rest) helps
+- **Extra keys**: functions (volume), shortcuts, navigation (page up), OS (print screen)
+- **Ctrl +** **C** copy, **X** cut, **V** paste, **Z** undo, **S** save, **P** print, **B** bold, **I** italic; **Alt + F4** close; **PrtScr** screenshot
+## Pointing devices
+Move a pointer (cursor); select icons in a GUI (graphical user interface)
+| Device; //uses// | Advantages | Disadvantages
+| {mouse}**Mouse**: **optical** (light) or **ball**; **wired** or **wireless** (radio to dongle). **Left** selects, **right** menu, **side** previous web page, **wheel** scrolls. //Open, close, maximise, minimise, move, group, delete files; size, position images// | Faster than keys for icons, menus; easy to navigate; small | Hurts wrists (RSI); needs flat surface (not on trains); dirty ball less accurate
+| {touchpad}**Touchpad**: finger moves pointer; buttons or press. Replaces mouse on laptops. //As mouse// | Easier than keys; built in; no flat surface, dirt issues | Harder than mouse (drag and drop); RSI
+| {trackball}**Trackball**: big top ball rolled by hand, thumb; buttons. //As mouse; arcade games (durable)// | Ergonomic (RSI); accurate (images); no surface, travel limit | Costs more, harder than mouse
+
+# 2.1d Input devices: controllers | blue
+## Controllers
+| Device; //uses// | Advantages | Disadvantages
+| {remote}**Remote control**: infrared; signal pattern per button. //TVs, DVD / Blu-ray, music players, projectors; cranes, demolition, chemical-plant robots// | From afar: helps disabled; safer | Hard with limited hand use; signal interference
+| {joystick}**Joystick / controller**: stick moves pointer, character; buttons select, fire. //Games, flight simulators, cranes, machinery// | Simple; beats keys; hand, foot use aids disabled | Less control than mouse; RSI; hard for text
+| {wheel}**Driving wheel**: steering wheel, pedals (speed, brake), buttons (gears, commands). //Games; learner, lorry, bus, train simulators// | Realistic; smooth, accurate; easy to learn | Costs more than mouse; bulky; driving only; hard for text
+
+# 2.1b Input devices: screens, sound, images | blue
+## Touch screen
+| Device; //uses// | Advantages | Disadvantages
+| {touch}**Touch screen**: **input** (finger presses icons) and **output**. //Phones, tablets (save space), airport and tourist kiosks, whiteboards, driving theory tests// | Fast, easy; no training | Few options; can be costly; dirt, germs
+- **Resistive**: two layers join under pressure; **infrared**: beams at right angles form a grid
+- **Capacitive**: three layers; touch (finger, stylus) changes electric charge
+## Scanner and camera
+| Device; //uses// | Advantages | Disadvantages
+| {scanner}**2D scanner**: **flat-bed** (face down) or **hand-held** (moved across). //Digitise documents, certificates, photos; edit, keep if lost// | Beats retyping; edit, back up, repair | Quality below original; big files
+| {camera}**Digital camera** (replaced film): **memory card**, preview screen; USB, Bluetooth; video, sound; in phones. //Memories, presentations, web, newspapers, magazines, vlogs// | Edit, copy, delete; no film, printing; holds thousands | Needs computer skills; cheap: poor quality; artistry lost
+- **Resolution**: pixel (dot) count; **megapixels (MP)** = millions; more = sharper (24 MP beats 1 MP)
+- **D = dimension**: **1D** line (width or height); **2D** flat (width, height); **3D** adds depth
+- **Airport face check**: passport scan + officer's photo → software compares → identity verified
+## Microphone and light pen
+| Device; //uses// | Advantages | Disadvantages
+| {mic}**Microphone**: like ears: analogue sound → electrical signal → digital; built in, USB or Bluetooth. //Calls, narration, virtual assistants (Alexa, Siri), VoIP (Voice over Internet Protocol); hands-free driving; voice recognition: speech-to-text, car commands// | Beats typing; helps disabled; safer driving | Big files; homophones (see, sea); noise
+| {light-pen}**Light pen** (old): senses screen light to find position; draws on **CRT** (cathode ray tube); replaces mouse, tablet | Thin tip: beats touch; tiny | CRT only; less accurate than graphics tablet; tiring
+
+# 2.2a Direct data entry: cards | green
+## Card readers
+**Direct data entry**: little human work; fast, fewer errors
+| Reader; //uses// | Advantages | Disadvantages
+| {magstripe}**Magnetic stripe**: card **swiped** (pulled through); holds account number, name, expiry. //Bank, member cards; ATMs, EFTPOS, hotel keys// | **v chip and PIN**: very fast; no typing errors; waterproof; data not visible | Little data; no online swiping; damage loses data; easily cloned (copied)
+| {chip-pin}**Chip and PIN**: card inserted; **Personal Identification Number (PIN)** proves owner. //**EFTPOS** (Electronic Funds Transfer Point Of Sale, bank pays bank): supermarkets, restaurants, cafés, petrol, clothes shops// | **v stripe**: more secure (harder to clone); more data; portable reader | PIN forgotten or seen over shoulder
+| {contactless}**Contactless**: card, phone, smartwatch held close; chip and aerial send data by radio. //Shops, transport (tap on, off), ticket, vending machines// | Tap: fast; small payments need no PIN | Limit (above: PIN); thief can pay small sums; few cm range
+
+# 2.2d Direct data entry: RFID | green
+## Radio Frequency Identification (RFID)
+{rfid}**RFID reader**: aerial reads tags (chip + aerial) by radio. //Stock, pets, passports, card payments//
+|= Advantages v bar code | Disadvantages
+| More data, changeable ;; Range to 90 m (active tags) ;; Reads through wallets (no line of sight) ;; 30 to 40 reads a second ;; Tiny (rice grain); may replace bar codes | Costs more ;; Data (bank, passport) can be stolen by hand-held reader ;; Radio interference
+- **Pet**: tag under skin: ID number → database (owner's name, address, medication); lost pet returned
+- **Animal passport**: disease vaccinations checked on import
+- **Airport**: face, finger or eye scan compared with passport tag
+
+# 2.2c Shop checkout | green
+## Electronic point of sale (EPOS)
+- **1 Scan** bar code (digits in) → **2 Identify** product ID → **3 Search** database → **4 Return** price to bill; pay → **5 Update** stock (quantity reduced)
+- Price is in database, not bar code: change once
+
+# 2.2b Direct data entry: codes and marks | green
+## Bar codes and QR codes
+| Reader; //uses// | Advantages | Disadvantages
+| {barcode}**Bar code**: reflected red light gives product ID; at **POS** (point of sale) or hand-held (heavy items). //Shops, warehouses, libraries (ISBN), parcels, luggage// | Quick; no typing errors; easy price change | Costly setup; codes swapped to cheat; damaged: type in
+| {qr}**QR (Quick Response)**: any camera device with reader app | **v bar code**: more data; no laser reader; encryptable | May need internet; fake sites, malware
+- **QR code**: black (1), white (0) squares; **3 position squares** read upside down; **alignment square** reads at angles
+- **QR uses**: web links, adverts, downloads, messages, email, tickets, contacts, calendar, check-in, Wi-Fi passwords, geolocation, payments (MPay)
+- **Holds**: bar code about 13 digits (grows wider); QR 4296 characters (same size)
+## Marks and text
+| Reader; //uses// | Advantages | Disadvantages
+| {omr}**OMR** (Optical Mark Recognition/Reader): light on forms; pen, pencil marks reflect less. //Multiple choice tests (computer grades), questionnaires, lottery tickets// | 4000 forms an hour; accurate; no typing; fewer staff | Misplaced marks checked by eye; no text; jams
+| {ocr}**OCR** (Optical Character Recognition/Reader): 2D scanner + software makes editable text. //Passports, ID cards, number plates (fines), digitising books (preserve, e-readers), handwriting// | Beats retyping: cheap, no typos | Messy writing fails; proofread
+- **OCR steps**: scan → convert to digital text → edit, use
+
+=== page
+# 2.1c Input devices: sensors | blue
+## Sensors
+- **Sensor**: auto-inputs changing, measurable data, no human; for **monitoring**, **control**
+- **Analogue data** changes smoothly; **ADC** (analogue to digital converter) makes it digital
+!sensor-flow
+| Sensor | Detects; example use
+| **Motion (infrared)** | Broken **beam** or body heat (**PIR**, passive infrared); alarms, games
+| **Light** | Brightness; street lights
+| **Temperature** | Heat; central heating
+| **Pressure** | Touch, weight, collisions; robot vacuum hits wall
+| **Magnetism** | Field change; window open (parts apart), navigation, position tracking
+| **Moisture, humidity** | Water in soil, air; greenhouse sprinklers
+| **pH** | Acidity; low blood pH (oxygen starvation) alerts doctor
+| **Acoustic** | Sound; leaking pipes (LED lights), security
+| **Gas** | O₂, CO₂, carbon monoxide; air pollution (airports, weather apps), greenhouses
+| **Accelerometer** | Speed change; airbags, shake phone for camera
+| **Proximity** | Nearness; parking, automatic doors
+| **Flow** | Liquid, gas rate; fuel injection (air measured), exact drug doses
+| **Level** | Liquid height; fuel warning light, gauge; rivers, reservoirs
+|= Advantages | Disadvantages
+| More accurate than humans ;; Constant, never forgets ;; Instant response ;; Unmanned: safe near radiation ;; Cheaper over time | Wrong if faulty, dirty (parking crash) ;; Wear out (degrade) ;; Vandal damage, theft
+
+# Control and monitoring systems | purple
+## Processing
+- **Microprocessor**: compares sensor data with pre-set value, decides output; usually one job (a CPU has many)
+- **Pre-set value**: stored for comparison, e.g. heating on below 18°C
+- **>** more than; **<** less than; **>=** more or equal; **<=** less or equal; **=** equal
+- **Input frequency**: time between readings: high, continuous (vital signs); low, every 30 minutes (street lights)
+- **ADC** sensor → digital; **DAC** (digital to analogue converter): to analogue for output devices
+## Monitoring and control
+| | Monitoring (measuring) | Control
+| **Parts** | Sensors, microprocessor | Plus actuators
+| **Output** | Shows data, alarm | Actuators act
+| **Next input** | Not affected | Can change
+| **Greenhouse** | Alarm if out of range; gardener decides on window | Nothing if in range; else system opens or closes window
+## Examples
+| System | Sensors → action
+| **Vital signs** (monitor) | Heart, breathing, temperature (ADC) → display; out of range: alarm alerts doctors
+| **Burglar alarm** (monitor) | Infrared (movement), acoustic (noise), pressure (weight); intruder: actuator turns on siren, security light; else off
+| **River** (monitor) | Pollution levels
+| **Street lamps** | Light below pre-set: on; else off
+| **Central heating** | Checked every minute; below 20°C: gas valve opens, pump on; else off
+| **Anti-lock brakes** | Magnetic wheel speed, several times a second, against other 3: slower → less pressure; faster → more; same → no change
+| **Chemical process** | Below 70°C: heaters on, else off; pH above 3.5: valve opens, adds acid; else closes
+| **Sprinklers** | On if soil too dry, off when moist
+
+# 2.3c Output devices: actuators | orange
+## Actuators
+- **Actuator**: mechanical device turning computer's instruction into physical action (like muscles)
+- **Relay**: switches a circuit: lights, heaters, alarms, traffic lights
+- **Solenoid**: wire coil (magnet) pulls metal rod, spring returns it: switches, washing machine valves
+- **Motor**: moves greenhouse windows, automatic doors
+| Output | Use
+| **Valves** | Open, close outlets
+| **Pumps** | Push water round central heating
+| **Buzzers, alarms** | Get attention, scare intruders
+| **Lights, heaters** | Light streets; heat chemicals
+|= Advantages | Disadvantages
+| Computer controls valves, motors, alarms ;; Automatic: no person needed ;; Work in dangerous places ;; 24 hours a day, no tiring | Moving parts wear out ;; Fault stops system or causes damage ;; Stop in power cut without back-up ;; Expensive to buy, install
+
+# 2.3a Output devices: screens and sound | orange
+## Screens, projector, speaker
+**Output device**: gives digital results in a form people understand
+| Device; //uses// | Advantages | Disadvantages
+| {crt}**CRT** (cathode ray tube) monitor: old, very bulky, heavy; once cheapest, now rare. //Typing, image editing, games, films, CAD, light pen drawing// | Light pens; fast response; wide view; was cheaper | Bulky; risky to move; hot (fire); glare, flicker; power-hungry
+| {tft}**TFT** (thin film transistor): thin, flat; replaced CRT: better image, less space. //Desktops, laptops, tablets, phones// | Wall-mounts; less glare, heat, radiation, power | Poor at an angle; greyish blacks; no light pens
+| {touch}**Touch screen**: shows results (text, images, video) on the input screen; mostly TFT / LCD. //Phones, tablets, ATMs (menus, balance), kiosks (tickets, orders), in-car maps// | Saves space; easy | Smudges; cracks (costly); glare; tiring
+| {projector}**Projector**: **LCD** (liquid crystal display) or **DLP** (digital light processing); instant updates; HDMI or Wi-Fi; remote: on/off, input source, brightness, contrast. //Lessons, training, adverts, home cinema// | Big live image for many | Below monitor quality; costly (bulbs); noisy fans
+| {speaker}**Speaker**: wired, wireless or built in (beeps); **sound card**: digital to analogue. //Entertainment, calls, text to speech, voice assistants// | Whole room hears; reads aloud for blind | Disturbs others; good ones costly
+
+# 2.3b Output devices: printers | orange
+## Printers
+**Hard copy**: printout on paper or other material; permanent, needs no power, but not instant or easy to edit
+| Printer; //uses// | Advantages | Disadvantages
+| {laser}**Laser**: **toner** (powder) pressed on page; black or colour. //Big, high-quality jobs (CVs, reports, letters), school and office networks, quiet places// | Fast, high volume, quiet, top quality, reliable; toner lasts; cheap per page | Costly to buy; large; more power; old ones emit ozone; dirt harms drum
+| {inkjet}**Inkjet**: squirts **CMYK** (cyan, magenta, yellow, black) ink. //Photos, small colour jobs, e.g. one-off reports with charts// | Photo quality; cheap to buy; small, quiet; no ozone | Slow; cartridges small, run out fast; costly ink; smudges if wet
+| {dot-matrix}**Dot matrix**: pins hit inked ribbon (impact). //Garages, factories, warehouses, pay slips// | Copes with dirt, dust; carbon and continuous printing; very cheap to run | Very noisy, bad for offices; slowest; very poor quality (visible dots)
+- **Carbon copy**: pin impact copies to sheet below
+- **Continuous paper**: joined sheets fed through, separated after; can run overnight
+| Compare | Laser | Inkjet
+| **Pages per minute** | 100 | 20
+| **Paper tray** | 250 | 100
+| **Pages per cartridge** | 4000 | 220
+| **Cents per page** | 2 to 5 black, 15 colour | 5 to 10 black, 15 to 25 colour
+| **Printer price** | $140 to $800 | $100 to $500
+
+# 2.3d Output devices: plotter and 3D printer | orange
+## Plotter and 3D printer
+| Device; //uses// | Advantages | Disadvantages
+| {plotter}**Plotter** (wide-area printer): computer-moved coloured pens; very large paper; **drum** or **flatbed**; up to 42 inches (107 cm). //Blueprints, maps, posters; cutter cuts wood, plastic signs// | Huge, accurate, high-quality colour prints; cuts | Slow; costly to buy, maintain; large, noisy; hard to move
+| {printer3d}**3D printer**: builds solids in layers from **CAD** (computer aided design) file (shape, dimensions); metal, plastic, gold, fabric, acrylic, porcelain; mostly **PLA** (polylactic acid: melts, shaped, quickly sets). //Prosthetics (ears, legs), organ research, jet engine parts, car (vents), shoe and phone prototypes, hobby models// | Cheap, fast prototypes; flaws found early; sooner to market; less waste | Size limit; guns, illegal copies; big ones costly

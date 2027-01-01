@@ -1,0 +1,178 @@
+unit: 4
+title: Networks and the effects of using them
+size: A3
+
+=== page 1 / 0 ^ 1 / 2
+# 4.1a Network types | blue
+## A network
+**Two or more linked computers sharing data and resources**; not linked: **stand-alone**
+!network
+- **Size**: a few (home, school) to billions (internet); smallest: two smartphones by Bluetooth
+- **Enables** sharing files and data, printers, scanners and one internet connection; sending emails
+- **Joined by** cables (same room or building), Wi-Fi, telephone lines and satellites (long range)
+## Three main types
+| | **Local Area Network (LAN)** | **Wireless Local Area Network (WLAN)** | **Wide Area Network (WAN)**
+| **Area** | One room or small building; private, e.g. school | One room or small building; most homes | Cities, countries, global; internet is largest (network of networks)
+| **Computers** | Limited number | Limited number | Billions; many LANs and computers joined
+| **Links** | Ethernet cables | Wi-Fi (radio), router, wireless NIC (WNIC), built into most laptops, phones | Phone lines, fibre-optic, satellites, mobile data; router, modem
+| **Cost** | Cheaper hardware: NICs, cable | No expensive cables | Expensive: satellites, long cabling
+| **Pros** | Shares printers, scanners, internet, files (saves money) ;; Your data on any computer; back up to another ;; Easy email, messaging; data sent very fast ;; Harder to hack than WLAN ;; Network manager (administrator) monitors easily, changes passwords, rolls out updates | No cables to trip over ;; Cheaper set-up than LAN ;; Easy to add devices, printers ;; Use anywhere in range | Shares files worldwide ;; Quick email, instant messaging ;; Huge amount of information, files ;; Media, entertainment: music, videos ;; Online shopping, banking ;; e-commerce sites reach the world
+| **Cons** | Viruses spread easily, quickly ;; One hacked computer puts others at risk ;; Damaged cable or failed part can stop whole network ;; Unusable if main server fails ;; Cables can be tripped over ;; Shared internet slower ;; Too few printers: queues ;; High cost: servers, cabling | Dead zones, limited range: unsuited to large buildings ;; Anyone with wireless device can try to get in ;; Interference from other electronics ;; Slower than wired LAN | Anyone on internet can try to get in ;; Easy to get viruses, spyware from others ;; Phishing, scams for personal details, e.g. bank numbers ;; Children, adults exposed to undesirable material ;; Much slower than LAN ;; Hard to monitor: inappropriate content
+
+# 4.1c Network environments | blue
+## Internet, intranet and extranet
+!who-gets-in
+| | **Internet** | **Intranet** | **Extranet**
+| **What** | Global public network ("interconnected networks"); largest WAN; billions of devices | Private network inside one organisation, like a private internet | Private intranet also open to some outsiders; between internet and intranet
+| **Users** | No one owns; anyone connected; many users | Owned by one organisation; only authorised members; limited number | One organisation; members plus suppliers, customers, vendors; limited number
+| **Access** | Device, router or modem, ISP | Username and password; usually inside the building; login can limit parts (students, teachers) | Login; limited data
+| **Information** | Almost unlimited; world's largest shared source | Only organisation's own | Only organisation's own
+| **Threats** | Open to malware, fraudsters | Secured against online threats | Secured; extra risk from outsiders
+| **Uses** | Web pages (World Wide Web), email, file sharing, video and voice calls, streaming, banking, e-commerce, advertising, blogging, social media, multiplayer games | Web pages, staff email, sharing files; school: learning resources, course information, homework, news | Sharing with firms, e.g. stock orders
+| **Pros** | Information from anywhere; global contact; cheap VoIP (Voice over Internet Protocol) calls; helps disabled people live independently: shop, use services from home | More secure; sensitive data, e.g. finances, only for relevant people; no unsuitable sites, less time-wasting | Easy sharing; automatic orders when stock low; better customer service, e.g. delivery times, product changes
+| **Cons** | Misinformation spreads fast; cyber-crime (fraud, hacking); malware; gambling addiction; crimes against children by anonymous offenders | One hack exposes all data; set-up time and cost; complex, hard to learn | Expensive: hardware, software, training; outsiders raise risk of data breaches
+[+] **Similarities**: all use web pages and browsers
+
+# 4.1b Devices | blue
+## Router
+- **Connects** networks (LAN to WAN, wired LAN to wireless LAN); shares one internet connection
+- **Intelligent**: reads data, decides where to send it; converts it, e.g. binary to radio signals
+- Routes data packets by best, fastest route using IP addresses
+- **Routing table**: stores IP addresses; maps routes to other networks
+- **Hop**: each router data passes through
+## Data packets and IP addresses
+- **Data packet**: small piece of split data (about 1500 bytes), reassembled on arrival
+-- **header**: destination IP address; **payload**: the actual data
+- **IP (Internet Protocol) address**: unique number for each device on internet, like a postcode; shows roughly where you connect
+-- **public**: usually the router's; locates network; shared by its devices
+-- **private**: identifies each device, e.g. 192.168.0.2
+## Other network devices
+- **Seven devices**: router, NIC, network cable, hub, switch, bridge, modem
+- **Network Interface Card (NIC)**: connects one device; usually built in; port for cable (wired) or Wi-Fi (wireless)
+- **Network cable**: plugs into wired NIC; faster and more secure than wireless
+- **Bridge**: joins separate networks, e.g. cabled and wireless, to act as one LAN
+| | **Hub** | **Switch**
+| **Job** | Connects devices to share files, data | Connects devices to form a LAN
+| **Sends to** | Every device, wanted or not | Only the right device, by MAC (Media Access Control) address: 12 hexadecimal digits; packet holds sender's and receiver's
+| **Type** | Floods, slows network; non-intelligent; old | Less data, faster; intelligent; replaced hubs
+## Modem (Modulator Demodulator)
+- Connects to internet over telephone lines, which carry only **analogue** signals
+- **Modulate**: digital to analogue, by Digital to Analogue Converter (DAC)
+- **Demodulate**: analogue to digital, by Analogue to Digital Converter (ADC)
+- Built-in router: devices share; without one, only ONE device
+
+# 4.1d Setting up a network | blue
+## Small network
+- Up to 5 devices sharing internet; needs hardware, software, ISP
+- Larger networks need more advanced kit
+- **Internet Service Provider (ISP)**: company giving internet access for monthly or yearly fee (more for faster); gives username, password; in Macau: CTM, China Telecom
+- **Router or modem** uses the telephone network; phones, tablets can use a paid data plan
+| Hardware | Software
+| Computers; printers, scanners; router/modem, NICs (wired or wireless); network cables; telephone, cable or fibre line | **Firewall** (hackers) ;; **antivirus** (viruses, spyware) ;; **web browser** (web pages) ;; **email account**
+**Set-up steps**
+| Step | What to do | Step | What to do
+| **1** | Sign up, pay an ISP | **4** | Install, configure firewall and antivirus on each device
+| **2** | Connect router/modem to phone or cable line and box | **5** | Enter ISP login into router
+| **3** | Connect wired devices by network cable, others by Wi-Fi | **6** | Open a web browser on each device
+
+=== page
+# 4.1e Wi-Fi and Bluetooth | blue
+## Wireless networks
+- **Wireless**: without cables, using radio signals
+- **Hotspot** (access point): cafés, airports, hotels; router connects through ISP
+|= Advantages | Disadvantages
+| Move freely in range ;; No trailing wires: less tripping, tidier ;; Cheaper: no expensive cabling | Easier to hack than wired ;; Dead zones: weak or no signal ;; Thick walls, devices interfere ;; Possible health risks (unproven)
+## Wi-Fi and Bluetooth
+| | **Wi-Fi** | **Bluetooth**
+| **Network** | Wireless router; multiple devices share one connection | Wireless Personal Area Network (WPAN); close-by devices
+| **Uses** | Many computers in a large room or building; internet access | Keyboards, mice, printers, speakers; phone contacts; hands-free headsets (safer driving); game controllers
+| **Connect** | Click network name, SSID (Service Set Identifier); enter password; may list 2.4 and 5 GHz separately | Turn on; scan; send pair request; once paired, share data in range
+| **Range** | 45 m indoors, 90 m outdoors (2.4 GHz); shorter on 5 GHz | Usually up to 10 m. Class 1: 100 m, class 2 (most common): 10 m, class 3: 1 m
+| **Top speed** | 1300 Mbps (megabits per second): 100 GB in 10 minutes | 3 Mbps: 100 GB in 74 hours; too slow for PC networks (congestion)
+| **Frequency** | 2.4 GHz (up to 600 Mbps) or 5 GHz (up to 1300 Mbps) | 2.4 GHz only
+| **Encryption** | WPA2/WPA3 (Wi-Fi Protected Access), 128-bit, WPA3 better against password guessing; very hard to break; optional 192-bit enterprise mode (256-bit) | AES (Advanced Encryption Standard) 128-bit, only once paired; pairing without PIN does not confirm identity
+[+] **Both**: wireless radio waves, 2.4 GHz, encrypted
+
+# 4.1f Cloud computing | blue
+## Cloud computing
+- **Storing and using files and programs on internet servers**
+- **The cloud**: servers in **data centres** (millions of hard disk, solid-state drives); rented space
+- **Providers**: Google Cloud, Microsoft Azure, Amazon Web Services. Google has 10 to 100 exabytes, 2.5 million servers (estimates)
+- **1 exabyte**: 50 million 1 TB drives; 64 GB = 0.000000064; video: 100,000 years
+- **Create, edit, store, share** files from almost anywhere:
+-- upload (needs internet); automatic back-up and resaving
+-- others with accounts download copies, work together
+-- administrators control; synced for all; changes and authors tracked
+- **Uses**: storage (some 15 GB free), documents, spreadsheets, slideshows (Google apps), streaming without download (YouTube, Netflix)
+- **Private cloud** (one person or organisation): authorised users only; secure
+- **Issues**: firm closes: data lost; hacking (no logins, ID documents); forgotten login; rogue staff
+| | **Cloud** | [+] **Own device**
+| **Pros** | Any internet device; easy transfer (shared folder); provider backs up, recovers | Works offline; you control access
+| **Cons** | Needs internet, poor if slow; not 100% secure; large storage costs a lot | You back up; loss, theft, damage
+
+# 4.2a Security and threats | green
+## Network threats
+- Unauthorised people try to get at data; risk higher with internet
+- **Hacking**: getting into computer, network or account without permission, e.g. guessing or intercepting passwords
+- **Weak passwords expose** files, email, bank, shopping accounts
+- **Why hack**: money (bank details, ransomware demands), data breaches, **hacktivists** (e.g. Anonymous), espionage (state secrets), showing they are smart
+| Method | How it works
+| **Password cracking** | Software tries millions of combinations
+| **Keylogging** | Software records keystrokes, sends to hacker
+| **DNS spoofing** | Address lookup changed: real web address opens fake site
+| **Phishing** | Bait (email, social media) tricks you into giving passwords
+## Malware
+- **Harmful software** made for malicious purposes, e.g. viruses, spyware
+- **Virus**: copies itself (replicates); uses resources, slows computer; may damage or delete files; spreads fast on networks
+- **Spyware**: installed without owner knowing; steals data for fraud; records websites visited, email addresses, bank details, keystrokes
+- **Aims**: fill storage, crash system, pop-up adverts, steal or delete files, take money or buy online, identity theft
+## Security of data transfer
+- Data sent can be **intercepted** (captured)
+- **Privacy**: personal data seen only by those who need it
+- **Confidentiality**: sensitive information, authorised readers only
+- **Keep private**: bank, card, medical records, students' details and exam results
+- **Protect**: encryption (scrambled, unreadable if intercepted); strong passwords, authentication; https websites, WPA2/WPA3 Wi-Fi
+## Anti-malware and avoiding infection
+- **Reduce risk**: block, remove (known viruses), quarantine; avoid infection
+- **Antivirus**: finds and deletes viruses; **shield** against infection
+- **Anti-malware**: blocks, removes malware. **Anti-spyware**: detects, removes spyware
+- **Keep running** (load at start-up), **up to date** (auto-update): new threats
+| **Proactive** | **Reactive**
+| Stops threats before they infect | Used after suspected infection: some damage may be done
+- **Quarantine** if unsure or cannot remove: separate storage area so it cannot spread; user reviews: remove or keep
+- No emails or attachments from unknown people; install only from trusted sources, not downloaded films, music, games, software
+- **Scan** portable storage (flash drives, external hard drives) and downloads
+- Change passwords often: stolen one works only briefly
+- **Fake websites** (website spoofing): wrong URL; poor spelling, grammar; not working; missing or unlocked padlock
+- Logging in there steals ID, password or downloads malware
+
+# 4.2c Authentication | green
+## Passwords
+- **Authentication**: checking only authorised people use a network's computers, resources
+- **Username** sets what you can access; **password** proves your right, like a key
+- **Characters**: letters, numbers, symbols; dots mask them to stop shoulder surfing
+- **Cracking**: brute force programs (longer, complex passwords take longer); **avoid interception**: anti-spyware, e.g. Malwarebytes; change regularly; never tell anyone
+| Weak: easy to crack | Strong: much harder, not impossible
+| Short; only letters or only numbers; common; personal details (name, birthday, pet) | At least 8 characters; upper and lower case, numbers, symbols; random
+| abc123, qwerty, 1234567, Password1 | Rucksp!n94
+## Other authentication methods
+Can be backed up by a password in case they fail. **Two-factor authentication**: two checks, e.g. password plus token code; login details alone not enough
+| Method | How it works
+| {zero-login}**Zero login** | No password typed; knows phone, face, fingerprint, how you type and use device ;; Linked accounts ask on phone: Yes allows, No blocks
+| {fingerprint}**Biometrics** | **fingerprint** (on scanner), **retina** (back of eye), **iris** (coloured ring round pupil) or **face** shape, matched to stored data; no match, no access ;; unique, even identical twins; cannot be lost, forgotten, stolen
+| {stripe-card}**Magnetic stripe / ID card** | Swiped through reader; holds name, ID number, access rights; unknown ID refused; if lost, use password ;; Hotel door cards similar
+| {smart-card}**Smart card** | Also photo, name, employee ID; microchip data opens computers, rooms, buildings, copiers
+| {physical-token}**Physical token** | Device making one-time code, used with password (banks)
+| {electronic-token}**Electronic token** | One-time code from mobile phone app, e.g. Google Authenticator; no extra device; plus password or biometric
+
+# 4.2b Electronic conferencing | green
+## Video, audio and web conferencing
+**Electronic conferencing**: virtual meetings using a computing device over a network, near or far
+| | **Video-conferencing** | **Audio-conferencing** | **Web-conferencing (webinar)**
+| **What** | Two or more people see, hear, talk over internet | Sound only, sent by VoIP | One presenter to large audience, mostly one-way
+| **Seen** | Everyone; all can interact | No one | Only presenter; viewers usually cannot see or speak to each other
+| **Uses** | [+] New York to Tokyo meetings, interviews, lessons | [+] Team meetings, group calls; cheaper than mobiles, especially abroad | Lectures, presentations, seminars, training
+| **Hardware** | Computer or smartphone (has all): webcam, microphone, monitor (screen), speakers | Computer or mobile: mic, speakers, screen (to choose contact) | Computer, phone: screen, speakers; [+] presenter: mic, webcam
+| **Software** | App (Zoom, WhatsApp); fast broadband or fibre | App (Zoom, FaceTime); slow broadband will do | [+] Browser or app; fast, stable internet
+| **Pros** | No travel cost, time or risk; more productive; more meetings, deals; less pollution; more attend | As video; works on slow internet; can sound better; no camera needed | As video; efficient training of many, anywhere; most devices can join
+| **Cons** | Costly equipment; camera shy, face-to-face suits some; no internet, no meeting; cannot pass paper or objects; slow internet: poor video, sound out of sync | As video; facial expressions, reactions not seen | As video; freezes if internet slow; too many viewers lower quality unless host very fast
