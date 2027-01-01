@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Put finished maps on the site:  python3 scripts/mind_maps/install.py OUT_FOLDER     (needs: pip install pymupdf)
 
-Copies the 10 clean PDFs made by build.py to files/mind-maps, adds the logo (stamp_mind_maps.py), joins them into the
-combined PDF with one bookmark for each unit, then makes the thumbnails (make_mind_maps.py)."""
+Copies the 10 PDFs made by branch.py to files/mind-maps, joins them into the combined PDF with one bookmark for each unit,
+then makes the thumbnails (make_mind_maps.py). The logo is already on each page, so no logo is stamped."""
 import shutil
 import subprocess
 import sys
@@ -30,8 +30,10 @@ def join():
 def main():
     src = Path(sys.argv[1])
     for n in range(1, 11):
-        shutil.copyfile(src / f"Unit {n:02} Mind Map.pdf", MAPS / f"unit-{n}-mind-map.pdf")
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "stamp_mind_maps.py")], check=True)
+        with pymupdf.open(src / f"Unit {n:02} Branch Mind Map.pdf") as unit:
+            # the keyword tells stamp_mind_maps.py that the logo is there already
+            unit.set_metadata({"title": f"IGCSE ICT 0417 Unit {n} Mind Map", "keywords": KEY})
+            unit.save(MAPS / f"unit-{n}-mind-map.pdf", garbage=4, deflate=True)
     join()
     with tempfile.TemporaryDirectory() as tmp:
         for pdf in MAPS.glob("*.pdf"):
