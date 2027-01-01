@@ -425,7 +425,8 @@
     }
     function warning() {
       if (!sim.ok) { return "This circuit cannot be worked out. Check your wires."; }
-      return warnText(sim.warnings);
+      var filling = c.parts.some(function (p) { return p.type === "capacitor" && sim.i(p.id) > 0.5; });   // an empty capacitor takes a big current for about a hundredth of a second: that is not a short circuit
+      return warnText(filling ? sim.warnings.filter(function (w) { return w.kind !== "short"; }) : sim.warnings);
     }
 
     function size() {
