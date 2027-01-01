@@ -209,7 +209,8 @@ def run(page):
         return {hint, move: sent.slice(), h: legal(f, h.uci), m: legal(f, m.uci), ms: h.ms};
     }""", POSITIONS[1])
     check(r["h"] and r["m"] and "setoption name Skill Level value 20" in r["hint"] and "go movetime 700" in r["hint"]
-          and "setoption name Skill Level value 4" in r["move"] and "go depth 5 movetime 3000" in r["move"],
+          and "setoption name MultiPV value 1" in r["hint"]
+          and "setoption name MultiPV value 250" in r["move"] and "go depth 1 movetime 3000" in r["move"],
           "hint at full strength (%.0f ms), then the normal move restores level 4" % r["ms"])
 
     r = page.evaluate("""async f => {

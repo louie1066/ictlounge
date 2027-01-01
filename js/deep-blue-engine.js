@@ -12,14 +12,40 @@
   var TOP = 20;
   var MOVE = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
 
-  // Ratings are approximate. null means full strength.
-  var ELO = [1345, 1445, 1565, 1730, 1955, 2195, 2385, 2520, 2625, 2710, 2785, 2850, 2910, 2965, 3010, 3055, 3100,
+  // Levels 0 to 4 are for beginners. The engine scores every move, then a random error is added to each score.
+  // The number is the size of the error in hundredths of a pawn: a bigger number means more mistakes.
+  var ERRORS = [250, 185, 135, 100, 75];
+  // Levels 5 to 10 use Stockfish's own skill levels 0 to 10, two at a time. From 11 the two numbers are the same.
+  function skillFor(level) { return level > 10 ? level : (level - 5) * 2; }
+
+  // Ratings are approximate, on the scale used for chess engines. null means no rating is shown.
+  var ELO = [null, null, null, null, null, null, null, null, null, null, null, 2850, 2910, 2965, 3010, 3055, 3100,
     3140, 3175, 3190, null];
-  var NAMES = ["Easiest", "Improver", "Club player", "Strong club player", "Expert", "Candidate master",
-    "International master", "Grandmaster", "Strong grandmaster", "Super grandmaster", "World champion", "Deep Blue",
+  var NAMES = ["Beginner", "New player", "Learner", "Improver", "Casual player", "Club player", "Good club player",
+    "Strong club player", "Tournament player", "Strong tournament player", "Expert", "Deep Blue",
     "Beyond Deep Blue", "Beyond Deep Blue", "Beyond Deep Blue", "Beyond Deep Blue", "Beyond Deep Blue",
     "Beyond Deep Blue", "Beyond Deep Blue", "Beyond Deep Blue", "Full strength"];
   var LEVELS = ELO.map(function (elo, i) { return { level: i, elo: elo, name: NAMES[i] }; });
+
+  var SCORE = / score (cp|mate) (-?\d+) .* pv ([a-h][1-8][a-h][1-8][qrbn]?)/;
+
+  // Read one "info" line and keep the score of its move. Scores are limited, so a beginner can miss a checkmate too.
+  function keepScore(scores, line) {
+    var m = SCORE.exec(line);
+    if (!m) { return; }
+    var n = Number(m[2]);
+    scores[m[3]] = m[1] === "mate" ? (n > 0 ? 1500 : -1500) : Math.max(-1000, Math.min(1000, n));
+  }
+
+  // Add a random error to every score and give back the move that now looks best.
+  function beginnerMove(scores, error) {
+    var best = null, top = -Infinity;
+    Object.keys(scores).forEach(function (move) {
+      var value = scores[move] - error * Math.log(-Math.log(Math.random()));
+      if (value > top) { top = value; best = move; }
+    });
+    return best;
+  }
 
   function create(options) {
     var opts = options || {};
@@ -90,9 +116,11 @@
         disarm();
         ready = true;
         pump();
+      } else if (active && active.error && line.indexOf("info ") === 0) {
+        keepScore(active.scores, line);
       } else if (line.indexOf("bestmove") === 0 && active) {
         var job = active;
-        var move = line.split(" ")[1];
+        var move = (job.error && beginnerMove(job.scores, job.error)) || line.split(" ")[1];
         disarm();
         active = null;
         pump();
@@ -116,6 +144,7 @@
       active = pending;
       pending = null;
       send("setoption name Skill Level value " + active.skill);
+      send("setoption name MultiPV value " + (active.error ? 250 : 1));   // how many moves to score: all of them, or just the best
       send("position fen " + active.fen);
       arm();
       send(active.go);
@@ -131,11 +160,12 @@
       }
     }
 
-    function request(fen, skill, go, callback) {
+    function request(fen, skill, go, callback, error) {
       if (dead) { return; }
       cancel();
       // A line break in the position would be read by the engine as a second command.
-      pending = { fen: String(fen).replace(/[\r\n]+/g, " "), skill: skill, go: go, callback: callback, stopped: false };
+      pending = { fen: String(fen).replace(/[\r\n]+/g, " "), skill: skill, go: go, callback: callback, stopped: false,
+        error: error || 0, scores: {} };
       if (!worker) { load(); } else { pump(); }
     }
 
@@ -144,8 +174,10 @@
         var n = Math.round(Number(level));
         if (level === null || level === "" || isNaN(n)) { n = DEFAULT_LEVEL; }
         n = Math.max(0, Math.min(TOP, n));
-        // Stockfish picks its weaker move at depth level + 1, so searching deeper would only waste battery.
-        request(fen, n, n === TOP ? "go movetime 2000" : "go depth " + (n + 1) + " movetime 3000", callback);
+        if (n < ERRORS.length) { request(fen, TOP, "go depth 1 movetime 3000", callback, ERRORS[n]); return; }
+        var skill = skillFor(n);
+        // Stockfish picks its weaker move at depth skill + 1, so searching deeper would only waste battery.
+        request(fen, skill, n === TOP ? "go movetime 2000" : "go depth " + (skill + 1) + " movetime 3000", callback);
       },
       hint: function (fen, callback) {
         request(fen, TOP, "go movetime 700", callback);
