@@ -1,0 +1,2160 @@
+{
+ "lessons": [
+  {
+   "id": "the-breadboard",
+   "title": "The Breadboard",
+   "summary": "Learn which holes are joined, use the rails and power a buzzer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Holes joined in groups",
+     "html": "<p>A <strong>breadboard</strong> lets you build a circuit by pushing legs into holes.</p><!--term--><p>Under the plastic are strips of metal. They join the holes for you.</p><ul><li>The five holes a, b, c, d and e in one column are joined.</li><li>The five holes f, g, h, i and j in one column are joined.</li><li>The gap in the middle keeps the two groups apart.</li><li>One column is <strong>not</strong> joined to the next.</li></ul>",
+     "image": {
+      "src": "electronics-course/s3-inside.svg",
+      "alt": "Inside a breadboard: holes a to e in a column are joined by a metal strip, and so are holes f to j. The gap keeps them apart",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Breadboard",
+       "say": "A board full of holes that joins parts with no glue or solder.",
+       "eg": "A 400-hole board"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "a to e",
+       "say": "One column, joined"
+      },
+      {
+       "code": "f to j",
+       "say": "One column, joined"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which hole is joined to hole a3?",
+     "options": [
+      "c3",
+      "a4",
+      "f3",
+      "c4"
+     ],
+     "answer": 0,
+     "explain": "Holes a to e in column 3 are joined. f3 is on the other side of the gap."
+    },
+    {
+     "type": "learn",
+     "title": "Rails and jumper wires",
+     "html": "<p>The long lines at the top and bottom are the <strong>rails</strong>. Join the battery to them, and you can take + and − from anywhere along the board.</p><!--term--><p>A <strong>jumper wire</strong> joins one group of holes to another.</p><!--term--><p>On the Circuit Bench, tap one hole and then another to add a jumper wire.</p>",
+     "image": {
+      "src": "electronics-course/s3-rails.svg",
+      "alt": "A breadboard with a red plus rail and a blue minus rail. The battery is joined to them, and jumper wires take power into the columns",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Rail",
+       "say": "A long line of joined holes for + or −.",
+       "eg": "The red + line"
+      },
+      {
+       "word": "Jumper wire",
+       "say": "A short wire with a pin at each end.",
+       "eg": "Rail to hole a5"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "+ rail",
+       "say": "Joined along its length"
+      },
+      {
+       "code": "− rail",
+       "say": "Separate from +"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Do not skip a part",
+     "html": "<p>Put the two legs of a part in <strong>different</strong> columns.</p><p>If both legs are in one group, the metal strip joins them. The current goes along the strip and misses the part.</p>",
+     "image": {
+      "src": "electronics-course/s3-skip.svg",
+      "alt": "Wrong: both legs of a resistor are in one column, so the current goes past it. Right: the legs are in different columns",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Five holes in a column are joined: a to e, or f to j.",
+      "The gap in the middle keeps the two groups apart.",
+      "A rail is joined along its length. The + and − rails are separate.",
+      "Never put both legs of a part in the same group of five."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Tap the words to finish the sentences.",
+     "code": [
+      "Five holes in one [[column]] are joined.",
+      "The long lines for + and − are the [[rails]].",
+      "Two legs of one part go in [[different]] columns."
+     ],
+     "extra": [
+      "row",
+      "same"
+     ],
+     "explain": "Columns of five are joined, and rails run along the board."
+    },
+    {
+     "type": "code",
+     "title": "Make the buzzer sound",
+     "html": "<p>The buzzer is already on the board. Give it power with four wires.</p>",
+     "hint": "Battery to rails first. Then + rail to the buzzer's + leg, and the buzzer's − leg to the − rail.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 5,
+         "y": 12,
+         "turn": 0
+        }
+       ],
+       "wires": []
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 5,
+         "y": 12,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:5,16",
+         "b": "h:5,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:8,14",
+         "b": "h:8,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the <b>+ dot</b> on the battery. Then tap hole 2 in the <b>red + line</b>.",
+        "tap": [
+         "p:B1:0",
+         "h:2,16"
+        ],
+        "word": [
+         "rail",
+         "A long line of joined holes."
+        ]
+       },
+       {
+        "say": "Tap the <b>− dot</b> on the battery. Then tap hole 4 in the <b>blue − line</b>.",
+        "tap": [
+         "p:B1:1",
+         "h:4,17"
+        ]
+       },
+       {
+        "say": "Tap hole 5 in the <b>red + line</b>. Then tap hole <b>a5</b>, below the buzzer's + leg.",
+        "tap": [
+         "h:5,16",
+         "h:5,14"
+        ],
+        "word": [
+         "jumper wire",
+         "A short wire with a pin at each end."
+        ]
+       },
+       {
+        "say": "Tap hole <b>a8</b>. Then tap hole 8 in the <b>blue − line</b>.",
+        "tap": [
+         "h:8,14",
+         "h:8,17"
+        ]
+       },
+       {
+        "say": "Tap the <b>Sound</b> button under the board to hear it.",
+        "tap": [
+         "do:sound"
+        ]
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "buzzer"
+       ],
+       "label": "Makes the buzzer sound",
+       "fail": "The buzzer is silent. Check all four wires."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Join battery + to the + rail and battery − to the − rail.",
+      "Join the + rail to a5.",
+      "Join a8 to the − rail."
+     ],
+     "done": "The buzzer's legs are in different columns, so the current goes through it."
+    },
+    {
+     "type": "learn",
+     "title": "Use a real breadboard (optional)",
+     "html": "<p>If you have the parts, build it for real. Take the battery off while you push parts in.</p><ul><li>Push each leg straight down.</li><li>Clip the battery snap on last.</li><li>Red goes to +. Black goes to −.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "light-an-led",
+   "title": "Light an LED",
+   "summary": "Meet the LED and light it safely with a resistor.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Meet the LED",
+     "html": "<p><strong>LED</strong> stands for light-emitting diode. That means a part that gives out light and lets current through one way.</p><!--term--><p>Look at its two legs. The <strong>long</strong> leg is +. The <strong>short</strong> leg is −.</p>",
+     "image": {
+      "src": "electronics-course/s3-led-legs.svg",
+      "alt": "A red LED. The long leg is plus and the short leg is minus",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "LED",
+       "say": "A small light that lets current through one way only.",
+       "eg": "The power light on a charger"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Long leg",
+       "say": "+"
+      },
+      {
+       "code": "Short leg",
+       "say": "−"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "It needs a resistor",
+     "html": "<p>An LED joined straight to a 9 V battery gets far too much current. It burns out.</p><p>A resistor in the same loop keeps the current small. It can go before the LED or after it.</p>",
+     "image": {
+      "src": "electronics-course/s3-led-loop.svg",
+      "alt": "Circuit diagram: a 9 volt battery, a 470 ohm resistor and an LED in one loop",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does an LED need in its loop?",
+     "options": [
+      "A resistor",
+      "A second battery",
+      "A buzzer",
+      "Nothing else"
+     ],
+     "answer": 0,
+     "explain": "The resistor keeps the current small, so the LED is safe."
+    },
+    {
+     "type": "code",
+     "title": "Light the LED",
+     "html": "<p>The resistor and the LED are in place. Add two jumper wires.</p>",
+     "hint": "One wire brings + to the resistor. One takes the LED's short leg to −.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:8,14",
+         "b": "h:8,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap hole 3 in the <b>red + line</b>. Then tap hole <b>a3</b>, below the resistor.",
+        "tap": [
+         "h:3,16",
+         "h:3,14"
+        ]
+       },
+       {
+        "say": "Tap hole <b>a8</b>, below the LED's short leg. Then tap hole 8 in the <b>blue − line</b>.",
+        "tap": [
+         "h:8,14",
+         "h:8,17"
+        ]
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Lights the LED",
+       "fail": "The LED is off. Check both wires."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Join the + rail to a3.",
+      "Join a8 to the − rail."
+     ],
+     "done": "The current goes through the resistor, then the LED."
+    },
+    {
+     "type": "code",
+     "title": "Turn it round",
+     "html": "<p>This LED stays off. It is the wrong way round.</p>",
+     "hint": "The + leg of the LED must be on the resistor's side. That is on the right.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 8,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:12,16",
+         "b": "h:12,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:7,14",
+         "b": "h:7,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 8,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 8,
+         "y": 13,
+         "turn": 2,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:12,16",
+         "b": "h:12,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:7,14",
+         "b": "h:7,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the <b>LED</b>. Then tap <b>Turn</b> under the board, once.",
+        "tap": [
+         "D1",
+         "do:turn"
+        ],
+        "done": {
+         "type": "works",
+         "on": [
+          "led"
+         ],
+         "fail": ""
+        }
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Lights the LED",
+       "fail": "The LED is still off. Its + leg must be on the right."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Tap the LED.",
+      "Tap Turn."
+     ],
+     "done": "An LED only lights the right way round."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which leg of an LED is +?",
+     "options": [
+      "The long leg",
+      "The short leg",
+      "Either leg",
+      "The leg with a stripe"
+     ],
+     "answer": 0,
+     "explain": "Long is +, short is −.",
+     "remember": [
+      "The long leg is +. The short leg is −.",
+      "An LED needs a resistor in its loop.",
+      "Switches, push buttons and resistors work either way round. LEDs and buzzers do not."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choose-the-resistor",
+   "title": "Choose the Resistor",
+   "summary": "Work out the LED current with Ohm's law and check it with the meter.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The voltage is shared",
+     "html": "<p>The battery gives 9 V. While it is lit, our red LED uses about 2 V. This is its <strong>LED voltage</strong>.</p><!--term--><p>The resistor gets the rest: 9 V − 2 V = 7 V.</p>",
+     "image": {
+      "src": "electronics-course/s3-share.svg",
+      "alt": "A bar of 9 volts split into 2 volts for the LED and 7 volts for the resistor",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "LED voltage",
+       "say": "The voltage an LED uses while it is lit.",
+       "eg": "About 2 V for our red LED"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "9 V − 2 V",
+       "say": "7 V for the resistor"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Work out the current",
+     "html": "<p>Use Ohm's law on the resistor: current = voltage ÷ resistance.</p><ul><li>7 ÷ 470 = 0.015 A (to three decimal places).</li><li>That is about 15 mA.</li></ul><p>To choose a resistor, work the other way round. For 15 mA: 7 ÷ 0.015 = about 467 Ω. Shops do not sell 467 Ω, so use 470 Ω. This is a <strong>standard value</strong>.</p><!--term-->",
+     "image": {
+      "src": "electronics-course/s3-calc.svg",
+      "alt": "Three steps: 9 minus 2 is 7 volts, 7 divided by 470 is 0.015 amps, which is about 15 milliamps",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Standard value",
+       "say": "A resistor value that shops sell.",
+       "eg": "470 Ω, not 467 Ω"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "I = (9 − 2) ÷ R",
+       "say": "LED current"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Work out the current with a 1000 Ω resistor.",
+     "code": [
+      "9 V − 2 V = [[7]] V",
+      "7 V ÷ 1000 Ω = [[0.007]] A",
+      "That is [[7]] mA."
+     ],
+     "extra": [
+      "9",
+      "70"
+     ],
+     "explain": "7 ÷ 1000 = 0.007 A, which is 7 mA."
+    },
+    {
+     "type": "code",
+     "title": "Brighten the LED",
+     "html": "<p>This LED is very dim. Its resistor is 4.7 kΩ. Choose a better one.</p>",
+     "hint": "You want about 15 mA.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 4700
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:8,14",
+         "b": "h:8,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:8,14",
+         "b": "h:8,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the <b>resistor</b> to pick it.",
+        "tap": [
+         "R1"
+        ]
+       },
+       {
+        "say": "Tap <b>470 Ω</b> under the board.",
+        "done": {
+         "type": "amps",
+         "of": "led",
+         "min": 10,
+         "max": 20,
+         "fail": ""
+        }
+       },
+       {
+        "say": "Now tap the <b>LED</b>. Read its mA under the board, and answer the question. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "numbers": true,
+      "ask": [
+       {
+        "say": "How many mA go through the LED now?",
+        "unit": "mA",
+        "answer": 14.8,
+        "tol": 3,
+        "fail": "that is not right. Tap the LED and read the mA."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "amps",
+       "of": "led",
+       "min": 10,
+       "max": 20,
+       "label": "Gives the LED between 10 and 20 mA",
+       "fail": "Choose 470 Ω."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer",
+       "fail": ""
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Tap the resistor and choose 470 Ω.",
+      "The LED gets about 15 mA."
+     ],
+     "done": "470 Ω gives the LED about 15 mA."
+    },
+    {
+     "type": "code",
+     "title": "Measure the current",
+     "html": "<p>Check your sum with the meter. Put the meter in the place of one wire.</p>",
+     "hint": "On mA, the meter must be part of the loop.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:8,14",
+         "b": "h:8,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        }
+       ],
+       "probes": [
+        "h:8,14",
+        "h:8,17"
+       ],
+       "mode": "mA"
+      },
+      "steps": [
+       {
+        "say": "Tap <b>mA</b> under the board.",
+        "tap": [
+         "do:mA"
+        ]
+       },
+       {
+        "say": "Tap the wire from <b>a8</b> to the <b>− line</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W4",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>red probe</b>. Then tap hole <b>a8</b>.",
+        "tap": [
+         "probe0",
+         "h:8,14"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>. Then tap hole 8 in the <b>blue − line</b>.",
+        "tap": [
+         "probe1",
+         "h:8,17"
+        ]
+       },
+       {
+        "say": "Read the meter. Compare it with your sum: about 15 mA. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA"
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "mA",
+       "min": 14,
+       "max": 16,
+       "label": "Measures the LED current",
+       "fail": "It should show about 15 mA."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Set the meter to mA.",
+      "Delete the wire from a8 to the − rail.",
+      "Put the red probe in a8 and the black probe in the − rail."
+     ],
+     "done": "The meter agrees with the sum."
+    },
+    {
+     "type": "quiz",
+     "ask": "You change the resistor from 470 Ω to 1000 Ω. What happens to the LED?",
+     "options": [
+      "It gets dimmer",
+      "It gets brighter",
+      "It burns out",
+      "Nothing changes"
+     ],
+     "answer": 0,
+     "explain": "More ohms means less current, so less light.",
+     "remember": [
+      "First, take away the LED voltage: 9 V − 2 V = 7 V.",
+      "Then divide by the resistance: 7 V ÷ 470 Ω = about 15 mA.",
+      "Keep the LED current at 20 mA or less.",
+      "More ohms means a dimmer LED."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-the-fault",
+   "title": "Find the Fault",
+   "summary": "Glitch has broken four circuits. Check them in order and fix them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Glitch has been busy",
+     "html": "<div class=\"lb-glitch\"><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p>I broke four circuits. One <strong>fault</strong> in each. Bet you can't find them!</p></div><!--term--><p>Do not guess. Check in the same order every time:</p><ol><li>The battery and the rails.</li><li>Each part and wire, from + to −.</li><li>Which way round each part is.</li></ol>",
+     "image": {
+      "src": "electronics-course/s3-check.svg",
+      "alt": "A loop to check in order: battery, plus rail, resistor, LED, minus rail",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Fault",
+       "say": "Something wrong that stops a circuit working properly.",
+       "eg": "A leg in the wrong hole"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Fault finding",
+       "say": "Rails first, then follow the loop"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Circuit 1",
+     "html": "<p>The LED should be on. It is dark.</p>",
+     "hint": "Check the rails first. Then go through each part and wire in turn.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,17",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:8,14",
+         "b": "h:8,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:8,14",
+         "b": "h:8,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Find the fault. Start at the <b>+ line</b> and follow the loop with your eyes. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "The first wire starts in the blue line. Tap that <b>wire</b> by a3, then <b>Delete</b>.",
+        "tap": [
+         "W3",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap hole 3 in the <b>red + line</b>. Then tap hole <b>a3</b>.",
+        "tap": [
+         "h:3,16",
+         "h:3,14"
+        ]
+       }
+      ],
+      "ask": [
+       {
+        "say": "What was wrong?",
+        "options": [
+         "A wire went to the wrong rail",
+         "The LED was the wrong way round",
+         "The resistor was too big"
+        ],
+        "answer": 0,
+        "fail": "Look again at what you changed."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Works again",
+       "fail": "It still does not work. Follow the loop again."
+      },
+      {
+       "type": "asks",
+       "label": "Names the fault",
+       "fail": ""
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Delete the wire from the − rail to a3.",
+      "Join the + rail to a3."
+     ],
+     "done": "Fault found and fixed."
+    },
+    {
+     "type": "code",
+     "title": "Circuit 2",
+     "html": "<p>The LED should be on. It is dark.</p>",
+     "hint": "Check the rails first. Then go through each part and wire in turn.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 8,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:9,14",
+         "b": "h:9,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 8,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:9,14",
+         "b": "h:9,17",
+         "color": "black"
+        },
+        {
+         "id": "W5",
+         "a": "h:7,14",
+         "b": "h:8,14",
+         "color": "blue"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Find the fault. Start at the <b>+ line</b> and follow the loop with your eyes. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "The resistor ends in column 7. The LED starts in column 8. Tap hole <b>a7</b>, then <b>a8</b>.",
+        "tap": [
+         "h:7,14",
+         "h:8,14"
+        ]
+       }
+      ],
+      "ask": [
+       {
+        "say": "What was wrong?",
+        "options": [
+         "A wire went to the wrong rail",
+         "There was a gap in the loop",
+         "The battery was flat"
+        ],
+        "answer": 1,
+        "fail": "Look again at what you changed."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Works again",
+       "fail": "It still does not work. Follow the loop again."
+      },
+      {
+       "type": "asks",
+       "label": "Names the fault",
+       "fail": ""
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Join a7 to a8."
+     ],
+     "done": "Fault found and fixed."
+    },
+    {
+     "type": "code",
+     "title": "Circuit 3",
+     "html": "<p>The buzzer should sound. It is silent.</p>",
+     "hint": "Check the rails first. Then go through each part and wire in turn.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 5,
+         "y": 12,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:8,16",
+         "b": "h:8,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:5,14",
+         "b": "h:5,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 8,
+         "y": 12,
+         "turn": 2
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:8,16",
+         "b": "h:8,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:5,14",
+         "b": "h:5,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Find the fault. Start at the <b>+ line</b> and follow the loop with your eyes. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "The buzzer's + sign faces the − side. Tap the <b>buzzer</b>, then <b>Turn</b>, once.",
+        "tap": [
+         "Z1",
+         "do:turn"
+        ],
+        "done": {
+         "type": "works",
+         "on": [
+          "buzzer"
+         ],
+         "fail": ""
+        }
+       }
+      ],
+      "ask": [
+       {
+        "say": "What was wrong?",
+        "options": [
+         "There was a gap in the loop",
+         "A wire went to the wrong rail",
+         "The buzzer was the wrong way round"
+        ],
+        "answer": 2,
+        "fail": "Look again at what you changed."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "buzzer"
+       ],
+       "label": "Works again",
+       "fail": "It still does not work. Follow the loop again."
+      },
+      {
+       "type": "asks",
+       "label": "Names the fault",
+       "fail": ""
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Tap the buzzer and tap Turn."
+     ],
+     "done": "Fault found and fixed."
+    },
+    {
+     "type": "code",
+     "title": "Circuit 4",
+     "html": "<p>The LED should be on. It is dark.</p>",
+     "hint": "Check the rails first. Then go through each part and wire in turn.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:7,14",
+         "b": "h:7,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:8,14",
+         "b": "h:8,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Find the fault. Start at the <b>+ line</b> and follow the loop with your eyes. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "The last wire is in column 7, so the current misses the LED. Tap that <b>wire</b>, then <b>Delete</b>.",
+        "tap": [
+         "W4",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap hole <b>a8</b>. Then tap hole 8 in the <b>blue − line</b>.",
+        "tap": [
+         "h:8,14",
+         "h:8,17"
+        ]
+       }
+      ],
+      "ask": [
+       {
+        "say": "What was wrong?",
+        "options": [
+         "The resistor was too small",
+         "A wire was in the wrong column",
+         "The LED was broken"
+        ],
+        "answer": 1,
+        "fail": "Look again at what you changed."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Works again",
+       "fail": "It still does not work. Follow the loop again."
+      },
+      {
+       "type": "asks",
+       "label": "Names the fault",
+       "fail": ""
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Delete the wire from a7 to the − rail.",
+      "Join a8 to the − rail."
+     ],
+     "done": "Fault found and fixed."
+    },
+    {
+     "type": "learn",
+     "title": "All fixed",
+     "html": "<div class=\"lb-glitch\"><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p>All four? Hmph. You checked in order. I hate that.</p></div>",
+     "remember": [
+      "Check the battery and the rails first.",
+      "Follow the loop from + to −, one part at a time.",
+      "Look for a gap, a part the wrong way round, or two legs in one group.",
+      "Fix one thing, then test again."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "morse-signaller",
+   "title": "Quiz and Project: Morse Signaller",
+   "summary": "Check what you know, then build a push-button light and send SOS.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Quiz time",
+     "html": "<p>Here are 10 questions about this section. After them, you build a Morse signaller.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which holes are joined?",
+     "options": [
+      "a7, b7 and c7",
+      "a7, a8 and a9",
+      "e7 and f7",
+      "The whole of row a"
+     ],
+     "answer": 0,
+     "explain": "Holes a to e in one column are joined.",
+     "title": "Question 1 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a rail?",
+     "options": [
+      "A long line of joined holes for + or −",
+      "A wire with two pins",
+      "The gap in the middle",
+      "A kind of resistor"
+     ],
+     "answer": 0,
+     "explain": "Rails carry + and − along the board.",
+     "title": "Question 2 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Both legs of a resistor are in one group of five. What happens?",
+     "options": [
+      "The current misses the resistor",
+      "The resistor works twice as well",
+      "The battery voltage doubles",
+      "Nothing is different"
+     ],
+     "answer": 0,
+     "explain": "The metal strip joins the two legs.",
+     "title": "Question 3 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which leg of an LED goes towards +?",
+     "options": [
+      "The long leg",
+      "The short leg",
+      "Either one",
+      "Neither"
+     ],
+     "answer": 0,
+     "explain": "The long leg is +.",
+     "title": "Question 4 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "About how much voltage does our red LED use?",
+     "options": [
+      "2 V",
+      "9 V",
+      "7 V",
+      "0 V"
+     ],
+     "answer": 0,
+     "explain": "It uses about 2 V. The resistor gets the other 7 V.",
+     "title": "Question 5 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "A 9 V battery, a red LED and a 470 Ω resistor. What is the current?",
+     "options": [
+      "About 15 mA",
+      "About 2 mA",
+      "About 150 mA",
+      "About 470 mA"
+     ],
+     "answer": 0,
+     "explain": "7 ÷ 470 is about 0.015 A.",
+     "title": "Question 6 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Your circuit does not work. What do you check first?",
+     "options": [
+      "The battery and the rails",
+      "The colour of the wires",
+      "The biggest resistor",
+      "Nothing: build it all again"
+     ],
+     "answer": 0,
+     "explain": "No power means nothing else can work.",
+     "title": "Question 7 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "When does a push button close the loop?",
+     "options": [
+      "Only while you press it",
+      "After you let go",
+      "All the time",
+      "Only once"
+     ],
+     "answer": 0,
+     "explain": "Let go, and there is a gap again.",
+     "title": "Question 8 of 10"
+    },
+    {
+     "type": "fill",
+     "ask": "Fill in the blanks.",
+     "code": [
+      "The [[long]] leg of an LED is +.",
+      "An LED needs a [[resistor]] in its loop."
+     ],
+     "extra": [
+      "short",
+      "buzzer"
+     ],
+     "explain": "Long leg to +, with a resistor in the loop.",
+     "title": "Question 9 of 10: fill in the blanks"
+    },
+    {
+     "type": "fill",
+     "ask": "Fill in the blanks.",
+     "code": [
+      "9 V − 2 V = [[7]] V for the resistor.",
+      "More ohms means [[less]] current."
+     ],
+     "extra": [
+      "11",
+      "more"
+     ],
+     "explain": "The resistor gets 7 V, and more ohms lets less current through.",
+     "title": "Question 10 of 10: fill in the blanks"
+    },
+    {
+     "type": "learn",
+     "title": "Project: Morse Signaller",
+     "html": "<p>Before the telephone, people sent messages along wires as clicks. They used <strong>Morse code</strong>. You can send it as flashes or beeps too.</p><!--term--><p>You will send it with a light and a <strong>push button</strong>.</p><!--term--><ul><li>A dot is a short flash.</li><li>A dash is a long flash, three times as long.</li></ul>",
+     "image": {
+      "src": "electronics-course/s3-morse.svg",
+      "alt": "SOS in Morse code: three short flashes for S, three long flashes for O, three short flashes for S",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Morse code",
+       "say": "A code that sends letters as short and long signals.",
+       "eg": "SOS is ··· −−− ···"
+      },
+      {
+       "word": "Push button",
+       "say": "A switch that is on only while you hold it.",
+       "eg": "A doorbell"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "S",
+       "say": "···"
+      },
+      {
+       "code": "O",
+       "say": "−−−"
+      }
+     ],
+     "remember": [
+      "A push button closes the loop only while you press it.",
+      "A dot is a short flash. A dash is three times as long.",
+      "SOS is three dots, three dashes, three dots."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Build and send SOS",
+     "html": "<p>The button, resistor and LED are in place. Add two wires, then send <strong>SOS</strong>, the call for help.</p>",
+     "hint": "+ goes to the button's left side. The LED's short leg goes to −.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 3,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 9,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 3,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 9,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:10,14",
+         "b": "h:10,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap hole 3 in the <b>red + line</b>. Then tap hole <b>a3</b>, below the button.",
+        "tap": [
+         "h:3,16",
+         "h:3,14"
+        ]
+       },
+       {
+        "say": "Tap hole <b>a10</b>, below the LED's short leg. Then tap hole 10 in the <b>blue − line</b>.",
+        "tap": [
+         "h:10,14",
+         "h:10,17"
+        ]
+       },
+       {
+        "say": "Hold the <b>red button</b> on the board. The LED lights.",
+        "tap": [
+         "K1"
+        ]
+       },
+       {
+        "say": "Send <b>S</b>: tap the button three times, quickly. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Send <b>O</b>: hold the button three times, for about 1 second each. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Send <b>S</b> again: three quick taps. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Lights the LED while you press",
+       "fail": "The LED is off. Check both wires.",
+       "when": {
+        "button": true
+       }
+      },
+      {
+       "type": "works",
+       "off": [
+        "led"
+       ],
+       "when": {
+        "button": false
+       },
+       "label": "Is off when you let go",
+       "fail": "The current must go through the button."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Join the + rail to a3.",
+      "Join a10 to the − rail.",
+      "Press: short, short, short, long, long, long, short, short, short."
+     ],
+     "done": "You built a signaller and sent SOS."
+    },
+    {
+     "type": "learn",
+     "title": "Section 3 complete",
+     "html": "<p>You can now build on a breadboard, light an LED safely, find faults and send Morse code. In Section 4 you join parts on one path or on two.</p>",
+     "remember": [
+      "On a breadboard, know which holes are joined.",
+      "An LED needs to be the right way round, with a resistor."
+     ]
+    }
+   ]
+  }
+ ]
+}
