@@ -1,4 +1,5 @@
 // Penalty Shootout uses the same rooms (POST /api/board?game=penalty): 2 players, with the rules in js/penalty-engine.js.
+// Archery Quiz too (POST /api/board?game=archery&players=3): 2 to 4 players, with the rules in js/archery-engine.js. players: how many can join.
 // Snakes and Ladders: 2 to 4 players, each on their own device (a Cloudflare Durable Object). Every game code has its own BoardRoom. It makes the
 // board, rolls the dice and marks the answers with js/snakes-engine.js, the same rules a game on one screen uses, and tells every
 // screen what happened. The right answer is never sent before the player has answered.
@@ -12,8 +13,9 @@ import { cleanQuiz } from "./quiz-room.js";
 import "../js/player-names.js";    // globalThis.PlayerNames
 import "../js/snakes-engine.js";   // globalThis.SnakesEngine
 import "../js/penalty-engine.js";  // globalThis.PenaltyEngine
+import "../js/archery-engine.js";  // globalThis.ArcheryEngine, after penalty-engine.js
 
-const Names = globalThis.PlayerNames, Snakes = globalThis.SnakesEngine, Penalty = globalThis.PenaltyEngine;
+const Names = globalThis.PlayerNames, Snakes = globalThis.SnakesEngine, Penalty = globalThis.PenaltyEngine, Archery = globalThis.ArcheryEngine;
 const CHARACTERS = 16, NAME = 15, MAX_QUESTIONS = 100, MAX_IMAGE = 160000, MAX_MESSAGE = 400000;   // CHARACTERS: how many are in js/snakes-characters.js
 const LIMITS = [0, 10, 15, 20, 30, 45, 60, 90, 120], LATE_MS = 3000;   // seconds to answer; allowance for a slow connection
 const SEATS = 4, HOLD_MS = 15e3, AWAY_MS = 10e3, ROLL_MS = 20e3;   // most players; how long an answer stays up without a press; how long someone must be gone before the others can carry on
@@ -32,8 +34,9 @@ export async function handleBoard(request, env) {
   }
   if (url.pathname === "/api/board") {
     if (request.method !== "POST") return json({ error: "method" }, 405);
+    const game = url.searchParams.get("game"), kind = game === "penalty" || game === "archery" ? game : "", players = Number(url.searchParams.get("players"));
     for (let i = 0; i < 6; i++) {
-      const code = String(100000 + random(900000)), token = await env.BOARD_ROOM.get(env.BOARD_ROOM.idFromName(code)).create(code, url.searchParams.get("game") === "penalty" ? "penalty" : "");
+      const code = String(100000 + random(900000)), token = await env.BOARD_ROOM.get(env.BOARD_ROOM.idFromName(code)).create(code, kind, kind === "archery" && [2, 3, 4].includes(players) ? players : 0);
       if (token) return json({ code, token });
     }
     return json({ error: "busy" }, 503);
@@ -58,11 +61,11 @@ export class BoardRoom extends DurableObject {
 
   // room = { code, seats: [{ token, name, char, ready }, ...], loaded: the questions are here, game, seq: counts what has happened,
   //          again: [who wants another game], played: the first game has started, so nobody new can join, hold: { who, until } while an answer is on screen }
-  get engine() { return this.room.kind === "penalty" ? Penalty : Snakes; }
-  get most() { return this.room.kind === "penalty" ? 2 : SEATS; }
-  async create(code, kind) {   // kind: "" for Snakes and Ladders, or "penalty"
+  get engine() { return this.room.kind === "penalty" ? Penalty : this.room.kind === "archery" ? Archery : Snakes; }
+  get most() { return this.room.kind === "penalty" ? 2 : this.room.most || SEATS; }
+  async create(code, kind, most) {   // kind: "" for Snakes and Ladders, "penalty" or "archery". most: how many can join (Archery Quiz), or 0
     if (this.room) return null;   // this code is in use
-    this.room = { code, kind, seats: [this.seat(0)], loaded: false, game: null, seq: 0, again: [], played: false, hold: null };
+    this.room = { code, kind, most, seats: [this.seat(0)], loaded: false, game: null, seq: 0, again: [], played: false, hold: null };
     await this.save(WAIT_MS);
     return this.room.seats[0].token;
   }
@@ -89,7 +92,7 @@ export class BoardRoom extends DurableObject {
   // Everyone gets the whole game each time, so a dropped connection never leaves the two screens out of step. "event" is what just happened.
   tell(event, without, only) {
     const Engine = this.engine, r = this.room, open = this.open(without), here = new Set(open.map((ws) => this.seatOf(ws))), g = r.game;
-    const data = { t: "state", code: r.code, loaded: r.loaded, seq: r.seq, again: r.seats.map((s, i) => !!r.again[i]), played: !!r.played, hold: r.hold ? { who: r.hold.who, left: r.hold.until - Date.now() } : null, event: event || null, now: Date.now(),
+    const data = { t: "state", code: r.code, loaded: r.loaded, seq: r.seq, most: this.most, again: r.seats.map((s, i) => !!r.again[i]), played: !!r.played, hold: r.hold ? { who: r.hold.who, left: r.hold.until - Date.now() } : null, event: event || null, now: Date.now(),
       seats: r.seats.map((s, i) => ({ name: s.name, char: s.char, ready: s.ready, col: s.col, on: here.has(i), away: s.away ? Date.now() - s.away : 0 })),
       game: g && { board: g.board, players: g.players, turn: g.turn, phase: g.phase, bonus: g.bonus, dice: g.dice, winner: g.winner, started: g.started, ended: g.ended, ask: Engine.asked(g, this.questions), each: g.each, shot: Engine.ready ? Engine.ready(g) : undefined } };
     (only ? [only] : open).forEach((ws) => this.send(ws, Object.assign({ me: this.seatOf(ws), token: r.seats[this.seatOf(ws)].token }, data)));
@@ -129,8 +132,8 @@ export class BoardRoom extends DurableObject {
     if (at === 0 && !playing && m.t === "quiz") {   // the host's questions, before a game or between two games
       const quiz = cleanQuiz(m.quiz, MAX_QUESTIONS);
       if (!quiz || quiz.questions.some((q) => q.options.length !== 4)) return no("quiz");
-      const each = Penalty.SETTINGS.questions.includes(m.each) ? m.each : Penalty.SETTINGS.usual;
-      if (r.kind === "penalty" && quiz.questions.length < each * 2) return no("quiz");   // no question is used twice in one game
+      const rules = (Engine.SETTINGS || Penalty.SETTINGS), each = rules.questions.includes(m.each) ? m.each : rules.usual;
+      if (r.kind && quiz.questions.length < each * (r.played ? r.seats.length : this.most)) return no("quiz");   // no question is used twice in one game
       await this.ctx.storage.delete([...(await this.ctx.storage.list({ prefix: "img:" })).keys()]);
       this.questions = quiz.questions; r.limit = LIMITS.includes(m.limit) ? m.limit : 0; r.each = each; r.bounce = m.bounce === true; r.loaded = false; r.game = null; r.again = []; r.hold = null;
       await this.ctx.storage.put("questions", this.questions);
@@ -177,7 +180,7 @@ export class BoardRoom extends DurableObject {
       return this.tell(event);
     }
 
-    // Penalty Shootout: the shot was never taken, so it is taken with the crosshair and the power at the end of the time limit.
+    // Penalty Shootout and Archery Quiz: the shot was never taken, so the game takes it, as if the time limit had ended.
     if (playing && g.phase === "shot" && m.n === r.seq && m.t === "late" && g.turn !== at && Date.now() > g.shot.until + LATE_MS) {
       const event = Engine.shoot(g, NaN, NaN, Date.now());
       r.seq += 1; r.hold = null;

@@ -10,7 +10,7 @@ function clean(path) {
   return path.replace(/\.html$/, "").replace(/\/(index)?$/, "") || "/";   // "/x-course/index.html" counts as "/x-course", the home page as "/"
 }
 
-const GAMES = ["/tools/blast-off-quiz", "/tools/snakes-and-ladders", "/tools/penalty-shootout"];   // games started are counted as "<page>#play"
+const GAMES = ["/tools/blast-off-quiz", "/tools/snakes-and-ladders", "/tools/penalty-shootout", "/tools/archery-quiz"];   // games started are counted as "<page>#play"
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {

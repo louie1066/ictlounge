@@ -341,7 +341,37 @@
       "snakes-game.js",
       "snakes-setup.js"
     ]
+  },  {
+    "id": "archery-quiz",
+    "title": "Archery Quiz",
+    "group": "Classroom and revision tools",
+    "blurb": "An archery revision game for 1 to 4 players",
+    "page_title": "Archery Quiz: Free Revision Game for 1 to 4 Players",
+    "app_category": "EducationalApplication",
+    "summary": "Revise by shooting arrows. Answer a question right to earn a shot, then aim, allow for the wind and set your power to hit the bullseye. Play on your own, share a screen, or play with up to 3 friends on other devices.",
+    "description": "Free archery revision game for 1 to 4 players. Use ready-made IGCSE and KS3 questions or upload your own. Play online with a code, no sign-up.",
+    "pdf": false,
+    "scripts": [
+      "qr-code.js",
+      "quiz-fx.js",
+      "unit-filter.js",
+      "quiz-builder.js",
+      "flash-read.js",
+      "flash-make.js",
+      "quiz-import.js",
+      "quiz-options.js",
+      "player-names.js",
+      "penalty-engine.js",
+      "archery-engine.js",
+      "snakes-characters.js",
+      "penalty-sound.js",
+      "archery-art.js",
+      "archery-game.js",
+      "snakes-game.js",
+      "snakes-setup.js"
+    ]
   },
+
   {
     "id": "clackety",
     "title": "Clackety Block Coding",
