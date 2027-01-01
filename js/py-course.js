@@ -2358,7 +2358,7 @@
   /* Python Intermediate: the certificate on the last lesson. Type a name, then print only the certificate.
      Same markup and print rules as the other courses (generate.py pc_certificate, css .lc-cert and body.lc-print-cert). */
   (function () {
-    var box = (COURSE2 || CHAT || CMD || WIN || AI) && document.querySelector("[data-lc-cert-box]");   // Command Prompt prints it the same way
+    var box = (COURSE2 || CHAT || CMD || WIN || AI || ELEC) && document.querySelector("[data-lc-cert-box]");   // Command Prompt prints it the same way
     if (!box) { return; }
     var input = box.querySelector("[data-lc-cert-input]"), name = box.querySelector("[data-lc-cert-name]");
     try { var saved = localStorage.getItem("lc-cert-name"); if (saved) { input.value = saved; name.textContent = saved; } } catch (e) { /* storage may be off */ }

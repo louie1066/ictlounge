@@ -1,0 +1,250 @@
+{
+ "title": "Section 6 Notes: The Goodnight Light",
+ "summary": "Detailed notes for Section 6 of Electronics Basic: planning, building, testing and improving the Goodnight Light, with diagrams, worked examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "plan-it",
+   "lesson": "plan-it",
+   "title": "Plan It",
+   "intro": "<p>The Goodnight Light stays bright after you let go of the button, then fades out.</p>",
+   "terms": [
+    {
+     "term": "Success checklist",
+     "say": "A list of what the finished project must do."
+    },
+    {
+     "term": "Slide switch",
+     "say": "A switch that stays where you slide it."
+    }
+   ],
+   "steps": [
+    "Write what the light must do.",
+    "Give each part one job.",
+    "Trace the supply path: battery, slide switch, diode, + line.",
+    "Trace the charging path: button, 470 Ω, capacitor.",
+    "Trace the LED path: 470 Ω, LED, transistor."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s6-plan.svg",
+     "alt": "Six boxes in a chain, each with a part and its job: slide switch, on or off. Diode, guard. Push button, start. Capacitor, store. Transistor, switch. LED, light",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s6-diagram.svg",
+     "alt": "Circuit diagram of the Goodnight Light. Battery plus goes through a slide switch and a diode to the plus line. One path goes through a push button and 470 ohms to point A. A 1000 microfarad capacitor joins point A to minus, and 10 kilohms joins point A to the base. Another path goes through 470 ohms and an LED to the collector. The emitter goes to minus",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "the LED current",
+    "intro": "<p>The LED path has a 9 V battery, a diode, a 470 Ω resistor and an LED.</p>",
+    "explain": [
+     "The diode uses 0.7 V and the LED uses 2 V.",
+     "9 − 0.7 − 2 = 6.3 V for the resistor.",
+     "6.3 ÷ 470 = about 0.013 A, or 13 mA.",
+     "That is under 20 mA."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The capacitor should feed the LED directly.",
+     "why": "It empties in about 1.7 s.",
+     "right": "Let it feed the base through 10 kΩ."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name it",
+     "task": "<p>What is a list of what the project must do called?</p>",
+     "solution": [
+      "A success checklist."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You test each point on it.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Which part?",
+     "task": "<p>Which part guards the circuit if the battery is the wrong way round?</p>",
+     "solution": [
+      "The diode."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>It lets current through one way only.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Explain it",
+     "task": "<p>Why does the light last longer when the capacitor feeds the base?</p>",
+     "solution": [
+      "The base takes under 1 mA, so the capacitor empties much more slowly."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The battery still lights the LED.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Plan first: say what it must do, then choose the parts.",
+    "The diode guards the circuit. The capacitor stores electricity. The transistor switches the LED.",
+    "The capacitor feeds only the base. That tiny current makes it last much longer.",
+    "The battery lights the LED. The transistor controls it."
+   ]
+  },
+  {
+   "id": "build-it",
+   "lesson": "build-it",
+   "title": "Build It",
+   "intro": "<p>Build the light in three stages and test each one before you go on.</p>",
+   "terms": [
+    {
+     "term": "Stage",
+     "say": "A small part of a build that you test before you go on."
+    }
+   ],
+   "steps": [
+    "Stage 1: slide switch, diode and LED.",
+    "Turn it on. The LED should light.",
+    "Stage 2: add the transistor and the button, and remove the LED's wire to −.",
+    "Hold the button. The LED should light.",
+    "Stage 3: join the capacitor. The light should stay on, then fade."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s6-stages.svg",
+     "alt": "Three stages. Stage 1: slide switch, diode and LED, and the LED lights. Stage 2: add the button and transistor, and the LED lights while you hold. Stage 3: add the capacitor, and the light stays on, then fades",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a light that goes out at once",
+    "intro": "<p>After Stage 2, the LED goes out as soon as you let go.</p>",
+    "explain": [
+     "That is correct for Stage 2.",
+     "Nothing stores electricity yet.",
+     "Stage 3 adds the capacitor."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Build everything, then test once.",
+     "why": "A fault could be anywhere.",
+     "right": "Test after each stage."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "First stage",
+     "task": "<p>Which parts are tested in Stage 1?</p>",
+     "solution": [
+      "The slide switch, the diode and the LED."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>They make the guarded supply and the light.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Nothing lights",
+     "task": "<p>In Stage 1 the LED stays off. Name two things to check.</p>",
+     "solution": [
+      "Check that the slide switch is on, and which way round the diode is."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The diode lets current through one way only.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "New stage",
+     "task": "<p>Your light worked in Stage 1, but not in Stage 2. Where do you look first?</p>",
+     "solution": [
+      "At the parts and wires added in Stage 2."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Stage 1 has already passed its test.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Build in stages, and test each one.",
+    "With real parts, take the battery out before you change anything.",
+    "Check three parts for direction: the stripe on the diode, the stripe on the capacitor, and the long leg of the LED.",
+    "Check the transistor's legs: emitter, base, collector (2N3904, flat side facing you)."
+   ]
+  },
+  {
+   "id": "test-and-improve",
+   "lesson": "test-and-improve",
+   "title": "Test and Improve It",
+   "intro": "<p>Test every point, then change one thing at a time.</p>",
+   "terms": [
+    {
+     "term": "Fair test",
+     "say": "A test where you change one thing and keep the rest the same."
+    }
+   ],
+   "steps": [
+    "Measure the LED current. It is about 13 mA.",
+    "Check that the battery the wrong way round does no harm.",
+    "Change only the capacitor, and time the light.",
+    "Try a second LED with its own 470 Ω resistor."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s6-times.svg",
+     "alt": "Bright time on our bench: 100 microfarads about 2.5 seconds, 470 microfarads about 12 seconds, 1000 microfarads about 24 seconds",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "two LEDs",
+    "intro": "<p>A second LED is added, with its own resistor.</p>",
+    "explain": [
+     "The transistor now passes about 26 mA.",
+     "It needs about twice the base current.",
+     "The light is bright for about 18 s, not 24 s, on our bench."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Change the capacitor and the LEDs together.",
+     "why": "You cannot tell which one changed the time.",
+     "right": "Change one thing, then test again."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fair or not?",
+     "task": "<p>You change only the capacitor. Is this a fair test?</p>",
+     "solution": [
+      "Yes."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Everything else stays the same.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Longer light",
+     "task": "<p>Which gives a longer light: 470 µF or 1000 µF?</p>",
+     "solution": [
+      "1000 µF."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>It stores more electricity.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Always on",
+     "task": "<p>The LED never goes out, even after a long wait. What do you look for?</p>",
+     "solution": [
+      "A wire that joins + to the base."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The base should get current only from the button or the capacitor.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Test every point on your success checklist.",
+    "On our bench, the light stays bright for about 24 seconds. It goes out after just over a minute. Real parts can be different.",
+    "Change one thing at a time, then test again.",
+    "A second LED needs its own 470 Ω resistor. The light is then bright for a shorter time."
+   ]
+  }
+ ]
+}
