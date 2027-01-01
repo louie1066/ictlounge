@@ -2767,6 +2767,7 @@ def mind_back(key):
 # IGCSE ICT only. A video gets its player and links when its file, its poster picture and its entry in videos.json all exist.
 # Keep each video under 25 MB (Cloudflare's limit for one file) and give a changed video a new file name ("file" in videos.json).
 # A unit with a long video has a list of entries in videos.json, each with its "part" number.
+# "hidden": true keeps an entry off the pages (no player, links or search markup); the file can still be opened by its address.
 UNIT_VIDEOS = json.loads((ROOT / "content" / "units" / "videos.json").read_text(encoding="utf-8"))
 
 
@@ -2785,7 +2786,7 @@ def unit_videos(key, unit):
         found = {**entry, "number": n, "file": "files/videos/" + entry.get("file", f"{stem}.mp4"),
                  "poster": f"images/videos/{stem}.webp", "label": f" Part {part}" if part else "",
                  "anchor": "summary-video" + (f"-part-{part}" if part and part > 1 else "")}
-        if (ROOT / found["file"]).exists() and (ROOT / found["poster"]).exists():
+        if not entry.get("hidden") and (ROOT / found["file"]).exists() and (ROOT / found["poster"]).exists():
             videos.append(found)
     return videos
 
