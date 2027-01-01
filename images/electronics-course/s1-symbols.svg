@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Circuit symbols for a battery, a buzzer, a switch that is open, a switch that is closed, a push button and a wire</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" rx="16" fill="#ffffff"/>
+  <rect x="30" y="17" width="280" height="140" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="143" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Battery</text>
+  <rect x="330" y="17" width="280" height="140" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="470" y="143" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Buzzer</text>
+  <rect x="30" y="172" width="280" height="140" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="298" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Open switch</text>
+  <rect x="330" y="172" width="280" height="140" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="470" y="298" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Closed switch</text>
+  <rect x="30" y="327" width="280" height="140" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="453" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Push button</text>
+  <rect x="330" y="327" width="280" height="140" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="470" y="453" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Wire</text>
+  <path d="M60 90H125M215 90H280" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M125 55V125M185 55V125" fill="none" stroke="#1e293b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M145 72V108M205 72V108" fill="none" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M150 90H180" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="106" y="70" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">+</text>
+  <path d="M360 50H440V72M580 50H500V72" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M420 72H520M420 72A50 50 0 0 0 520 72" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60 245H130M210 245H280" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M130 245L200 205" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M360 245H430M510 245H580" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M430 245H510" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="130" cy="245" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+  <circle cx="210" cy="245" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+  <circle cx="430" cy="245" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+  <circle cx="510" cy="245" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+  <circle cx="130" cy="405" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+  <circle cx="210" cy="405" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+  <path d="M60 405H123M217 405H280" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M125 385H215M170 385V358M145 358H195" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M370 390H570" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

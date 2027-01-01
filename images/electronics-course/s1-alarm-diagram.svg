@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Circuit diagram of the door alarm: a battery, a key switch, a door switch and a buzzer in one loop</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" rx="16" fill="#ffffff"/>
+  <path d="M340 350H520V275M520 185V110H295" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M230 110H100V195M100 265V350H270" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M100 195L60 255" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="100" cy="195" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+  <circle cx="100" cy="265" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+  <path d="M230 80V140M275 80V140" fill="none" stroke="#1e293b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M250 95V125M295 95V125" fill="none" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="210" y="92" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">+</text>
+  <path d="M255 110H270" fill="none" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M520 185H495V200M520 275H495V260" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M495 180V280" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M495 180A50 50 0 0 0 495 280" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M270 350L328 308" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="270" cy="350" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+  <circle cx="340" cy="350" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+  <text x="262" y="55" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Battery</text>
+  <text x="385" y="240" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Buzzer</text>
+  <text x="305" y="405" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Door switch</text>
+  <text x="180" y="238" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Key switch</text>
+</svg>
