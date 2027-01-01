@@ -1,5 +1,5 @@
 /* Penalty Shootout, the sounds: whistle, crowd murmur, kick, ball into the net, gloves, roar and groan. Everything is made with Web Audio,
-   so there are no sound files. It plays through js/quiz-fx.js, so the speaker button in the game mutes it all. */
+   so there are no sound files. Archery Quiz uses it too, for its crowd. It plays through js/quiz-fx.js, so the speaker button in the game mutes it all. */
 (function () {
   "use strict";
   if (navigator.audioSession) navigator.audioSession.type = "playback";   // iPad and iPhone: play even in Silent Mode, as in Snakes and Ladders
@@ -67,6 +67,17 @@
       crowd(t, 3.4, 0.55, [[0.18, 1], [1.2, 0.85], [2.2, 0.55], [3.4, 0]]); voices(t, 14, 2.6, [260, 520], 1.12, [800, 1250], 0.05);
       for (let i = 0; i < 70; i++) { const at = t + rand(0.35, 2.8); wind(at, 0.03, "bandpass", rand(1200, 3000), 1.5, hit(at, 0.03, rand(0.05, 0.2) * (1 - (at - t) / 3.4))); }
     }),
+    // The crowd at Archery Quiz (js/archery-game.js). hush: the murmur stops as the arrow goes. wow: a bullseye. applause: how: 0 to 1. ooh: so close. aww: a bad miss.
+    hush: make((t) => { if (murmur) { murmur.gain.cancelScheduledValues(t); murmur.gain.setTargetAtTime(0.0001, t, 0.1); murmur.list.forEach((s) => s.stop(t + 0.6)); murmur = null; } crowd(t + 0.1, 1.1, 0.1, [[0.7, 1], [1.1, 0]]); }),
+    flight: make((t, len) => { const g = shape(t, [[0.05, 0.3], [len * 0.45, 0.1], [len * 0.93, 0.42], [len, 0]]), s = wind(t, len + 0.05, "bandpass", 900, 1.3, g); s.playbackRate.setValueAtTime(1.5, t); s.playbackRate.linearRampToValueAtTime(0.8, t + len * 0.5); s.playbackRate.linearRampToValueAtTime(1.9, t + len); wind(t, len + 0.05, "highpass", 3200, 0.7, shape(t, [[0.04, 0.07], [len * 0.5, 0.015], [len * 0.95, 0.08], [len, 0]])); }),   // the air rushing past the arrow, louder as it arrives
+    wow: make((t) => {
+      crowd(t, 4.6, 0.8, [[0.1, 1], [1.6, 0.9], [3, 0.5], [4.6, 0]]); voices(t, 22, 3.2, [240, 560], 1.18, [800, 1300], 0.07); voices(t + 0.5, 12, 2.2, [320, 640], 1.1, [700, 1200], 0.04);
+      [0.45, 1.25, 2].forEach((d, i) => { const at = t + d + rand(0, 0.2), g = shape(at, [[0.05, 0.05], [0.4, 0.045], [0.55, 0]]); tone(at, 0.25, "sine", 1500 + i * 180, 2700 + i * 120, g); tone(at + 0.25, 0.3, "sine", 2700 + i * 120, 1700, g); });   // finger whistles
+      for (let i = 0; i < 130; i++) { const at = t + rand(0.3, 4.2); wind(at, 0.03, "bandpass", rand(1100, 3000), 1.5, hit(at, 0.03, rand(0.06, 0.22) * (1 - (at - t) / 4.8))); }
+    }),
+    applause: make((t, how) => { crowd(t, 1.6, 0.12 + 0.2 * how, [[0.15, 1], [1.6, 0]]); if (how > 0.5) voices(t, 8, 1, [260, 480], 1.1, [750, 1200], 0.03); for (let i = 0, n = 30 + 60 * how; i < n; i++) { const at = t + rand(0.1, 2.3); wind(at, 0.03, "bandpass", rand(1200, 2900), 1.5, hit(at, 0.03, rand(0.08, 0.24) * (1 - (at - t) / 2.5))); } }),
+    ooh: make((t) => { voices(t, 18, 1.3, [210, 400], 0.8, [420, 800], 0.1); crowd(t, 1.5, 0.3, [[0.1, 1], [0.7, 0.7], [1.5, 0]]); for (let i = 0; i < 18; i++) { const at = t + rand(1, 2.2); wind(at, 0.03, "bandpass", rand(1200, 2800), 1.5, hit(at, 0.03, rand(0.05, 0.13))); } }),
+    aww: make((t) => { voices(t, 16, 1.9, [170, 320], 0.62, [500, 900], 0.09); crowd(t, 1.9, 0.2, [[0.15, 1], [0.8, 0.6], [1.9, 0]]); }),
     groan: make((t) => { crowd(t, 1.8, 0.28, [[0.1, 1], [0.6, 0.6], [1.8, 0]]); voices(t, 14, 1.7, [150, 300], 0.68, [430, 850], 0.09); })
   }, {});
 })();

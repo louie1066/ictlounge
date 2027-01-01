@@ -55,12 +55,16 @@ G = E.newGame(names.slice(0, 1), 5, rnd, 0, null, 0, 5); E.roll(G, bank(5), rnd,
 
 // 4. How hard it is. These are made-up players, not real ones: they guess the wind, aim a little off and let go a little early or late.
 const bell = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
-function player(guess, hand, timing) {   // guess: how much of the wind they allow for, on average
-  const n = { 40: 0, 20: 0, 10: 0, 5: 0, 0: 0 }, N = 40000; let sum = 0;
-  for (let i = 0; i < N; i++) { const w = E.newWind(rnd, 0), s = E.judge({ x: -w * S.wind.push * (guess + bell() * (1 - guess) * 0.5) + bell() * hand, y: bell() * hand }, E.powerAt(Math.max(0, time(I) + bell() * timing)), w); n[s.points]++; sum += s.points; }
+// They wait for the crosshair to pass near the place they want (patience, in seconds), and tap a little early or late (reflex, in seconds).
+function tap(x, y, reflex, patience) { const a = Math.random() * 99; let t = 0.5, best = 9, when = t; for (; t < patience; t += 0.03) { const s = E.sweepAt(t, a), d = Math.hypot(s.x - x, s.y - y); if (d < best - 0.02) { best = d; when = t; } } return E.sweepAt(Math.max(0, when + bell() * reflex), a); }
+for (let i = 0; i < 5000; i++) { const t = Math.random() * 25, a = Math.random() * 99, s = E.sweepAt(t, a), n = E.sweepAt(t + 0.3, a); ok(Math.abs(s.x) <= S.sweep.wide && Math.abs(s.y) <= S.sweep.high && (s.x !== n.x || s.y !== n.y), "the crosshair keeps moving over the target"); }
+ok(S.sweep.wide * 0.88 > S.wind.strongest * S.wind.push, "the crosshair reaches far enough to allow for the strongest wind");
+function player(guess, hand, timing, reflex, patience) {   // guess: how much of the wind they allow for, on average
+  const n = { 40: 0, 20: 0, 10: 0, 5: 0, 0: 0 }, N = 20000; let sum = 0;
+  for (let i = 0; i < N; i++) { const w = E.newWind(rnd, 0), s = E.judge(tap(-w * S.wind.push * (guess + bell() * (1 - guess) * 0.5) + bell() * hand, bell() * hand, reflex, patience), E.powerAt(Math.max(0, time(I) + bell() * timing)), w); n[s.points]++; sum += s.points; }
   return { mean: sum / N, text: "average " + (sum / N).toFixed(1) + " points. " + [40, 20, 10, 5, 0].map((k) => k + ": " + Math.round(100 * n[k] / N) + "%").join(", ") };
 }
-const first = player(0.35, 0.06, 0.1), good = player(0.9, 0.025, 0.035);
+const first = player(0.35, 0.06, 0.1, 0.12, 5), good = player(0.9, 0.025, 0.035, 0.05, 12);
 console.log("Zone widths: " + widths.map((w) => w.toFixed(2)).join(", ") + " m\nFirst-time player: " + first.text + "\nPractised player:  " + good.text);
 ok(first.mean > 5 && first.mean < 13, "a first-time player should average 5 to 13 points"); ok(good.mean > 17 && good.mean < 30, "a practised player should average 17 to 30");
 console.log(bad ? bad + " problems" : "All tests passed."); process.exit(bad ? 1 : 0);
