@@ -9,6 +9,7 @@ import json
 import os
 import pickle
 import re
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -24,11 +25,12 @@ from make_data_course3_pics5 import ALT as ALT5   # noqa: E402
 from make_data_course3_pics6 import ALT as ALT6   # noqa: E402
 from make_data_course3_pics7 import ALT as ALT7   # noqa: E402
 from make_data_course3_pics8 import ALT as ALT8   # noqa: E402
+from make_data_course3_pics9 import ALT as ALT9   # noqa: E402
 
 os.environ["MPLBACKEND"] = "Agg"   # Section 6: charts as pictures, no windows
 
 ROOT = Path(__file__).resolve().parent.parent
-ALT = ALT1 | ALT2 | ALT3 | ALT4 | ALT5 | ALT6 | ALT7 | ALT8
+ALT = ALT1 | ALT2 | ALT3 | ALT4 | ALT5 | ALT6 | ALT7 | ALT8 | ALT9
 DC3, DATA, MAX = ROOT / "content" / "data-course-3", ROOT / "files" / "data-course-3", 30
 LONG = {"import matplotlib.pyplot as plt"}   # 31 characters, and it fits at 390 pixels (approved by Mark, 1 Jan 2027)
 
@@ -106,8 +108,25 @@ def collect(charts):
     charts += [pickle.loads(pickle.dumps(f)) for f in figs]
 
 
+def fresh(db):
+    """The learner's folder (the current folder) as js/data-worker.js makes it: only the files of db, with their folders. Code can save files, so every run starts with a new copy"""
+    for f in Path(".").iterdir():
+        shutil.rmtree(f) if f.is_dir() else f.unlink()
+    for name in db.split() if db else [f.name for f in DATA.iterdir() if f.is_file()]:
+        out = Path(name.removesuffix(".gz"))
+        out.parent.mkdir(exist_ok=True)
+        if name not in FILES:
+            b = (DATA / name).read_bytes()
+            FILES[name] = gzip.decompress(b) if name.endswith(".gz") else b
+        out.write_bytes(FILES[name])
+
+
+FILES, FOLDER = {}, [None]   # the files, unzipped, and the db of the lesson that is tested now
+
+
 def run(code):
     """(variables with _out, _last and _charts, None) or (None, the kind of error)"""
+    fresh(FOLDER[0])
     ns, last, out, charts = {"__name__": "__main__"}, None, io.StringIO(), []
     if any("matplotlib" in line for line in code):
         import matplotlib.pyplot   # noqa: F401
@@ -145,8 +164,6 @@ def finish(n, lessons, notes):
     bad, show = 0, "--show" in sys.argv
     here = tempfile.TemporaryDirectory()
     os.chdir(here.name)
-    for f in DATA.iterdir():
-        Path(f.name.removesuffix(".gz")).write_bytes(gzip.decompress(f.read_bytes()) if f.suffix == ".gz" else f.read_bytes())
 
     def say(*a):
         nonlocal bad
@@ -164,6 +181,7 @@ def finish(n, lessons, notes):
         if show:
             print(where, "|", " / ".join(code), "\n    ->", err or repr(ns["_last"])[:300], "| OUT", ns and ns["_out"], "| CHARTS", ns and len(ns["_charts"]))
     for les in lessons:
+        FOLDER[0] = les.get("db")
         for st in les["steps"]:
             where, stops, wrong = (les["id"], st.get("title") or st.get("ask")), st.pop("_stops", None), st.pop("_wrong", [])
             if st.get("html", "").count("<!--term-->") != len(st.get("terms", [])):
@@ -184,6 +202,7 @@ def finish(n, lessons, notes):
                 if len(c["code"]) > MAX:
                     say("long cheat", where, c["code"])
     for c in notes["concepts"]:
+        FOLDER[0] = c.get("db")
         look(("notes", c["id"]), c["example"]["code"])
         for t in c["practice"]:
             look(("notes", c["id"], t["title"]), t["solution"])

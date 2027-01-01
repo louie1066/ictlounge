@@ -14,6 +14,7 @@
    Messages out: { type: "progress", loaded, total, net } (net is false while every file came from the cache), { type: "starting" }, { type: "ready", ms }, { type: "failed", message }
                  { type: "out", id, text }                             printed text, while the code runs
                  { type: "chart", id, png, alt, width }                a chart, drawn by plt.show() or at the end of its cell
+                 { type: "file", id, name, data }                      a file that this cell made or changed
                  { type: "done", id, ms, value, error, broken, tests } value: see show() in SETUP. error: { type, message, cell, line, code, name, near } */
 import { loadPyodide } from "./vendor/pyodide/pyodide.mjs";
 
@@ -137,6 +138,10 @@ def show(v):
         return {"kind": "text", "text": "The groups are ready, but a tool is missing. Add one after resample, such as .size() or .mean()."}
     if type(v).__name__ == "LinregressResult" and v.slope != v.slope:
         return {"kind": "text", "text": "There is no line (nan). Look for an empty value, or for an input that is always the same."}
+    if type(v).__name__ in ("map", "generator"):
+        return {"kind": "text", "text": "The files come one by one. Put sorted( ) around glob to get a list."}
+    if type(v).__name__ == "function":
+        return {"kind": "text", "text": f"{v.__name__} is a function. To run it, write round brackets after it: {v.__name__}()"}
     if type(v).__name__ == "method":   # r.confidence_interval
         return {"kind": "text", "text": f"{v.__name__} is a tool. Write round brackets after it: {v.__name__}()"}
     if type(v).__name__ == "Rolling":
@@ -150,13 +155,13 @@ def show(v):
         return {"kind": "table", "series": series, "columns": [str(c) for c in t.columns[:30]], "index": [label(i) for i in part.index], "rows": [list(r) for r in zip(*cols)],
                 "gap": gap, "total": len(t), "width": t.shape[1], "name": "" if not series or v.name is None else str(v.name)}
     np = sys.modules.get("numpy")
-    text = str(v) if np and isinstance(v, (np.number, np.bool_)) else stamp(v) if isinstance(v, getattr(pd, "Timestamp", ())) else re.sub(r"np\\.\\w+\\(([^()]*)\\)", r"\\1", repr(v)) if type(v).__module__.startswith("scipy") else repr(v)   # 2.36, not np.float64(2.36)
+    text = str(v) if np and isinstance(v, (np.number, np.bool_)) else stamp(v) if isinstance(v, getattr(pd, "Timestamp", ())) else re.sub(r"np\\.\\w+\\(([^()]*)\\)", r"\\1", repr(v)) if type(v).__module__.startswith("scipy") else repr(v).replace("PosixPath(", "Path(")   # 2.36, not np.float64(2.36)
     return {"kind": "text", "text": text if len(text) < 20000 else text[:20000] + " ..."}
 
-def near(word, words):
+def near(word, words, how=0.6):
     words = [w for w in map(str, words) if not w.startswith("_")]
     same = [w for w in words if w.lower().strip() == str(word).lower().strip()]
-    return (same or difflib.get_close_matches(str(word), words, 1, 0.6) or [""])[0]
+    return (same or difflib.get_close_matches(str(word), words, 1, how) or [""])[0]
 
 def explain(e, codes, ns):
     cell = line = 0
@@ -178,8 +183,8 @@ def explain(e, codes, ns):
         if lost: name = lost[1]
         guess = near(name, [c for v in list(ns.values()) if pd and isinstance(v, pd.DataFrame) for c in v.columns])
     elif isinstance(e, ModuleNotFoundError): name = e.name or ""; guess = near(name, ["pandas", "numpy"])
-    elif isinstance(e, FileNotFoundError): name = str(e.filename or ""); guess = near(name, os.listdir("."))
-    elif isinstance(e, AttributeError): name = e.name or ""; guess = near(name, dir(e.obj)) if e.obj is not None else ""
+    elif isinstance(e, FileNotFoundError): name = str(e.filename or ""); guess = next((f for f in sorted(walk()) if os.path.basename(f) == os.path.basename(name)), "") or near(name, walk())
+    elif isinstance(e, AttributeError): name = e.name or ""; guess = near(name, dir(e.obj), 0.75 if type(e.obj).__name__ == "module" else 0.6) if e.obj is not None else ""
     lines = codes.get(cell, "").split("\\n")
     kind = next(c.__name__ for c in type(e).__mro__ if c.__module__ == "builtins" or not c.__name__.startswith("_") and "numpy" not in c.__module__)   # NumPy has its own hidden error types: say TypeError
     return {"type": kind, "message": str(e)[:600], "cell": cell, "line": line, "code": lines[line - 1].strip() if 0 < line <= len(lines) else "", "name": name, "near": guess}
@@ -258,6 +263,8 @@ def one(cell, code):
     except BaseException as e: value, error = None, explain(e, codes, space)
     if error and "matplotlib.pyplot" in sys.modules: sys.modules["matplotlib.pyplot"].close("all")   # half a chart helps nobody
     out.flush()
+    for f in mark()[:20]:   # report.txt: a link under the cell saves it
+        if os.path.getsize(f) < 5000000: send_file(f, open(f, "rb").read())
     return {"value": value, "error": error}
 
 def reset():
@@ -289,9 +296,22 @@ def check_all(cells, tests):
         except BaseException: done.append(False)
     return {"value": value, "error": error, "tests": done}
 
+def walk():   # every file in the learner's folder, with the folders in it: weeks/2026-11-02.csv
+    return [os.path.join(d, f)[2:] for d, _, fs in os.walk(".") for f in fs if not f.startswith(".")]
+
+known = {}   # the files that the page has already shown, or gave
+def mark():
+    new = {f: (os.stat(f).st_size, os.stat(f).st_mtime_ns) for f in walk()}
+    made = [f for f in sorted(new) if known.get(f) != new[f]]
+    known.clear(); known.update(new)
+    return made
+
 def files(names):
-    for f in os.listdir("."):
-        if os.path.isfile(f) and f not in names: os.remove(f)
+    for f in walk():
+        if f not in names: os.remove(f)
+    for d, _, _ in os.walk(".", topdown=False):
+        if d != "." and not os.listdir(d): os.rmdir(d)
+    for f in names: os.makedirs(os.path.dirname(f) or ".", exist_ok=True)
 `;
 
 /* ---------- Locking the worker ---------- */
@@ -317,13 +337,14 @@ async function load(d) {
   const space = py.toPy({ MAX: MAX_OUT });
   space.set("send", function (text) { post({ type: "out", id: current, text: text }); });
   space.set("send_chart", function (data, alt, width) { const png = data.toJs(); data.destroy(); post({ type: "chart", id: current, png: png, alt: alt, width: width }); });
+  space.set("send_file", function (name, data) { const b = data.toJs(); data.destroy(); post({ type: "file", id: current, name: name, data: b }); });
   py.runPython(SETUP, { globals: space });
   names.forEach(function (n) { py.runPython("import " + (n === "scipy" ? "scipy.stats" : n), { globals: space }); });   // the slow part, done before the learner presses Run
   if (names.includes("matplotlib")) { py.runPython("ready_charts()", { globals: space }); }
   if (names.includes("pandas")) { py.runPython("warnings.simplefilter('always', pandas.errors.ChainedAssignmentError)", { globals: space }); }   // again on each run, not only on the first
   py.runPython("sys.modules['js'] = sys.modules['pyodide_js'] = None", { globals: space });
   api = {};
-  ["one", "reset", "check", "files"].forEach(function (n) { api[n] = space.get(n); });
+  ["one", "reset", "check", "files", "mark"].forEach(function (n) { api[n] = space.get(n); });
   lock();
   post({ type: "ready", ms: Math.round(performance.now() - t0) });
 }
@@ -351,6 +372,7 @@ self.onmessage = function (e) {
       api.files(keep);
       keep.destroy();
       Object.keys(d.files).forEach(function (name) { py.FS.writeFile(name, d.files[name]); });
+      api.mark().destroy();
     } else if (d.op === "run") { done = plain(api.one(d.cell, d.code)); }
     else if (d.op === "reset") { api.reset(); }
     else if (d.op === "check") {

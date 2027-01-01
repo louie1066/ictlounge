@@ -11,7 +11,7 @@
   /* ---------- 1. The engine ---------- */
 
   var LIMIT = 30000;   // ms for one job, not counting the start of Python
-  var SRC = new URL("data-worker.js?v=9", document.currentScript.src).href;
+  var SRC = new URL("data-worker.js?v=10", document.currentScript.src).href;
   var worker = null, ready = null, settle = null, jobs = {}, nextId = 1, wanted = ["pandas"], folder = {};
   var api = { onstate: null, startMs: 0 };
 
@@ -48,7 +48,7 @@
       else if (d.type === "ready") { settle.resolve(); }
       else if (d.type === "failed") { kill("failed"); settle.reject(new Error(d.message)); state("failed", d); }
       else if (d.type === "out" && job) { job.text += d.text; if (job.onout) { job.onout(d.text); } }
-      else if (d.type === "chart" && job) { if (job.onout) { job.onout(d); } }
+      else if ((d.type === "chart" || d.type === "file") && job) { if (job.onout) { job.onout(d); } }
       else if (d.type === "done" && job) {
         delete jobs[d.id];
         clearTimeout(job.timer);
@@ -88,6 +88,7 @@
     switch (e.type) {
     case "NameError":
       if (e.name === "stats") { return "Python does not know stats yet. First run a cell with: from scipy import stats"; }
+      if (e.name === "Path") { return "Python does not know Path yet. First run a cell with: from pathlib import Path"; }
       if (e.name === "linregress") { return "linregress is in stats. Write stats.linregress(x, y)."; }
       if (e.name === "rng") { return "Python does not know rng yet. First make it: rng = np.random.default_rng(1)"; }
       if (LIBS[e.name]) { return "Python does not know " + e.name + " yet. First run a cell with: import " + LIBS[e.name] + " as " + e.name; }
@@ -99,7 +100,15 @@
       if (e.near === e.name && !/not found in axis/.test(m)) { return "This table has no column called " + e.name + ", but another table has one. Check the table name. In a merge, use left_on and right_on when the two tables have different names for the key."; }
       if (/not found in axis/.test(m) && e.near === e.name) { return "drop looks for a row called " + e.name + ". To leave out a column, write: columns=\"" + e.name + "\""; }
       return "There is no column or label called " + e.name + "." + (did || " Check the spelling and the capital letters.");
-    case "FileNotFoundError": return "There is no file called " + e.name + "." + (did || " Check the file name.");
+    case "AssertionError": return m ? "Your assert stopped the code: " + m + "." : "Your assert stopped the code. The test after assert is not true, so look at the value it checks.";
+    case "UnboundLocalError": return "The function uses " + ((/variable '(\w+)'/.exec(m) || [])[1] || "a name") + " before it has a value. Give it a value first, inside the function.";
+    case "OSError": if (/non-existent directory/.test(m)) { return "This folder does not exist. Check its name, or save the file without a folder."; }
+      return "Python could not open or save this file. Check its name.";
+    case "IsADirectoryError": return "This is a folder, not a file. Use Path(\"...\").glob(\"*.csv\") to get the files in it.";
+    case "FileNotFoundError":
+      if (/\*/.test(e.name || m)) { return "read_csv opens one file at a time. Get the files with Path(\"...\").glob(\"*.csv\"), then read them in a loop."; }
+      if (/\.(to_csv|write_text|savefig)\s*\(/.test(e.code) || /non-existent directory/.test(m)) { return "This folder does not exist. Check its name, or save the file without a folder."; }
+      return "There is no file called " + e.name + "." + (did || " Check the file name.");
     case "ModuleNotFoundError": if (/sklearn/.test(m)) { return "This page does not have scikit-learn. Use stats.linregress for one input, or np.linalg.lstsq for more."; }
       return "There is no library called " + e.name + " here." + did;
     case "ImportError": return /from 'scipy'/.test(m) ? "Write: from scipy import stats" : "There is no tool with this name in that library. Check the spelling.";
@@ -107,6 +116,12 @@
     case "AttributeError":
       if (/^'(function|method)' object/.test(m)) { return "Round brackets are missing. Write them after the name of the tool, such as r.confidence_interval()."; }
       if (/^module 'scipy/.test(m) && !e.near) { return "stats has no tool called " + e.name + " here. Check the spelling. This page has a small SciPy with the common tests."; }
+      if (/^'NoneType'/.test(m) && e.name === "append") { return "append changes the list and gives nothing back. Write only parts.append(d), without parts = ."; }
+      if (/^'str' object/.test(m) && /^(glob|name|stem|write_text|read_text)$/.test(e.name)) { return "This is only text. Turn it into a path first: Path(\"months\")."; }
+      if (/^'(generator|map)' object/.test(m)) { return "glob gives the files one by one. Put sorted( ) around it to get a list."; }
+      if (/^'list' object/.test(m) && !e.near) { return "This is a list, and " + e.name + " works on one table. To make one table of the list, use pd.concat."; }
+      if (/^'DataFrame' object/.test(m) && e.name === "append") { return "A table has no append. Put the tables in a list, then use pd.concat."; }
+      if (/^module 'pandas'/.test(m) && !e.near) { return "pandas has no tool called " + e.name + ". Check the spelling. An AI sometimes makes up a name."; }
       if (/^'LinregressResult'/.test(m)) { return "The line has no number called " + e.name + ". It has slope, intercept, rvalue, pvalue and stderr."; }
       if (/^module 'numpy'/.test(m) && e.name === "lstsq") { return "Write np.linalg.lstsq(table, outcome)."; }
       if (/^module 'numpy'/.test(m) && e.name === "default_rng") { return "Write np.random.default_rng(1)."; }
@@ -124,6 +139,8 @@
     case "SyntaxError":
       if (/never closed/.test(m)) { return "A bracket is opened but not closed. Count the brackets on this line."; }
       if (/unterminated string/.test(m)) { return "A piece of text has no quote mark at the end."; }
+      if (/expected 'except' or 'finally'/.test(m)) { return "A try block needs an except block after it."; }
+      if (/without a default follows/.test(m)) { return "Put the values with = at the end: def top(d, n=3)."; }
       if (/expected ':'/.test(m)) { return "This line needs a colon (:) at the end."; }
       if (/Maybe you meant '=='/.test(m)) { return "Use == to compare two values. One = gives a value to a name."; }
       if (/forgot a comma/.test(m)) { return "A comma or a sign may be missing between two values."; }
@@ -135,6 +152,16 @@
       if (key) { return "This tool has no setting called " + key[1] + ". Did you mean " + key[2] + "?"; }
       if (/^'numpy\.\w+' object is not callable/.test(m)) { return "This is a number, not a tool. Leave out the round brackets after it."; }
       if (/^'LinregressResult' object is not callable/.test(m)) { return "The line is not a tool. To predict, write line.intercept + line.slope * 20."; }
+      if (/^concat\(\) takes/.test(m)) { return "Put the tables in a list, inside square brackets: pd.concat([a, b])."; }
+      if (/passed to isin/.test(m)) { return "isin needs a list, such as [\"Park\", \"Beach\"], or a column."; }
+      var many = /^(\w+)\(\) takes (\d+) positional arguments? but (\d+)/.exec(m);
+      if (many) { return many[1] + " takes " + many[2] + (many[2] === "1" ? " value" : " values") + ", but you gave it " + many[3] + "."; }
+      if (/first argument must be an iterable of pandas objects/.test(m)) { return "pd.concat needs a list of tables: pd.concat([a, b]) or pd.concat(parts)."; }
+      if (/cannot concatenate object of type/.test(m)) { return "The list for pd.concat must hold tables. Here it holds something else, such as file names. Read each file first."; }
+      if (/^'(generator|map)' object is not subscriptable|^object of type '(generator|map)' has no len/.test(m)) { return "glob gives the files one by one. Put sorted( ) around it to get a list."; }
+      if (/^data must be str/.test(m)) { return "write_text needs text. Put the value in an f-string, or join a list with \"\\n\".join(lines)."; }
+      if (/sequence item \d+: expected str/.test(m)) { return "join needs a list of text. One of the values is not text. Put it in an f-string."; }
+      if (/^exceptions must derive from/.test(m)) { return "raise needs a kind of error: raise ValueError(\"your message\")."; }
       if (/^linregress\(\) missing/.test(m)) { return "linregress needs two columns, first the input and then the outcome: stats.linregress(x, y)"; }
       if (/^column_stack\(\) takes/.test(m)) { return "Put square brackets around the columns: np.column_stack([a, b])"; }
       if (/^lstsq\(\) missing/.test(m)) { return "lstsq needs the table and the outcome, with a comma between them."; }
@@ -159,6 +186,8 @@
       return "These two tables cannot be joined like this. Check the keys.";
     case "IntCastingNaNError": return "Whole numbers cannot hold missing values. Leave out those rows with dropna first, or keep the decimals.";
     case "ValueError":
+      if (/^raise\b/.test(e.code)) { return m ? "Your own check stopped the code: " + m : "Your own check stopped the code. Write a message in the brackets, so that you know why."; }
+      if (/^No objects to concatenate/.test(m)) { return "The list of tables is empty. Check the folder name and the pattern, and look if every file was skipped."; }
       if (/concatenation axis must match/.test(m)) { return "The columns do not have the same number of rows."; }
       if (/^Incompatible dimensions/.test(m)) { return "The table and the outcome do not have the same number of rows. Take both from the same days."; }
       if (/^setting an array element with a sequence/.test(m) && /@/.test(e.code)) { return "lstsq gives back several results. The slopes are the first one: write [0] after its last bracket."; }

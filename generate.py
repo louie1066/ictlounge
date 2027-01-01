@@ -8611,7 +8611,7 @@ DATACOURSE = {}
 DATACOURSE2 = {}
 # Data Analysis Advanced "Python and pandas" (/data-course-3/): "lang" "data". js/data-cells.js (window.DataCourse) is the editor: a data page of cells that runs
 # real Python (js/data-python.js, js/data-worker.js). A line "# Cell 2" in "code", "starter" or "solution" starts the next cell. "db" (section or lesson) names the CSV files
-# of files/data-course-3/ that the code can open, with spaces between them. Checks (DATA_CHECK_TYPES): "runs"; "py" with "test", a Python expression that must be
+# of files/data-course-3/ that the code can open, with spaces between them (months/2026-07.csv for one in a folder). Checks (DATA_CHECK_TYPES): "runs"; "py" with "test", a Python expression that must be
 # true after every cell has run (_out is the printed text, _last the value on the last line); "code_has" and "code_lacks" with "pattern".
 DATACOURSE3 = {}
 DATA_CHECK_TYPES = {"runs": None, "py": "test", "code_has": "pattern", "code_lacks": "pattern"}

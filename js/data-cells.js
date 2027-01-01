@@ -221,6 +221,7 @@
       };
       c.clear = function () {
         c.out.querySelectorAll(".dp-chart img").forEach(function (i) { URL.revokeObjectURL(i.src); });
+        c.out.querySelectorAll(".dp-file a").forEach(function (a) { URL.revokeObjectURL(a.href); });
         c.out.textContent = ""; c.out.hidden = true; c.text = null; c.drew = false; c.errorLine = 0; c.paint();
       };
       function typeText(text) {
@@ -341,6 +342,14 @@
       c.count.textContent = "Running";
       showRunning(c, true);
       return Py.run(c.n, c.area.value, function (t) {
+        if (t.type === "file") {   // report.txt: a link that saves it on this device
+          var row = el("p", "dp-file", "Your code saved " + t.name + ". "), get = el("a", "", "Download it");
+          get.href = URL.createObjectURL(new Blob([t.data]));
+          get.download = t.name.split("/").pop();
+          get.setAttribute("aria-label", "Download " + t.name);
+          row.appendChild(get); c.out.appendChild(row); c.out.hidden = false; c.text = null; c.drew = true;
+          return;
+        }
         if (t.png) { c.out.appendChild(drawChart(t)); c.out.hidden = false; c.text = null; c.drew = true; return; }   // text after a chart goes below it
         if (!c.text) { c.text = el("pre", "dp-text"); c.out.appendChild(c.text); c.out.hidden = false; }
         c.text.textContent += t;
