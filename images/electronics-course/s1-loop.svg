@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A circuit: a battery and a buzzer joined in a loop. Arrows show current going from the + side, through the buzzer and back to the − side</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" rx="16" fill="#ffffff"/>
+  <path d="M146 148V90H440V320H488V300" fill="none" stroke="#d62828" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M194 148V120H390V420H540V280" fill="none" stroke="#30343b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(170 228) rotate(0) scale(1.6)"><rect x="-22" y="-50" width="14" height="12" rx="3" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/><path d="M7 -38V-47l4 -4h8l4 4v9z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/><rect x="-32" y="-38" width="64" height="86" rx="5" fill="#334155" stroke="#1e293b" stroke-width="2.5"/><rect x="-32" y="-38" width="64" height="26" rx="5" fill="#f59e0b" stroke="#1e293b" stroke-width="2.5"/><text x="-15" y="-18" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">+</text><text x="15" y="-18" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">−</text><text x="0" y="24" font-size="25" text-anchor="middle" fill="#ffffff" font-weight="700">9 V</text></g><g transform="translate(514 240) rotate(0) scale(1.5)"><path d="M-12 18V44" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18V34" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-34 -18V16C-34 32 34 32 34 16V-18Z" fill="#334155" stroke="#1e293b" stroke-width="2.5"/><ellipse cx="0" cy="-18" rx="34" ry="14" fill="#475569" stroke="#1e293b" stroke-width="2.5"/><ellipse cx="0" cy="-18" rx="7" ry="3.5" fill="#1e293b"/><text x="-20" y="14" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700">+</text></g>
+  <path d="M572 168Q590 190 572 212" fill="none" stroke="#b45309" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M588 158Q610 190 588 222" fill="none" stroke="#b45309" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M604 148Q630 190 604 232" fill="none" stroke="#b45309" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M-14 -17L18 0L-14 17Z" fill="#fef3c7" stroke="#b45309" stroke-width="5" stroke-linejoin="round" transform="translate(300 90) rotate(0)"/>
+  <path d="M-14 -17L18 0L-14 17Z" fill="#fef3c7" stroke="#b45309" stroke-width="5" stroke-linejoin="round" transform="translate(440 200) rotate(90)"/>
+  <path d="M-14 -17L18 0L-14 17Z" fill="#fef3c7" stroke="#b45309" stroke-width="5" stroke-linejoin="round" transform="translate(465 420) rotate(180)"/>
+  <path d="M-14 -17L18 0L-14 17Z" fill="#fef3c7" stroke="#b45309" stroke-width="5" stroke-linejoin="round" transform="translate(390 270) rotate(270)"/>
+  <text x="100" y="190" font-size="40" text-anchor="middle" fill="#d62828" font-weight="700">+</text>
+  <text x="310" y="42" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">Current goes round the loop</text>
+  <text x="170" y="340" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Battery</text>
+  <text x="595" y="340" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Buzzer</text>
+</svg>

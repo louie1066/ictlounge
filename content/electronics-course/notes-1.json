@@ -1,0 +1,490 @@
+{
+ "title": "Section 1 Notes: Your First Circuit",
+ "summary": "Detailed notes for Section 1 of Electronics Basic: safety, loops and current, conductors and insulators, switches and circuit diagrams, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "stay-safe",
+   "lesson": "stay-safe",
+   "title": "Staying safe",
+   "intro": "<p>Electricity is useful, but it can hurt you. The safe choice for learning is a small battery, never the electricity from the wall.</p>",
+   "terms": [
+    {
+     "term": "Battery",
+     "say": "A store of energy that pushes electricity round a circuit."
+    },
+    {
+     "term": "Mains electricity",
+     "say": "The very strong electricity from a wall socket. It can kill."
+    },
+    {
+     "term": "Short circuit",
+     "say": "A path straight from + to − with nothing in the way. The battery gets very hot."
+    }
+   ],
+   "steps": [
+    "Check the power source: a battery of 9 V or less.",
+    "Look for metal that joins + straight to −.",
+    "Only then connect the battery.",
+    "When you finish, take the battery out and cover its posts."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s1-mains-battery.svg",
+     "alt": "Never use mains electricity. Use a battery",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s1-short-circuit.svg",
+     "alt": "Foil across both battery posts makes it very hot",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "putting a battery away",
+    "intro": "<p>You have finished for the day. The battery still has energy in it.</p>",
+    "explain": [
+     "Take the battery out of the circuit.",
+     "Put tape over both posts.",
+     "Keep it in a box, away from keys, coins and foil."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A 9 V battery is small, so a short circuit does not matter.",
+     "why": "All the energy goes straight round, and the battery gets very hot.",
+     "right": "Never join + straight to −."
+    },
+    {
+     "wrong": "I can use a phone charger if I cut the cable.",
+     "why": "A charger plugs into the mains. A damaged one can give a dangerous shock.",
+     "right": "Use a battery only."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Safe or not?",
+     "task": "<p>Say if each is safe: a 9 V battery in a buzzer circuit, a paper clip in a wall socket.</p>",
+     "solution": [
+      "The battery circuit is safe.",
+      "The paper clip in the socket is very dangerous."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A wall socket is mains electricity.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Spot the danger",
+     "task": "<p>A 9 V battery is loose in a pencil case with coins. Say what could happen and how to stop it.</p>",
+     "solution": [
+      "A coin could join + to −. This is a short circuit.",
+      "Tape over the posts, or keep the battery in its own box."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Coins are metal, so they are conductors.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Write a safety card",
+     "task": "<p>Write three rules for a friend who is starting this course.</p>",
+     "solution": [
+      "Use only a battery of 9 V or less.",
+      "Never join + straight to −.",
+      "Children build real circuits with an adult."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Short rules are easy to remember.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Never use mains electricity. Use only a battery of 9 V or less.",
+    "Never join + straight to −.",
+    "Cover the battery posts when you put the battery away.",
+    "Children build real circuits with an adult."
+   ]
+  },
+  {
+   "id": "make-a-loop",
+   "lesson": "make-a-loop",
+   "title": "Making a loop",
+   "intro": "<p>Current only flows when there is a complete path from one side of the battery to the other. We call that path a circuit.</p>",
+   "terms": [
+    {
+     "term": "Circuit",
+     "say": "A loop that current can flow round."
+    },
+    {
+     "term": "Current",
+     "say": "The flow of electricity round a circuit."
+    },
+    {
+     "term": "Terminal",
+     "say": "A place where you join a wire to a part."
+    },
+    {
+     "term": "Buzzer",
+     "say": "A part that makes a sound when current flows through it."
+    }
+   ],
+   "steps": [
+    "Start at the + terminal of the battery.",
+    "Join it to the + side of the buzzer.",
+    "Join the − side of the buzzer back to the − terminal.",
+    "Follow the loop with your finger to look for gaps."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s1-loop.svg",
+     "alt": "Current goes round a loop through a buzzer",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s1-gap.svg",
+     "alt": "A gap in the loop stops the current",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a silent buzzer",
+    "intro": "<p>You joined a buzzer to a battery, but you hear nothing.</p>",
+    "explain": [
+     "Follow the red wire from battery + to the buzzer. Is it joined at both ends?",
+     "Follow the black wire back to battery −.",
+     "Check that the buzzer's + side is joined to the battery's + side.",
+     "On the bench, tap Sound so that you can hear it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "One wire from the battery is enough to power a buzzer.",
+     "why": "Current has to get back to the battery.",
+     "right": "You need a complete loop, so two wires."
+    },
+    {
+     "wrong": "The current is used up in the buzzer.",
+     "why": "The same current comes back to the battery. It is energy that the buzzer uses.",
+     "right": "Current goes all the way round the loop."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the wires",
+     "task": "<p>How many wires join one battery to one buzzer?</p>",
+     "solution": [
+      "Two wires."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One goes there and one comes back.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Find the gap",
+     "task": "<p>The red wire is joined to the battery but not to the buzzer. What happens, and why?</p>",
+     "solution": [
+      "The buzzer is silent.",
+      "The loop has a gap, so no current flows."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A gap anywhere stops the current.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Wrong way round",
+     "task": "<p>Battery + is joined to buzzer −, and battery − to buzzer +. The loop is complete. Explain why it is silent, and fix it.</p>",
+     "solution": [
+      "A buzzer works one way round only.",
+      "Swap the wires: + to + and − to −."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A complete loop is not enough for a part with a + and a − side.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A circuit must be a complete loop.",
+    "A gap anywhere stops the current.",
+    "A buzzer only works one way round: + to +, and − to −."
+   ]
+  },
+  {
+   "id": "what-lets-current-through",
+   "lesson": "what-lets-current-through",
+   "title": "Conductors and insulators",
+   "intro": "<p>Some materials let current pass through them and some stop it. Both kinds are useful.</p>",
+   "terms": [
+    {
+     "term": "Conductor",
+     "say": "A material that lets current through."
+    },
+    {
+     "term": "Insulator",
+     "say": "A material that does not let current through."
+    }
+   ],
+   "steps": [
+    "Make a buzzer loop with a gap in it.",
+    "Put the object across the gap.",
+    "Listen. A sound means the object is a conductor.",
+    "No sound means it is an insulator."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s1-conductors.svg",
+     "alt": "Conductors and insulators",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "testing a key",
+    "intro": "<p>You want to know if a metal key is a conductor.</p>",
+    "explain": [
+     "Join one wire to one end of the key.",
+     "Join another wire to the other end.",
+     "The buzzer sounds.",
+     "So the key is a conductor."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Only metals can conduct.",
+     "why": "Graphite is not a metal, and it conducts.",
+     "right": "Most conductors are metals, but not all."
+    },
+    {
+     "wrong": "Insulators are no use in electronics.",
+     "why": "They keep current where it should be, and keep people safe.",
+     "right": "Insulators are very useful."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Sort them",
+     "task": "<p>Sort these: copper, rubber, foil, glass.</p>",
+     "solution": [
+      "Conductors: copper and foil.",
+      "Insulators: rubber and glass."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Copper and foil are metals.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Why two materials?",
+     "task": "<p>A screwdriver for electricians has a metal tip and a plastic handle. Say why.</p>",
+     "solution": [
+      "The metal is strong and turns the screw.",
+      "The plastic handle is an insulator."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>An insulator helps to keep current away from the hand. Even so, never use a screwdriver on anything joined to the mains.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Design a test",
+     "task": "<p>How could you test if a coat button is a conductor?</p>",
+     "solution": [
+      "Make a loop with a battery and a buzzer, with a gap.",
+      "Put the button across the gap.",
+      "If the buzzer sounds, it is a conductor."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The object takes the place of a piece of wire.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Metals are conductors.",
+    "A wire has metal inside to carry current, and plastic outside to keep it in.",
+    "The graphite in a pencil is not a metal, but it is a conductor.",
+    "Your body can conduct too, so mains electricity is dangerous."
+   ]
+  },
+  {
+   "id": "switches",
+   "lesson": "switches",
+   "title": "Switches",
+   "intro": "<p>A switch lets you open and close a circuit without pulling out wires.</p>",
+   "terms": [
+    {
+     "term": "Switch",
+     "say": "A part that makes or closes a gap in a circuit."
+    },
+    {
+     "term": "Open switch",
+     "say": "There is a gap, so no current flows."
+    },
+    {
+     "term": "Closed switch",
+     "say": "There is no gap, so current flows."
+    }
+   ],
+   "steps": [
+    "Decide where the gap will be. Anywhere in the loop works.",
+    "Put the switch there.",
+    "Close the switch to turn on.",
+    "Open it to turn off."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s1-open-closed.svg",
+     "alt": "Open and closed switches",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s1-card-switch.svg",
+     "alt": "A switch made from card and foil",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a doorbell",
+    "intro": "<p>A visitor should hear the bell only while pressing it.</p>",
+    "explain": [
+     "Use a push button, not a switch that stays closed.",
+     "Put the button in the loop with the battery and buzzer.",
+     "Press it: the loop closes and the bell sounds.",
+     "Let go: the loop opens and the bell stops."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A closed switch is off, like a closed tap.",
+     "why": "A closed switch has no gap, so current flows.",
+     "right": "Closed means on."
+    },
+    {
+     "wrong": "The switch must be before the buzzer.",
+     "why": "In one loop, a gap anywhere stops the current.",
+     "right": "A switch can go anywhere in the loop."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "On or off?",
+     "task": "<p>A switch is open. Is the buzzer on or off?</p>",
+     "solution": [
+      "Off."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>An open switch is a gap.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Which switch?",
+     "task": "<p>Which is better for a room light, a switch or a push button? Why?</p>",
+     "solution": [
+      "A switch.",
+      "It stays closed, so you do not have to hold it."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A push button opens when you let go.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two switches",
+     "task": "<p>Two switches are in one loop with a buzzer. When does it sound?</p>",
+     "solution": [
+      "Only when both switches are closed."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each open switch is a gap.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Closed means on. Open means off.",
+    "In one loop, a switch can go anywhere.",
+    "A switch works either way round."
+   ]
+  },
+  {
+   "id": "circuit-diagrams",
+   "lesson": "circuit-diagrams",
+   "title": "Circuit diagrams",
+   "intro": "<p>A circuit diagram is a quick, clear plan. It shows what is joined to what, not where the parts sit on your desk.</p>",
+   "terms": [
+    {
+     "term": "Circuit diagram",
+     "say": "A drawing of a circuit that uses symbols."
+    },
+    {
+     "term": "Symbol",
+     "say": "A simple shape that stands for a part."
+    }
+   ],
+   "steps": [
+    "Draw the battery symbol, and mark its + side.",
+    "Place the other symbols round a rectangle shape.",
+    "Join them with straight lines.",
+    "Check that the loop is complete."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s1-symbols.svg",
+     "alt": "Circuit symbols",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s1-diagram-buzzer.svg",
+     "alt": "A battery, buzzer and switch in one loop",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "reading the buzzer diagram",
+    "intro": "<p>Read the diagram above from the + side of the battery.</p>",
+    "explain": [
+     "The first part after + is the buzzer.",
+     "The line then goes to the switch.",
+     "The switch is drawn open, so the buzzer is off.",
+     "The line goes back to the battery."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The diagram must look like the real layout.",
+     "why": "Only the connections matter.",
+     "right": "Parts can sit anywhere on the desk."
+    },
+    {
+     "wrong": "It does not matter which battery line is long.",
+     "why": "The long line is +. Some parts only work one way round.",
+     "right": "Check the + side before you build."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name the symbol",
+     "task": "<p>Which part is shown by a half circle with two wires?</p>",
+     "solution": [
+      "A buzzer."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Look at the symbol chart.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Draw a doorbell",
+     "task": "<p>Draw a diagram with a battery, a push button and a buzzer.</p>",
+     "solution": [
+      "Draw one loop with the three symbols.",
+      "Mark the + side of the battery."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use the push button symbol, not the switch symbol.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Draw the alarm",
+     "task": "<p>Draw a loop with a battery, two switches and a buzzer.</p>",
+     "solution": [
+      "All four are on the same loop.",
+      "Both switches are drawn open."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One loop means that both switches must be closed.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Wires are drawn as straight lines.",
+    "On the battery symbol, the long line is +.",
+    "Symbols let other people read and build your circuit."
+   ]
+  }
+ ]
+}

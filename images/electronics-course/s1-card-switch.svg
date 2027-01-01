@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A home made switch. Two foil pads sit on folded card, each with a wire. When the card is pressed, the foil pads touch and join the wires</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" rx="16" fill="#ffffff"/>
+  <path d="M90 250L330 250L390 370L150 370Z" fill="#f3d9a8" stroke="#a16207" stroke-width="4"/><path d="M90 250L112 105L352 105L330 250Z" fill="#fbe8c4" stroke="#a16207" stroke-width="4"/>
+  <path d="M190 285H290L315 340H215Z" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><path d="M180 140H280L270 210H170Z" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+  <path d="M180 160H40V60" fill="none" stroke="#d62828" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M305 325H600V60" fill="none" stroke="#30343b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M430 120Q360 130 330 190" fill="none" stroke="#b45309" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="505" y="120" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Press</text>
+  <text x="505" y="240" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Foil</text>
+  <path d="M470 238L292 178" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M470 248L315 300" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="320" y="440" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">Card, foil and two wires</text>
+</svg>

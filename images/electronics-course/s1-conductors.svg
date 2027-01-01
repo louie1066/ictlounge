@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Conductors: a coin, foil and a metal spoon let current through. Insulators: a rubber band, a plastic spoon and a glass do not</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" rx="16" fill="#ffffff"/>
+  <rect x="24" y="70" width="285" height="390" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="331" y="70" width="285" height="390" rx="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="166" y="45" font-size="30" text-anchor="middle" fill="#15803d" font-weight="700">Conductors</text>
+  <text x="474" y="45" font-size="30" text-anchor="middle" fill="#b91c1c" font-weight="700">Insulators</text>
+  <circle cx="90" cy="135" r="38" fill="#fef3c7" stroke="#b45309" stroke-width="5"/>
+  <circle cx="90" cy="135" r="24" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <path d="M52 235L122 225L132 290L62 298Z" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><path d="M75 240L95 268L70 280M95 268L122 250" fill="none" stroke="#94a3b8" stroke-width="3"/>
+  <g fill="#cbd5e1" stroke="#475569" stroke-width="3"><rect x="82" y="370" width="14" height="70" rx="7"/><ellipse cx="89" cy="360" rx="24" ry="32"/></g>
+  <ellipse cx="397" cy="138" rx="46" ry="28" fill="none" stroke="#b45309" stroke-width="10"/>
+  <g fill="#60a5fa" stroke="#1d4ed8" stroke-width="3"><rect x="390" y="260" width="14" height="60" rx="7"/><ellipse cx="397" cy="245" rx="24" ry="32"/></g>
+  <path d="M365 355H429L420 435H374Z" fill="#e0f2fe" stroke="#475569" stroke-width="3"/><path d="M380 368L386 420" stroke="#ffffff" stroke-width="7"/>
+  <text x="145" y="144" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700">Coin</text>
+  <text x="455" y="144" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700">Rubber</text>
+  <text x="145" y="272" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700">Foil</text>
+  <text x="455" y="272" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700">Plastic</text>
+  <text x="145" y="404" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700">Metal spoon</text>
+  <text x="455" y="404" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700">Glass</text>
+</svg>

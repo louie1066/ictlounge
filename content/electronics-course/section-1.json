@@ -1,0 +1,2115 @@
+{
+ "lessons": [
+  {
+   "id": "stay-safe",
+   "title": "Stay Safe",
+   "summary": "Learn which electricity is safe to use, what a short circuit is, and fix a dangerous circuit.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Use a battery, never the mains",
+     "html": "<p>In this course you use a small <strong>battery</strong>. It is safe when you use it the right way.</p><p>If you build with real parts, use ordinary AA, AAA or 9 V batteries. Do not use a battery from a phone or other gadget.</p><!--term--><p>The electricity in a wall socket is called <strong>mains electricity</strong>. It is much stronger. It is 100 volts or more. It can kill.</p><!--term--><p>Never push anything into a wall socket. Never open something that plugs into the wall.</p>",
+     "image": {
+      "src": "electronics-course/s1-mains-battery.svg",
+      "alt": "A wall socket with a red cross: never use mains electricity. A 9 volt battery with a green tick: use a battery",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Battery",
+       "say": "A store of energy that pushes electricity round a circuit.",
+       "eg": "A 9 V battery"
+      },
+      {
+       "word": "Mains electricity",
+       "say": "The very strong electricity from a wall socket. It can kill.",
+       "eg": "A plug socket"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "9 V",
+       "say": "The biggest battery used in this course"
+      },
+      {
+       "code": "Mains",
+       "say": "Never use it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one may you use to build your circuits?",
+     "options": [
+      "A 9 V battery",
+      "A wall socket",
+      "A phone charger that you have cut open",
+      "A kettle lead"
+     ],
+     "answer": 0,
+     "explain": "Only use a battery of 9 V or less. All the others connect to mains electricity."
+    },
+    {
+     "type": "learn",
+     "title": "The short circuit",
+     "html": "<p>A battery has a <strong>+</strong> post and a <strong>−</strong> post. Electricity must go through a part, such as a buzzer (it makes a sound), on its way from + to −.</p><p>If metal joins + straight to −, there is nothing in the way. This is a <strong>short circuit</strong>.</p><!--term--><p>A key, a coin or a piece of foil across the posts can do this. So cover the posts with tape when you put the battery away.</p>",
+     "image": {
+      "src": "electronics-course/s1-short-circuit.svg",
+      "alt": "A strip of foil joins the two posts of a 9 volt battery, and the battery gets very hot",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Short circuit",
+       "say": "A path straight from + to − with nothing in the way. The battery gets very hot.",
+       "eg": "Foil across both posts"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "+ to −",
+       "say": "Never join them straight together"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these can make a short circuit?",
+     "options": [
+      "A coin that touches both battery posts",
+      "A battery kept alone in a box",
+      "A buzzer joined to the battery",
+      "Tape over the battery posts"
+     ],
+     "answer": 0,
+     "explain": "A coin is metal. Across both posts it joins + straight to −, and the battery gets very hot."
+    },
+    {
+     "type": "fill",
+     "ask": "Tap the words to finish the safety rules.",
+     "code": [
+      "Never use [[mains]] electricity.",
+      "Never join + straight to [[−]].",
+      "Children build real circuits with an [[adult]]."
+     ],
+     "extra": [
+      "battery",
+      "buzzer"
+     ],
+     "explain": "Keep to these rules in every lesson."
+    },
+    {
+     "type": "code",
+     "title": "Fix the dangerous circuit",
+     "html": "<p>A piece of foil has made a short circuit. Take it out of the circuit, so that the buzzer can work safely.</p>",
+     "hint": "Two wires go to the foil. Delete both of them.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 8,
+         "y": 5,
+         "turn": 0
+        },
+        {
+         "id": "O1",
+         "type": "thing",
+         "x": 2,
+         "y": 8,
+         "turn": 0,
+         "name": "Foil",
+         "value": 0.1
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:Z1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "p:Z1:1",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "p:B1:0",
+         "b": "p:O1:0",
+         "color": "orange"
+        },
+        {
+         "id": "W4",
+         "a": "p:B1:1",
+         "b": "p:O1:1",
+         "color": "green"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 8,
+         "y": 5,
+         "turn": 0
+        },
+        {
+         "id": "O1",
+         "type": "thing",
+         "x": 2,
+         "y": 8,
+         "turn": 0,
+         "name": "Foil",
+         "value": 0.1
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:Z1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "p:Z1:1",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Look at the warning over the board. Then tap <b>Next</b>.",
+        "done": "next",
+        "word": [
+         "wire",
+         "A wire is a metal path that joins parts."
+        ]
+       },
+       {
+        "say": "Tap the <b>orange wire</b> that goes to the foil. Then tap <b>Delete</b>.",
+        "tap": [
+         "W3",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>green wire</b> that goes to the foil. Then tap <b>Delete</b>.",
+        "tap": [
+         "W4",
+         "do:delete"
+        ]
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "buzzer"
+       ],
+       "label": "Makes the buzzer sound",
+       "fail": "Keep the red wire and the black wire that go to the buzzer."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe: no short circuit",
+       "fail": "There is a short circuit. Look for a path from + to − that misses the buzzer."
+      }
+     ],
+     "solution": [
+      "Delete the orange wire.",
+      "Delete the green wire."
+     ],
+     "done": "The short circuit has gone. Now the electricity goes through the buzzer."
+    },
+    {
+     "type": "learn",
+     "title": "Before you carry on",
+     "html": "<p>You can do the whole course on this virtual bench. Nothing here can hurt you.</p><p>If you build with real parts, follow the same rules.</p>",
+     "remember": [
+      "Never use mains electricity. Use only a battery of 9 V or less.",
+      "Never join + straight to −.",
+      "Cover the battery posts when you put the battery away.",
+      "Children build real circuits with an adult."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-a-loop",
+   "title": "Make a Loop",
+   "summary": "Join a battery to a buzzer and find out why the loop must be complete.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Electricity needs a loop",
+     "html": "<p>A <strong>circuit</strong> is a loop. Electricity leaves the battery, goes through the parts and comes back.</p><!--term--><p>The flow of electricity is called <strong>current</strong>. We say that it flows from the + side, round the loop, to the − side.</p><!--term-->",
+     "image": {
+      "src": "electronics-course/s1-loop.svg",
+      "alt": "A battery and a buzzer joined in a loop. Arrows show current going from the + side, through the buzzer and back to the − side",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Circuit",
+       "say": "A loop that current can flow round.",
+       "eg": "Battery, wires and buzzer"
+      },
+      {
+       "word": "Current",
+       "say": "The flow of electricity round a circuit.",
+       "eg": "From + round to −"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Circuit",
+       "say": "A complete loop"
+      },
+      {
+       "code": "Current",
+       "say": "Flows from + to −"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Terminals and the buzzer",
+     "html": "<p>The places where you join the wires are called <strong>terminals</strong>. On the bench they are the round dots.</p><!--term--><p>A <strong>buzzer</strong> makes a sound when current goes through it. It has a + side and a − side.</p><!--term--><p>Join + of the battery to + of the buzzer. Join − to −.</p>",
+     "terms": [
+      {
+       "word": "Terminal",
+       "say": "A place where you join a wire to a part.",
+       "eg": "+ and − on a battery"
+      },
+      {
+       "word": "Buzzer",
+       "say": "A part that makes a sound when current flows through it.",
+       "eg": "A door alarm"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "+ to +",
+       "say": "Battery to buzzer"
+      },
+      {
+       "code": "− to −",
+       "say": "Battery to buzzer"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Make the buzzer sound",
+     "html": "<p>Join the battery to the buzzer. Follow the numbered steps. The orange ring shows where to tap.</p>",
+     "hint": "You need two wires: + to + and − to −.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 8,
+         "y": 6,
+         "turn": 0
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 8,
+         "y": 6,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:Z1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "p:Z1:1",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the dot on the <b>+ side</b> of the <b>battery</b>. Then tap the dot on the <b>+ side</b> of the <b>buzzer</b>. A wire joins them.",
+        "tap": [
+         "p:B1:0",
+         "p:Z1:0"
+        ]
+       },
+       {
+        "say": "The buzzer is still silent, because the loop has a gap. Tap the <b>− dot</b> of the <b>buzzer</b>, then the <b>− dot</b> of the <b>battery</b>.",
+        "tap": [
+         "p:Z1:1",
+         "p:B1:1"
+        ]
+       },
+       {
+        "say": "Tap the <b>Sound</b> button under the board to hear the buzzer.",
+        "tap": [
+         "do:sound"
+        ]
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "buzzer"
+       ],
+       "label": "Makes the buzzer sound",
+       "fail": "Join battery + to buzzer +, and battery − to buzzer −."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe: no short circuit",
+       "fail": "There is a short circuit. Look for a path from + to − that misses the buzzer."
+      }
+     ],
+     "solution": [
+      "Join battery + to buzzer +.",
+      "Join buzzer − to battery −."
+     ],
+     "done": "The loop is complete, so current flows and the buzzer sounds."
+    },
+    {
+     "type": "quiz",
+     "ask": "You take away one of the two wires. What happens?",
+     "options": [
+      "The buzzer stops",
+      "The buzzer gets louder",
+      "The buzzer sounds for a minute, then stops",
+      "Nothing changes"
+     ],
+     "answer": 0,
+     "explain": "There is now a gap in the loop, so no current can flow."
+    },
+    {
+     "type": "learn",
+     "title": "A gap stops everything",
+     "html": "<p>A gap <strong>anywhere</strong> in the loop stops the current. It does not matter if the gap is before the buzzer or after it.</p>",
+     "image": {
+      "src": "electronics-course/s1-gap.svg",
+      "alt": "A loop with a gap in one wire. No current flows, and the buzzer is silent",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "A circuit must be a complete loop.",
+      "A gap anywhere stops the current.",
+      "A buzzer only works one way round: + to +, and − to −."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The loop is complete, but the buzzer is silent. Its + side is joined to the − side of the battery. What should you do?",
+     "options": [
+      "Swap the two wires on the buzzer",
+      "Add a second buzzer",
+      "Use a longer wire",
+      "Take one wire out"
+     ],
+     "answer": 0,
+     "explain": "A buzzer works one way round only. Join + to + and − to −."
+    }
+   ]
+  },
+  {
+   "id": "what-lets-current-through",
+   "title": "What Lets Current Through?",
+   "summary": "Test eight objects and sort them into conductors and insulators.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Conductors and insulators",
+     "html": "<p>Current goes through some materials and not through others.</p><p>A <strong>conductor</strong> lets current through.</p><!--term--><p>An <strong>insulator</strong> does not.</p><!--term--><p>You can test an object. Put it in the loop as if it were a piece of wire. If the buzzer sounds, current is getting through.</p>",
+     "terms": [
+      {
+       "word": "Conductor",
+       "say": "A material that lets current through.",
+       "eg": "Copper, foil, a coin"
+      },
+      {
+       "word": "Insulator",
+       "say": "A material that does not let current through.",
+       "eg": "Plastic, rubber, glass"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Conductor",
+       "say": "Lets current through"
+      },
+      {
+       "code": "Insulator",
+       "say": "Blocks current"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Test four objects",
+     "html": "<p>The buzzer is waiting. Test one object at a time, and say what it is.</p>",
+     "hint": "Orange lines by the buzzer mean that it sounds. If it sounds, the object is a conductor.",
+     "elec": {
+      "board": "loose",
+      "rows": 16,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 14,
+         "y": 2,
+         "turn": 2
+        },
+        {
+         "id": "O1",
+         "type": "thing",
+         "x": 6,
+         "y": 5,
+         "turn": 0,
+         "name": "Coin",
+         "value": 0.1
+        },
+        {
+         "id": "O2",
+         "type": "thing",
+         "x": 6,
+         "y": 8,
+         "turn": 0,
+         "name": "Rubber",
+         "value": 1000000000000.0
+        },
+        {
+         "id": "O3",
+         "type": "thing",
+         "x": 6,
+         "y": 11,
+         "turn": 0,
+         "name": "Foil",
+         "value": 0.1
+        },
+        {
+         "id": "O4",
+         "type": "thing",
+         "x": 6,
+         "y": 14,
+         "turn": 0,
+         "name": "Plastic pen",
+         "value": 1000000000000.0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:1",
+         "b": "p:Z1:1",
+         "color": "black"
+        },
+        {
+         "id": "W2",
+         "a": "p:O1:1",
+         "b": "p:O2:1",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:O2:1",
+         "b": "p:O3:1",
+         "color": "blue"
+        },
+        {
+         "id": "W4",
+         "a": "p:O3:1",
+         "b": "p:O4:1",
+         "color": "blue"
+        },
+        {
+         "id": "W5",
+         "a": "p:O1:1",
+         "b": "p:Z1:0",
+         "color": "blue"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 14,
+         "y": 2,
+         "turn": 2
+        },
+        {
+         "id": "O1",
+         "type": "thing",
+         "x": 6,
+         "y": 5,
+         "turn": 0,
+         "name": "Coin",
+         "value": 0.1
+        },
+        {
+         "id": "O2",
+         "type": "thing",
+         "x": 6,
+         "y": 8,
+         "turn": 0,
+         "name": "Rubber",
+         "value": 1000000000000.0
+        },
+        {
+         "id": "O3",
+         "type": "thing",
+         "x": 6,
+         "y": 11,
+         "turn": 0,
+         "name": "Foil",
+         "value": 0.1
+        },
+        {
+         "id": "O4",
+         "type": "thing",
+         "x": 6,
+         "y": 14,
+         "turn": 0,
+         "name": "Plastic pen",
+         "value": 1000000000000.0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:1",
+         "b": "p:Z1:1",
+         "color": "black"
+        },
+        {
+         "id": "W2",
+         "a": "p:O1:1",
+         "b": "p:O2:1",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:O2:1",
+         "b": "p:O3:1",
+         "color": "blue"
+        },
+        {
+         "id": "W4",
+         "a": "p:O3:1",
+         "b": "p:O4:1",
+         "color": "blue"
+        },
+        {
+         "id": "W5",
+         "a": "p:O1:1",
+         "b": "p:Z1:0",
+         "color": "blue"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the <b>+ dot</b> of the <b>battery</b>, then the <b>left dot</b> of the <b>coin</b>.",
+        "tap": [
+         "p:B1:0",
+         "p:O1:0"
+        ],
+        "once": true
+       },
+       {
+        "say": "Look at the buzzer. Does it sound? Answer question 1 under the board, then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Tap the <b>red wire</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W6",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>+ dot</b> of the <b>battery</b>, then the <b>left dot</b> of the <b>rubber</b>.",
+        "tap": [
+         "p:B1:0",
+         "p:O2:0"
+        ],
+        "once": true
+       },
+       {
+        "say": "Look at the buzzer. Does it sound? Answer question 2 under the board, then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Tap the <b>red wire</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W6",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>+ dot</b> of the <b>battery</b>, then the <b>left dot</b> of the <b>foil</b>.",
+        "tap": [
+         "p:B1:0",
+         "p:O3:0"
+        ],
+        "once": true
+       },
+       {
+        "say": "Look at the buzzer. Does it sound? Answer question 3 under the board, then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Tap the <b>red wire</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W6",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>+ dot</b> of the <b>battery</b>, then the <b>left dot</b> of the <b>plastic pen</b>.",
+        "tap": [
+         "p:B1:0",
+         "p:O4:0"
+        ],
+        "once": true
+       },
+       {
+        "say": "Look at the buzzer. Does it sound? Answer question 4 under the board, then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "cols": 15,
+      "ask": [
+       {
+        "say": "Coin:",
+        "options": [
+         "conductor",
+         "insulator"
+        ],
+        "answer": 0
+       },
+       {
+        "say": "Rubber:",
+        "options": [
+         "conductor",
+         "insulator"
+        ],
+        "answer": 1
+       },
+       {
+        "say": "Foil:",
+        "options": [
+         "conductor",
+         "insulator"
+        ],
+        "answer": 0
+       },
+       {
+        "say": "Plastic pen:",
+        "options": [
+         "conductor",
+         "insulator"
+        ],
+        "answer": 1
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "asks",
+       "label": "Has the right answer for each object",
+       "fail": "Test the object again on the board."
+      }
+     ],
+     "solution": [
+      "Coin: conductor.",
+      "Rubber: insulator.",
+      "Foil: conductor.",
+      "Plastic pen: insulator."
+     ],
+     "done": "Metal lets current through. Rubber and plastic block it."
+    },
+    {
+     "type": "code",
+     "title": "Test four more",
+     "html": "<p>Guess first, then test. One of these may surprise you.</p>",
+     "hint": "Orange lines by the buzzer mean that it sounds. If it sounds, the object is a conductor.",
+     "elec": {
+      "board": "loose",
+      "rows": 16,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 14,
+         "y": 2,
+         "turn": 2
+        },
+        {
+         "id": "O1",
+         "type": "thing",
+         "x": 6,
+         "y": 5,
+         "turn": 0,
+         "name": "Pencil lead",
+         "value": 20
+        },
+        {
+         "id": "O2",
+         "type": "thing",
+         "x": 6,
+         "y": 8,
+         "turn": 0,
+         "name": "Dry wood",
+         "value": 1000000000000.0
+        },
+        {
+         "id": "O3",
+         "type": "thing",
+         "x": 6,
+         "y": 11,
+         "turn": 0,
+         "name": "Steel spoon",
+         "value": 0.5
+        },
+        {
+         "id": "O4",
+         "type": "thing",
+         "x": 6,
+         "y": 14,
+         "turn": 0,
+         "name": "Glass",
+         "value": 1000000000000.0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:1",
+         "b": "p:Z1:1",
+         "color": "black"
+        },
+        {
+         "id": "W2",
+         "a": "p:O1:1",
+         "b": "p:O2:1",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:O2:1",
+         "b": "p:O3:1",
+         "color": "blue"
+        },
+        {
+         "id": "W4",
+         "a": "p:O3:1",
+         "b": "p:O4:1",
+         "color": "blue"
+        },
+        {
+         "id": "W5",
+         "a": "p:O1:1",
+         "b": "p:Z1:0",
+         "color": "blue"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 14,
+         "y": 2,
+         "turn": 2
+        },
+        {
+         "id": "O1",
+         "type": "thing",
+         "x": 6,
+         "y": 5,
+         "turn": 0,
+         "name": "Pencil lead",
+         "value": 20
+        },
+        {
+         "id": "O2",
+         "type": "thing",
+         "x": 6,
+         "y": 8,
+         "turn": 0,
+         "name": "Dry wood",
+         "value": 1000000000000.0
+        },
+        {
+         "id": "O3",
+         "type": "thing",
+         "x": 6,
+         "y": 11,
+         "turn": 0,
+         "name": "Steel spoon",
+         "value": 0.5
+        },
+        {
+         "id": "O4",
+         "type": "thing",
+         "x": 6,
+         "y": 14,
+         "turn": 0,
+         "name": "Glass",
+         "value": 1000000000000.0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:1",
+         "b": "p:Z1:1",
+         "color": "black"
+        },
+        {
+         "id": "W2",
+         "a": "p:O1:1",
+         "b": "p:O2:1",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:O2:1",
+         "b": "p:O3:1",
+         "color": "blue"
+        },
+        {
+         "id": "W4",
+         "a": "p:O3:1",
+         "b": "p:O4:1",
+         "color": "blue"
+        },
+        {
+         "id": "W5",
+         "a": "p:O1:1",
+         "b": "p:Z1:0",
+         "color": "blue"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the <b>+ dot</b> of the <b>battery</b>, then the <b>left dot</b> of the <b>pencil lead</b>.",
+        "tap": [
+         "p:B1:0",
+         "p:O1:0"
+        ],
+        "once": true
+       },
+       {
+        "say": "Look at the buzzer. Does it sound? Answer question 1 under the board, then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Tap the <b>red wire</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W6",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>+ dot</b> of the <b>battery</b>, then the <b>left dot</b> of the <b>dry wood</b>.",
+        "tap": [
+         "p:B1:0",
+         "p:O2:0"
+        ],
+        "once": true
+       },
+       {
+        "say": "Look at the buzzer. Does it sound? Answer question 2 under the board, then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Tap the <b>red wire</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W6",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>+ dot</b> of the <b>battery</b>, then the <b>left dot</b> of the <b>steel spoon</b>.",
+        "tap": [
+         "p:B1:0",
+         "p:O3:0"
+        ],
+        "once": true
+       },
+       {
+        "say": "Look at the buzzer. Does it sound? Answer question 3 under the board, then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Tap the <b>red wire</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W6",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>+ dot</b> of the <b>battery</b>, then the <b>left dot</b> of the <b>glass</b>.",
+        "tap": [
+         "p:B1:0",
+         "p:O4:0"
+        ],
+        "once": true
+       },
+       {
+        "say": "Look at the buzzer. Does it sound? Answer question 4 under the board, then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "cols": 15,
+      "ask": [
+       {
+        "say": "Pencil lead:",
+        "options": [
+         "conductor",
+         "insulator"
+        ],
+        "answer": 0
+       },
+       {
+        "say": "Dry wood:",
+        "options": [
+         "conductor",
+         "insulator"
+        ],
+        "answer": 1
+       },
+       {
+        "say": "Steel spoon:",
+        "options": [
+         "conductor",
+         "insulator"
+        ],
+        "answer": 0
+       },
+       {
+        "say": "Glass:",
+        "options": [
+         "conductor",
+         "insulator"
+        ],
+        "answer": 1
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "asks",
+       "label": "Has the right answer for each object",
+       "fail": "Test the object again on the board."
+      }
+     ],
+     "solution": [
+      "Pencil lead: conductor.",
+      "Dry wood: insulator.",
+      "Steel spoon: conductor.",
+      "Glass: insulator."
+     ],
+     "done": "Pencil lead is made with graphite. It is not a metal, but it is a conductor."
+    },
+    {
+     "type": "learn",
+     "title": "What you found",
+     "html": "<p>A wire is both kinds together. The metal inside is a conductor. The plastic outside is an insulator, so the current stays in.</p><p>Your body can let current through too. This is why mains electricity is so dangerous.</p>",
+     "image": {
+      "src": "electronics-course/s1-conductors.svg",
+      "alt": "Conductors: a coin, foil and a metal spoon. Insulators: rubber, plastic and glass",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Metals are conductors.",
+      "A wire has metal inside to carry current, and plastic outside to keep it in.",
+      "The graphite in a pencil is not a metal, but it is a conductor.",
+      "Your body can conduct too, so mains electricity is dangerous."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do wires have plastic on the outside?",
+     "options": [
+      "Plastic is an insulator, so the current stays inside",
+      "Plastic is a conductor, so the current moves faster",
+      "Plastic makes the battery stronger",
+      "Plastic makes the current flow both ways"
+     ],
+     "answer": 0,
+     "explain": "The plastic stops current from going where you do not want it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is a conductor?",
+     "options": [
+      "A steel paper clip",
+      "A rubber band",
+      "A glass marble",
+      "A plastic ruler"
+     ],
+     "answer": 0,
+     "explain": "Steel is a metal, and metals are conductors."
+    }
+   ]
+  },
+  {
+   "id": "switches",
+   "title": "Switches",
+   "summary": "Turn a circuit on and off with a switch and a push button, and make your own switch.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A switch is a gap you can close",
+     "html": "<p>You can stop a buzzer by pulling out a wire. A <strong>switch</strong> is an easier way.</p><!--term--><p>An <strong>open switch</strong> has a gap, so it is off.</p><!--term--><p>A <strong>closed switch</strong> has no gap, so it is on.</p><!--term-->",
+     "image": {
+      "src": "electronics-course/s1-open-closed.svg",
+      "alt": "An open switch has a gap, so it is off. A closed switch has no gap, so it is on",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Switch",
+       "say": "A part that makes or closes a gap in a circuit.",
+       "eg": "A light switch"
+      },
+      {
+       "word": "Open switch",
+       "say": "There is a gap, so no current flows.",
+       "eg": "Off"
+      },
+      {
+       "word": "Closed switch",
+       "say": "There is no gap, so current flows.",
+       "eg": "On"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Open",
+       "say": "Gap, so off"
+      },
+      {
+       "code": "Closed",
+       "say": "No gap, so on"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A switch is open. What does the buzzer do?",
+     "options": [
+      "It is silent",
+      "It sounds",
+      "It sounds quietly",
+      "It gets hot"
+     ],
+     "answer": 0,
+     "explain": "An open switch is a gap in the loop, so no current flows."
+    },
+    {
+     "type": "code",
+     "title": "Add a switch",
+     "html": "<p>Put a switch in the loop, then use it to turn the buzzer on.</p>",
+     "hint": "The loop goes battery +, switch, buzzer, battery −.",
+     "elec": {
+      "board": "loose",
+      "rows": 11,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 8,
+         "y": 2,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 8,
+         "y": 8,
+         "turn": 0
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 8,
+         "y": 2,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 8,
+         "y": 8,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:S1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:S1:1",
+         "b": "p:Z1:0",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:Z1:1",
+         "b": "p:B1:1",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the <b>+ dot</b> of the <b>battery</b>, then the <b>left dot</b> of the <b>switch</b>.",
+        "tap": [
+         "p:B1:0",
+         "p:S1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>right dot</b> of the <b>switch</b>, then the <b>+ dot</b> of the <b>buzzer</b>.",
+        "tap": [
+         "p:S1:1",
+         "p:Z1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>− dot</b> of the <b>buzzer</b>, then the <b>− dot</b> of the <b>battery</b>.",
+        "tap": [
+         "p:Z1:1",
+         "p:B1:1"
+        ]
+       },
+       {
+        "say": "Tap the <b>switch</b> to close it. The buzzer is on. Tap it again to see it open, then leave it how you like.",
+        "tap": [
+         "S1"
+        ],
+        "once": true
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "buzzer"
+       ],
+       "label": "The buzzer sounds when the switch is closed",
+       "fail": "Check the three wires.",
+       "when": {
+        "switch": true
+       }
+      },
+      {
+       "type": "works",
+       "off": [
+        "buzzer"
+       ],
+       "label": "The buzzer is silent when the switch is open",
+       "fail": "The current must go through the switch.",
+       "when": {
+        "switch": false
+       }
+      },
+      {
+       "type": "safe",
+       "label": "Is safe: no short circuit",
+       "fail": "There is a short circuit. Look for a path from + to − that misses the buzzer."
+      }
+     ],
+     "solution": [
+      "Join battery + to the switch.",
+      "Join the switch to buzzer +.",
+      "Join buzzer − to battery −.",
+      "Tap the switch."
+     ],
+     "done": "The switch turns the whole loop on and off."
+    },
+    {
+     "type": "code",
+     "title": "Make a doorbell",
+     "html": "<p>A <strong>push button</strong> is a switch that is closed only while you hold it. Build a doorbell with one.</p>",
+     "hint": "Make the same loop as before, with the button where the switch was.",
+     "elec": {
+      "board": "loose",
+      "rows": 11,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 8,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 8,
+         "y": 8,
+         "turn": 0
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 8,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 8,
+         "y": 8,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:K1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:K1:1",
+         "b": "p:Z1:0",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:Z1:1",
+         "b": "p:B1:1",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the <b>+ dot</b> of the <b>battery</b>, then the <b>left dot</b> of the <b>push button</b>.",
+        "tap": [
+         "p:B1:0",
+         "p:K1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>right dot</b> of the <b>push button</b>, then the <b>+ dot</b> of the <b>buzzer</b>.",
+        "tap": [
+         "p:K1:1",
+         "p:Z1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>− dot</b> of the <b>buzzer</b>, then the <b>− dot</b> of the <b>battery</b>.",
+        "tap": [
+         "p:Z1:1",
+         "p:B1:1"
+        ]
+       },
+       {
+        "say": "Hold your finger on the <b>push button</b>. The buzzer is on while you hold it.",
+        "tap": [
+         "K1"
+        ],
+        "once": true
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "buzzer"
+       ],
+       "label": "The buzzer sounds while the button is held",
+       "fail": "Check the three wires.",
+       "when": {
+        "button": true
+       }
+      },
+      {
+       "type": "works",
+       "off": [
+        "buzzer"
+       ],
+       "label": "The buzzer is silent when you let go",
+       "fail": "The current must go through the button.",
+       "when": {
+        "button": false
+       }
+      },
+      {
+       "type": "safe",
+       "label": "Is safe: no short circuit",
+       "fail": "There is a short circuit. Look for a path from + to − that misses the buzzer."
+      }
+     ],
+     "solution": [
+      "Join battery + to the button.",
+      "Join the button to buzzer +.",
+      "Join buzzer − to battery −.",
+      "Hold the button."
+     ],
+     "done": "Doorbells work like this."
+    },
+    {
+     "type": "learn",
+     "title": "Make your own switch (optional)",
+     "html": "<p>You can make a real switch from things at home.</p><ol><li>Fold a piece of card in half.</li><li>Tape a square of kitchen foil inside each half.</li><li>Clip a wire to each piece of foil. The two pieces must not touch.</li><li>Press the card closed. The foil pieces touch, and the switch is on.</li></ol><p>Use a battery only, and build it with an adult if you are a child.</p>",
+     "image": {
+      "src": "electronics-course/s1-card-switch.svg",
+      "alt": "Two foil pads on folded card, each with a wire. Pressing the card makes the foil pads touch",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Closed means on. Open means off.",
+      "In one loop, a switch can go anywhere.",
+      "A switch works either way round."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In a single loop, you move the switch to the other side of the buzzer. What changes?",
+     "options": [
+      "Nothing: it still turns the buzzer on and off",
+      "The buzzer is always on",
+      "The buzzer never sounds",
+      "The battery gets hot"
+     ],
+     "answer": 0,
+     "explain": "There is one loop, so a gap anywhere stops the current."
+    }
+   ]
+  },
+  {
+   "id": "circuit-diagrams",
+   "title": "Circuit Diagrams",
+   "summary": "Read the symbols for the parts, and build a circuit from its diagram.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A plan of the circuit",
+     "html": "<p>Drawing real batteries and buzzers takes a long time. People draw a <strong>circuit diagram</strong> instead.</p><!--term--><p>Each part has its own <strong>symbol</strong>.</p><!--term-->",
+     "image": {
+      "src": "electronics-course/s1-symbols.svg",
+      "alt": "Circuit symbols for a battery, a buzzer, an open switch, a closed switch, a push button and a wire",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Circuit diagram",
+       "say": "A drawing of a circuit that uses symbols.",
+       "eg": "A plan of your buzzer loop"
+      },
+      {
+       "word": "Symbol",
+       "say": "A simple shape that stands for a part.",
+       "eg": "Two lines, long and short, for a battery"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Long line",
+       "say": "+ side of the battery"
+      },
+      {
+       "code": "Straight line",
+       "say": "A wire"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "On a battery symbol, which side does the long line show?",
+     "options": [
+      "The + side",
+      "The − side",
+      "The side with no wire",
+      "Both sides"
+     ],
+     "answer": 0,
+     "explain": "The long thin line is +. The short thick line is −."
+    },
+    {
+     "type": "learn",
+     "title": "Reading a diagram",
+     "html": "<p>Start at the + side of the battery. Follow the line with your finger. Name each part that you pass, until you are back at the battery.</p><p>In this diagram you pass: battery, buzzer, switch, and back to the battery.</p>",
+     "image": {
+      "src": "electronics-course/s1-diagram-buzzer.svg",
+      "alt": "A circuit diagram with a battery, a buzzer and an open switch in one loop",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Wires are drawn as straight lines.",
+      "On the battery symbol, the long line is +.",
+      "Symbols let other people read and build your circuit."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Build it from the diagram",
+     "html": "<p>Build the circuit in the diagram above: battery, buzzer and switch in one loop. Start at the + side of the battery.</p>",
+     "hint": "From battery + go to the buzzer first, then the switch, then back to battery −.",
+     "elec": {
+      "board": "loose",
+      "rows": 11,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 8,
+         "y": 2,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 8,
+         "y": 8,
+         "turn": 0
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 8,
+         "y": 2,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 8,
+         "y": 8,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:Z1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:Z1:1",
+         "b": "p:S1:1",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:S1:0",
+         "b": "p:B1:1",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Join the <b>+ side</b> of the <b>battery</b> to the <b>+ side</b> of the <b>buzzer</b>.",
+        "tap": [
+         "p:B1:0",
+         "p:Z1:0"
+        ]
+       },
+       {
+        "say": "Join the <b>− side</b> of the <b>buzzer</b> to the <b>right dot</b> of the <b>switch</b>.",
+        "tap": [
+         "p:Z1:1",
+         "p:S1:1"
+        ]
+       },
+       {
+        "say": "Join the <b>left dot</b> of the <b>switch</b> to the <b>− side</b> of the <b>battery</b>.",
+        "tap": [
+         "p:S1:0",
+         "p:B1:1"
+        ]
+       },
+       {
+        "say": "Tap the <b>switch</b> to close it.",
+        "tap": [
+         "S1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Tap <b>Show symbols</b>. Your bench now looks like a circuit diagram.",
+        "tap": [
+         "do:symbols"
+        ],
+        "once": true,
+        "word": [
+         "symbol",
+         "A simple shape that stands for a part."
+        ]
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "buzzer"
+       ],
+       "label": "The buzzer sounds when the switch is closed",
+       "fail": "Follow the diagram again.",
+       "when": {
+        "switch": true
+       }
+      },
+      {
+       "type": "works",
+       "off": [
+        "buzzer"
+       ],
+       "label": "The buzzer is silent when the switch is open",
+       "fail": "The current must go through the switch.",
+       "when": {
+        "switch": false
+       }
+      },
+      {
+       "type": "safe",
+       "label": "Is safe: no short circuit",
+       "fail": "There is a short circuit. Look for a path from + to − that misses the buzzer."
+      }
+     ],
+     "solution": [
+      "Join battery + to buzzer +.",
+      "Join buzzer − to the switch.",
+      "Join the switch to battery −.",
+      "Close the switch."
+     ],
+     "done": "You built a circuit from its diagram."
+    },
+    {
+     "type": "fill",
+     "ask": "Tap the words to finish the sentences.",
+     "code": [
+      "A circuit diagram uses [[symbols]].",
+      "Wires are drawn as [[straight]] lines.",
+      "On a battery, the long line is [[+]]."
+     ],
+     "extra": [
+      "wavy",
+      "−"
+     ],
+     "explain": "These rules help other people to read your diagram."
+    }
+   ]
+  },
+  {
+   "id": "door-alarm",
+   "title": "Quiz and Project: Door Alarm",
+   "summary": "Check what you know, then build an alarm with two switches.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Quiz time",
+     "html": "<p>Here are 10 questions about this section. After them, you build a door alarm.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which electricity must you never use in this course?",
+     "options": [
+      "Mains electricity",
+      "A 9 V battery",
+      "A 1.5 V battery",
+      "A 3 V battery"
+     ],
+     "answer": 0,
+     "explain": "Mains electricity can kill.",
+     "title": "Question 1 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a short circuit?",
+     "options": [
+      "A path straight from + to − with nothing in the way",
+      "A circuit with very short wires",
+      "A circuit with only one part",
+      "A circuit that is switched off"
+     ],
+     "answer": 0,
+     "explain": "The battery gets very hot.",
+     "title": "Question 2 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a circuit need so that current can flow?",
+     "options": [
+      "A complete loop",
+      "A gap",
+      "Two batteries",
+      "A very long wire"
+     ],
+     "answer": 0,
+     "explain": "A gap anywhere stops the current.",
+     "title": "Question 3 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which way round does a buzzer work?",
+     "options": [
+      "+ to + and − to −",
+      "Either way round",
+      "+ to − and − to +",
+      "Only with one wire"
+     ],
+     "answer": 0,
+     "explain": "A buzzer works one way round only.",
+     "title": "Question 4 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is an insulator?",
+     "options": [
+      "Glass",
+      "Foil",
+      "A coin",
+      "A steel spoon"
+     ],
+     "answer": 0,
+     "explain": "Glass does not let current through.",
+     "title": "Question 5 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "A switch is closed. What does this mean?",
+     "options": [
+      "It is on",
+      "It is off",
+      "It is broken",
+      "It has a gap"
+     ],
+     "answer": 0,
+     "explain": "Closed means there is no gap.",
+     "title": "Question 6 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a circuit diagram use to show the parts?",
+     "options": [
+      "Symbols",
+      "Photos",
+      "Colours only",
+      "Prices"
+     ],
+     "answer": 0,
+     "explain": "Each part has a symbol.",
+     "title": "Question 7 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part is closed only while you hold it?",
+     "options": [
+      "A push button",
+      "A battery",
+      "A wire",
+      "A buzzer"
+     ],
+     "answer": 0,
+     "explain": "It opens again when you let go.",
+     "title": "Question 8 of 10"
+    },
+    {
+     "type": "fill",
+     "ask": "Tap the words to finish the rules.",
+     "code": [
+      "A [[conductor]] lets current through.",
+      "An [[insulator]] does not."
+     ],
+     "extra": [
+      "switch",
+      "symbol"
+     ],
+     "explain": "Metals are conductors. Plastic and rubber are insulators.",
+     "title": "Question 9 of 10: fill in the blanks"
+    },
+    {
+     "type": "fill",
+     "ask": "Tap the words to finish the rules.",
+     "code": [
+      "An [[open]] switch has a gap.",
+      "A [[closed]] switch lets current flow."
+     ],
+     "extra": [
+      "short",
+      "loop"
+     ],
+     "explain": "Open means off. Closed means on.",
+     "title": "Question 10 of 10: fill in the blanks"
+    },
+    {
+     "type": "learn",
+     "title": "Project: a door alarm",
+     "html": "<p>Your alarm has two switches in the same loop.</p><ul><li>The <strong>key switch</strong> turns the alarm on before you leave.</li><li>The <strong>door switch</strong> closes when someone opens the door.</li></ul><p>The buzzer must sound only when <strong>both</strong> are closed.</p>",
+     "image": {
+      "src": "electronics-course/s1-alarm-diagram.svg",
+      "alt": "Circuit diagram of the door alarm: a battery, a key switch, a door switch and a buzzer in one loop",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Build the door alarm",
+     "html": "<p>The top switch on the bench is the key switch. The lower switch is the door switch. Join them with the buzzer in one loop.</p>",
+     "hint": "Go from battery + to the key switch, the door switch, the buzzer and back to battery −.",
+     "elec": {
+      "board": "loose",
+      "rows": 13,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 8,
+         "y": 2,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "S2",
+         "type": "switch",
+         "x": 8,
+         "y": 6,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 5,
+         "y": 10,
+         "turn": 0
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 1,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 8,
+         "y": 2,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "S2",
+         "type": "switch",
+         "x": 8,
+         "y": 6,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 5,
+         "y": 10,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:S1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:S1:1",
+         "b": "p:S2:1",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:S2:0",
+         "b": "p:Z1:0",
+         "color": "orange"
+        },
+        {
+         "id": "W4",
+         "a": "p:Z1:1",
+         "b": "p:B1:1",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Join <b>battery +</b> to the <b>left dot</b> of the <b>key switch</b> (the top one).",
+        "tap": [
+         "p:B1:0",
+         "p:S1:0"
+        ]
+       },
+       {
+        "say": "Join the <b>right dot</b> of the key switch to the <b>right dot</b> of the <b>door switch</b>.",
+        "tap": [
+         "p:S1:1",
+         "p:S2:1"
+        ]
+       },
+       {
+        "say": "Join the <b>left dot</b> of the door switch to <b>buzzer +</b>.",
+        "tap": [
+         "p:S2:0",
+         "p:Z1:0"
+        ]
+       },
+       {
+        "say": "Join <b>buzzer −</b> to <b>battery −</b>.",
+        "tap": [
+         "p:Z1:1",
+         "p:B1:1"
+        ]
+       },
+       {
+        "say": "Turn the alarm on: tap the <b>key switch</b>. The buzzer stays silent.",
+        "tap": [
+         "S1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Open the door: tap the <b>door switch</b>. The alarm sounds.",
+        "tap": [
+         "S2"
+        ],
+        "once": true
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "rule",
+       "press": "switch",
+       "light": "buzzer",
+       "is": "AND",
+       "label": "Sounds only when both switches are closed",
+       "fail": "Both switches must be in the same single loop."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe: no short circuit",
+       "fail": "There is a short circuit. Look for a path from + to − that misses the buzzer."
+      }
+     ],
+     "solution": [
+      "Join battery + to the key switch.",
+      "Join the key switch to the door switch.",
+      "Join the door switch to buzzer +.",
+      "Join buzzer − to battery −."
+     ],
+     "done": "You made a door alarm. It needs both switches closed."
+    },
+    {
+     "type": "learn",
+     "title": "Section 1 complete",
+     "html": "<p>You can now build a loop, test materials, use switches and read a circuit diagram. In Section 2 you measure circuits with a multimeter.</p>",
+     "remember": [
+      "An alarm needs a power source, a switch and something to warn you.",
+      "If it is silent, check for gaps, then the buzzer's + and −, then the switch."
+     ]
+    }
+   ]
+  }
+ ]
+}
