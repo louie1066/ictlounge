@@ -24,3 +24,8 @@ one below it, right column. `=== page 1 / 1 ^ 1 / 2` fixes that (left / above ^ 
 ## unit-NN.items.txt
 
     lesson item :: words on the map + more words on the map
+
+## Standard branching map (trial, Unit 1)
+
+`python3 scripts/mind_maps/branch.py OUT 1` builds `branch-01.txt` as one A3 page: centre, curved branches, no tables.
+`# heading | colour | R or L` starts a main branch on the right or left; `-`, `--`, `---` go deeper. The text is made as large as fits.
