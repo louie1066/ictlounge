@@ -1,0 +1,414 @@
+{
+ "title": "Section 4 Notes: Series and Parallel",
+ "summary": "Detailed notes for Section 4 of Electronics Basic: series and parallel circuits, how voltage and current behave, AND and OR with two switches, and a traffic lights project, with diagrams, worked examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "series",
+   "lesson": "series",
+   "title": "Series circuits",
+   "intro": "<p>In series, parts sit one after another on a single path.</p>",
+   "terms": [
+    {
+     "term": "Series",
+     "say": "Parts joined one after another on one path."
+    }
+   ],
+   "steps": [
+    "Join the parts end to end.",
+    "Add the resistances.",
+    "Divide the battery voltage by the total to get the current."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s4-series.svg",
+     "alt": "Series circuit diagram: a 9 volt battery and two 1 kilohm resistors on one path",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s4-add.svg",
+     "alt": "Two 1 kilohm resistors in series add up to 2 kilohms, so 9 volts drives 4.5 milliamps",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "two resistors",
+    "intro": "<p>A 9 V battery with two 1 kΩ resistors in series.</p>",
+    "explain": [
+     "1 kΩ + 1 kΩ = 2 kΩ.",
+     "9 ÷ 2000 = 0.0045 A.",
+     "That is 4.5 mA, through both."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The first resistor gets more current than the second.",
+     "why": "There is only one path, so the current cannot change.",
+     "right": "Both have 4.5 mA."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add them",
+     "task": "<p>What is 1 kΩ + 4.7 kΩ in series?</p>",
+     "solution": [
+      "5.7 kΩ."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>In series you add.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Find the current",
+     "task": "<p>Two 470 Ω resistors are in series on 9 V. What is the current?</p>",
+     "solution": [
+      "470 + 470 = 940 Ω.",
+      "9 ÷ 940 = about 0.0096 A, or 9.6 mA."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add first, then divide.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Find the gap",
+     "task": "<p>One of three series resistors is taken out. What happens to the current?</p>",
+     "solution": [
+      "It stops."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The only path is broken.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A series circuit has only one path for current.",
+    "The current is the same all the way round.",
+    "Add the resistances: 1 kΩ + 1 kΩ = 2 kΩ.",
+    "A gap anywhere stops everything."
+   ]
+  },
+  {
+   "id": "sharing-the-voltage",
+   "lesson": "sharing-the-voltage",
+   "title": "Sharing the voltage",
+   "intro": "<p>Parts in series split the battery voltage between them.</p>",
+   "terms": [
+    {
+     "term": "Voltage across a part",
+     "say": "The voltage between its two ends."
+    }
+   ],
+   "steps": [
+    "Find the voltage of the battery.",
+    "Take away what each LED uses.",
+    "The resistor gets the rest."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s4-share.svg",
+     "alt": "A 9 volt bar split into two equal halves: 4.5 volts across each 1 kilohm resistor",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s4-two-leds.svg",
+     "alt": "A 9 volt bar split between two LEDs of 2 volts each and a resistor with the other 5 volts",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "two LEDs",
+    "intro": "<p>Two red LEDs and a 470 Ω resistor in series on 9 V.</p>",
+    "explain": [
+     "9 − 2 − 2 = 5 V for the resistor.",
+     "5 ÷ 470 = about 0.011 A, or 11 mA."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Each part in series gets the full 9 V.",
+     "why": "The parts share the voltage.",
+     "right": "The shares add up to 9 V."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Equal shares",
+     "task": "<p>Two equal resistors are on 6 V in series. What is across each?</p>",
+     "solution": [
+      "3 V."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Half each.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The rest",
+     "task": "<p>One resistor in a series pair has 6 V across it, on a 9 V battery. What is across the other?</p>",
+     "solution": [
+      "3 V."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The shares add up to 9 V.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three LEDs",
+     "task": "<p>Three red LEDs and a 470 Ω resistor are in series on 9 V. What is the current?</p>",
+     "solution": [
+      "9 − 6 = 3 V.",
+      "3 ÷ 470 = about 0.0064 A, or 6.4 mA."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each LED takes about 2 V.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Parts in series share the battery voltage.",
+    "The shares add up to the battery voltage.",
+    "Two equal resistors get half each: 4.5 V and 4.5 V.",
+    "Two LEDs in series are dimmer than one with the same resistor."
+   ]
+  },
+  {
+   "id": "parallel",
+   "lesson": "parallel",
+   "title": "Parallel circuits",
+   "intro": "<p>In parallel, every branch has its own path from + to −.</p>",
+   "terms": [
+    {
+     "term": "Parallel",
+     "say": "Parts joined side by side, each on its own path."
+    },
+    {
+     "term": "Branch",
+     "say": "One of the paths in a parallel circuit."
+    }
+   ],
+   "steps": [
+    "Join one end of every branch to +.",
+    "Join the other ends to −.",
+    "Give each LED its own resistor.",
+    "Add the branch currents to find the total."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s4-parallel.svg",
+     "alt": "Parallel circuit diagram: two branches side by side, each with a 1 kilohm resistor, joined to one 9 volt battery",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s4-branch-gap.svg",
+     "alt": "Two LED branches. One branch has a gap and its LED is off. The other LED stays lit",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "two branches",
+    "intro": "<p>Two 1 kΩ resistors in parallel on 9 V.</p>",
+    "explain": [
+     "Each has 9 V across it.",
+     "Each takes 9 mA.",
+     "The battery gives 9 + 9 = 18 mA."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Two LEDs sharing one resistor.",
+     "why": "One LED can take more of the current than the other.",
+     "right": "Give each LED its own resistor."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Voltage",
+     "task": "<p>Three branches are on a 9 V battery. What voltage does each get?</p>",
+     "solution": [
+      "9 V."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each is joined across the battery.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Total current",
+     "task": "<p>Three branches take 15 mA each. How much comes from the battery?</p>",
+     "solution": [
+      "45 mA."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add the branch currents.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A broken branch",
+     "task": "<p>Two lamps are in parallel and one breaks. Does the other go out?</p>",
+     "solution": [
+      "No."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>It still has its own path.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Each branch gets the full battery voltage.",
+    "The branch currents add up: 9 mA + 9 mA = 18 mA.",
+    "If one branch has a gap, the others still work.",
+    "Give each LED its own resistor."
+   ]
+  },
+  {
+   "id": "two-switches",
+   "lesson": "two-switches",
+   "title": "Two switches: AND and OR",
+   "intro": "<p>How you join two switches decides what they do.</p>",
+   "terms": [
+    {
+     "term": "AND",
+     "say": "Both must be on."
+    },
+    {
+     "term": "OR",
+     "say": "One or the other, or both, must be on."
+    }
+   ],
+   "steps": [
+    "For AND, put the switches in series.",
+    "For OR, put them in parallel.",
+    "Try every setting to check."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s4-and-or.svg",
+     "alt": "Two switches in series make AND. Two switches side by side in parallel make OR",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a safe machine",
+    "intro": "<p>A machine must run only when its guard is shut and its button is on.</p>",
+    "explain": [
+     "Both must be on, so use AND.",
+     "Join the two switches in series."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using series when either switch should work.",
+     "why": "Series needs both switches.",
+     "right": "Join them in parallel for OR."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name it",
+     "task": "<p>Which word fits two switches in parallel?</p>",
+     "solution": [
+      "OR."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Either one closes a path.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "One on",
+     "task": "<p>Two switches are in series and only one is on. Is there current?</p>",
+     "solution": [
+      "No."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>There is still a gap.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A doorbell",
+     "task": "<p>A bell must ring from the front door or the back door. How do you join the two buttons?</p>",
+     "solution": [
+      "In parallel."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Either button makes a path.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Switches in series work like AND.",
+    "Switches in parallel work like OR.",
+    "Logic gates use the same two ideas."
+   ]
+  },
+  {
+   "id": "traffic-lights",
+   "lesson": "traffic-lights",
+   "title": "Traffic lights",
+   "intro": "<p>Three branches give three lights that you can work one at a time.</p>",
+   "terms": [
+    {
+     "term": "Independent",
+     "say": "Working on its own, without changing the others."
+    }
+   ],
+   "steps": [
+    "Build one branch: button, resistor, LED.",
+    "Copy it for each other light.",
+    "Join every branch to + and −.",
+    "Test each button by itself."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s4-traffic.svg",
+     "alt": "Traffic lights circuit: three branches, each with a push button, a resistor and an LED, red, yellow and green",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "real light order",
+    "intro": "<p>Many traffic lights go in this order.</p>",
+    "explain": [
+     "Red means stop.",
+     "Green means go.",
+     "Yellow (amber) means get ready to stop."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "One button that lights two LEDs.",
+     "why": "The two lights are not in separate branches.",
+     "right": "Give each light its own button and resistor."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count",
+     "task": "<p>How many resistors do three independent lights need?</p>",
+     "solution": [
+      "Three."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One for each branch.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two at once",
+     "task": "<p>Two buttons are held. Each LED takes 15 mA. What is the total?</p>",
+     "solution": [
+      "30 mA."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Branch currents add up.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Dead light",
+     "task": "<p>Only the green light does not work. Where do you look first?</p>",
+     "solution": [
+      "In the green branch."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The other branches show that the battery works.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Give each light its own branch.",
+    "Each branch needs a push button, a resistor and an LED.",
+    "More lit LEDs use more current from the battery.",
+    "Series: one path, same current, shared voltage.",
+    "Parallel: separate paths, same voltage, currents add up."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Traffic lights circuit: three branches, each with a push button, a resistor and an LED, red, yellow and green</title>
+  <rect width="640" height="480" rx="16" fill="#ffffff"/>
+  <path d="M60 90V390M580 90V390" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 90H580" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="128" y="82" width="64" height="16" fill="#ffffff"/>
+  <path d="M126 66H194M160 66V44" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="90" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <circle cx="192" cy="90" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <rect x="270" y="72" width="90" height="36" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+  <rect x="436" y="84" width="48" height="12" fill="#ffffff"/><path d="M436 66L484 90L436 114Z" fill="#fee2e2" stroke="#1e293b" stroke-width="5"/>
+  <path d="M484 66V114M420 90H436M484 90H500" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="315" y="56" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Red</text>
+  <path d="M60 240H580" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="128" y="232" width="64" height="16" fill="#ffffff"/>
+  <path d="M126 216H194M160 216V194" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="240" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <circle cx="192" cy="240" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <rect x="270" y="222" width="90" height="36" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+  <rect x="436" y="234" width="48" height="12" fill="#ffffff"/><path d="M436 216L484 240L436 264Z" fill="#fef3c7" stroke="#1e293b" stroke-width="5"/>
+  <path d="M484 216V264M420 240H436M484 240H500" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="315" y="206" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Yellow</text>
+  <path d="M60 390H580" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="128" y="382" width="64" height="16" fill="#ffffff"/>
+  <path d="M126 366H194M160 366V344" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="390" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <circle cx="192" cy="390" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <rect x="270" y="372" width="90" height="36" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+  <rect x="436" y="384" width="48" height="12" fill="#ffffff"/><path d="M436 366L484 390L436 414Z" fill="#dcfce7" stroke="#1e293b" stroke-width="5"/>
+  <path d="M484 366V414M420 390H436M484 390H500" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="315" y="356" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Green</text>
+  <text x="60" y="60" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700">+</text>
+  <text x="580" y="60" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700">−</text>
+  <text x="320" y="460" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">One branch for each light</text>
+</svg>
