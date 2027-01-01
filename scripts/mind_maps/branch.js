@@ -1,6 +1,6 @@
 // Lays out the tree on both sides of the centre and draws the curved branches.
 const W = 1587, H = 1122, EDGE = 16, TOP = 14, BOTTOM = 14, GUTTER = 120;   // GUTTER: centre line to the topic boxes
-const CX = W / 2 + 35;                     // the centre sits a little to the right: the left side has longer lines
+const CX = W / 2 + 58;                     // the centre sits a little to the right: the left side has longer lines
 let side = "R";
 const svg = document.getElementById("lines"), nodes = [];
 const PARENT_MAX = [104, 92, 84, 78];        // widest a branch label may be at each level
@@ -65,7 +65,7 @@ function draw() {
   }
   const X = (side, d) => CX + s[side] * d;
   const centre = document.getElementById("centre");
-  centre.style.left = CX + "px"; centre.style.top = cy + "px";
+  centre.style.left = CX + "px"; document.getElementById("logo").style.left = document.getElementById("foot").style.left = CX + "px"; centre.style.top = cy + "px";
   TOPICS.forEach(t => {
     const sd = t.side, ty = t.y + t.h / 2, k = (ty - cy) / (H / 2);
     // tapered main branch: thick at the centre, thin at the topic box
