@@ -71,7 +71,7 @@ title: Types and components of computer systems
 -- **Controls** inputs, outputs and data to and from memory
 -- **Clock rate**: cycles per second; MHz millions, GHz billions
 -- **Cores**: single-core 1 instruction per cycle; multi-core several
--- **Instructions per second** = clock rate × instructions per cycle: 4 GHz × 4 cores = 16 billion
+-- **Instructions per second** = clock rate × cores, e.g. 4 GHz × 4 = 16 billion
 - Internal memory
 -- RAM
 --- Programs, data **in use now**; read and write
