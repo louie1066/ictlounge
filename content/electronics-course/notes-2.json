@@ -1,0 +1,422 @@
+{
+ "title": "Section 2 Notes: Volts, Amps and Ohms",
+ "summary": "Detailed notes for Section 2 of Electronics Basic: voltage and the multimeter, current, resistors and colour bands, and Ohm's law, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "voltage-and-the-multimeter",
+   "lesson": "voltage-and-the-multimeter",
+   "title": "Voltage and the multimeter",
+   "intro": "<p>Voltage is the push that a battery gives. You cannot see it, but a multimeter can measure it.</p>",
+   "terms": [
+    {
+     "term": "Voltage",
+     "say": "The push that makes current flow. It is measured in volts (V)."
+    },
+    {
+     "term": "Multimeter",
+     "say": "A tool that measures voltage, current and resistance."
+    },
+    {
+     "term": "Probe",
+     "say": "A metal tip on a wire from the meter. You touch it on the circuit."
+    }
+   ],
+   "steps": [
+    "Set the meter to volts.",
+    "Leave the circuit joined up.",
+    "Touch the red probe on the + side of the part.",
+    "Touch the black probe on the − side.",
+    "Read the number on the screen."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s2-voltage.svg",
+     "alt": "A 1.5 volt battery gives a small push. A 9 volt battery gives a big push",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s2-multimeter.svg",
+     "alt": "A multimeter with its screen, its dial for V, mA or ohms, a red probe and a black probe",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s2-measure-volts.svg",
+     "alt": "The buzzer stays in its loop. The red probe touches its + side, the black probe touches its − side, and the meter shows 9.0 volts",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "is this battery still good?",
+    "intro": "<p>You find an old 9 V battery in a drawer. You want to know if it still has a strong push.</p>",
+    "explain": [
+     "Set the meter to volts.",
+     "Put red on + and black on −.",
+     "The screen shows 8.9 V. The battery still gives almost the full push.",
+     "If it shows 6 V, the battery is nearly empty."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I take out a wire to measure volts.",
+     "why": "Volts are measured across a part, so the circuit stays as it is.",
+     "right": "Touch one probe on each side."
+    },
+    {
+     "wrong": "A minus sign means that the battery is broken.",
+     "why": "It only tells you that the probes are swapped.",
+     "right": "Swap the red and black probes."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which pushes more?",
+     "task": "<p>A torch uses a 3 V battery. A buzzer uses a 9 V battery. Which battery pushes harder?</p>",
+     "solution": [
+      "The 9 V battery."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>More volts means a bigger push.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Zero volts",
+     "task": "<p>A meter across a buzzer shows 0 V. The battery is new. Say what could be wrong.</p>",
+     "solution": [
+      "There is a gap in the loop, or the switch is off.",
+      "So the buzzer gets no push."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Follow the loop with your finger to find the gap.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Plan a test",
+     "task": "<p>A door alarm is silent. Use a meter on volts to find out if the battery or the buzzer is the problem.</p>",
+     "solution": [
+      "Measure the battery. It should show about 9 V.",
+      "Close both switches and measure across the buzzer.",
+      "If the buzzer gets 9 V and is still silent, check its + and − sides. If they are right, the buzzer is broken."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Test one thing at a time.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Voltage is the push. It is measured in volts (V).",
+    "To measure volts, touch one probe on each side of a part.",
+    "Red probe on the + side, black probe on the − side.",
+    "A minus sign on the screen means the probes are the wrong way round."
+   ]
+  },
+  {
+   "id": "current",
+   "lesson": "current",
+   "title": "Current",
+   "intro": "<p>Current is the flow round a loop. To measure it, you put the meter into the loop.</p>",
+   "terms": [
+    {
+     "term": "Amp (A)",
+     "say": "The unit of current."
+    },
+    {
+     "term": "Milliamp (mA)",
+     "say": "A small unit of current. 1000 mA = 1 A."
+    }
+   ],
+   "steps": [
+    "Set the meter to mA.",
+    "Take out one wire to make a gap.",
+    "Put the red probe on the side nearer to battery +.",
+    "Put the black probe on the other side of the gap.",
+    "Read the number."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s2-amps.svg",
+     "alt": "A very short bar for the buzzer, about 20 milliamps, and a long bar for a phone charger, 2 amps or 2000 milliamps",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s2-meter-in-loop.svg",
+     "alt": "A loop from battery +, through the meter, through the buzzer and back to battery −. The meter shows 20 milliamps",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s2-same-current.svg",
+     "alt": "A battery and a buzzer in a loop. The current is 20 milliamps before the buzzer, after it, and back at the battery",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "how much does the buzzer use?",
+    "intro": "<p>The red wire joins battery + to buzzer +.</p>",
+    "explain": [
+     "Take out the red wire. The buzzer stops.",
+     "Put the red probe on battery + and the black probe on buzzer +.",
+     "The buzzer sounds again, because the meter closes the loop.",
+     "The screen shows 19.9 mA. This is about 0.02 A."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I put the mA probes on the two sides of the battery.",
+     "why": "On mA, the meter is like a plain wire. This is a short circuit.",
+     "right": "Put the meter in a gap in the loop."
+    },
+    {
+     "wrong": "There is less current after the buzzer.",
+     "why": "There is only one path, so all the current comes back.",
+     "right": "The current is the same everywhere in one loop."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change the units",
+     "task": "<p>Change 250 mA to amps.</p>",
+     "solution": [
+      "250 ÷ 1000 = 0.25 A."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>1000 mA is 1 A.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Where can it go?",
+     "task": "<p>A loop has a battery, a switch and a buzzer. How many places are there for the meter? Does it matter which one you choose?</p>",
+     "solution": [
+      "There are three wires, so there are three places.",
+      "It does not matter. The current is the same in each one."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One loop has one current.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Find the mistake",
+     "task": "<p>Someone set the meter to mA and measured a battery. Now the meter shows 0 mA in every circuit. Explain why.</p>",
+     "solution": [
+      "The meter made a short circuit.",
+      "The big current blew the fuse in the meter.",
+      "A blown fuse is a gap, so no current can flow through the meter."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>An adult can change the fuse. It must be the same type.</li></ul>"
+    }
+   ],
+   "remember": [
+    "To measure current, make a gap in the loop and put the meter in the gap.",
+    "In one loop, the current is the same everywhere.",
+    "Never put a meter set to mA straight across a battery."
+   ]
+  },
+  {
+   "id": "resistance-and-resistors",
+   "lesson": "resistance-and-resistors",
+   "title": "Resistance and resistors",
+   "intro": "<p>A resistor holds back the current. Its value is in ohms, and its colour bands tell you that value.</p>",
+   "terms": [
+    {
+     "term": "Resistance",
+     "say": "How hard it is for current to flow through something. It is measured in ohms (Ω)."
+    },
+    {
+     "term": "Resistor",
+     "say": "A part that limits the current."
+    },
+    {
+     "term": "Kilohm (kΩ)",
+     "say": "1000 ohms."
+    },
+    {
+     "term": "Colour bands",
+     "say": "Coloured stripes that show a resistor's value."
+    }
+   ],
+   "steps": [
+    "Put the gold band on the right.",
+    "Write down the digits for bands 1 and 2.",
+    "Add the number of zeros that band 3 shows.",
+    "Take the battery out, and check with the meter on ohms."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s2-resistance.svg",
+     "alt": "A 470 ohm resistor lets about 19 milliamps through. A 10 kilohm resistor lets less than 1 milliamp through",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s2-colour-bands.svg",
+     "alt": "Yellow is 4, violet is 7 and brown adds one zero: 470 ohms. The gold band means 5 percent more or less",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s2-colour-code.svg",
+     "alt": "Colour code: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "yellow, violet, red, gold",
+    "intro": "<p>You find this resistor in a box of parts.</p>",
+    "explain": [
+     "Yellow is 4 and violet is 7. Write 47.",
+     "Red is 2, so add two zeros: 4700.",
+     "The value is 4700 Ω, or 4.7 kΩ.",
+     "Gold means that it can be up to 5% higher or lower."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Band 3 is the third digit.",
+     "why": "Band 3 tells you how many zeros to add.",
+     "right": "Yellow, violet, brown is 470, not 471."
+    },
+    {
+     "wrong": "More ohms gives more current.",
+     "why": "Ohms hold the current back.",
+     "right": "More ohms means less current."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Read the bands",
+     "task": "<p>What is the value of brown, black, red, gold?</p>",
+     "solution": [
+      "Brown 1, black 0, then two zeros.",
+      "1000 Ω, or 1 kΩ."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Gold does not change the value. It tells you how exact it is.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Write the bands",
+     "task": "<p>Which three colours come before gold on a 10 kΩ resistor?</p>",
+     "solution": [
+      "10 kΩ is 10 000 Ω: 1, 0, then three zeros.",
+      "Brown, black, orange."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Count the zeros after the first two digits.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Good or bad?",
+     "task": "<p>A 1 kΩ resistor with a gold band measures 960 Ω. Is it good?</p>",
+     "solution": [
+      "5% of 1000 is 50.",
+      "So it can be from 950 Ω to 1050 Ω.",
+      "960 Ω is inside this range, so it is good."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The real value is almost never exact.</li></ul>"
+    }
+   ],
+   "remember": [
+    "More ohms means less current.",
+    "Bands 1 and 2 are digits. Band 3 tells you how many zeros to add. (This is for the four-band resistors in this course.)",
+    "A gold band means the real value can be up to 5% higher or lower.",
+    "A resistor works either way round.",
+    "Take the battery out before you measure ohms."
+   ]
+  },
+  {
+   "id": "ohms-law",
+   "lesson": "ohms-law",
+   "title": "Ohm's law",
+   "intro": "<p>If you know two of the three values, this rule gives you the third one.</p>",
+   "terms": [
+    {
+     "term": "Ohm's law",
+     "say": "The rule that links voltage, current and resistance."
+    }
+   ],
+   "steps": [
+    "Write down the two values that you know.",
+    "Change mA to A, and kΩ to Ω.",
+    "Choose the line that starts with the value you want.",
+    "Put in the numbers and work it out.",
+    "Change the answer to mA or kΩ if that is easier to read."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s2-ohms-law.svg",
+     "alt": "Ohm's law: V = I × R, I = V ÷ R and R = V ÷ I, with volts, amps and ohms",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s2-work-it-out.svg",
+     "alt": "Three steps: 9 volts and 1000 ohms, then 9 ÷ 1000 = 0.009 amps, then 9 milliamps",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "current through a 470 Ω resistor",
+    "intro": "<p>A 9 V battery is joined to a 470 Ω resistor. You want the current.</p>",
+    "explain": [
+     "Use I = V ÷ R.",
+     "9 ÷ 470 = 0.019 A (to three decimal places).",
+     "0.019 × 1000 = 19 mA.",
+     "On the bench, the meter shows almost the same number."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "9 V ÷ 9 mA = 1 Ω",
+     "why": "The rule needs amps, not milliamps. 9 mA is 0.009 A.",
+     "right": "9 ÷ 0.009 = 1000 Ω"
+    },
+    {
+     "wrong": "9 V ÷ 1 kΩ = 9 A",
+     "why": "The rule needs ohms, not kilohms. 1 kΩ is 1000 Ω.",
+     "right": "9 ÷ 1000 = 0.009 A, or 9 mA"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find the current",
+     "task": "<p>A 9 V battery is joined to a 9000 Ω resistor. What is the current in mA?</p>",
+     "solution": [
+      "9 ÷ 9000 = 0.001 A.",
+      "This is 1 mA."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Volts ÷ ohms gives amps.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Find the resistance",
+     "task": "<p>A 9 V battery pushes 6 mA through a resistor. What is its value?</p>",
+     "solution": [
+      "6 mA is 0.006 A.",
+      "9 ÷ 0.006 = 1500 Ω.",
+      "This is 1.5 kΩ."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change mA to A first.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Half the push",
+     "task": "<p>A resistor has 8 mA through it with a 9 V battery. You change to a 4.5 V battery. What is the new current?</p>",
+     "solution": [
+      "The resistance is the same.",
+      "The push is half as big, so the current is half as big.",
+      "The new current is 4 mA."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Half the volts gives half the current.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Voltage = current × resistance (V = I × R).",
+    "Current = voltage ÷ resistance. Resistance = voltage ÷ current.",
+    "Use volts, amps and ohms. Change mA to A first: divide by 1000.",
+    "Same voltage, double the resistance: half the current."
+   ]
+  }
+ ]
+}

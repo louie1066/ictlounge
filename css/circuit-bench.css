@@ -64,7 +64,7 @@
 .cb-probe:focus-visible .cb-clear { stroke: #ea580c; stroke-width: 3; }
 .cb-choose { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
 .cb-choose:empty { display: none; }
-.cb .quiz-button.is-on, .cb .quiz-button.is-on:hover { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.cb .quiz-button.is-on, .cb .quiz-button.is-on:hover { background: #1d4ed8 !important; border-color: #1d4ed8 !important; color: #fff !important; }   /* !important: the white buttons of lesson pages (css/styles.css) have a stronger rule */
 .cb .quiz-button { min-height: 44px; }
 .cb-info { margin: 4px 0 8px !important; min-height: 1.5em; }
 .cb-info[hidden] { display: none; }
