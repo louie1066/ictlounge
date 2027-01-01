@@ -1,0 +1,431 @@
+{
+ "title": "Section 5 Notes: Parts That Do More",
+ "summary": "Detailed notes for Section 5 of Electronics Basic: diodes, capacitors, microfarads, transistors and a touch light project, with diagrams, worked examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "diodes",
+   "lesson": "diodes",
+   "title": "Diodes",
+   "intro": "<p>A diode is a one-way part for current.</p>",
+   "terms": [
+    {
+     "term": "Diode",
+     "say": "A part that lets current through one way only."
+    }
+   ],
+   "steps": [
+    "Find the stripe on the diode.",
+    "Put the plain end on the + side.",
+    "Put the stripe end on the − side.",
+    "Take 0.7 V away from the battery voltage."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s5-diode.svg",
+     "alt": "A diode is a small black part. Its plain end faces plus and its stripe end faces minus. Its symbol is a triangle that points at a line",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s5-one-way.svg",
+     "alt": "Two loops, each with a battery, a diode, a resistor and an LED. With the stripe facing minus, current flows and the LED is lit. With the diode turned round, no current flows and the LED is off",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "an LED behind a diode",
+    "intro": "<p>A diode, a 470 Ω resistor and a red LED are in series on 9 V.</p>",
+    "explain": [
+     "The diode uses 0.7 V and the LED uses 2 V.",
+     "9 − 0.7 − 2 = 6.3 V for the resistor.",
+     "6.3 ÷ 470 = about 0.013 A, or 13 mA."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The stripe faces +.",
+     "why": "The diode then blocks the current.",
+     "right": "Turn it, so that the stripe faces −."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "After the diode",
+     "task": "<p>A diode is in series with a 6 V battery. How many volts are left?</p>",
+     "solution": [
+      "6 − 0.7 = 5.3 V."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A diode uses about 0.7 V.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Nothing works",
+     "task": "<p>An LED circuit with a diode is dark. Every wire is right. What do you check?</p>",
+     "solution": [
+      "Check which way round the diode and the LED are."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both let current through one way only.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A guard",
+     "task": "<p>Where do you put a diode to protect a whole circuit?</p>",
+     "solution": [
+      "In series, just after the + side of the battery."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>All the current must go through it.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A diode lets current through one way only.",
+    "The end with the stripe faces −.",
+    "A diode uses about 0.7 V: 9 V − 0.7 V = 8.3 V.",
+    "A diode can protect a circuit if the battery is the wrong way round."
+   ]
+  },
+  {
+   "id": "capacitors",
+   "lesson": "capacitors",
+   "title": "Capacitors",
+   "intro": "<p>A capacitor fills with electricity, then gives it back.</p>",
+   "terms": [
+    {
+     "term": "Capacitor",
+     "say": "A part that stores a little electricity and gives it back quickly."
+    },
+    {
+     "term": "Charge",
+     "say": "To fill a capacitor with electricity."
+    },
+    {
+     "term": "Discharge",
+     "say": "To let the stored electricity out."
+    }
+   ],
+   "steps": [
+    "Find the stripe. It marks the − leg.",
+    "Join the + leg to the + side of the circuit.",
+    "Hold the button to charge it.",
+    "Let go, and it discharges through the LED."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s5-capacitor.svg",
+     "alt": "A capacitor has a long plus leg and a short minus leg. A pale stripe marks the minus side. Its symbol is two lines with a gap, and a plus sign",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s5-charge.svg",
+     "alt": "Hold the button and the capacitor charges from the battery while the LED is lit. Let go and the capacitor discharges through the LED, which fades out",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "why the LED fades",
+    "intro": "<p>A capacitor lights an LED after the button is let go.</p>",
+    "explain": [
+     "The capacitor starts at almost 9 V.",
+     "As it empties, its voltage drops.",
+     "So the current gets smaller, and the LED gets dimmer.",
+     "Near 2 V, the LED goes out."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The stripe is on the + side.",
+     "why": "The capacitor can get hot and burst.",
+     "right": "Take the battery out. Then turn the capacitor round."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name it",
+     "task": "<p>What is the word for filling a capacitor?</p>",
+     "solution": [
+      "Charging."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Emptying it is discharging.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Which leg?",
+     "task": "<p>A capacitor has one long leg and one short leg. Which is +?</p>",
+     "solution": [
+      "The long leg."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The stripe is beside the short leg.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "No fade",
+     "task": "<p>The LED goes out at once when you let go. What may be wrong?</p>",
+     "solution": [
+      "The capacitor may not be joined. Check both of its legs."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Without it, nothing stores electricity.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A capacitor charges when it is joined to the battery.",
+    "It discharges through the LED, so the light fades out.",
+    "Our capacitors have a + leg and a − leg. The stripe marks −.",
+    "Never put one in the wrong way round. It can get hot and burst."
+   ]
+  },
+  {
+   "id": "make-it-last-longer",
+   "lesson": "make-it-last-longer",
+   "title": "Make it last longer",
+   "intro": "<p>More microfarads or more ohms both make the light last longer.</p>",
+   "terms": [
+    {
+     "term": "Microfarad (µF)",
+     "say": "The unit that shows how much a capacitor can store."
+    }
+   ],
+   "steps": [
+    "Read the µF number on the capacitor.",
+    "Check that it is marked 16 V or more.",
+    "Choose more µF for a longer light.",
+    "Or choose more ohms, for a longer but dimmer light."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s5-times.svg",
+     "alt": "How long the LED takes to go out with a 470 ohm resistor: 100 microfarads about 0.2 seconds, 470 microfarads about 0.8 seconds, 1000 microfarads about 1.7 seconds",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "compare two capacitors",
+    "intro": "<p>With 470 Ω, 100 µF lasts about 0.2 s. How long does 1000 µF last?</p>",
+    "explain": [
+     "1000 µF is 10 times 100 µF.",
+     "So it lasts about 10 times as long.",
+     "10 × 0.2 = about 2 s. The bench shows about 1.7 s, because 0.2 s is a rounded number."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "More ohms makes the light brighter and longer.",
+     "why": "More ohms means less current.",
+     "right": "The light is longer, but dimmer."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Put in order",
+     "task": "<p>Put these in order, shortest light first: 1000 µF, 100 µF, 470 µF.</p>",
+     "solution": [
+      "100 µF, 470 µF, 1000 µF."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>More µF lasts longer.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Safe choice",
+     "task": "<p>You have a 9 V battery. Is a capacitor marked 6.3 V safe to use?</p>",
+     "solution": [
+      "No."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use one marked 16 V or more.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two changes",
+     "task": "<p>How can you make a light last longer without a new capacitor?</p>",
+     "solution": [
+      "Use a resistor with more ohms."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The light is dimmer, because less current flows.</li></ul>"
+    }
+   ],
+   "remember": [
+    "More microfarads means the light lasts longer.",
+    "With 470 Ω, the LED goes out after about 0.2 s (100 µF), 0.8 s (470 µF) or 1.7 s (1000 µF).",
+    "More ohms also makes it last longer, but the LED is dimmer.",
+    "Use a capacitor marked 16 V or more with a 9 V battery."
+   ]
+  },
+  {
+   "id": "transistors",
+   "lesson": "transistors",
+   "title": "Transistors",
+   "intro": "<p>A transistor lets a small current control a bigger one.</p>",
+   "terms": [
+    {
+     "term": "Transistor",
+     "say": "A part that uses a small current to control a bigger one."
+    },
+    {
+     "term": "Base",
+     "say": "The leg that takes the small control current."
+    },
+    {
+     "term": "Collector",
+     "say": "The leg where the bigger current goes in."
+    },
+    {
+     "term": "Emitter",
+     "say": "The leg where both currents come out."
+    }
+   ],
+   "steps": [
+    "Hold the 2N3904 with its flat side facing you.",
+    "The legs are emitter, base, collector, from left to right.",
+    "Feed the base through a 10 kΩ resistor.",
+    "Join the LED and its resistor to the collector.",
+    "Join the emitter to −."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s5-two-currents.svg",
+     "alt": "A small current goes into the base of a transistor. It lets a much bigger current flow from the collector to the emitter",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s5-transistor.svg",
+     "alt": "A 2N3904 transistor with its flat side facing you. From left to right the legs are emitter, base and collector",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "how big is the base current?",
+    "intro": "<p>The base is fed from 9 V through 10 kΩ. The base and emitter use about 0.7 V.</p>",
+    "explain": [
+     "9 − 0.7 = 8.3 V across the resistor.",
+     "8.3 ÷ 10,000 = 0.00083 A, or about 0.83 mA.",
+     "The LED gets about 14.7 mA, which is about 18 times as much."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The base is joined straight to +.",
+     "why": "Far too much current goes into the base.",
+     "right": "Put a resistor before the base."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Off",
+     "task": "<p>The base gets no current. Is the LED on or off?</p>",
+     "solution": [
+      "Off."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The base current switches the transistor on.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "New part",
+     "task": "<p>You swap a 2N3904 for a BC547 and the circuit stops working properly. Why?</p>",
+     "solution": [
+      "Its collector and emitter are the other way round."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Check the leg order for your transistor.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Where from?",
+     "task": "<p>Where does the bigger current come from?</p>",
+     "solution": [
+      "From the battery."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The transistor controls current. It does not make it.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A small current into the base lets a bigger current flow from collector to emitter.",
+    "No base current means the LED is off.",
+    "Put a resistor before the base to protect the transistor.",
+    "Check the leg order for your transistor. A BC547 is the other way round from a 2N3904."
+   ]
+  },
+  {
+   "id": "touch-light",
+   "lesson": "touch-light",
+   "title": "Touch Light",
+   "intro": "<p>Your finger feeds the base, and the transistor lights the LED.</p>",
+   "terms": [
+    {
+     "term": "Touch pad",
+     "say": "Two metal strips with a gap that your finger closes."
+    }
+   ],
+   "steps": [
+    "Finger path: + line, touch pad, 10 kΩ resistor, base.",
+    "LED path: + line, 470 Ω resistor, LED, collector.",
+    "Join the emitter to the − line.",
+    "Touch the pad to test it."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s5-touch-light.svg",
+     "alt": "Touch light circuit: plus goes through a touch pad and a 10 kilohm resistor to the base. Plus also goes through a 470 ohm resistor and an LED to the collector. The emitter goes to minus",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a firm touch",
+    "intro": "<p>On our bench, a firm finger is about 100 kΩ.</p>",
+    "explain": [
+     "With the 10 kΩ resistor, that is 110 kΩ.",
+     "8.3 ÷ 110,000 = about 0.000075 A, or 0.075 mA.",
+     "The LED gets about 14.5 mA, which is almost 200 times as much."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The touch pad is in series with the LED.",
+     "why": "Your finger lets too little current through to light it.",
+     "right": "Let your finger feed the base."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Too dim",
+     "task": "<p>The LED is dim when you touch the pad. What can you try?</p>",
+     "solution": [
+      "Press more firmly."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A firmer touch lets more current through.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Always on",
+     "task": "<p>The light is on with no finger on the pad. Where do you look?</p>",
+     "solution": [
+      "Look for something that joins the two sides of the pad."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The pad must have a gap.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Trace it",
+     "task": "<p>Name the parts on the LED's path, from + to −.</p>",
+     "solution": [
+      "470 Ω resistor, LED, collector, emitter."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The finger path is a different one.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Your finger lets only a tiny current through, too small to light an LED.",
+    "The transistor uses that tiny current to switch on the LED.",
+    "A firmer touch makes the LED brighter.",
+    "Use only a battery of 9 V or less. Never touch mains electricity."
+   ]
+  }
+ ]
+}

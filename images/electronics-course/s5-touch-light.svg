@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Touch light circuit: plus goes through a touch pad and a 10 kilohm resistor to the base. Plus also goes through a 470 ohm resistor and an LED to the collector. The emitter goes to minus</title>
+  <rect width="640" height="480" rx="16" fill="#ffffff"/>
+  <path d="M70 70H480V178M480 302V420H70V70M130 70V240H418" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="62" y="315" width="16" height="30" fill="#ffffff"/>
+  <path d="M36 315H104" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54 345H86" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="322" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700">+</text>
+  <rect x="120" y="128" width="20" height="26" fill="#ffffff"/>
+  <path d="M102 126H158M102 156H158" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(150 141) rotate(90) scale(1.15)"><path d="M-13 -60V-10Q-13 8 0 8T13 -10V-60Z" fill="#f2c19a" stroke="#9a5b2f" stroke-width="2.5"/><path d="M-8 -6Q-8 4 0 4T8 -6Q8 -14 0 -14T-8 -6Z" fill="#fde4d0" stroke="#9a5b2f" stroke-width="1.5"/></g>
+  <text x="290" y="150" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Touch pad</text>
+  <rect x="238" y="223" width="84" height="34" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+  <text x="280" y="208" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">10 kΩ</text>
+  <rect x="208" y="53" width="84" height="34" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+  <text x="250" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">470 Ω</text>
+  <rect x="366" y="64" width="48" height="12" fill="#ffffff"/><path d="M366 46L414 70L366 94Z" fill="#fee2e2" stroke="#1e293b" stroke-width="5"/>
+  <path d="M414 46V94M350 70H366M414 70H430" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="390" y="30" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">LED</text>
+  <circle cx="460" cy="240" r="52" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <path d="M398 240H444M444 212V268M444 228L480 206V178M444 252L480 274V302" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M481 275L461 273L471 258Z" fill="#1e293b"/>
+  <text x="530" y="250" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700">2N3904</text>
+  <text x="320" y="462" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">A tiny current switches on the LED</text>
+</svg>
