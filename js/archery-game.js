@@ -66,10 +66,11 @@
       after.innerHTML = '<p class="sl-verdict is-right">Correct! Take your shot.</p>'; after.scrollIntoView({ block: "nearest" });
       await X.wait(EARNED); if (X.box) X.clearOver();
     }
-    function wind(n, big) {   // the wind card: an arrow that points the way the wind blows, and its strength
-      const el = $("[data-wind]"); if (!el) return; el.hidden = n === null; if (n === null) return;
-      el.classList.toggle("is-big", !!big); el.dataset.value = n;
-      el.innerHTML = "<span>Wind</span>" + '<svg viewBox="0 0 48 24" aria-hidden="true"' + (n < 0 ? ' style="transform:scaleX(-1)"' : "") + '><path d="M3 9h24V2l18 10-18 10v-7H3z"/></svg><b>' + Math.abs(n) + '</b><small>to the ' + (n < 0 ? "left" : "right") + "</small>";
+    const BLOWS = ["from behind", "away, to the right", "to the right", "towards you, right", "head-on", "towards you, left", "to the left", "away, to the left"];
+    function wind(w, big) {   // the wind card: an arrow that points the way the wind blows (up is towards the target), and its strength
+      const el = $("[data-wind]"); if (!el) return; el.hidden = !w; if (!w) return;
+      el.classList.toggle("is-big", !!big); el.dataset.value = w.speed; el.dataset.dir = w.dir;
+      el.innerHTML = "<span>Wind</span>" + (w.speed ? '<svg viewBox="0 0 48 48" aria-hidden="true"><path transform="rotate(' + (w.dir - 90) + ' 24 24)" d="M5 20h20v-7l18 11-18 11v-7H5z"/></svg><b>' + w.speed + "</b><small>" + BLOWS[w.dir / 45] + "</small>" : "<small>No wind</small>");
     }
 
     /* ---------- 3. Aiming and shooting ---------- */
@@ -77,7 +78,7 @@
       const G = X.view.game, s = G.shot, p = G.players[G.turn], mine = X.mine(), now = performance.now(), gust = GUST;
       const left = X.driver.online ? Math.min(S.timeLimit * 1000, s.until - X.view.now - (now - X.view.got) - gust) : S.timeLimit * 1000;   // less after a reload in the middle of a shot
       live = { seq: X.view.seq, mine: mine, wind: s.wind, aim: { x: 0, y: 0 }, start: Math.random() * 99, t: 0, began: now, opens: now + gust, ends: now + gust + Math.max(2000, left), locked: 0, drawn: null, sent: 0, last: now, open: false };
-      shot = null; $("[data-result]").innerHTML = ""; wind(s.wind, true); BQ.sound.play("gust"); BQ.sound.play("murmur", S.timeLimit + 2);
+      shot = null; $("[data-result]").innerHTML = ""; wind(s.wind, true); if (s.wind.speed) BQ.sound.play("gust"); BQ.sound.play("murmur", S.timeLimit + 2);
       const act = $("[data-act]"); act.hidden = !mine; act.disabled = true; act.textContent = "Lock aim"; tapper("");
       X.note(mine ? "Look at the wind first." : "Waiting for " + p.name + " to shoot.");
       if (mine && !asking()) $("[data-pitch]").focus({ preventScroll: true });
@@ -171,7 +172,7 @@
     function draw() {
       if (!X.box || !X.view || !X.view.game || !art.size($("[data-pitch]"))) return;
       const now = clockface || performance.now(), sec = BQ.calm ? 0 : now / 1000, G = X.view.game, s = shot && shot.s, t = shot ? (now - shot.at) / 1000 - LOOSE : 0, colour = shot ? shot.colour : X.ring(G.players[Math.min(G.turn, G.players.length - 1)]).split(":")[1];
-      const u = s ? flown(s, t) : 0, landed = s ? t - airtime(s) : -1, breeze = s ? s.wind : live ? live.wind : 2, over = s && s.stop >= 2.19, ease = (v) => v * v * (3 - 2 * v);
+      const u = s ? flown(s, t) : 0, landed = s ? t - airtime(s) : -1, breeze = s ? s.wind : live ? live.wind : { speed: 2, dir: 90 }, over = s && s.stop >= 2.19, ease = (v) => v * v * (3 - 2 * v);
       // The bow is not in the same place on every screen, so the path starts at the bow that is drawn and joins the real path by the time it lands.
       // It also leaves in exactly the direction that the bow points.
       const end = s ? Math.min(1, s.stop) : 1, hand = s && art.hand(s.aim), raw = (v) => { const p = E.flightAt(s, v), k = Math.pow(Math.max(0, 1 - v / end), 1.5); p.x += (hand.x - E.START.x) * k; p.y += (hand.y - E.START.y) * k; return p; };
