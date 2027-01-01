@@ -1,0 +1,250 @@
+unit: 1
+title: Types and components of computer systems
+
+=== page
+# 1.1a Hardware and software | blue
+## Computer system
+Four categories of **hardware**, plus **software**, working together, e.g. desktop, laptop, tablet, mobile phone
+- **Working together**: hardware does the physical job (click a mouse); software gives the instructions. Each is useless without the other
+- **Performance varies**: some store more, work faster or have better screens. New versions improve to run newer software, so older systems seem slow
+## < Hardware
+**Physical components** of a computer system: you can see, touch and pick them up
+- **Jobs**: show images, produce sound, move the pointer
+- **System case**: keeps the system cool and delicate hardware safe
+- **Internal, input and output devices**: see 1.2
+- **Camera**: photos and video
+- **External storage**: memory stick, SD card
+- **Cables**: connect external hardware
+## > Software
+**Programs**: coded instructions that tell the hardware what to do; cannot be touched
+- **Uses**: image editing, creating documents, system maintenance
+- **Two types**: application and system software
+- **Exam tip**: use generic names, e.g. word processor, not brand names
+## < Application software
+[+] Provides the services the user requires: to **produce something useful or solve a task**
+- **Word processing**: creates and formats typed documents
+- **Spreadsheet**: data in cells; sorts and calculates with formulas
+- **Database management system**: organised, searchable data
+- **Presentation software**: makes slides
+- **Control**: tells devices, e.g. washing machines, how to do their jobs
+- **Measurement**: tells sensors how to measure, e.g. temperature, pressure
+- **Apps**: programs for phones and tablets, from an app store
+- **Applets**: small programs for one or two tasks, e.g. weather applet, animation on a web page
+- **Video editing**: trims, cuts, arranges clips; special effects
+- **Photo editing**: crops, resizes, recolours photos
+- **Graphics editing**: creates digital images, e.g. logos, adverts
+- **Audio editing**: records and mixes sound; adds effects
+- **Computer aided design (CAD)**: accurate plans, machine parts; easy to change measurements
+## > System software
+Provides the services the computer requires; keeps it running smoothly
+- **Operating system**: lets people control the computer
+- **Compiler**: changes program code, e.g. Python, into binary
+- **Linker**: combines sections of code into one program
+- **Device driver**: tells hardware, e.g. a printer or mouse, how to work
+- **Utilities**: keep the system running smoothly; often pre-loaded with the OS:
+-- **Antivirus**: prevents, removes viruses
+-- **Firewall**: stops hackers and malicious software connecting
+-- **Defragmenter**: puts related data together, so files open faster
+-- **Disk (junk) cleaner**: removes unnecessary files; frees storage
+-- **File compression**: makes files smaller
+
+# 1.2a Main components of computer systems | green
+## How they work together
+!how-work
+**Input**: data in • **Processing**: data into useful information • **Memory and storage**: hold data • **Output**: results out
+## < Motherboard
+!motherboard
+- Main circuit board; every component connects to it, directly or through ports, e.g. USB
+- **System bus**: wires that let the CPU and other hardware communicate
+- **Essential**: computer will not work without it
+## > Graphics card
+- Outputs images to the monitor by cable
+- Its software changes image quality and size
+- **Graphics Processing Unit (GPU)**: frees the CPU
+## > Sound card
+- Inputs (microphone) and outputs (speakers) sound
+- ADC when recording; DAC when playing (see 1.1b)
+## > Network Interface Card (NIC)
+- Connects to a network by cable or Wi-Fi
+- Sends, receives data; usually on the motherboard
+## Essential and peripheral hardware
+- **Internal components**: delicate, so protected by the system case; essential hardware is needed for the computer to work
+- **Peripherals**: connect from outside through ports; non-essential, e.g. without speakers there is just no sound
+
+# 1.1b Analogue and digital data | blue
+## < Analogue data
+!wave
+- Changes smoothly and continuously
+- Cannot be stored in a computer as it is: paper, film, tape, vinyl
+- **E.g.** voice, temperature, car speed, light, ink on paper, analogue clock
+- **Devices**: microphone, headphones, cassette player
+## > Digital data
+!square-wave
+- Binary digits (bits) 1 and 0; jumps between values
+- **Difference**: computers can only store digital data
+- **E.g.** MP3 music, digital video, typed words, digital photos, digital clock
+- **Devices**: laptop, smartphone, MP3 player
+## Converting data
+!adc-dac
+- **Analogue to Digital Converter (ADC)**: so a computer can store and process analogue data, e.g. sound, sensor readings
+- **Digital to Analogue Converter (DAC)**: so digital data can control devices, e.g. speakers, headphones, MP3 player, heaters
+
+# 1.2b CPU, memory and storage | green
+## Central Processing Unit (CPU)
+The brain of the computer, also called the processor. Needs a fan
+- [+] Processes instructions entered to produce an output
+- Executes program instructions; calculates; controls inputs, outputs and data flow to and from memory
+- **Clock rate**: cycles per second in hertz (Hz): megahertz (MHz) millions, gigahertz (GHz) billions; higher = faster
+- **Cores**: single-core does 1 instruction per cycle; multi-core does several
+- **Instructions per second** = clock rate × instructions per cycle: 4 GHz × 4 cores = 16 billion
+## Internal (primary) memory: RAM and ROM
+Accessed directly by the CPU
+| | **Random Access Memory (RAM)** | **Read Only Memory (ROM)**
+| **Holds** | Programs, data in use now (temporary) | Start-up (boot) instructions; loads the operating system (permanent)
+| **Change** | Read and write | Read only; user cannot alter or delete
+| **Power off** | Volatile: lost, with unsaved work | Non-volatile: kept
+| **Speed** | Very fast | Fast, but slower than RAM
+| **More** | More RAM: more programs without slowing, e.g. video editing | Also printer fonts; CD/DVD, Blu-ray films, games
+## Backing (secondary) storage
+Non-volatile: keeps files, programs permanently; backs up data
+- **Internal**: fixed in the case • **External**: removable, USB, protective case
+| | **Internal memory** | **Backing storage**
+| **Access** | Direct to CPU: fast | By cable or port: slower
+| **Capacity** | Smaller | Much larger
+| **Power off** | RAM lost, ROM kept | Kept
+| **Cost per GB** | Higher | Lower
+## Input and output devices
+- **Input**: sends data in, e.g. keyboard, mouse, scanner
+- **Output**: sends results out, e.g. monitor, printer, speakers
+- **Difference**: direction of the data
+
+=== page
+# 1.3a Operating systems | purple
+## Operating system (OS)
+System software that **manages the computer** and lets people use it. Almost all computers need one
+- Accepts **inputs**, e.g. mouse; manages **outputs**, e.g. printer
+- Recognises **peripherals**; checks their software is installed
+- Lets **software and hardware** communicate
+- Loads **software** into RAM and runs it
+- Shares **memory** between programs (multitasking)
+- Manages **files and folders**: name, create, move, find, delete
+- Manages **data** on backing storage
+- Manages **security**: adds, changes passwords
+- Handles problems and **warns** the user, e.g. printer jam
+## Interface
+The part of the OS that lets a person and a computer communicate
+## Interfaces compared
+| Interface | Computer power | Ease of use | Typical devices
+| **CLI** | Very little | Hard | Older computers, Linux terminal
+| **GUI** | More | Easy | Windows, macOS
+| **Dialogue** | More | Easy | Alexa, Siri, cars
+| **Gesture** | More | Easy | Phones, tablets, Kinect
+## CLI commands
+| Command | What it does
+| **md** | Makes a new folder
+| **cd** | Opens a folder
+| **cd..** | Goes back a folder level
+| **rename** | Renames a file or folder
+| **del** | Deletes files or folders
+| **format** | Deletes all data on a drive
+
+# 1.3b Types of interface | purple
+## Command, graphical, dialogue and gesture interfaces
+| Interface | Uses | Advantages | Disadvantages
+| {cli}**Command Line Interface (CLI)**: type exact commands at a command prompt; no graphics or mouse; white text on black | Older computers; often built into a GUI | Wide range of commands; direct control; needs little computer power | Commands must be remembered; much typing; one mistake and it fails
+| {gui}**Graphical User Interface (GUI)**: **windows** (separate areas), **icons** (small pictures), **menus** (pop-up, drop-down lists), **pointers** (arrows moved by mouse): **WIMP** | Most computers; first made by Xerox (1970s), made popular by Apple | Quick and easy; nothing to remember; fewer errors | Fewer commands; needs more computer power
+| {mic}**Dialogue based**: spoken commands through a microphone | Virtual assistants, hands-free driving, starting cars, smart homes (lights, curtains) | Hands-free; helps physically disabled people | Limited commands; noise or a cold causes errors
+| {touch}**Gesture based: touch**: tap, **swipe** (scroll), **pinch** (zoom), **rotate**; on-screen keyboard; screen does input and output | Smartphones, tablets | Little training; fast; no mouse or keyboard, so portable | Complex tasks slower; dirty screen, germs
+| {kinetic}**Gesture based: kinetic**: cameras and depth sensors read body movement | Controlling video, controller-free games, robots; any flat surface as a touchscreen | Touch-free; natural; works from a distance | Costly equipment; may misread movements, e.g. poor light; needs space, tiring
+
+# 1.4b Types of computer: uses, compared | orange
+## Uses
+- **Desktop**: office [+] and business management, education, gaming, entertainment, email, e-commerce (online shopping), networks
+- **Laptop**: same uses as a desktop
+- **Mobile** (laptop, tablet, phablet, smartphone): [+] the same uses, and remotely controlled devices, e.g. smart home, doorbell camera
+- **Tablet**: e-books, films, drawing with a stylus, satnav, TV remote control, calls if it has a SIM
+- **Phablet and smartphone**: calls, messages, calendar, photo and video capture and editing, satnav, games, music
+## Advantages and disadvantages
+| Compare | Advantages | Disadvantages
+| **Desktop** v laptop | Cheaper for same performance; easy to upgrade; stays cooler; larger keyboard | Bulky; needs mains power; must copy files to work elsewhere
+| **Laptop** v desktop | Smaller, lighter; works on battery, low power; built-in Wi-Fi; take your work with you | Limited battery; small keyboard; can overheat; easy to steal
+| **Tablet** v laptop | Smaller, lighter; longer battery life; draw on screen; built-in cameras | Less storage and power; typing and detailed work harder
+| **Smartphone** v tablet | Fits in a pocket; usually cheaper; better for calls, texts; longer battery life with light use; a few have real keyboards | Small screen; easily lost or stolen; less powerful
+| **Phablet** v smartphone | Larger screen; faster; two apps side by side; longer battery life | Bulkier; less practical for calls
+
+# 1.4a Types of computer | orange
+## Computers
+**Computer**: accepts data and processes it to produce a result
+- **Portability**: how easy it is to carry • **Expandability**: how easily components can be added
+## Characteristics
+| Type | Characteristics | Portability | Expandability
+| {desktop}**Desktop** | Desk-sized; mains power; cheaper than a laptop; comfortable (ergonomic). **Standalone**: one user. **Networked**: shares printers, programs, information | Not portable | Easy
+| {laptop}**Laptop** | All-in-one: screen, keyboard, touchpad; battery; thin, low-power LCD screen; Wi-Fi; almost as powerful as a desktop | Portable | Limited
+| {tablet}**Tablet** | Touchscreen over 7 inches; on-screen keyboard; power, volume buttons; less powerful than a laptop; battery about 10 hours | Very portable | Very limited
+| {phablet}**Phablet** | PHone and tABLET hybrid; 6.5 to 7 inches; more powerful than a smartphone; battery about 16 hours | Very portable | Very limited
+| {phone}**Smartphone** | Pocket-sized; under 6.5 inches; early phones only did calls, texts; calls; cameras; SIM card; battery about 11 hours | Most portable | Very limited
+## Tablets, phablets and smartphones all have
+- **Sensors**: camera, microphone, GPS, compass, light sensor
+- **Biometrics**: fingerprint, face, iris, so a thief cannot use it
+- **Wi-Fi and Bluetooth**
+## Mobile internet: 3G, 4G, 5G
+SIM card connects through phone masts where there is no Wi-Fi
+| | 3G | 4G | 5G
+| **Speed (Mbit per second)** | 1.5 to 8 | 20 to 100 | 200 to 300
+| **Notes** | Being switched off | Faster than 3G | Fastest; short delay; more devices
+
+=== page
+# 1.5a Emerging technologies: AI | crimson
+## Emerging technologies
+New technologies being developed now or in the next 5 to 10 years that will change business and society
+- **Impact**: the effect one thing has on another, e.g. robots replace workers: jobs lost, local shops close
+## {ai}Artificial Intelligence (AI)
+Computer systems that **simulate human intelligence**; term first used in 1955
+- **Game playing**: Deep Blue beat the world chess champion (1997)
+- **Expert systems**: decide using experts' knowledge, e.g. medical diagnosis
+- **Languages**: understanding speech, translation
+- **Robotics**: machines do human-like tasks
+## Impact of AI on everyday life
+|= Positive Impacts | Negative Impacts
+| **Better forecasts**: analyses weather data faster; storm warnings ;; **More leisure time**: robot vacuum cleaners ;; **Safer transport**: self-parking and driverless cars reduce human error ;; **Personal safety**: alarms tell owners from intruders, alert police ;; **Precise surgery**: robot arms, small cuts, less pain, shorter stay ;; **Easier learning**: generative AI makes notes, quizzes, feedback | **Job losses**: robots and software do people's work ;; **Wrong or unfair results**: learns from poor or biased data ;; **Less privacy**: cameras, voice assistants collect personal data ;; **Too much reliance**: lost skills, e.g. research, problem solving
+
+# 1.5b Extended reality | crimson
+## Extended reality
+Virtual and augmented reality together
+| Difference | Virtual reality (VR) | Augmented reality (AR)
+| **What it is** | **Artificial world** that feels real: nothing is real | **Computer images on the real world**
+| **Equipment** | Powerful computer, headset, headphones, controllers or gloves | Smartphone camera and screen, AR glasses, Head Up Display (HUD)
+
+# 1.5c Virtual reality (VR) | crimson
+## < {vr}How it feels real
+- Objects look smaller further away
+- Sound direction changes as you move
+- Objects appear their real size
+## < Uses
+- **Architecture**: walk round a design
+- **Military**: flight, battlefield training
+- **Medicine**: training surgeons
+- **Gaming**: more realistic games
+## > Equipment
+- **Goggles**: a slightly different view for each eye makes 3D images
+- **Gloves / controllers**: detect hand and finger movement
+- **Headphones**: distant sounds quieter; block out the real world
+- **Powerful computer**: creates the world; reacts to the user
+## Impact of VR on everyday life
+|= Positive Impacts | Negative Impacts
+| **Better-trained surgeons**: practise with no risk to patients ;; **Safer buildings**: designs tested, e.g. for earthquakes, before building ;; **Phobias treated**: face fears slowly, e.g. spiders ;; **Training for danger**: e.g. fire evacuation ;; **Realistic education**: explore the solar system; remember more | **Health**: dizziness, sickness, eye strain ;; **High cost**: headset, controllers, computer ;; **Isolation**: less time with other people ;; **Safety**: trips and bumps; real world not seen
+
+# 1.5d Augmented reality (AR) | crimson
+## {ar}Uses
+Needs only a camera, processing and a display
+- **Shopping**: try on clothes virtually
+- **Home design**: see furniture in your room, e.g. Target app
+- **Entertainment**: Pokémon Go
+- **Navigation**: directions, speed on a windscreen
+- **Measurement**: virtual tape measure
+- **Social media filters**: hide blemishes on photos
+- **Smart glasses**: time, weather, directions, emails
+- **Army headsets**: locate other troops
+## Impact of AR on everyday life
+|= Positive Impacts | Negative Impacts
+| **Efficient shopping**: try before you buy; fewer returns ;; **Interactive games**: people go outside ;; **Faster routes**: GPS directions on glasses ;; **New jobs**: making AR technology ;; **Social life**: meet and play with friends worldwide ;; **Immersive events**: live statistics at sports, concerts | **Distraction**: causes accidents when walking, driving ;; **Less privacy**: cameras film without permission ;; **High cost**: AR glasses expensive ;; **Too much screen time**

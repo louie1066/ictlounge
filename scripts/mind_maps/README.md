@@ -1,0 +1,26 @@
+# IGCSE ICT mind maps: how to edit them
+
+`python3 scripts/mind_maps/build.py OUT_FOLDER [units]` builds the PDFs from `unit-NN.txt`, and checks them:
+no overlaps, nothing cut off, and every lesson item in `unit-NN.items.txt` is really on the map.
+`python3 scripts/mind_maps/install.py OUT_FOLDER` then adds the logo, makes the combined PDF and the thumbnails.
+
+## unit-NN.txt
+
+    unit: 4
+    title: Networks and the effects of using them
+    size: A3                          (or A4)
+    === page                          starts a page; each page has its own centre oval
+    # 4.1a Network types | blue       a branch: label, then colour (blue green purple orange crimson slate teal olive brown plum navy)
+    ## Card title                     a full-width card;  "## < Title" and "## > Title" are half-width cards, left and right
+    plain line, **bold**, //italic//, [+] = added from the syllabus
+    - bullet          -- sub-bullet
+    | Head | Head                     table: first row is the heading row, first column is tinted ("|= Head | Head" = no tinted column)
+    | {mouse}**Mouse** | one ;; two   {name} = icon from art.json;  " ;; " splits a cell into bullets
+    !how-work                         a diagram from art.json (several names = side by side)
+
+Each page needs at least 3 and at most about 6 branches. The program arranges them in reading order: left column, one above the oval,
+one below it, right column. `=== page 1 / 1 ^ 1 / 2` fixes that (left / above ^ below / right).
+
+## unit-NN.items.txt
+
+    lesson item :: words on the map + more words on the map
