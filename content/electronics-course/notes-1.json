@@ -1,6 +1,6 @@
 {
  "title": "Section 1 Notes: Your First Circuit",
- "summary": "Detailed notes for Section 1 of Electronics Basic: safety, loops and current, conductors and insulators, switches and circuit diagrams, with diagrams, worked examples, common mistakes and practice tasks.",
+ "summary": "Notes for Section 1 of Electronics Basic: safety, loops and current, conductors and insulators, switches and circuit diagrams, with practice tasks.",
  "concepts": [
   {
    "id": "stay-safe",
@@ -30,13 +30,13 @@
    "images": [
     {
      "src": "electronics-course/s1-mains-battery.svg",
-     "alt": "Never use mains electricity. Use a battery",
+     "alt": "A wall socket with a red cross: never use mains electricity. A 9 volt battery with a green tick: use a battery",
      "width": 640,
      "height": 480
     },
     {
      "src": "electronics-course/s1-short-circuit.svg",
-     "alt": "Foil across both battery posts makes it very hot",
+     "alt": "A strip of foil joins the two posts of a 9 volt battery, and the battery gets very hot",
      "width": 640,
      "height": 480
     }
@@ -133,14 +133,14 @@
    ],
    "images": [
     {
-     "src": "electronics-course/s1-loop.svg",
-     "alt": "Current goes round a loop through a buzzer",
+     "src": "electronics-course/s1-loop-v2.svg",
+     "alt": "A battery and a buzzer joined in a loop. Arrows show current going from the + side, through the buzzer and back to the − side",
      "width": 640,
      "height": 480
     },
     {
-     "src": "electronics-course/s1-gap.svg",
-     "alt": "A gap in the loop stops the current",
+     "src": "electronics-course/s1-gap-v2.svg",
+     "alt": "A loop with a gap in one wire. No current flows, and the buzzer is silent",
      "width": 640,
      "height": 480
     }
@@ -228,7 +228,7 @@
    "images": [
     {
      "src": "electronics-course/s1-conductors.svg",
-     "alt": "Conductors and insulators",
+     "alt": "Conductors: a coin, foil and a metal spoon. Insulators: rubber, plastic and glass",
      "width": 640,
      "height": 480
     }
@@ -323,13 +323,13 @@
    "images": [
     {
      "src": "electronics-course/s1-open-closed.svg",
-     "alt": "Open and closed switches",
+     "alt": "An open switch has a gap, so it is off. A closed switch has no gap, so it is on",
      "width": 640,
      "height": 480
     },
     {
-     "src": "electronics-course/s1-card-switch.svg",
-     "alt": "A switch made from card and foil",
+     "src": "electronics-course/s1-card-switch-v2.svg",
+     "alt": "Two foil pads on folded card, each with a wire. Pressing the card makes the foil pads touch",
      "width": 640,
      "height": 480
     }
@@ -415,14 +415,14 @@
    ],
    "images": [
     {
-     "src": "electronics-course/s1-symbols.svg",
-     "alt": "Circuit symbols",
+     "src": "electronics-course/s1-symbols-v2.svg",
+     "alt": "Circuit symbols for a battery, a buzzer, an open switch, a closed switch, a push button and a wire",
      "width": 640,
      "height": 480
     },
     {
      "src": "electronics-course/s1-diagram-buzzer.svg",
-     "alt": "A battery, buzzer and switch in one loop",
+     "alt": "A circuit diagram with a battery, a buzzer and an open switch in one loop",
      "width": 640,
      "height": 480
     }

@@ -53,7 +53,7 @@
     {
      "type": "learn",
      "title": "The short circuit",
-     "html": "<p>A battery has a <strong>+</strong> post and a <strong>−</strong> post. Electricity must go through a part, such as a buzzer (it makes a sound), on its way from + to −.</p><p>If metal joins + straight to −, there is nothing in the way. This is a <strong>short circuit</strong>.</p><!--term--><p>A key, a coin or a piece of foil across the posts can do this. So cover the posts with tape when you put the battery away.</p>",
+     "html": "<p>A battery has a <strong>+</strong> post and a <strong>−</strong> post. Electricity must go through a part, such as a buzzer (it makes a sound), on its way from + to −.</p><p>If metal joins + straight to −, there is nothing in the way. This is a <strong>short circuit</strong>.</p><!--term--><p>A key, a coin or a piece of foil across the posts can do this. The heat can start a fire. So cover the posts with tape when you put the battery away.</p>",
      "image": {
       "src": "electronics-course/s1-short-circuit.svg",
       "alt": "A strip of foil joins the two posts of a 9 volt battery, and the battery gets very hot",
@@ -272,7 +272,7 @@
      "title": "Electricity needs a loop",
      "html": "<p>A <strong>circuit</strong> is a loop. Electricity leaves the battery, goes through the parts and comes back.</p><!--term--><p>The flow of electricity is called <strong>current</strong>. We say that it flows from the + side, round the loop, to the − side.</p><!--term-->",
      "image": {
-      "src": "electronics-course/s1-loop.svg",
+      "src": "electronics-course/s1-loop-v2.svg",
       "alt": "A battery and a buzzer joined in a loop. Arrows show current going from the + side, through the buzzer and back to the − side",
       "width": 640,
       "height": 480
@@ -447,7 +447,7 @@
      "title": "A gap stops everything",
      "html": "<p>A gap <strong>anywhere</strong> in the loop stops the current. It does not matter if the gap is before the buzzer or after it.</p>",
      "image": {
-      "src": "electronics-course/s1-gap.svg",
+      "src": "electronics-course/s1-gap-v2.svg",
       "alt": "A loop with a gap in one wire. No current flows, and the buzzer is silent",
       "width": 640,
       "height": 480
@@ -1509,7 +1509,7 @@
      "title": "Make your own switch (optional)",
      "html": "<p>You can make a real switch from things at home.</p><ol><li>Fold a piece of card in half.</li><li>Tape a square of kitchen foil inside each half.</li><li>Clip a wire to each piece of foil. The two pieces must not touch.</li><li>Press the card closed. The foil pieces touch, and the switch is on.</li></ol><p>Use a battery only, and build it with an adult if you are a child.</p>",
      "image": {
-      "src": "electronics-course/s1-card-switch.svg",
+      "src": "electronics-course/s1-card-switch-v2.svg",
       "alt": "Two foil pads on folded card, each with a wire. Pressing the card makes the foil pads touch",
       "width": 640,
       "height": 480
@@ -1544,7 +1544,7 @@
      "title": "A plan of the circuit",
      "html": "<p>Drawing real batteries and buzzers takes a long time. People draw a <strong>circuit diagram</strong> instead.</p><!--term--><p>Each part has its own <strong>symbol</strong>.</p><!--term-->",
      "image": {
-      "src": "electronics-course/s1-symbols.svg",
+      "src": "electronics-course/s1-symbols-v2.svg",
       "alt": "Circuit symbols for a battery, a buzzer, an open switch, a closed switch, a push button and a wire",
       "width": 640,
       "height": 480

@@ -2319,6 +2319,10 @@
        },
        {
         "say": "Tap <b>1000 µF</b> under the board.",
+        "tap": [
+         "C1",
+         "value:1000"
+        ],
         "done": {
          "type": "part",
          "kind": "capacitor:1000",

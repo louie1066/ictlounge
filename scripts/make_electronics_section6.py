@@ -207,7 +207,7 @@ TASK_FAIR = task("Test 3: a fair test", "Does the capacitor set the time? Change
     [hold("This one is 100 µF. Hold the <b>red push button</b> for 2 seconds."),
      nxt("Let go. The light is bright for only about 2 or 3 seconds. Then tap <b>Next</b>."),
      tap("Tap the <b>capacitor</b>, the blue part with a stripe.", "C1"),
-     {"say": "Tap <b>1000 µF</b> under the board.", "done": {"type": "part", "kind": "capacitor:1000", "fail": ""}, "once": True},
+     {"say": "Tap <b>1000 µF</b> under the board.", "tap": ["C1", "value:1000"], "done": {"type": "part", "kind": "capacitor:1000", "fail": ""}, "once": True},
      hold("Hold the <b>red push button</b> for 2 seconds."),
      nxt("Let go and watch. Answer the question under the board. Then tap <b>Next</b>.")],
     [{"type": "part", "kind": "capacitor:1000", "label": "Uses the 1000 µF capacitor", "fail": "Choose 1000 µF."}, glows(15, "Stays bright for 15 seconds or more", "Choose a capacitor with more µF."), ASKS, SAFE],
@@ -381,7 +381,7 @@ def img(lesson):
 
 notes = {
     "title": "Section 6 Notes: The Goodnight Light",
-    "summary": "Detailed notes for Section 6 of Electronics Basic: planning, building, testing and improving the Goodnight Light, with diagrams, worked examples and practice tasks.",
+    "summary": "Notes for Section 6 of Electronics Basic: plan, build, test and improve the Goodnight Light, with diagrams, worked examples and practice tasks.",
     "concepts": [
         concept("plan-it", "Plan It", "The Goodnight Light stays bright after you let go of the button, then fades out.", ["checklist", "slide"],
                 ["Write what the light must do.", "Give each part one job.", "Trace the supply path: battery, slide switch, diode, + line.", "Trace the charging path: button, 470 Ω, capacitor.", "Trace the LED path: 470 Ω, LED, transistor."],

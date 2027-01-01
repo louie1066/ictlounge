@@ -900,7 +900,7 @@
     {
      "type": "learn",
      "title": "The right way round",
-     "html": "<p>The capacitors in this course have a + leg and a − leg. The long leg is +. The stripe is on the − side.</p><p><strong>Be careful:</strong> in the wrong way round, a real one can get hot and burst. Always check the stripe before you join the battery.</p>"
+     "html": "<p>The capacitors in this course have a + leg and a − leg. The long leg is +. The stripe is on the − side.</p><p><strong>Be careful:</strong> if a real one is the wrong way round, it can get hot and burst. Always check the stripe before you join the battery.</p>"
     },
     {
      "type": "code",
@@ -1345,6 +1345,10 @@
        },
        {
         "say": "Tap <b>470 µF</b> under the board.",
+        "tap": [
+         "C1",
+         "value:470"
+        ],
         "done": {
          "type": "part",
          "kind": "capacitor:470",
@@ -1371,6 +1375,10 @@
        },
        {
         "say": "Tap <b>1000 µF</b> under the board.",
+        "tap": [
+         "C1",
+         "value:1000"
+        ],
         "done": {
          "type": "part",
          "kind": "capacitor:1000",
@@ -1640,6 +1648,10 @@
        },
        {
         "say": "Tap <b>1 kΩ</b> under the board.",
+        "tap": [
+         "R1",
+         "value:1000"
+        ],
         "done": {
          "type": "part",
          "kind": "resistor:1000",

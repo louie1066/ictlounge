@@ -180,14 +180,14 @@ def main():
     p.raw(at(82, 198, battery(), 1.25) + at(270.8, 147.7, resistor(leg=46), .85) + at(319.6, 111, led("red", 1), 1.225))
     c.add(3, "section-3-breadboard.svg", p)
 
-    p = Pic("Three paths side by side between a red wire and a black wire. Each path has a push button and an LED: red, yellow and green. All three are lit")
+    p = Pic("Three paths side by side between a red wire and a black wire. Each path has a push button, a resistor and an LED: red, yellow and green. All three are lit")
     p.raw(wire("M40 40H440", RED_W, 7) + wire("M40 306H440", BLACK_W, 7))
     for k, col in enumerate(("red", "yellow", "green")):
         x = 100 + k * 140
-        p.raw(wire(f"M{x - 30} 40V282H{x + 12}V262", LINE, 5) + wire(f"M{x + 32} 248V306", LINE, 5) + at(x - 30, 92, push_button(), .85, 90) + at(x + 22, 212, led(col, 1), 1.25))
+        p.raw(wire(f"M{x - 30} 40V282H{x + 24}V262", LINE, 5) + wire(f"M{x + 44} 248V306", LINE, 5) + at(x - 30, 92, push_button(), .85, 90) + at(x + 34, 212, led(col, 1), 1.25) + at(x - 30, 196, resistor(leg=40), .9, 90))
     p.text(22, 48, "+", 26, True)
     p.text(22, 314, "−", 26, True)
-    c.add(4, "section-4-traffic-lights.svg", p)
+    c.add(4, "section-4-traffic-lights-v2.svg", p)
 
     p = Pic("A diode, a capacitor and a transistor in a row. Below them, a finger on a touch pad lights an LED")
     for x, art, name in ((92, at(92, 74, diode(), 1.2), "diode"), (240, at(240, 72, capacitor(), 1.05), "capacitor"), (388, at(388, 72, npn(), 1.15), "transistor")):

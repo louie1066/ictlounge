@@ -17,7 +17,7 @@
    bench.get(), bench.set(circuit), bench.sim (the solver), bench.list() (what the solver gets), bench.node("h:3,5") (the name of the joined holes),
    bench.nodes("R1") (the same for each leg), bench.title("R1")
    bench.hint([...]) shows where to tap: a point ("h:3,5", "p:B1:0"), a part or wire ("S1"), "probe0", "add:led", or a button: "do:sound", "do:turn",
-   "do:delete", "do:undo", "do:symbols", "do:V", "do:mA", "do:ohm"
+   "do:delete", "do:undo", "do:symbols", "do:V", "do:mA", "do:ohm", or "value:470": that value, when its part is selected
 
    A circuit is data: { parts: [{ id, type, x, y, turn, value, on }], wires: [{ id, a, b, color }], probes: [red, black], mode }.
      x, y   the place of the first leg, in squares. turn: quarter turns, 0 to 3. value: ohms, microfarads or a colour
@@ -519,7 +519,7 @@
       board.querySelectorAll(".cb-hint").forEach(function (n) { n.remove(); });
       hints.forEach(function (h) {
         var q = /^[hp]:/.test(h) ? place(h) : null, doing = { "do:sound": soundBtn, "do:turn": turnBtn, "do:delete": delBtn, "do:undo": undoBtn, "do:symbols": viewBtn, "do:V": modeBtns.V, "do:mA": modeBtns.mA, "do:ohm": modeBtns.ohm, "do:touch": touchRow };
-        var n = h.indexOf("add:") === 0 ? bar.querySelector('[data-add="' + h.slice(4) + '"]') : h.indexOf("do:") === 0 ? doing[h] : board.querySelector('[data-key="' + h + '"]');
+        var n = h.indexOf("add:") === 0 ? bar.querySelector('[data-add="' + h.slice(4) + '"]') : h.indexOf("do:") === 0 ? doing[h] : h.indexOf("value:") === 0 ? choose.querySelector('[data-key="v' + h.slice(6) + '"]') : board.querySelector('[data-key="' + h + '"]');
         if (q) { s("circle", { cx: q[0] * U, cy: q[1] * U, r: 10, "class": "cb-hint" }, board); } else if (n) { n.classList.add("is-hint"); if (n.matches(".cb-wire") && document.activeElement !== n) { n.parentNode.appendChild(n); } }   // that wire goes on top, so a tap does not take the one beside it
       });
     }
