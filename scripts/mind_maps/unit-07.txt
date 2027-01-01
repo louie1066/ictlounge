@@ -2,189 +2,112 @@ unit: 7
 title: The systems life cycle
 size: A3
 
-=== page 1 / 1 ^ 1 / 1
+=== page 3 / 1 ^ 1 / 2
 # 7.1 Analysis | blue
-## What analysis does
-Looks in detail at the current system to find what must change. No current system: looks at requirements of the proposed one, e.g. features management wants for payroll
-- Usually **paper-based**, e.g. filing system (replace with computerised database), or a **computer system no longer good enough**, e.g. needs faster internet
-- Collect data: what works well, what needs changing; find problems: limitations, bugs
-- Establish problem to solve, e.g. calculate pay, produce invoices • **Cost-benefit analysis**: is it financially worth building?
-## Research methods (fact finding)
-Finding out about the current system
-| Characteristics and use | Advantages | Disadvantages
-| **Questionnaires**: users left to complete prepared, simpler questions: tick, circle, shade boxes. [+] //Use//: views of many users | Quick to answer; cheap, little time off work; anonymous, so more honest; **OMR** (optical mark reader) can analyse answers | Often not completed or returned; unclear questions can't be explained; misunderstood: incorrect data; poor for technical, specific questions
-| **Interviews**: face to face, more detailed questions; all levels: managers (requirements of new system), employees (use, problems). [+] //Use//: detail from key people | Questions can be explained, changed to suit the person; complex questions, detailed findings; more likely full set of data | Take far longer; costly, staff leave work; not anonymous, answers may be less honest
-| **Observation**: analyst watches users of current system; notes inputs, processes, outputs, errors. [+] //Use//: see how tasks are really done | Shows exactly what works well and badly; cheap, staff keep working | People may feel uncomfortable, act differently; takes days or weeks; misses rare problems
-| **Examining existing documents**: paperwork, lists of data to be stored, pay scales, technical documentation (how system was built, so good features are kept). [+] //Use//: find inputs, processing, outputs | Reuses earlier analysis; shows tasks expected; amount of data helps predict system size | Slow to read; costs analyst's time; may not be relevant, time wasted
-## < Record and analyse
-- Current system: **inputs, processing, outputs**, problems (data going in, information coming out)
-- [+] **User requirements**: what users need to do, tasks to handle • [+] **Information requirements**: data needed and produced
-## > System specification
-**Hardware and software** needed; **justify** (give a reason for) each choice. Must suit tasks, users' needs, money available
-**E.g. shop stock control:**
-- **Barcode scanner**: reads codes fast, accurately; no typing
-- **Receipt printer**: record of sale
-- **External hard drive**: backup copies to restore data
-- **Database software**: stores stock; search, sort, reports
-- **Operating system** for existing computers: no new ones to buy
-
-# The cycle | slate
-## Systems life cycle
-Also called **systems analysis and design**: study an existing system and design a better one. Never really ends
-- **Plan first**: faults found after building are very expensive and slow to fix, like a house built without an architect's plans
-- **Well-designed**: minimal faults, more usable, more productive
-**Six stages (ADDIDE), in order:**
-!life-cycle
-**Analysis**: find improvements • **Design**: plan new system • **Development and testing**: create, test it • **Implementation**: install it in the company • **Documentation**: guides for users and future developers • **Evaluation**: decide how well it works
-
-# 7.2a Design | green
-## What design does
-Detailed plans of how new system will look and work, like blueprints for developers, e.g. e-commerce website, database, payroll
-- **Why**: does its job; cut faults and errors, costly and slow to correct; a failed system could bankrupt a company
-- **Designs**: data flow diagrams (data handling, input, output), data entry screens (text boxes, drop-down menus), user interface (menus, search), screen and printed outputs (payslips, bills), data structures (database tables), validation, verification
-## < File/data structures
-Designed before building: which fields, and their properties
-- **Field name**: short, meaningful, e.g. Surname • **Data type**: text, number, date • **Field length**: maximum characters
-- **Coding of data**: short codes, e.g. M for male, F for female; saves storage, faster entry, fewer errors
-| Field | Type | Length | Example
-| **Surname** | Text | 20 | Patel
-| **Gender** | Text | 1 | M
-| **Date of birth** | Date | 10 | 25/12/2009
-| **Age** | Number | 2 | 17
-## > Input formats
-**Data capture form**: paper form to collect data, e.g. from customers
-!club-form
-- Clear title and instructions, e.g. "Use BLOCK capitals"
-- One box per character: neat, shows answer length
-- Tick boxes for set answers; enough space
-- Logical order, same as data entry screen: quick to type
-
-# 7.2b Outputs and checks | green
-## Output formats
-Clear, easy to read
-- **Screen layouts**: consistent; clear heading; information in same place on every screen; readable fonts; good contrast; easy-to-find instructions, menus, buttons; not crowded
-- **Report layouts**: title; column headings; data in rows and columns; totals; date; page numbers; company details (name, logo)
-## Validation routines
-Computer checks data is **sensible** and usable; cannot tell if it is correct. **Validation rules** reject data that does not match, usually with an error message, e.g. learner driver aged 16 rejected
-| Check | What it checks | Example
-| **Presence check** | Data entered, not missed out | Can't continue if required data missing
-| **Length check** | Correct number of characters | dd/mm/yyyy has 10
-| **Range check** | Number or date within a range | Age 17 to 90
-| **Limit check** | Not above or below one limit | Age at least 17 (>=17)
-| **Format check** | Specific pattern | dd/mm/yyyy
-| **Type check** | Correct data type: whole number, text, date | No text in distance, temperature fields
-| **Consistency check** | Two fields agree | Male cannot be Mrs
-| **Character check** | Only allowed characters | Only digits in phone number
-| **Check digit** | Extra end digit worked out from others; recalculated; reject if no match | Last digit of barcode, book ISBN
-## Verification
-Checks that entered data **exactly matches its source**, e.g. employees' printed forms (wrong address: can't contact them)
-- **Double entry**: typed twice, maybe by two people; computer compares, shows differences, e.g. new password entered twice
-- **Visual check**: user reads screen, compares with original document
-
-=== page 2 / 0 ^ 1 / 2
-# 7.3a Development | purple
-## Building the system
-**Development**: creating the working product from analysis requirements and designs, with suitable coding language or development software, like a builder following an architect's plans
-- Design gives calculations, input/output screen layouts, how data is entered
-- Four parts: file structure, validation rules, input, output
-## < File structures
-Store data in an organised way
-- **Tables**, **fields** (with data type), **field properties** (length, decimals), **records**
-- **Key fields** link tables: a **relationship**; less data redundancy
-## < Validation rules
-Only valid data gets in, e.g. only F or M
-- Test each: acceptable data goes through; unacceptable data rejected
-## > Input: data entry forms
-**User interface** screens for input: all required fields, clear instructions, easy to understand, suitable **form controls**:
-- **Text box**: typed text, any answer, e.g. name
-- **Option button**: only one option
-- **Check box**: more than one option
-- **Combo box** (drop-down list): one item from list; limited choices, e.g. gender
-- **Command button**: performs command, e.g. save
-## > Output formats
-Reports, payslips, bills, invoices
-- **On-screen**; **Printed (hard copy)**, with print button
-- Test: clear, easy to read, complete, correct
-
-# 7.3b Testing | purple
-## Testing before implementation
-- Finds errors before real data is at risk; cheaper, quicker to fix now; shows requirements met; more productive workplace
-- **Test designs** cover:
--- **Data and file structures**: tables (field names, data types, length, format) hold data; test data in each field
--- **Validation routines**: unreasonable, incorrect data blocked
--- **Input formats**: every form control captures data; right format, e.g. dd/mm/yyyy, currency
--- **Output formats**: reports correct, clear, complete; company name, logo, contact details
-- **Test strategy**: overall plan of what is tested, in what order
-| Level | What is tested
-| **Each module** (unit testing) | Each part alone; creator (e.g. programmer) fixes errors; retest
-| **Each function** | Each task, e.g. calculation, search, sort: correct result
-| **Whole system** (integration testing) | All parts work together across the organisation, with **live data**, e.g. date entered correctly but unclear on report
-## Test plan
-Every module: **test number**; **test data**; **type of test** (normal, extreme, abnormal); **expected outcome**; **actual outcome** (accepted or rejected, logged); **remedial action** (fix, then retest)
-E.g. age 17 to 70: accept 20, 45, 59 (normal), 17, 70 (extreme); reject Thirty, 16, 71, -10 (abnormal) with error message
-## Test data: values used to test (field accepts 1 to 5)
-| Type | Meaning and use | Example
-| **Normal** | Valid; accept | 1, 2, 3, 4, 5
-| **Extreme** | On the limits; accept | 1 and 5
-| **Abnormal** | Invalid; reject | 0, 6, Two, Hello
-| **Live** | Real current data; known results to compare; tests whole system | Current records
+## Study the current system
+- Find what must change (or requirements of a proposed one)
+- Usually **paper-based** or **computer no longer good enough** (slow internet)
+- Record **inputs, processing, outputs**; what works well, limitations, bugs
+- Define problem (e.g. calculate pay, invoices) • **Cost-benefit analysis**: worth the money?
+- [+] **User** and **information requirements**: tasks to handle; data needed, produced
+| Fact finding, [+] use | Advantages | Disadvantages
+| **Questionnaires**: simple; tick, circle, shade; [+] many users | quick, cheap; anonymous: honest; **OMR** reads answers | often not returned; can't explain: wrong data; poor for detail
+| **Interviews**: face to face; managers (new needs), employees (problems); [+] key people | can adapt questions; detailed, fuller data | slow; costly, staff leave work; not anonymous: less honest
+| **Observation**: note inputs, outputs, errors; [+] how tasks are really done | shows what works well, badly; cheap, work continues | users act differently; takes weeks; misses rare problems
+| **Existing documents**: paperwork, data stored, pay scales, technical documentation (keep good features); [+] inputs, processing, outputs | reuses earlier analysis; shows tasks, system size | slow, costly; may be irrelevant
+## System specification
+- **Justify** each **hardware and software** choice (tasks, users, budget)
+- Shop stock: **barcode scanner** (fast, accurate, no typing) • **receipt printer** (sale record)
+- **External hard drive** (backup) • **database software** (stock: search, sort, reports)
+- Existing **operating system**: no new computers
 
 # 7.4 Implementation | orange
-## Before changeover
-**Implementation**: installing the system ready for use
-- **Train staff**: can use it at once; expensive, time-consuming
-- **Transfer files**: paper files scanned and input; computer files typed into new database or imported
-## Changeover methods
-| Method and use | Advantages | Disadvantages
-| {direct-change}**Direct changeover**: old stops one day, new starts next. //Use//: small system, or old one failing or no longer needed | Fastest; new used immediately; cheap, one set of staff | High risk: no fallback, data lost for good, long shutdown; all staff trained, all data uploaded first
-| {parallel}**Parallel running**: both run, data input to both, until new is proven. //Use//: critical systems, e.g. banks, hospitals | Low risk: old is back-up, no data lost; gradual training; compare results from live data: differences show errors | Expensive: two systems, extra staff, electricity
-| {pilot}**Pilot running**: whole system in one department (e.g. warehouse) first, then others. //Use//: several branches or departments | Failure affects one part; easier to manage than direct; gradual training, pilot staff help train; cheaper than parallel | Slow to reach all; pilot department can lose data
-| {phased}**Phased implementation**: one part phased in at a time, old phased out. //Use//: systems that split into parts | Medium risk; gradual training, current part only; errors easier to find; old parts still usable | Lengthy; each phase tested, costs more than direct; system must split
-Diagrams: white = old, black = new
-
-# 7.5 Documentation | crimson
-## In both
-Explains how system was made and how to use it. Both: **purpose** (problem solved, what it is used for); **limitations** (what it can't do); **hardware and software requirements**; **input formats**; **output formats**; **sample runs** (technical: also test runs)
-## < Technical documentation
-**Purpose and use**: helps future developers maintain, repair, improve
-- Hardware: processor speed, minimum disk, **Random Access Memory (RAM)**; software usable with system
-- **System flowcharts**: data flow; **program flowcharts/algorithms**: how each part works
-- All system designs: screen sizes, layout, colours; what each form control is for
-- **File structures**: tables, field names, data types, links
-- **Program language**: helps hire programmers
-- **Program listing** with annotations
-- **List of variables**: name, type, purpose
-- Validation routines, reasons • Error message meanings, remedies
-- Testing information: plans, data, results • Known bugs
-## > User documentation
-**Purpose and use**: training manual; helps users learn, use the system
-- Operating system, e.g. Windows, macOS
-- How to install, load/run software; log in, out
-- How to search, input, amend, delete data and records; sort data
-- How to save files; print files
-- **Error handling**: error messages, causes, solutions
-- **Troubleshooting guide**: find fault, what to do
-- **Frequently asked questions (FAQs)**
-- Help guides, tutorials • **Helpline** contacts • **Glossary** of technical terms
-## System requirements specification
-Hardware and software needed to run the system. **Minimum**: bare essentials, basic functions. **Recommended**: runs smoothly, optimally, e.g. computer games list both
-- **Hardware**: processor (CPU) speed, RAM, graphics card, storage, input/output devices (mouse, keyboard, printer)
-- **Software**: operating system version
+## Install the system ready for use
+- **Train staff**: ready at once; costly, slow • **Transfer files**: scan, type or import • White = old, black = new
+| Method, //use// | Advantages | Disadvantages
+| {direct-change}**Direct changeover**: old stops, new starts. //Small or failing system// | fastest; used at once; cheap, one set of staff | high risk: data lost, no fallback; long shutdown; load all first
+| {parallel}**Parallel running**: data input to both until new proven. //Banks, hospitals// | low risk: old is back-up, no data lost; gradual training; compare results to find errors | costly: two systems, more staff, electricity
+| {pilot}**Pilot running**: one department first. //Several branches// | failure affects one part; easier than direct; gradual training, pilot staff help; cheaper than parallel | slow to reach all; department can lose data
+| {phased}**Phased**: new parts replace old one by one. //Systems with separate parts// | medium risk; gradual training; errors easier to find; old parts still usable | lengthy; test each phase; costs more than direct; must split
 
 # 7.6 Evaluation | teal
 ## Evaluate the solution
-- **Why**: does it do its job, with minimum errors? Can staff use it properly? If not evaluated, may work less efficiently
-- **Efficiency**: fast, runs smoothly; saves time, money, paper (better for environment)
-- **Ease of use**: user-friendly interface; everyone can use it; little training
-- **Appropriateness**: does the job it was designed for; clients happy; anything it can't do that it should?
-## How
-- Analyst compares with **original task requirements** (requirements specification): all met = success
-- [+] Evaluate **users' responses** to the test results: as expected?
-- Ask users: easy? helps the job? errors, glitches? Daily users find problems testing missed
-- List **limitations**; recommend **necessary improvements**
-## Improvements
-- Fix errors, then test • Add functions, e.g. language translation
-- Performance: upgrade hardware (bigger hard disk, faster server), change code
-- **Cycle begins again**: re-analyse, new requirements and designs; develop, test, install, evaluate
+- Does its job with few errors? Staff use it properly?
+- **Efficiency**: fast; saves time, money, paper
+- **Ease of use**: friendly interface, anyone can use, little training
+- **Appropriateness**: fit for purpose, nothing missing; clients happy
+- Meets **original task requirements**? [+] Test results as users expect?
+- Ask users: easy? helps job? glitches? They find what testing missed
+- List **limitations**; **improve**: fix and test, add functions, upgrade
+- **Cycle begins again** with re-analysis
 
+# 7.5 Documentation | crimson
+## How it was made and how to use it
+- **Both**: purpose (problem solved), limitations, input/output formats, sample runs
+| Technical (developers: maintain, improve) | User (training manual)
+| processor, disk, **Random Access Memory (RAM)**, software ;; **system flowcharts** (data flow); **program flowcharts/algorithms** ;; screen designs, form controls; **file structures**, data links ;; program language (hiring programmers); annotated program listing ;; variables (name, type, purpose); validation ;; error messages, remedies; test plans, results; known bugs | operating system (e.g. Windows); install, run; log in, out ;; search, input, amend, delete, sort data; save, print files ;; error messages, solutions; troubleshooting guide ;; frequently asked questions (FAQs) ;; tutorials, help guides; helpline; glossary
+- **System requirements specification** (in both): CPU, RAM, graphics, storage, devices, OS
+- **Minimum**: bare essentials; **recommended**: runs smoothly
 
+# 7.3 Development and testing | purple
+## Development
+- Build from designs (calculations, screens, data entry) with code or software, as a builder does
+| Part | Build | Test
+| **File structure** | tables, fields, field properties, records; **key fields** link tables (relationship): less data redundancy | names, data types, length, format; test data in each field
+| **Validation rules** | e.g. only F or M | good data accepted, bad blocked
+| **Input** (data entry form) | all fields, clear instructions, easy to use | every control captures data; format, e.g. dd/mm/yyyy, currency
+| **Output** | reports, payslips, invoices; on-screen or printed (print button) | correct, clear, complete; company name, logo, contacts
+- **Form controls**: **text box** (any answer, e.g. name) • **option button** (one) • **check box** (several)
+- **Combo box** (drop-down; limited choices, e.g. gender) • **command button** (save)
+## Testing before implementation
+- Find errors before real data is at risk, cheaper to fix; shows requirements met
+- More productive workplace • **Test strategy**: what is tested, in what order
+| Level | What is tested
+| **Module** (unit testing) | each part alone; programmer fixes, retests
+| **Function** | each task, e.g. calculation, search, sort
+| **Whole system** (integration testing) | all parts together on **live data**, e.g. date unclear on report
+- **Test plan**: number, data, type, expected and actual outcome, remedial action
+- Age 17 to 70: accept 20, 45, 59 (normal), 17, 70 (extreme); reject Thirty, 16, 71, -10 (abnormal)
+| Data (1 to 5) | Meaning | Example
+| **Normal** | valid: accept | 1, 2, 3, 4, 5
+| **Extreme** | on the limits: accept | 1 and 5
+| **Abnormal** | invalid: reject | 0, 6, Two, Hello
+| **Live** | real data, known results; tests whole system | current records
+
+# 7.2 Design | green
+## Plans (blueprints) for the new system
+- How it looks and works, e.g. e-commerce, database, payroll; cuts faults (failure could bankrupt a company)
+- **Designs**: data flow diagrams, entry screens, user interface, outputs (payslips), data structures, validation, verification
+| Field | Surname | Gender | Date of birth | Age
+| **Type, length** | text, 20 | text, 1 | date, 10 | number, 2
+| **Example** | Patel | M = male | 25/12/2009 | 17
+- **Field names** short, meaningful; **coding**: less storage, fewer errors
+| Design | Features
+| **Data capture form** (paper) | {club-form} title, instructions (BLOCK capitals); one box per character; tick boxes; enough space; same order as screen
+| **Screen layouts** | clear heading; same place; readable; good contrast; easy-to-find menus, buttons; not crowded
+| **Report layouts** | title, column headings, rows, totals, date, page numbers, company name and logo
+## Validation and verification
+- **Validation**: data is **sensible** (maybe not correct); **rules** reject bad data
+| Check | Makes sure | Example
+| **Presence** | not left out | required field
+| **Length** | right number of characters | date: 10
+| **Range** | between two limits | age 17 to 90
+| **Limit** | one limit only | age >=17
+| **Format** | set pattern | dd/mm/yyyy
+| **Type** | number, text or date | no letters
+| **Consistency** | two fields agree | male is not Mrs
+| **Character** | allowed characters | phone: digits
+| **Check digit** | end digit matches a calculation | barcode, ISBN
+- **Verification**: data **exactly matches source** (e.g. staff forms)
+- **Double entry**: typed twice, computer compares (new password)
+- **Visual check**: user compares screen with original
+
+# The cycle | slate
+## Life cycle: six stages (ADDIDE) in order
+- Also called **systems analysis and design**; never ends
+- **Plan first**: late faults cost more (house, no architect)
+- **Well-designed**: few faults, usable, productive
+!life-cycle
+- **Analysis**: find improvements • **Design**: plan new system
+- **Development and testing**: create, test • **Implementation**: install
+- **Documentation**: guides • **Evaluation**: how well it works

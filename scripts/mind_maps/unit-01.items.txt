@@ -53,20 +53,20 @@ CPU fan :: Needs a fan
 clock rate, MHz, GHz :: cycles per second in hertz (Hz) + megahertz (MHz) millions + gigahertz (GHz) billions
 IPS formula and example :: clock rate × instructions per cycle + 4 GHz × 4 cores = 16 billion
 single-core and multi-core :: single-core does 1 instruction per cycle; multi-core does several
-primary memory :: Internal (primary) memory + Accessed directly by the CPU
+primary memory :: Internal (primary) memory + Direct to CPU: very fast
 RAM holds :: Programs, data in use now (temporary)
 RAM read/write, volatile, fast :: Read and write + Volatile: lost, with unsaved work + Very fast
 more RAM :: more programs without slowing + video editing
-ROM holds boot program :: Start-up (boot) instructions; loads the operating system
-ROM read only, non-volatile, speed :: Read only; user cannot alter or delete + Non-volatile: kept + Fast, but slower than RAM
+ROM holds boot program :: Start-up (boot) instructions; loads the OS
+ROM read only, non-volatile, speed :: Read only; user cannot alter or delete + Non-volatile: kept + fast, slower than RAM
 other uses of ROM :: printer fonts + Blu-ray
 graphics card :: Outputs images to the monitor by cable + Its software changes image quality and size
 GPU :: Graphics Processing Unit (GPU): frees the CPU
 sound card :: Inputs (microphone) and outputs (speakers) sound + ADC when recording; DAC when playing
 NIC :: Connects to a network by cable or Wi-Fi + Sends, receives data; usually on the motherboard
-backing storage :: Backing (secondary) storage + keeps files, programs permanently; backs up data
+backing storage :: Backing (secondary) storage + Files, programs permanently; backs up data
 internal and external storage :: fixed in the case + removable, USB, protective case
-backing v internal memory :: By cable or port: slower + Much larger + Cost per GB
+backing v internal memory :: By cable or port: slower + smaller capacity, higher cost per GB
 peripherals :: connect from outside through ports; non-essential + without speakers
 input and output devices difference :: direction of the data
 % Lesson 4 Analogue and Digital Data
@@ -80,23 +80,23 @@ ADC and example :: Analogue to Digital Converter (ADC): so a computer can store 
 DAC and examples :: Digital to Analogue Converter (DAC): so digital data can control devices + speakers, headphones, MP3 player, heaters
 % Lesson 5 Types of Computers
 computer definition :: accepts data and processes it to produce a result
-desktop features :: Desk-sized; mains power; cheaper than a laptop; comfortable (ergonomic)
+desktop features :: Desk-sized; mains power; comfortable (ergonomic) + Cheaper for same performance
 standalone and networked :: Standalone: one user + Networked: shares printers, programs, information
 desktop uses :: education, gaming, entertainment, email, e-commerce (online shopping), networks
 desktop adv :: Cheaper for same performance; easy to upgrade; stays cooler; larger keyboard
 desktop dis :: Bulky; needs mains power; must copy files
 portability, expandability :: how easy it is to carry + how easily components can be added
-laptop features :: All-in-one: screen, keyboard, touchpad + low-power LCD screen; Wi-Fi; almost as powerful as a desktop
+laptop features :: All-in-one: screen, keyboard, touchpad + low-power LCD screen; almost as powerful as a desktop + built-in Wi-Fi
 laptop adv :: works on battery, low power; built-in Wi-Fi; take your work with you
 laptop dis :: Limited battery; small keyboard; can overheat; easy to steal
-tablet features :: on-screen keyboard; power, volume buttons; less powerful than a laptop; battery about 10 hours
+tablet features :: on-screen keyboard; power, volume buttons; battery about 10 hours + Less storage and power
 tablet sensors, biometrics, wireless :: camera, microphone, GPS, compass + fingerprint, face, iris + Wi-Fi and Bluetooth
 tablet uses :: e-books, films, drawing with a stylus, satnav, TV remote control, calls if it has a SIM
 tablet adv and dis :: draw on screen; built-in cameras + Less storage and power; typing and detailed work harder
 smartphone features :: under 6.5 inches + battery about 11 hours + early phones only did calls, texts
 smartphone uses :: calls, messages, calendar, photo and video capture and editing, satnav, games, music + doorbell camera
 smartphone adv and dis :: Fits in a pocket; usually cheaper; better for calls, texts + a few have real keyboards + easily lost or stolen
-phablet features :: PHone and tABLET hybrid; 6.5 to 7 inches; more powerful than a smartphone; battery about 16 hours + light sensor
+phablet features :: PHone and tABLET hybrid; 6.5 to 7 inches; battery about 16 hours + Larger screen; faster + light sensor
 phablet adv and dis :: two apps side by side; longer battery life + Bulkier; less practical for calls
 portability and expandability table :: Not portable + Most portable + Very limited
 3G, 4G, 5G :: 1.5 to 8 + 20 to 100 + 200 to 300 + Being switched off + short delay; more devices + phone masts where there is no Wi-Fi
@@ -116,12 +116,12 @@ GUI adv and dis :: Quick and easy; nothing to remember; fewer errors + Fewer com
 touch gestures :: swipe (scroll), pinch (zoom), rotate; on-screen keyboard; screen does input and output
 touch adv and dis :: Little training; fast; no mouse or keyboard, so portable + Complex tasks slower; dirty screen, germs
 kinetic :: cameras and depth sensors read body movement
-kinetic uses :: Controlling video, controller-free games, robots; any flat surface as a touchscreen
+kinetic uses :: Controlling video, controller-free games (Kinect), robots; any flat surface as a touchscreen
 kinetic adv and dis :: Touch-free; natural; works from a distance + poor light; needs space, tiring
 dialogue :: spoken commands through a microphone
-dialogue uses :: Virtual assistants, hands-free driving, starting cars, smart homes
+dialogue uses :: Virtual assistants (Alexa, Siri), hands-free driving, starting cars, smart homes
 dialogue adv and dis :: helps physically disabled people + noise or a cold causes errors
-four interfaces compared :: Very little + Linux terminal + Windows, macOS + Alexa, Siri, cars + Phones, tablets, Kinect
+four interfaces compared :: needs little computer power + needs more computer power + Linux terminal + Windows, macOS + Smartphones, tablets
 % Lesson 7 Emerging Technologies
 new technologies :: in the next 5 to 10 years + change business and society
 impact :: the effect one thing has on another

@@ -6,9 +6,9 @@ network sizes :: a few (home, school) to billions (internet)
 smallest network :: two smartphones by Bluetooth
 what networks enable :: sharing files and data, printers, scanners and one internet connection; sending emails
 ways computers are joined :: cables (same room or building) + telephone lines and satellites
-network advantages: sharing, messaging :: Share printers, scanners, internet, files + Easy email, messaging
-network advantages: any computer, back-up :: Use your data from any computer + Back up to another computer
-network administrator :: monitors easily, changes passwords, rolls out updates
+network advantages: sharing, messaging :: Shares printers, scanners, internet, files + Easy email, messaging
+network advantages: any computer, back-up :: Your data on any computer + back up to another
+network administrator :: Network manager (administrator) monitors easily, changes passwords, rolls out updates
 network disadvantages: failure :: Damaged cable or failed part can stop
 network disadvantages: viruses, hacking, queues :: Viruses spread easily + One hacked computer puts others at risk + Too few printers: queues
 internet-connected advantages :: Huge amount of information, files + Media, entertainment + Online shopping, banking
@@ -19,13 +19,13 @@ LAN area and privacy :: One room or small building; private
 LAN links :: Ethernet cables
 LAN advantages :: saves money + data sent very fast + Harder to hack than WLAN + monitors easily
 LAN disadvantages :: Cables can be tripped over + Unusable if main server fails + Shared internet slower + High cost: servers, cabling
-WLAN links :: Wi-Fi (radio), router + wireless NIC (WNIC), built into most laptops
+WLAN links :: Wi-Fi (radio), router, wireless NIC (WNIC), built into most laptops
 WLAN advantages :: No cables to trip over + Cheaper set-up than LAN + Easy to add devices, printers + Use anywhere in range
 WLAN disadvantages :: Dead zones + unsuited to large buildings + Anyone with wireless device can try to get in + Interference from other electronics + Slower than wired LAN
-WAN definition :: Large area: cities, countries, global + many LANs and computers joined
+WAN definition :: Cities, countries, global + many LANs and computers joined
 internet is largest WAN :: network of networks
 WAN links and hardware :: Phone lines, fibre-optic, satellites, mobile data; router, modem
-WAN advantages :: Connects over large areas + shares files worldwide + Quick communication + e-commerce sites reach the world
+WAN advantages :: Cities, countries, global + Shares files worldwide + Quick email, instant messaging + e-commerce sites reach the world
 WAN disadvantages :: Anyone on internet can try to get in + Much slower than LAN + Hard to monitor: inappropriate content
 LAN and WLAN compared with WAN: size and cost :: Limited number + Billions + Cheaper hardware: NICs, cable + Expensive: satellites, long cabling
 % Lesson 3 Network Environments
@@ -51,7 +51,7 @@ information compared :: Almost unlimited + Only organisation's own
 threats compared :: Open to malware, fraudsters + Secured against online threats + extra risk from outsiders
 % Lesson 4 Network Devices
 seven devices :: router, NIC, network cable, hub, switch, bridge, modem
-router connects networks :: wired LAN to wireless LAN, LAN to WAN + shares one internet connection
+router connects networks :: LAN to WAN, wired LAN to wireless LAN + shares one internet connection
 router is intelligent :: reads data, decides where to send it + binary to radio signals
 routing best route :: by best, fastest route
 data packets :: about 1500 bytes + reassembled on arrival
@@ -78,17 +78,17 @@ hotspots :: access point + cafés, airports, hotels + router connects through IS
 Wi-Fi range :: 45 m indoors, 90 m outdoors + shorter on 5 GHz
 Wi-Fi speeds and frequencies :: up to 600 Mbps + up to 1300 Mbps + 100 GB in 10 minutes
 joining a wireless network :: Service Set Identifier + enter password + 2.4 and 5 GHz separately
-WPA2 and WPA3 :: Wi-Fi Protected Access + better against password guessing + optional 192-bit enterprise mode (256-bit encryption)
+WPA2 and WPA3 :: Wi-Fi Protected Access + better against password guessing + optional 192-bit enterprise mode (256-bit)
 Bluetooth network :: Wireless Personal Area Network (WPAN)
-Bluetooth classes and range :: Class 1: 100 m; Class 2 (most common): 10 m; Class 3: 1 m
+Bluetooth classes and range :: Class 1: 100 m + class 2 (most common): 10 m + class 3: 1 m
 pairing steps :: Turn on; scan; send pair request; once paired, share data in range
 Bluetooth uses :: keyboards, mice, printers, speakers + contacts + hands-free headsets (safer driving) + game controllers
-Bluetooth speed :: 3 Mbps; 100 GB in 74 hours + congestion
+Bluetooth speed :: 3 Mbps: 100 GB in 74 hours + congestion
 AES :: Advanced Encryption Standard + only once paired + pairing without PIN does not confirm identity
-Wi-Fi and Bluetooth suitability :: Many computers in a large room or building + devices close together
+Wi-Fi and Bluetooth suitability :: Many computers in a large room or building + close-by devices
 % Lesson 6 Setting up a Small Network
 small network size and needs :: Up to 5 devices sharing internet; needs hardware, software, ISP + Larger networks need more advanced kit
-network hardware :: printers, scanners; router/modem; NICs (wired or wireless); network cables; telephone, cable or fibre line
+network hardware :: printers, scanners; router/modem, NICs (wired or wireless); network cables; telephone, cable or fibre line
 network software :: Firewall + antivirus + web browser + email account
 ISP fee varies with speed :: more for faster
 setting up: sign up, connect router :: Sign up, pay an ISP + Connect router/modem to phone or cable line and box
@@ -97,20 +97,20 @@ setting up: protect, configure, browse :: Install, configure firewall and antivi
 % Lesson 7 Network Security Issues
 security risk :: Unauthorised people try to get at data; risk higher with internet
 hacking :: without permission, e.g. guessing or intercepting passwords
-what weak passwords expose :: files, email, bank and shopping accounts
-reasons for hacking :: ransomware demands + data breaches + hacktivists + espionage (state secrets) + prove they are smart
+what weak passwords expose :: files, email, bank, shopping accounts
+reasons for hacking :: ransomware demands + data breaches + hacktivists + espionage (state secrets) + showing they are smart
 password cracking and keylogging :: Software tries millions of combinations + Software records keystrokes, sends to hacker
 DNS spoofing :: real web address opens fake site
 phishing :: tricks you into giving passwords
 virus :: copies itself (replicates) + may damage or delete files + spreads fast on networks
 spyware :: installed without owner knowing + records websites visited, email addresses, bank details, keystrokes
 why malware is made :: crash system, pop-up adverts, steal or delete files + take money or buy online
-privacy and confidentiality :: personal data seen only by those who need it + sensitive information read only by authorised people
+privacy and confidentiality :: personal data seen only by those who need it + sensitive information, authorised readers only
 data kept private :: medical records, students' details and exam results
 interception and encryption :: intercepted (captured) + unreadable if intercepted
 protecting transfers :: https websites + WPA2/WPA3 Wi-Fi + strong passwords, authentication
 % Lesson 8 Preventing Malware
-two ways to reduce risk :: block, remove, quarantine; avoid infection
+two ways to reduce risk :: block, remove (known viruses), quarantine; avoid infection
 antivirus :: finds and deletes viruses; shield against infection
 keep up to date :: load at start-up + auto-update
 reactive and proactive :: stops threats before they infect + after suspected infection: some damage may be done
@@ -121,7 +121,7 @@ avoid: scanning and passwords :: portable storage (flash drives, external hard d
 fake websites :: website spoofing + wrong URL + poor spelling, grammar + missing or unlocked padlock + downloads malware
 % Lesson 9 Network Authentication using Passwords
 authentication definition :: checking only authorised people use
-authentication techniques :: zero login, biometrics, magnetic stripe, smart cards, physical and electronic tokens
+authentication techniques :: Zero login + Biometrics + Magnetic stripe + Smart card + Physical token + Electronic token
 username and password :: sets what you can access + proves your right, like a key
 characters, masking, shoulder surfing :: letters, numbers, symbols; dots mask them to stop shoulder surfing
 brute force :: brute force programs
@@ -143,24 +143,24 @@ electronic token :: from mobile phone app, e.g. Google Authenticator; no extra d
 % Lesson 11 Cloud Computing
 cloud computing definition :: Storing and using files and programs on internet servers
 create and share from anywhere :: files from almost anywhere
-servers and data centres :: servers in data centres with millions of hard disk and solid-state drives; you rent space
+servers and data centres :: servers in data centres (millions of hard disk, solid-state drives); rented space
 providers :: Google Cloud, Microsoft Azure, Amazon Web Services
-size of cloud data :: about 10 to 100 exabytes + about 2.5 million servers
-exabyte examples :: video call over 100,000 years + 0.000000064 + 50 million 1 TB drives
+size of cloud data :: 10 to 100 exabytes + 2.5 million servers
+exabyte examples :: video: 100,000 years + 0.000000064 + 50 million 1 TB drives
 storing data :: upload (needs internet); automatic back-up and resaving
-managing data :: administrators control; synced for all; changes and who made them tracked
-private cloud :: for one person or organisation; authorised users only
+managing data :: administrators control; synced for all; changes and authors tracked
+private cloud :: one person or organisation + authorised users only
 cloud uses :: 15 GB free + spreadsheets, slideshows (Google apps) + streaming without download (YouTube, Netflix)
-cloud issues :: company may close: data lost + no logins or ID documents + forgotten login + rogue employees
+cloud issues :: firm closes: data lost + no logins, ID documents + forgotten login + rogue staff
 cloud advantages :: Any internet device + easy transfer (shared folder) + provider backs up, recovers
 cloud disadvantages :: Needs internet, poor if slow; not 100% secure; large storage costs a lot
 % Lesson 12 Electronic Conferencing
 electronic conferencing definition :: virtual meetings using a computing device over a network
 video-conferencing :: Two or more people see, hear, talk over internet + New York to Tokyo
-video hardware and software :: webcam, microphone, monitor (screen), speakers + fast broadband or fibre + smartphone has all
+video hardware and software :: webcam, microphone, monitor (screen), speakers + fast broadband or fibre + smartphone (has all)
 video advantages :: No travel cost, time or risk; more productive; more meetings, deals; less pollution; more attend
 video disadvantages :: Costly equipment; camera shy + no internet, no meeting + cannot pass paper or objects + sound out of sync
-audio-conferencing :: Sound only, sent by VoIP + cheaper than mobile calls
+audio-conferencing :: Sound only, sent by VoIP + cheaper than mobiles
 audio hardware and software :: screen (to choose contact) + FaceTime
 audio advantages and disadvantages :: works on slow internet; can sound better; no camera needed + facial expressions, reactions not seen
 web-conferencing :: One presenter to large audience, mostly one-way + webinar + Only presenter

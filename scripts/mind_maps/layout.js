@@ -2,17 +2,17 @@
 // A page can fix its columns with "=== page 1 / 2 ^ 1 / 1": sections on the left / above ^ below the oval / on the right.
 () => [...document.querySelectorAll('.page')].map(page => {
   const W = page.clientWidth, H = page.clientHeight, big = W > 1300;
-  const M = big ? 30 : 23, GAP = 10, PILL = 32, FOOT = 18, LANE = 9, TOP = M, BOTTOM = H - M;
+  const M = big ? 24 : 19, GAP = 8, PILL = 32, FOOT = 18, LANE = 9, TOP = M, BOTTOM = H - M;
   const secs = [...page.querySelectorAll('section')].map(el => ({
     el, pill: el.querySelector('.pill'), rows: [...el.querySelectorAll('.row')], c: getComputedStyle(el).getPropertyValue('--c') }));
   const hub = page.querySelector('.hub'), foot = page.querySelector('.foot'), lines = page.querySelector('.lines');
-  const problems = [], HUBH = big ? 118 : 96;
+  const problems = [], HUBH = big ? 108 : 90;
   const heights = (s, w) => { s.h ||= {}; return s.h[w] ||= s.rows.map(r => { r.style.width = w + 'px'; return Math.ceil(r.getBoundingClientRect().height); }); };
   const fits = (s, w) => { s.f ||= {}; if (w in s.f) return s.f[w]; heights(s, w); s.rows.forEach(r => r.style.width = w + 'px');
     return s.f[w] = s.pill.offsetWidth <= w && s.rows.every(r => [...r.querySelectorAll('.card')].every(c => c.scrollWidth <= c.clientWidth + 1))
       && s.rows.every(r => [...r.querySelectorAll('.diagram')].every(g => g.getBoundingClientRect().width >= .88 * g.getAttribute('width'))); };   // diagrams stay readable
   const secH = (s, w) => heights(s, w).reduce((a, h) => a + h + GAP, 0) + PILL;
-  const SEP = 14;                                       // smallest gap between two sections in a column
+  const SEP = 11;                                       // smallest gap between two sections in a column
   const sum = (list, w) => list.reduce((a, s) => a + secH(s, w), 0) + Math.max(0, list.length - 1) * SEP;
 
   // 1. Choose the columns: reading order is left, centre (above, below), right; the best plan has the shortest tallest column.
@@ -25,7 +25,7 @@
     const [l, t, b, r] = plan;
     if (n >= 3 && (!l || !r || !(t + b)) && !fixed) return;
     const L = secs.slice(0, l), T = secs.slice(l, l + t), B = secs.slice(l + t, l + t + b), R = secs.slice(l + t + b);
-    const g1 = l ? 24 + LANE * l : 0, g2 = r ? 24 + LANE * r : 0, free = W - 2 * M - g1 - g2;
+    const g1 = l ? 20 + LANE * l : 0, g2 = r ? 20 + LANE * r : 0, free = W - 2 * M - g1 - g2;
     for (const a of l ? as : [0]) for (const d of r ? ds : [0]) {
       const c = free - a - d; if ((l && a < min) || (r && d < min)) continue;
       if (c < (big ? 380 : 300)) continue;
@@ -103,7 +103,7 @@
     const order = [...up, ...down], r = 10;
     order.forEach((s, i) => {
       // higher pills use the lane nearest the oval; lower pills mirror that
-      const lane = s.py < hy ? i : order.length - 1 - i, x = inner + sgn * (12 + LANE * lane), from = hy + (i - (k - 1) / 2) * LANE;
+      const lane = s.py < hy ? i : order.length - 1 - i, x = inner + sgn * (10 + LANE * lane), from = hy + (i - (k - 1) / 2) * LANE;
       const end = name === 'L' ? s.px + s.pw - 12 : s.px + 12, v = Math.sign(s.py - from), rr = Math.min(r, Math.abs(s.py - from) / 2, Math.abs(end - x));
       path(rr < 1 ? `M${hx} ${from}H${end}` : `M${hx} ${from}H${x - sgn * rr}Q${x} ${from} ${x} ${from + v * rr}V${s.py - v * rr}Q${x} ${s.py} ${x + sgn * rr} ${s.py}H${end}`, 5.3, s.c);
       lanes.push([x, Math.min(from, s.py), Math.max(from, s.py), s]);

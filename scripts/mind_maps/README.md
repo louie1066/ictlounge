@@ -14,8 +14,8 @@ no overlaps, nothing cut off, and every lesson item in `unit-NN.items.txt` is re
     ## Card title                     a full-width card;  "## < Title" and "## > Title" are half-width cards, left and right
     plain line, **bold**, //italic//, [+] = added from the syllabus
     - bullet          -- sub-bullet
-    | Head | Head                     table: first row is the heading row, first column is tinted ("|= Head | Head" = no tinted column)
-    | {mouse}**Mouse** | one ;; two   {name} = icon from art.json;  " ;; " splits a cell into bullets
+    | Head | Head                     table: first row is the heading row, first column is tinted ("|= Head | Head" = no tinted column; also starts a second heading row inside a table)
+    | {mouse}**Mouse** | one ;; two   {name} = icon from art.json;  " ;; " splits a cell into bullets; "Name ::: one ;; two" = plain first line, then bullets
     !how-work                         a diagram from art.json (several names = side by side)
 
 Each page needs at least 3 and at most about 6 branches. The program arranges them in reading order: left column, one above the oval,

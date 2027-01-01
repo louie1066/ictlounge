@@ -30,6 +30,9 @@ def svg(name, cls):
 
 def inline(s):
     """**bold**, //italic//, [+] (added from the syllabus), {icon} and ";;" between the bullets of a table cell."""
+    if ":::" in s:                       # "Name ::: one ;; two": a plain first line, then bullets
+        name, rest = s.split(":::", 1)
+        return f"<p>{inline(name)}</p>" + inline(rest + (" ;;" if ";;" not in rest else "")).replace('<p class="bullet"></p>', "")
     if ";;" in s:
         return "".join(f'<p class="bullet">{inline(x)}</p>' for x in s.split(";;"))
     s = html.escape(s.strip(), quote=False)
@@ -44,11 +47,15 @@ def table(rows):
     plain = head.startswith("|=")        # "|=" : no heading column
     cells = lambda r: [inline(c) for c in re.split(r"(?<!\\)\|", r.lstrip("|").lstrip("=").strip().rstrip("|"))]
     cols = len(cells(head))
-    out = "<tr>" + "".join(f"<th>{c}</th>" for c in cells(head)) + "</tr>"
+    out = "<tr>" + "".join(f"<th{' style=width:35%' if c == 'What and uses' else ''}>{c}</th>" for c in cells(head)) + "</tr>"
     for r in body:
         cs = cells(r)
         if len(cs) != cols:
             sys.exit(f"Table row has {len(cs)} cells, not {cols}: {r}")
+        if r.startswith("|="):           # a second heading row inside the table; the rows under it have no heading column
+            plain = True
+            out += "<tr>" + "".join(f"<th>{c}</th>" for c in cs) + "</tr>"
+            continue
         out += "<tr>" + "".join(f'<td{"" if plain or n else " class=first"}>{c}</td>' for n, c in enumerate(cs)) + "</tr>"
     return f"<table>{out}</table>"
 
