@@ -3835,7 +3835,7 @@ HOME_COURSE_LINES = {
 }
 # The eight bars on the home page: the colours of the bars in the logo, spread over eight steps.
 HOME_BIT_COLOURS = ("#ff4d4d", "#ff7b00", "#ffb000", "#ffe600", "#9bef2f", "#00f566", "#00f5b4", "#00f0ff")
-HOME_BIT_START = 67   # the byte shown first: 67 is the character C, for Compute Lounge
+HOME_BIT_START = 67   # the byte without JavaScript: 67 is C, for Compute Lounge (js/home-bits.js picks a random one on each load)
 
 
 def home_bits():
