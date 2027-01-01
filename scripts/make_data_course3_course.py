@@ -21,7 +21,9 @@ SECTIONS = [   # title, summary, CSV files, picture file, alt text
      "A group of round dots and a group of square dots with a question mark between them. Below them is a small bell-shaped chart with coloured ends"),
     ("Predict", "Draw the best line through your data, measure how wrong it is, and make a simple forecast.", "trips.csv.gz weather.csv", "section-8-predict",
      "Round dots rising from left to right with a straight line through them. The line goes on as dashes to a question mark"),
-    ("Save Time with Automation", "Read a whole folder of files, stop bad data, and let a script write the monthly report."),
+    ("Save Time with Automation", "Read a whole folder of files, stop bad data, and let a script write the monthly report.",
+     "trips.csv.gz stations.csv months/2026-07.csv months/2026-08.csv months/2026-09.csv months/2026-10.csv new/2026-11.csv", "section-9-save-time-with-automation",
+     "A folder with several files. An arrow goes through a gear to a finished report with a tick, and a small clock is next to it"),
     ("Final Project: Where Should the New Station Go?", "Plan, clean, join, test and report. Then take the final quiz and get your certificate."),
 ]
 COURSE = {

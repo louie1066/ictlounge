@@ -221,7 +221,16 @@
   {
    "number": 9,
    "title": "Save Time with Automation",
-   "summary": "Read a whole folder of files, stop bad data, and let a script write the monthly report."
+   "summary": "Read a whole folder of files, stop bad data, and let a script write the monthly report.",
+   "picture": {
+    "src": "data-course-3/section-9-save-time-with-automation.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A folder with several files. An arrow goes through a gear to a finished report with a tick, and a small clock is next to it"
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "db": "trips.csv.gz stations.csv months/2026-07.csv months/2026-08.csv months/2026-09.csv months/2026-10.csv new/2026-11.csv"
   },
   {
    "number": 10,

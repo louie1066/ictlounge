@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A pipeline inside main("2026-08"). First, read takes trips.csv and gives a table. Next, pick keeps the rows of one month. Then top finds the 3 busiest stations. Each one uses the result before it.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A pipeline</text>
+  <rect x="12" y="66" width="616" height="320" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="108" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">main("2026-08")</text>
+  <rect x="26" y="134" width="164" height="228" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="108" y="176" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">read</text>
+  <text x="108" y="222" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">in:</text>
+  <text x="108" y="252" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">trips.csv</text>
+  <text x="108" y="296" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">out:</text>
+  <text x="108" y="326" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a table</text>
+  <rect x="238" y="134" width="164" height="228" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="176" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pick</text>
+  <text x="320" y="236" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the rows</text>
+  <text x="320" y="268" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">of one</text>
+  <text x="320" y="300" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">month</text>
+  <rect x="450" y="134" width="164" height="228" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="532" y="176" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">top</text>
+  <text x="532" y="236" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the 3</text>
+  <text x="532" y="268" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">busiest</text>
+  <text x="532" y="300" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">stations</text>
+  <path d="M194 248H230" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M406 248H442" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="16" y="412" width="608" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each one uses the result before it</text>
+</svg>

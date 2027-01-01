@@ -1,0 +1,3287 @@
+{
+ "lessons": [
+  {
+   "id": "one-function-for-each-job",
+   "title": "One Function for Each Job",
+   "summary": "Build a small script from functions, so that next month only one word changes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The copy trap",
+     "html": "<p>Every month, the manager wants the same numbers. You could copy last month's code and change the month. But a job that comes back is a job for a script.</p><!--term--><p>Here somebody copied the code for July to count August.</p>",
+     "terms": [
+      {
+       "word": "Automation",
+       "say": "A script does a job that comes back again and again.",
+       "eg": "The report of every Monday",
+       "mark": "The report of every Monday"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "def read(name):",
+      "    t = pd.read_csv(name)",
+      "    d = t[\"trip_date\"]",
+      "    t[\"month\"] = d.str[:7]",
+      "    return t",
+      "",
+      "# Cell 2",
+      "t = read(\"trips.csv\")",
+      "a = t[t[\"month\"] == \"2026-07\"]",
+      "print(\"July:\", len(a))",
+      "a = t[t[\"month\"] == \"2026-07\"]",
+      "print(\"August:\", len(a))"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>It says 5,702 for both months. For July that is right.</li><li>But one month in the copy was not changed, so \"August\" is July again. August really has 5,808 trips.</li><li>Python gives no error message. It does what the code says.</li></ul>",
+     "cheat": [
+      {
+       "code": "d.str[:7]",
+       "say": "2026-07 from 2026-07-15."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/copy-or-function.svg",
+      "alt": "On the left, the same code is copied three times for July, August and October. The copy for August still says 2026-07, which is marked as the mistake. On the right, the three months go into one function, pick(t, m). With a function you change the code in one place.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "One function, one job",
+     "html": "<p>Write the code once, as a function. Put the thing that changes, the month, in the brackets.</p><p>You made functions in Section 3. This one does only one job: it picks the trips of one month.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "def read(name):",
+      "    t = pd.read_csv(name)",
+      "    d = t[\"trip_date\"]",
+      "    t[\"month\"] = d.str[:7]",
+      "    return t",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "t = read(\"trips.csv\")",
+      "print(len(pick(t, \"2026-07\")))",
+      "print(len(pick(t, \"2026-08\")))"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Now July has 5,702 trips and August has 5,808.</li><li>The month stands in only one place for each number.</li></ul>",
+     "cheat": [
+      {
+       "code": "def pick(t, m):",
+       "say": "Rows of month m in table t."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A value you can leave out",
+     "html": "<p>Most of the time you want the three busiest stations. Sometimes you want only one, or ten.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Default value",
+       "say": "The value that a function uses if you do not give one.",
+       "eg": "def top(d, n=3)",
+       "mark": "n=3"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "def read(name):",
+      "    t = pd.read_csv(name)",
+      "    d = t[\"trip_date\"]",
+      "    t[\"month\"] = d.str[:7]",
+      "    return t",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "def top(d, n=3):",
+      "    c = d[\"station\"]",
+      "    c = c.value_counts()",
+      "    return c.head(n)",
+      "",
+      "# Cell 4",
+      "t = read(\"trips.csv\")",
+      "d = pick(t, \"2026-08\")",
+      "top(d)",
+      "",
+      "# Cell 5",
+      "top(d, n=1)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li><code>top(d)</code> shows three stations, because n is 3 if you say nothing.</li><li><code>top(d, n=1)</code> shows only the busiest one.</li></ul>",
+     "cheat": [
+      {
+       "code": "def top(d, n=3):",
+       "say": "n is 3 if you give no n."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One line starts everything",
+     "html": "<p>Now put the functions together. <code>main</code> reads the file, picks the month and shows the top stations.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Pipeline",
+       "say": "Functions that work one after another. Each one uses the result of the one before.",
+       "eg": "read, pick, top",
+       "mark": "read, pick, top"
+      },
+      {
+       "word": "main",
+       "say": "The usual name for the function that starts all the others.",
+       "eg": "main(\"2026-08\")",
+       "mark": "main"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "def read(name):",
+      "    t = pd.read_csv(name)",
+      "    d = t[\"trip_date\"]",
+      "    t[\"month\"] = d.str[:7]",
+      "    return t",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "def top(d, n=3):",
+      "    c = d[\"station\"]",
+      "    c = c.value_counts()",
+      "    return c.head(n)",
+      "",
+      "# Cell 4",
+      "def main(m):",
+      "    t = read(\"trips.csv\")",
+      "    d = pick(t, m)",
+      "    print(m, len(d), \"trips\")",
+      "    return top(d)",
+      "",
+      "# Cell 5",
+      "main(\"2026-08\")",
+      "",
+      "# Cell 6",
+      "main(\"2026-10\")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>One short line gives the whole answer for August.</li><li>For October, only the month changes: 4,458 trips.</li></ul>",
+     "cheat": [
+      {
+       "code": "main(\"2026-08\")",
+       "say": "Do every step for one month."
+      }
+     ],
+     "remember": [
+      "One function does one job.",
+      "Inside a function, use only the names in its brackets.",
+      "Change the code in one place, not in five copies."
+     ],
+     "image": {
+      "src": "data-course-3/pipeline.svg",
+      "alt": "A pipeline inside main(\"2026-08\"). First, read takes trips.csv and gives a table. Next, pick keeps the rows of one month. Then top finds the 3 busiest stations. Each one uses the result before it.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is one function better than five copies of the same code?",
+     "options": [
+      "You change the code in only one place",
+      "The computer runs a function much faster",
+      "A function can never have a mistake in it",
+      "Python does not allow copies of code"
+     ],
+     "answer": 0,
+     "explain": "With five copies you have to change five places, and it is easy to forget one."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will the code show? Choose, then run it to check.",
+     "options": [
+      "6",
+      "3",
+      "9",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "You give no n, so the function uses the default value 3. And 3 times 2 is 6.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "def double(n=3):",
+      "    return n * 2",
+      "double()"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Write a function that gives the stations with the most trips. It shows 3 if you do not say how many.",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "def read(name):",
+      "    t = pd.read_csv(name)",
+      "    d = t[\"trip_date\"]",
+      "    t[\"month\"] = d.str[:7]",
+      "    return t",
+      "",
+      "# Cell 2",
+      "def top(d, [[n=3]]):",
+      "    c = d[\"station\"]",
+      "    c = c.[[value_counts]]()",
+      "    [[return]] c.head(n)",
+      "",
+      "top(read(\"trips.csv\"))"
+     ],
+     "extra": [
+      "print",
+      "n==3",
+      "sum"
+     ],
+     "explain": "n=3 is the default value, value_counts counts each station, and return gives the result back."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the share of members",
+     "html": "<p>Did members make more of the trips in October than in August?</p><ul><li>Cell 3 starts the function <code>share(d)</code>. Make it give back the share of trips by a <strong>Member</strong>.</li><li>Cell 4 prints it for August and for October.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "def read(name):",
+      "    t = pd.read_csv(name)",
+      "    d = t[\"trip_date\"]",
+      "    t[\"month\"] = d.str[:7]",
+      "    return t",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "def share(d):",
+      "    # Your code here",
+      "    return 0",
+      "",
+      "# Cell 4",
+      "t = read(\"trips.csv\")",
+      "a = pick(t, \"2026-08\")",
+      "b = pick(t, \"2026-10\")",
+      "print(share(a), share(b))"
+     ],
+     "hint": "m = d[\"rider\"] == \"Member\" gives True and False. The mean of that is the share.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints about 0.49 for August and 0.63 for October",
+       "test": "any(abs(x - (0.49)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (0.63)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Compare <code>d[\"rider\"]</code> with <code>\"Member\"</code>, and give back the mean."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "def read(name):",
+      "    t = pd.read_csv(name)",
+      "    d = t[\"trip_date\"]",
+      "    t[\"month\"] = d.str[:7]",
+      "    return t",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "def share(d):",
+      "    m = d[\"rider\"] == \"Member\"",
+      "    return m.mean()",
+      "",
+      "# Cell 4",
+      "t = read(\"trips.csv\")",
+      "a = pick(t, \"2026-08\")",
+      "b = pick(t, \"2026-10\")",
+      "print(share(a), share(b))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a main for minutes",
+     "html": "<p>Write a function <code>main(m)</code> that gives back the <strong>mean minutes</strong> of the trips in month m. Use <code>read</code> and <code>pick</code>.</p><p>Cell 4 runs it for July and for October.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "def read(name):",
+      "    t = pd.read_csv(name)",
+      "    d = t[\"trip_date\"]",
+      "    t[\"month\"] = d.str[:7]",
+      "    return t",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "def main(m):",
+      "    # Your code here",
+      "    return 0",
+      "",
+      "# Cell 4",
+      "print(main(\"2026-07\"))",
+      "print(main(\"2026-10\"))"
+     ],
+     "hint": "Inside main: t = read(\"trips.csv\"), then d = pick(t, m). Give back d[\"minutes\"].mean().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints about 31.4 for July and 24.8 for October",
+       "test": "any(abs(x - (31.4)) <= 0.06 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (24.8)) <= 0.06 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Pick the month <code>m</code> inside the function, then take the mean of <code>minutes</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "def read(name):",
+      "    t = pd.read_csv(name)",
+      "    d = t[\"trip_date\"]",
+      "    t[\"month\"] = d.str[:7]",
+      "    return t",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "def main(m):",
+      "    t = read(\"trips.csv\")",
+      "    d = pick(t, m)",
+      "    return d[\"minutes\"].mean()",
+      "",
+      "# Cell 4",
+      "print(main(\"2026-07\"))",
+      "print(main(\"2026-10\"))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: 5,702 twice",
+     "html": "<p>This code should count July, and then August. But it says 5,702 both times. Look inside the function <code>count</code>, and fix it.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "def read(name):",
+      "    t = pd.read_csv(name)",
+      "    d = t[\"trip_date\"]",
+      "    t[\"month\"] = d.str[:7]",
+      "    return t",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "t = read(\"trips.csv\")",
+      "d = pick(t, \"2026-07\")",
+      "def count(x):",
+      "    return len(d)",
+      "print(count(d))",
+      "count(pick(t, \"2026-08\"))"
+     ],
+     "hint": "Which name is in the brackets of count? The function should use only that one.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows 5,702 and then 5,808",
+       "test": "any(abs(x - (5702)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (5808)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "The function gets its table as <code>x</code>. Inside, it must use <code>x</code>, not <code>d</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "def read(name):",
+      "    t = pd.read_csv(name)",
+      "    d = t[\"trip_date\"]",
+      "    t[\"month\"] = d.str[:7]",
+      "    return t",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "t = read(\"trips.csv\")",
+      "d = pick(t, \"2026-07\")",
+      "def count(x):",
+      "    return len(x)",
+      "print(count(d))",
+      "count(pick(t, \"2026-08\"))"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz"
+  },
+  {
+   "id": "read-a-folder-of-files",
+   "title": "Read a Whole Folder of Files",
+   "summary": "Find all the files in a folder, and put them together in one table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Find the files",
+     "html": "<p>Often the data does not come in one big file. The bike company saves one file for each month, in the folder <code>months</code>. Python can find them all.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Path",
+       "say": "Says where a file or a folder is.",
+       "eg": "Path(\"months\")",
+       "mark": "Path"
+      },
+      {
+       "word": "glob",
+       "say": "Finds all the files whose names fit a pattern. The star stands for any text.",
+       "eg": "folder.glob(\"*.csv\")",
+       "mark": "glob"
+      },
+      {
+       "word": "stem",
+       "say": "The name of a file without its ending.",
+       "eg": "2026-07.csv gives 2026-07",
+       "mark": "gives 2026-07"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "for p in files:",
+      "    print(p.name, p.stem)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>There are four files, from July to October 2026.</li><li><code>name</code> is the whole name of the file. <code>stem</code> is the name without <code>.csv</code>.</li><li>glob can give the files in any order, so put <code>sorted( )</code> around it.</li></ul>",
+     "cheat": [
+      {
+       "code": "from pathlib import Path",
+       "say": "Get the tool Path."
+      },
+      {
+       "code": "Path(\"months\")",
+       "say": "The folder months."
+      },
+      {
+       "code": "sorted(folder.glob(\"*.csv\"))",
+       "say": "All CSV files, in order."
+      },
+      {
+       "code": "p.name, p.stem",
+       "say": "2026-07.csv and 2026-07."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/path-parts.svg",
+      "alt": "The path months/2026-07.csv split into parts. months is the folder. 2026-07.csv is the name. 2026-07 is the stem.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Two digits for the month",
+     "html": "<p><code>sorted</code> puts file names in order as text, one sign after the other. Look what that does to the months.</p>",
+     "code": [
+      "# Cell 1",
+      "sorted([\"2026-9\", \"2026-10\"])",
+      "",
+      "# Cell 2",
+      "sorted([\"2026-09\", \"2026-10\"])"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>In the first cell, 2026-10 comes before 2026-9. The sign 1 comes before the sign 9.</li><li>With two digits for every month, the order is right.</li></ul>",
+     "cheat": [
+      {
+       "code": "sorted([\"b\", \"a\"])",
+       "say": "A list in order."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One table under the other",
+     "html": "<p>Try it with two tiny tables first.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "concat",
+       "say": "Puts tables under each other. They go in as a list.",
+       "eg": "pd.concat([a, b])",
+       "mark": "concat"
+      },
+      {
+       "word": "ignore_index=True",
+       "say": "Gives the rows new numbers, from 0. Without it, each table keeps its old numbers.",
+       "eg": "0, 1, 2 and not 0, 1, 0",
+       "mark": "0, 1, 2"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "",
+      "# Cell 2",
+      "a = pd.DataFrame({\"n\":[5, 7]})",
+      "b = pd.DataFrame({\"n\":[2]})",
+      "pd.concat([a, b])",
+      "",
+      "# Cell 3",
+      "pd.concat(",
+      "    [a, b], ignore_index=True",
+      ")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>The first result has the row numbers 0, 1, 0. The number 0 is there twice.</li><li>The second result has 0, 1, 2.</li></ul>",
+     "cheat": [
+      {
+       "code": "pd.concat([a, b])",
+       "say": "Table b under table a."
+      },
+      {
+       "code": "ignore_index=True",
+       "say": "New row numbers, from 0."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The whole folder",
+     "html": "<p>Now read each file in a loop, and put each table in the list <code>parts</code>. Then make one table from the list.</p><p>The column <code>file</code> says where each row comes from.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "",
+      "# Cell 3",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "",
+      "# Cell 4",
+      "t.groupby(\"file\").size()",
+      "",
+      "# Cell 5",
+      "n = [len(d) for d in parts]",
+      "print(n)",
+      "print(sum(n), len(t))"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>5,702 + 5,808 + 5,335 + 4,458 = 21,303 rows, and the new table has 21,303 rows. Nothing is lost.</li><li>The big file trips.csv has the same number of trips for these four months.</li></ul>",
+     "cheat": [
+      {
+       "code": "parts.append(d)",
+       "say": "Put table d in the list."
+      },
+      {
+       "code": "d[\"file\"] = p.name",
+       "say": "Say where the rows come from."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/folder-to-table.svg",
+      "alt": "A folder called months holds four files: 2026-07.csv with 5,702 rows, 2026-08.csv with 5,808, 2026-09.csv with 5,335 and 2026-10.csv with 4,458. concat joins them into one table with 21,303 rows. Count the rows before and after.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Two headers",
+     "html": "<p>What if one file has the header <code>station</code> and the next one has <code>Station</code>? For Python, these are two different names.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "",
+      "# Cell 2",
+      "a = pd.DataFrame({",
+      "    \"station\": [\"Park\"]",
+      "})",
+      "b = pd.DataFrame({",
+      "    \"Station\": [\"Beach\"]",
+      "})",
+      "pd.concat([a, b])"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>concat makes two columns, with gaps. There is no error message.</li><li>So look at the columns after concat too, not only at the number of rows.</li></ul>",
+     "cheat": [
+      {
+       "code": "t.columns",
+       "say": "The names of the columns."
+      }
+     ],
+     "remember": [
+      "Put <code>sorted( )</code> around glob, because the order is not certain.",
+      "Write months with two digits: 2026-09, not 2026-9.",
+      "Count the rows before and after concat."
+     ],
+     "image": {
+      "src": "data-course-3/two-headers.svg",
+      "alt": "One table has the column station with the value Park. Another has the column Station, with a capital S, with the value Beach. concat gives two columns, station and Station. The rows are Park, NaN and NaN, Beach. There is no error, but there are two columns.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You put three files together. They have 100, 200 and 50 rows. How many rows should the new table have?",
+     "options": [
+      "350",
+      "200",
+      "100",
+      "3"
+     ],
+     "answer": 0,
+     "explain": "concat puts the tables under each other, so the rows add up: 100 + 200 + 50 = 350."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will the code show? Choose, then run it to check.",
+     "options": [
+      "2026-07",
+      "2026-07.csv",
+      "months",
+      ".csv"
+     ],
+     "answer": 0,
+     "explain": "stem is the name of the file without the folder and without the ending.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "from pathlib import Path",
+      "p = Path(\"months/2026-07.csv\")",
+      "print(p.stem)"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Read every file in the folder, and make one table.",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "folder = Path(\"months\")",
+      "files = folder.[[glob]](\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    parts.[[append]](d)",
+      "t = pd.[[concat]](parts)",
+      "len(t)"
+     ],
+     "extra": [
+      "merge",
+      "stem",
+      "add"
+     ],
+     "explain": "glob finds the files, append puts each table in the list, and concat makes one table."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only October",
+     "html": "<p>Change the pattern in <code>want</code>, so that it finds only the files of the months <strong>10, 11 and 12</strong>. Print their names.</p><p>In our folder that is only October. Do not write the whole file name: the script should still work in December.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "folder = Path(\"months\")",
+      "want = \"*.csv\"",
+      "files = folder.glob(want)",
+      "for p in sorted(files):",
+      "    print(p.name)"
+     ],
+     "hint": "The names that you want start with 2026-1. The star stands for the rest.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints only 2026-10.csv",
+       "test": "_out.split() == [\"2026-10.csv\"]",
+       "fail": "The pattern must fit only the names that start with <code>2026-1</code>."
+      },
+      {
+       "type": "code_has",
+       "label": "Uses a star in the pattern",
+       "pattern": "2026-1\\*",
+       "fail": "Write <code>2026-1*.csv</code>. Then it also finds November and December."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "folder = Path(\"months\")",
+      "want = \"2026-1*.csv\"",
+      "files = folder.glob(want)",
+      "for p in sorted(files):",
+      "    print(p.name)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the mean of each file",
+     "html": "<p>How long was a trip in each month? Show the mean of <code>minutes</code> for each <strong>file</strong>, rounded to 1 decimal.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "",
+      "# Cell 3",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "",
+      "# Cell 4",
+      "# Your code here"
+     ],
+     "hint": "Group t by \"file\". Then take the mean of \"minutes\" and round it.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows four means, from July to October",
+       "test": "[round(float(x), 1) for x in _last] == [31.4, 28.5, 26.8, 24.8]",
+       "fail": "Use <code>t.groupby(\"file\")</code>, then <code>[\"minutes\"].mean().round(1)</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "",
+      "# Cell 3",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "",
+      "# Cell 4",
+      "g = t.groupby(\"file\")",
+      "g[\"minutes\"].mean().round(1)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Harbour in all files",
+     "html": "<p>Count the trips from <strong>Harbour</strong>.</p><ul><li>Print the number in all four files together.</li><li>Then show the number for each file.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "",
+      "# Cell 3",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "",
+      "# Cell 4",
+      "# Your code here"
+     ],
+     "hint": "h = t[t[\"station\"]==\"Harbour\"]. Then len(h), and h.groupby(\"file\").size().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints 5,068 trips",
+       "test": "any(abs(x - (5068)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Take only the rows with the station <code>Harbour</code>, and print how many there are."
+      },
+      {
+       "type": "py",
+       "label": "Shows the number for each file",
+       "test": "len(_last) == 4 and int(sum(_last)) == 5068",
+       "fail": "Write <code>h.groupby(\"file\").size()</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "",
+      "# Cell 3",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "",
+      "# Cell 4",
+      "h = t[t[\"station\"]==\"Harbour\"]",
+      "print(len(h))",
+      "h.groupby(\"file\").size()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: only one month",
+     "html": "<p>This code should count the trips in all four files. It says 4,458, and that is only October. Fix it.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "",
+      "# Cell 3",
+      "for p in files:",
+      "    t = pd.read_csv(p)",
+      "len(t)"
+     ],
+     "hint": "In each round of the loop, t is replaced. Keep every table in a list, then use pd.concat.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows 21,303 rows",
+       "test": "any(abs(x - (21303)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Put each table in a list with <code>append</code>. After the loop, use <code>pd.concat</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "",
+      "# Cell 3",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    parts.append(d)",
+      "t = pd.concat(parts)",
+      "len(t)"
+     ]
+    }
+   ],
+   "db": "months/2026-07.csv months/2026-08.csv months/2026-09.csv months/2026-10.csv"
+  },
+  {
+   "id": "checks-that-stop-bad-data",
+   "title": "Checks That Stop Bad Data",
+   "summary": "Let your code look for mistakes in a file, say what is wrong, and skip a bad file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A number without an error",
+     "html": "<p>The file for November has arrived. Count the trips, and look at the shortest one.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Quiet error",
+       "say": "The code runs and gives a number, but the number is wrong.",
+       "eg": "3,802 trips, but really 3,644",
+       "mark": "really 3,644"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "d = pd.read_csv(",
+      "    \"new/2026-11.csv\"",
+      ")",
+      "print(len(d))",
+      "d[\"minutes\"].min()",
+      "",
+      "# Cell 3",
+      "s = d[\"station\"]",
+      "s.value_counts()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>There are 3,802 rows, and the shortest trip has -58 minutes. That is impossible.</li><li>The list of stations has \"Harbour\", but also \"Harbor\" with 61 trips.</li><li>And one day is in the file twice: without the 158 repeated rows there are 3,644 trips.</li><li>Python gave no error message for any of this.</li></ul>",
+     "cheat": [
+      {
+       "code": "d[\"minutes\"].min()",
+       "say": "The smallest value."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/quiet-error.svg",
+      "alt": "Two bars. The file says 3,802 trips, but there are really 3,644 trips. The top of the first bar is 158 repeated rows. There is no error message, but the number is wrong.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Stop with your own message",
+     "html": "<p>You do not want to look at every new file yourself. Let the code do it. The file stations.csv has the right names.</p><!--term--><!--term--><p><code>~</code> turns True into False and False into True. So <code>(~fine).sum()</code> counts the names that are not on the list.</p>",
+     "terms": [
+      {
+       "word": "isin",
+       "say": "Gives True for each value that is on your list.",
+       "eg": "s.isin(ok)",
+       "mark": "isin"
+      },
+      {
+       "word": "raise",
+       "say": "Stops the code with your own message.",
+       "eg": "raise ValueError(\"no rows\")",
+       "mark": "raise"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "",
+      "# Cell 2",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 3",
+      "d = pd.read_csv(",
+      "    \"new/2026-11.csv\"",
+      ")",
+      "",
+      "# Cell 4",
+      "s = d[\"station\"]",
+      "fine = s.isin(ok)",
+      "print((~fine).sum())",
+      "if not fine.all():",
+      "    raise ValueError(",
+      "        \"wrong station name\"",
+      "    )"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>. The last cell stops, and it should.</li><li>61 rows have a wrong station name.</li><li>The yellow box shows your own message. Code below it does not run, so no wrong number goes into a report.</li></ul>",
+     "cheat": [
+      {
+       "code": "s.isin(ok)",
+       "say": "True if the name is in ok."
+      },
+      {
+       "code": "(~fine).sum()",
+       "say": "How many are not fine."
+      },
+      {
+       "code": "raise ValueError(\"no rows\")",
+       "say": "Stop with a message."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "All the checks in one function",
+     "html": "<p>Put three checks in one function. It does not stop at the first problem. It writes each problem in the list <code>bad</code>, and stops at the end if the list is not empty.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "",
+      "# Cell 2",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 3",
+      "def check(d):",
+      "    bad = []",
+      "    s = d[\"station\"]",
+      "    if not s.isin(ok).all():",
+      "        bad.append(\"station\")",
+      "    m = d[\"minutes\"]",
+      "    if (m < 0).any():",
+      "        bad.append(\"minutes\")",
+      "    if d.duplicated().any():",
+      "        bad.append(\"repeats\")",
+      "    if bad:",
+      "        raise ValueError(bad)",
+      "",
+      "# Cell 4",
+      "d = pd.read_csv(",
+      "    \"new/2026-11.csv\"",
+      ")",
+      "check(d)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>. The last cell stops, and it should.</li><li>The message names all three problems in one run: station, minutes and repeats.</li><li>You can send that to the person who made the file.</li></ul>",
+     "cheat": [
+      {
+       "code": "(m < 0).any()",
+       "say": "Is one value below 0?"
+      },
+      {
+       "code": "d.duplicated().any()",
+       "say": "Is one row there twice?"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A file that passes",
+     "html": "<p>A good check also lets good files through. Try it on October.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "",
+      "# Cell 2",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 3",
+      "def check(d):",
+      "    bad = []",
+      "    s = d[\"station\"]",
+      "    if not s.isin(ok).all():",
+      "        bad.append(\"station\")",
+      "    m = d[\"minutes\"]",
+      "    if (m < 0).any():",
+      "        bad.append(\"minutes\")",
+      "    if d.duplicated().any():",
+      "        bad.append(\"repeats\")",
+      "    if bad:",
+      "        raise ValueError(bad)",
+      "",
+      "# Cell 4",
+      "d = pd.read_csv(",
+      "    \"months/2026-10.csv\"",
+      ")",
+      "check(d)",
+      "print(\"The file is fine\")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Nothing stops, so the last line runs.</li><li>Always test a check with a good file and with a bad file.</li></ul>",
+     "cheat": [
+      {
+       "code": "s.isin(ok).all()",
+       "say": "Are all the names right?"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Skip one bad file",
+     "html": "<p>One bad file should not stop the work on all the others.</p><!--term--><p>The pattern in cell 4 has two stars. The first one stands for any folder. So it finds the four good months and the bad November.</p>",
+     "terms": [
+      {
+       "word": "try and except",
+       "say": "Python tries the first block. If that kind of error comes, it runs the second block and goes on.",
+       "eg": "Skip one bad file, read the others",
+       "mark": "Skip one bad file, read the others"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 3",
+      "def check(d):",
+      "    bad = []",
+      "    s = d[\"station\"]",
+      "    if not s.isin(ok).all():",
+      "        bad.append(\"station\")",
+      "    m = d[\"minutes\"]",
+      "    if (m < 0).any():",
+      "        bad.append(\"minutes\")",
+      "    if d.duplicated().any():",
+      "        bad.append(\"repeats\")",
+      "    if bad:",
+      "        raise ValueError(bad)",
+      "",
+      "# Cell 4",
+      "folder = Path(\".\")",
+      "files = folder.glob(\"*/*.csv\")",
+      "files = sorted(files)",
+      "",
+      "# Cell 5",
+      "parts = []",
+      "skipped = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    try:",
+      "        check(d)",
+      "        parts.append(d)",
+      "    except ValueError as e:",
+      "        skipped.append(p.name)",
+      "        print(p.name, e)",
+      "print(len(parts), \"files\")",
+      "",
+      "# Cell 6",
+      "print(skipped)",
+      "t = pd.concat(parts)",
+      "len(t)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>The code uses 4 files and skips 1. It says which one, and why.</li><li><code>except ValueError as e</code> keeps the message in <code>e</code>, so that you can print it.</li><li>The table has 21,303 rows, all from good files.</li></ul>",
+     "cheat": [
+      {
+       "code": "except ValueError as e:",
+       "say": "Catch only a ValueError."
+      },
+      {
+       "code": "skipped.append(p.name)",
+       "say": "Remember the bad file."
+      }
+     ],
+     "remember": [
+      "A number without an error message can still be wrong.",
+      "Say what is wrong and in which file.",
+      "Catch only the error that you expect. Never hide all errors.",
+      "Do not guess a repair. Ask the person who sent the file."
+     ],
+     "image": {
+      "src": "data-course-3/try-except.svg",
+      "alt": "A file goes into check(d). If the file is fine, it goes to the list called parts and is used. If there is a ValueError, it goes to the list called skipped and its name is kept. One bad file does not stop the others.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The file says that a trip took -58 minutes. What should you do?",
+     "options": [
+      "Ask the person who sent the file",
+      "Take away the minus and use 58 minutes",
+      "Put 0 minutes there and go on with it",
+      "Use it, because Python gave no error"
+     ],
+     "answer": 0,
+     "explain": "You do not know what really happened. A guess can be wrong, and nobody will notice."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will the code show? Choose, then run it to check.",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "Park and Beach are on the list, and Prak is not. ~ turns this around, so the sum counts 1 wrong name.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "",
+      "# Cell 2",
+      "s = pd.Series(",
+      "    [\"Park\", \"Prak\", \"Beach\"]",
+      ")",
+      "good = [\"Park\", \"Beach\"]",
+      "fine = s.isin(good)",
+      "print((~fine).sum())"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Skip a file that does not pass the check, and go on with the others.",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 3",
+      "def check(d):",
+      "    bad = []",
+      "    s = d[\"station\"]",
+      "    if not s.isin(ok).all():",
+      "        bad.append(\"station\")",
+      "    m = d[\"minutes\"]",
+      "    if (m < 0).any():",
+      "        bad.append(\"minutes\")",
+      "    if d.duplicated().any():",
+      "        bad.append(\"repeats\")",
+      "    if bad:",
+      "        raise ValueError(bad)",
+      "",
+      "# Cell 4",
+      "folder = Path(\".\")",
+      "files = folder.glob(\"*/*.csv\")",
+      "files = sorted(files)",
+      "",
+      "# Cell 5",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    [[try]]:",
+      "        [[check]](d)",
+      "        print(p.name, \"fine\")",
+      "    [[except]] ValueError as e:",
+      "        print(p.name, e)"
+     ],
+     "extra": [
+      "raise",
+      "if",
+      "else"
+     ],
+     "explain": "Python tries the check. If a ValueError comes, it runs the except block and goes on with the next file."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the right columns",
+     "html": "<p>Write a function <code>columns(d)</code> that checks the header of a table.</p><ul><li>If the names are not the same as the list <code>want</code>, it <strong>stops with a ValueError</strong>.</li><li>If they are the same, it gives back the text <code>\"fine\"</code>.</li></ul><p>Cell 3 tries it on the file of November.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "want = [",
+      "    \"trip_id\", \"station\",",
+      "    \"bike_id\", \"rider\",",
+      "    \"trip_date\", \"minutes\"",
+      "]",
+      "def columns(d):",
+      "    c = list(d.columns)",
+      "    # Your code here",
+      "",
+      "# Cell 3",
+      "d = pd.read_csv(",
+      "    \"new/2026-11.csv\"",
+      ")",
+      "print(columns(d))"
+     ],
+     "hint": "if c != want: raise ValueError(c). After that, return \"fine\".",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Says fine for November",
+       "test": "\"fine\" in _out and columns(d) == \"fine\"",
+       "fail": "After the <code>if</code>, write <code>return \"fine\"</code>."
+      },
+      {
+       "type": "py",
+       "label": "Stops if a header is wrong: Rider, not rider",
+       "test": "not __import__('unittest').TestCase().assertRaises(ValueError, columns, d.rename(columns={\"rider\": \"Rider\"}))",
+       "fail": "Write <code>if c != want:</code> and under it <code>raise ValueError(c)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "want = [",
+      "    \"trip_id\", \"station\",",
+      "    \"bike_id\", \"rider\",",
+      "    \"trip_date\", \"minutes\"",
+      "]",
+      "def columns(d):",
+      "    c = list(d.columns)",
+      "    if c != want:",
+      "        raise ValueError(c)",
+      "    return \"fine\"",
+      "",
+      "# Cell 3",
+      "d = pd.read_csv(",
+      "    \"new/2026-11.csv\"",
+      ")",
+      "print(columns(d))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: very long trips",
+     "html": "<p>A trip of more than 12 hours (<strong>720 minutes</strong>) is strange. Maybe somebody forgot to bring the bike back.</p><p>Write <code>check(d)</code>. If a table has trips of more than 720 minutes, it stops with a ValueError that says <strong>how many</strong> there are. Cell 3 tries it on the four months.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "def check(d):",
+      "    m = d[\"minutes\"]",
+      "    # Your code here",
+      "",
+      "# Cell 3",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    try:",
+      "        check(d)",
+      "        print(p.name, \"fine\")",
+      "    except ValueError as e:",
+      "        print(p.name, e)"
+     ],
+     "hint": "n = (m > 720).sum(). If n > 0, then raise ValueError(f\"{n} long trips\").",
+     "checks": [
+      {
+       "type": "py",
+       "label": "July stops, with 14 in the message",
+       "test": "__import__(\"re\").search(r\"2026-07\\.csv[^\\n]*\\b14\\b\", _out) is not None",
+       "fail": "Count with <code>(m &gt; 720).sum()</code>, and put the number in the message with an f-string."
+      },
+      {
+       "type": "py",
+       "label": "The other three months are fine",
+       "test": "all(f\"2026-{m}.csv fine\" in _out for m in (\"08\", \"09\", \"10\"))",
+       "fail": "Use <code>raise</code> only if there is at least one long trip."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "def check(d):",
+      "    m = d[\"minutes\"]",
+      "    n = (m > 720).sum()",
+      "    if n > 0:",
+      "        raise ValueError(",
+      "            f\"{n} long trips\"",
+      "        )",
+      "",
+      "# Cell 3",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    try:",
+      "        check(d)",
+      "        print(p.name, \"fine\")",
+      "    except ValueError as e:",
+      "        print(p.name, e)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: 0 files",
+     "html": "<p>This code says that 0 files are good, and it does not say why. <code>except Exception</code> catches <strong>every</strong> error, also a typing mistake in the code, and <code>pass</code> means: do nothing.</p><ul><li>Catch only a <code>ValueError</code>, and print the name of the file and the message.</li><li>Then run it. Now you can see the typing mistake. Fix it too.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 3",
+      "def check(d):",
+      "    bad = []",
+      "    s = d[\"station\"]",
+      "    if not s.isin(ok).all():",
+      "        bad.append(\"station\")",
+      "    m = d[\"minutes\"]",
+      "    if (m < 0).any():",
+      "        bad.append(\"minutes\")",
+      "    if d.duplicated().any():",
+      "        bad.append(\"repeats\")",
+      "    if bad:",
+      "        raise ValueError(bad)",
+      "",
+      "# Cell 4",
+      "folder = Path(\".\")",
+      "files = folder.glob(\"*/*.csv\")",
+      "files = sorted(files)",
+      "",
+      "# Cell 5",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    try:",
+      "        chek(d)",
+      "        parts.append(d)",
+      "    except Exception:",
+      "        pass",
+      "len(parts)"
+     ],
+     "hint": "Write except ValueError as e: and print(p.name, e). Then read the yellow box: which name does Python not know?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows 4 good files",
+       "test": "any(abs(x - (4)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Look at the name of the function: it is <code>check</code>, not <code>chek</code>."
+      },
+      {
+       "type": "code_has",
+       "label": "Catches only a ValueError",
+       "pattern": "except\\s+ValueError",
+       "fail": "Write <code>except ValueError as e:</code>, not <code>except Exception:</code>."
+      },
+      {
+       "type": "py",
+       "label": "Names the file that was skipped",
+       "test": "\"2026-11.csv\" in _out",
+       "fail": "In the except block, write <code>print(p.name, e)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 3",
+      "def check(d):",
+      "    bad = []",
+      "    s = d[\"station\"]",
+      "    if not s.isin(ok).all():",
+      "        bad.append(\"station\")",
+      "    m = d[\"minutes\"]",
+      "    if (m < 0).any():",
+      "        bad.append(\"minutes\")",
+      "    if d.duplicated().any():",
+      "        bad.append(\"repeats\")",
+      "    if bad:",
+      "        raise ValueError(bad)",
+      "",
+      "# Cell 4",
+      "folder = Path(\".\")",
+      "files = folder.glob(\"*/*.csv\")",
+      "files = sorted(files)",
+      "",
+      "# Cell 5",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    try:",
+      "        check(d)",
+      "        parts.append(d)",
+      "    except ValueError as e:",
+      "        print(p.name, e)",
+      "len(parts)"
+     ]
+    }
+   ],
+   "db": "stations.csv new/2026-11.csv months/2026-07.csv months/2026-08.csv months/2026-09.csv months/2026-10.csv"
+  },
+  {
+   "id": "make-the-monthly-report",
+   "title": "Make the Monthly Report",
+   "summary": "Let your code write the numbers in a report, and save the text, the table and the chart.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A fair comparison",
+     "html": "<p>The manager asks: how much did the trips fall in October? Be careful. October has 31 days, and September has only 30.</p><p><code>pd.Period(m).days_in_month</code> knows how many days a month has. In an f-string, <code>:+.0%</code> gives a percent with a plus or a minus.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def days(m):",
+      "    d = pd.Period(m)",
+      "    return d.days_in_month",
+      "",
+      "# Cell 3",
+      "n = t[\"month\"].value_counts()",
+      "a = n[\"2026-10\"]",
+      "b = n[\"2026-09\"]",
+      "print(f\"{a / b - 1:+.0%}\")",
+      "a = a / days(\"2026-10\")",
+      "b = b / days(\"2026-09\")",
+      "print(f\"{a:.0f} and {b:.0f}\")",
+      "print(f\"{a / b - 1:+.0%}\")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>October has 16 percent fewer trips than September.</li><li>But per day it is 144 trips and not 178. That is <strong>19 percent fewer</strong>, and it is the fair number.</li></ul>",
+     "cheat": [
+      {
+       "code": "pd.Period(\"2026-10\")",
+       "say": "A month."
+      },
+      {
+       "code": "f\"{c:+.0%}\"",
+       "say": "A percent with + or -."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/fair-comparison.svg",
+      "alt": "Bars for September and October. Trips in the month are 5,335 and 4,458, a change of -16%. Trips a day are 178 and 144, a change of -19%. September has 30 days and October has 31, so compare months per day.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The code writes the text",
+     "html": "<p>Nobody should type numbers into a report. The function <code>report</code> works them all out and puts them in the text.</p><p><code>\"\\n\".join([...])</code> makes one text from a list, with each part on a new line. <code>mode()[0]</code> gives the value that comes most often, so here the busiest station.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "def days(m):",
+      "    d = pd.Period(m)",
+      "    return d.days_in_month",
+      "",
+      "# Cell 3",
+      "def report(t, m, last):",
+      "    n = t[\"month\"]",
+      "    n = n.value_counts()",
+      "    a = n[m] / days(m)",
+      "    b = n[last] / days(last)",
+      "    c = a / b - 1",
+      "    s = pick(t, m)[\"station\"]",
+      "    top = s.mode()[0]",
+      "    return \"\\n\".join([",
+      "        f\"Report for {m}\",",
+      "        f\"Trips: {n[m]:,}\",",
+      "        f\"Per day: {a:.0f}\",",
+      "        f\"Change: {c:+.0%}\",",
+      "        f\"Busiest: {top}\"",
+      "    ])",
+      "",
+      "# Cell 4",
+      "text = report(",
+      "    t, \"2026-10\", \"2026-09\"",
+      ")",
+      "print(text)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>October: 4,458 trips, 144 per day, 19 percent fewer than in September.</li><li>If the data changes, run the code again. Every number is then right again.</li></ul>",
+     "cheat": [
+      {
+       "code": "\"\\n\".join([\"a\", \"b\"])",
+       "say": "Each part on a new line."
+      },
+      {
+       "code": "s.mode()[0]",
+       "say": "The most common value."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/report-page.svg",
+      "alt": "A file called report.txt says: Report for 2026-10, Trips: 4,458, Per day: 144, Change: -19%, Busiest: Harbour. Arrows show that the values come from the table t. Never type a number yourself.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Save the report",
+     "html": "<p>So far, the report is only on your screen. Save it in a file.</p><!--term--><p>Save it <strong>outside</strong> the folder <code>months</code>. If not, the next run could read your own file as data.</p>",
+     "terms": [
+      {
+       "word": "write_text",
+       "say": "Saves text in a file. An old file with the same name is replaced.",
+       "eg": "out.write_text(text)",
+       "mark": "write_text"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "def days(m):",
+      "    d = pd.Period(m)",
+      "    return d.days_in_month",
+      "",
+      "# Cell 3",
+      "def report(t, m, last):",
+      "    n = t[\"month\"]",
+      "    n = n.value_counts()",
+      "    a = n[m] / days(m)",
+      "    b = n[last] / days(last)",
+      "    c = a / b - 1",
+      "    s = pick(t, m)[\"station\"]",
+      "    top = s.mode()[0]",
+      "    return \"\\n\".join([",
+      "        f\"Report for {m}\",",
+      "        f\"Trips: {n[m]:,}\",",
+      "        f\"Per day: {a:.0f}\",",
+      "        f\"Change: {c:+.0%}\",",
+      "        f\"Busiest: {top}\"",
+      "    ])",
+      "",
+      "# Cell 4",
+      "text = report(",
+      "    t, \"2026-10\", \"2026-09\"",
+      ")",
+      "out = Path(\"report.txt\")",
+      "out.write_text(text)",
+      "print(out.read_text())"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li><code>read_text</code> reads the file again, so you can see that it is right.</li><li>Under the cell it says: Your code saved report.txt. Click <strong>Download it</strong> to keep the file.</li></ul>",
+     "cheat": [
+      {
+       "code": "out.write_text(text)",
+       "say": "Save text in the file."
+      },
+      {
+       "code": "out.read_text()",
+       "say": "Read it again."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/save-outside.svg",
+      "alt": "The folder months holds the data and goes into main(), which writes all.csv outside the folder. That is right. Saving all.csv back into months is crossed out, because the trips would be counted twice: 42,606.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Three reports in one loop",
+     "html": "<p>Now a report for each month, with one loop. The first month has no month before it, so <code>files[1:]</code> starts with August.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "def days(m):",
+      "    d = pd.Period(m)",
+      "    return d.days_in_month",
+      "",
+      "# Cell 3",
+      "def report(t, m, last):",
+      "    n = t[\"month\"]",
+      "    n = n.value_counts()",
+      "    a = n[m] / days(m)",
+      "    b = n[last] / days(last)",
+      "    c = a / b - 1",
+      "    s = pick(t, m)[\"station\"]",
+      "    top = s.mode()[0]",
+      "    return \"\\n\".join([",
+      "        f\"Report for {m}\",",
+      "        f\"Trips: {n[m]:,}\",",
+      "        f\"Per day: {a:.0f}\",",
+      "        f\"Change: {c:+.0%}\",",
+      "        f\"Busiest: {top}\"",
+      "    ])",
+      "",
+      "# Cell 4",
+      "last = \"2026-07\"",
+      "for p in files[1:]:",
+      "    m = p.stem",
+      "    text = report(t, m, last)",
+      "    out = Path(f\"{m}.txt\")",
+      "    out.write_text(text)",
+      "    print(text)",
+      "    print()",
+      "    last = m"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>You get three files: 2026-08.txt, 2026-09.txt and 2026-10.txt.</li><li><code>last</code> always holds the month before. At the end of each round, this month becomes the last one.</li></ul>",
+     "cheat": [
+      {
+       "code": "files[1:]",
+       "say": "All the files but the first."
+      },
+      {
+       "code": "Path(f\"{m}.txt\")",
+       "say": "A file name with the month."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Save a table and a chart",
+     "html": "<p>A report can have more than text.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "to_csv",
+       "say": "Saves a table as a CSV file. Add index=False to leave out the row numbers.",
+       "eg": "n.to_csv(\"months.csv\")",
+       "mark": "to_csv"
+      },
+      {
+       "word": "savefig",
+       "say": "Saves a chart as a picture.",
+       "eg": "fig.savefig(\"months.png\")",
+       "mark": "savefig"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "g = t.groupby(\"month\")",
+      "n = g.size()",
+      "n = n.reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "n.to_csv(",
+      "    \"months.csv\", index=False",
+      ")",
+      "pd.read_csv(\"months.csv\")",
+      "",
+      "# Cell 3",
+      "import matplotlib.pyplot as plt",
+      "fig, ax = plt.subplots()",
+      "ax.bar(n[\"month\"], n[\"trips\"])",
+      "ax.set_title(",
+      "    \"Fewer trips in October\"",
+      ")",
+      "ax.set_ylabel(\"Trips\")",
+      "fig.savefig(\"months.png\")",
+      "plt.show()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>months.csv opens in Excel or Google Sheets. months.png fits in a letter or on a slide.</li><li>Without <code>index=False</code>, the file gets one more column, with the row numbers.</li></ul>",
+     "cheat": [
+      {
+       "code": "n.to_csv(\"m.csv\", index=False)",
+       "say": "Save a table."
+      },
+      {
+       "code": "fig.savefig(\"months.png\")",
+       "say": "Save a chart."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Let the computer start it",
+     "html": "<p>Your script now does the work. But somebody still has to start it.</p><!--term--><p>This does not work on this page. On your own computer, you save your code as a <code>.py</code> file, and the scheduler starts it. Windows has one, and it is called Task Scheduler.</p><p>A script that runs alone needs good checks, because nobody is watching. And its report must say which files it skipped.</p>",
+     "terms": [
+      {
+       "word": "Scheduler",
+       "say": "A program that starts your script at a time that you choose.",
+       "eg": "Every Monday at 8:00",
+       "mark": "Every Monday at 8:00"
+      }
+     ],
+     "remember": [
+      "Let the code write every number.",
+      "Compare months per day, because they are not equally long.",
+      "Save reports outside the data folder.",
+      "Name the files that were skipped."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "February has 28 days and had 2,800 trips. March has 31 days and had 3,100 trips. What is true?",
+     "options": [
+      "Both months had 100 trips a day",
+      "March was busier on a normal day",
+      "February was busier on a normal day",
+      "You cannot compare the two months"
+     ],
+     "answer": 0,
+     "explain": "2,800 / 28 = 100 and 3,100 / 31 = 100. March has more trips only because it is longer."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will the code show? Choose, then run it to check.",
+     "options": [
+      "-20%",
+      "-0.2",
+      "+20%",
+      "-20.0%"
+     ],
+     "answer": 0,
+     "explain": "80 / 100 - 1 is -0.2. The format :+.0% writes it as a percent, with its sign and no decimals.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "c = 80 / 100 - 1",
+      "print(f\"{c:+.0%}\")"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Save one line of text in a file, and read it again.",
+     "code": [
+      "# Cell 1",
+      "from pathlib import Path",
+      "",
+      "# Cell 2",
+      "n = 4458",
+      "out = [[Path]](\"note.txt\")",
+      "out.[[write_text]](",
+      "    f\"Trips: {n:,}\"",
+      ")",
+      "print(out.[[read_text]]())"
+     ],
+     "extra": [
+      "glob",
+      "to_csv",
+      "savefig"
+     ],
+     "explain": "Path says where the file is, write_text saves the text, and read_text reads it again."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a line about visitors",
+     "html": "<p>Who rides in October?</p><ul><li>Write <code>visitors(t, m)</code>. It gives back a text with the share of trips by a <strong>Visitor</strong> in month m, as a percent: <code>Visitors: ...%</code></li><li>Cell 4 saves the line for October in <strong>visitors.txt</strong>.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "def visitors(t, m):",
+      "    # Your code here",
+      "    return \"Visitors: ?\"",
+      "",
+      "# Cell 4",
+      "out = Path(\"visitors.txt\")",
+      "out.write_text(",
+      "    visitors(t, \"2026-10\")",
+      ")",
+      "print(out.read_text())"
+     ],
+     "hint": "Take pick(t, m)[\"rider\"] and compare it with \"Visitor\". The mean is the share. Then f\"Visitors: {x:.0%}\".",
+     "checks": [
+      {
+       "type": "py",
+       "label": "visitors.txt says 37%",
+       "test": "'37%' in __import__('pathlib').Path('visitors.txt').read_text()",
+       "fail": "Work out the share with the mean, and write it with <code>{x:.0%}</code>."
+      },
+      {
+       "type": "py",
+       "label": "It works for other months too",
+       "test": "visitors(t, \"2026-08\") != visitors(t, \"2026-10\")",
+       "fail": "Use <code>m</code> in the function, not one fixed month, and do not type the number."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "def visitors(t, m):",
+      "    r = pick(t, m)[\"rider\"]",
+      "    v = r == \"Visitor\"",
+      "    x = v.mean()",
+      "    s = f\"Visitors: {x:.0%}\"",
+      "    return s",
+      "",
+      "# Cell 4",
+      "out = Path(\"visitors.txt\")",
+      "out.write_text(",
+      "    visitors(t, \"2026-10\")",
+      ")",
+      "print(out.read_text())"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: October's stations",
+     "html": "<p>Somebody wants the numbers of October in a spreadsheet.</p><ul><li>Count the trips of each <strong>station</strong> in October 2026.</li><li>Save the table as <strong>october.csv</strong>, without row numbers, with the columns <code>station</code> and <code>trips</code>.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "hint": "Group pick(t, \"2026-10\") by \"station\". Then size().reset_index(name=\"trips\") and to_csv with index=False.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "october.csv has the columns station and trips",
+       "test": "list(pd.read_csv(\"october.csv\").columns) == [\"station\", \"trips\"]",
+       "fail": "Use <code>reset_index(name=\"trips\")</code>, and <code>index=False</code> in <code>to_csv</code>."
+      },
+      {
+       "type": "py",
+       "label": "The ten stations have 4,458 trips together",
+       "test": "len(pd.read_csv(\"october.csv\")) == 10 and pd.read_csv(\"october.csv\")[\"trips\"].sum() == 4458",
+       "fail": "Take only October, and count with <code>groupby(\"station\").size()</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def pick(t, m):",
+      "    return t[t[\"month\"] == m]",
+      "",
+      "# Cell 3",
+      "d = pick(t, \"2026-10\")",
+      "g = d.groupby(\"station\")",
+      "n = g.size().reset_index(",
+      "    name=\"trips\"",
+      ")",
+      "n.to_csv(",
+      "    \"october.csv\", index=False",
+      ")",
+      "pd.read_csv(\"october.csv\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: twice as many trips",
+     "html": "<p><code>main</code> reads the folder and saves all the trips in one file. The first run says 21,303, and the second run says 42,606. Nothing new has come in! Look where the file is saved, and fix it.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "src = Path(\"months\")",
+      "want = \"*.csv\"",
+      "",
+      "# Cell 2",
+      "def main():",
+      "    parts = []",
+      "    for p in src.glob(want):",
+      "        d = pd.read_csv(p)",
+      "        parts.append(d)",
+      "    t = pd.concat(parts)",
+      "    t.to_csv(",
+      "        \"months/all.csv\",",
+      "        index=False",
+      "    )",
+      "    print(len(t))",
+      "",
+      "# Cell 3",
+      "main()",
+      "main()"
+     ],
+     "hint": "In the second run, glob also finds all.csv. Save it outside the folder months.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Says 21,303 both times",
+       "test": "_out.split() == [\"21303\", \"21303\"]",
+       "fail": "Save the file as <code>all.csv</code>, not in the folder <code>months</code>."
+      },
+      {
+       "type": "py",
+       "label": "The file all.csv is saved",
+       "test": "len(pd.read_csv(\"all.csv\")) == 21303",
+       "fail": "Keep <code>to_csv</code>, but with the name <code>all.csv</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "src = Path(\"months\")",
+      "want = \"*.csv\"",
+      "",
+      "# Cell 2",
+      "def main():",
+      "    parts = []",
+      "    for p in src.glob(want):",
+      "        d = pd.read_csv(p)",
+      "        parts.append(d)",
+      "    t = pd.concat(parts)",
+      "    t.to_csv(",
+      "        \"all.csv\",",
+      "        index=False",
+      "    )",
+      "    print(len(t))",
+      "",
+      "# Cell 3",
+      "main()",
+      "main()"
+     ]
+    }
+   ],
+   "db": "months/2026-07.csv months/2026-08.csv months/2026-09.csv months/2026-10.csv"
+  },
+  {
+   "id": "check-code-from-ai",
+   "title": "Use AI to Write Code, Then Check It",
+   "summary": "Ask an AI for code in a clear way, and find its mistakes before they reach your report.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask in a clear way",
+     "html": "<p>An AI chatbot can write code for you, and it is fast. But it does not know your file. So tell it.</p><!--term--><p>A good prompt for our data:</p><ul><li>\"I have a pandas table t with the columns station, rider, trip_date and minutes.\"</li><li>\"One row is: Park, Member, 2026-10-03, 14.\"</li><li>\"Some minutes are empty.\"</li><li>\"Write a function that gives the mean minutes.\"</li></ul><p><strong>On this page there is no AI.</strong> We wrote the \"AI answers\" in this lesson ourselves, with mistakes that AIs typically make.</p>",
+     "terms": [
+      {
+       "word": "Prompt",
+       "say": "What you ask an AI to do.",
+       "eg": "The columns, one sample row, and the answer you want",
+       "mark": "The columns, one sample row, and the answer you want"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A tool that does not exist",
+     "html": "<p>You ask for code that reads a whole folder. The answer is short and looks very good.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Made-up tool",
+       "say": "A tool that an AI writes, but that does not exist.",
+       "eg": "pd.read_folder",
+       "mark": "read_folder"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "",
+      "# Cell 2",
+      "t = pd.read_folder(\"months\")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>. The last cell stops, and it should.</li><li>pandas has no <code>read_folder</code>. The AI made up a name that sounds right.</li><li>This mistake is easy to find, because the code stops.</li></ul>",
+     "cheat": [
+      {
+       "code": "pd.read_folder",
+       "say": "Does not exist. Use glob."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "It runs, but it is wrong",
+     "html": "<p>Other mistakes do not stop the code. Here the AI should work out the mean minutes. It fills the empty minutes with 0.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Test table",
+       "say": "A tiny table. You can work out its answer in your head.",
+       "eg": "10, empty, 20: the mean is 15",
+       "mark": "10, empty, 20: the mean is 15"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def mean_min(d):",
+      "    m = d[\"minutes\"].fillna(0)",
+      "    return m.mean()",
+      "",
+      "# Cell 3",
+      "print(mean_min(t))",
+      "print(t[\"minutes\"].mean())",
+      "",
+      "# Cell 4",
+      "small = pd.DataFrame({",
+      "    \"minutes\": [10, None, 20]",
+      "})",
+      "mean_min(small)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>In the big table it says 27.9 minutes, and the right number is 28.1. You would not notice that.</li><li>In the tiny table you see it at once: it says 10, and the mean of 10 and 20 is 15.</li><li>Empty is not zero. An empty cell means that we do not know.</li></ul>",
+     "cheat": [
+      {
+       "code": "pd.DataFrame({\"n\": [1, None]})",
+       "say": "A tiny table with a gap."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/test-table.svg",
+      "alt": "A tiny table with the column minutes holds 10, an empty cell and 20. The right mean is 15, from (10 + 20) / 2. The AI's code gives 10, from (10 + 0 + 20) / 3. You know the answer before you start.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Let Python compare",
+     "html": "<p>You do not have to compare the numbers yourself each time.</p><!--term-->",
+     "terms": [
+      {
+       "word": "assert",
+       "say": "Stops the code if something is not true.",
+       "eg": "assert mean_min(small) == 15",
+       "mark": "assert"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "",
+      "# Cell 2",
+      "def mean_min(d):",
+      "    m = d[\"minutes\"].fillna(0)",
+      "    return m.mean()",
+      "",
+      "# Cell 3",
+      "small = pd.DataFrame({",
+      "    \"minutes\": [10, None, 20]",
+      "})",
+      "assert mean_min(small) == 15",
+      "print(\"The test passed\")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>. The last cell stops, and it should.</li><li>The function gives 10, so the test is not true.</li><li>Now delete <code>.fillna(0)</code> in cell 2, and press <strong>Run all</strong> again. The test passes.</li></ul>",
+     "cheat": [
+      {
+       "code": "assert mean_min(small) == 15",
+       "say": "Stop if it is not 15."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Which days are the weekend?",
+     "html": "<p>You ask for the number of trips at the weekend. <code>dayofweek</code> is 0 for Monday and 6 for Sunday. The AI writes <code>dayofweek &gt; 5</code>.</p><p>Make a test table with four days that you can look up in a calendar: Friday, Saturday, Sunday and Monday.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def weekend(d):",
+      "    t = pd.to_datetime(",
+      "        d[\"trip_date\"]",
+      "    )",
+      "    w = t.dt.dayofweek > 5",
+      "    return w.sum()",
+      "",
+      "# Cell 3",
+      "four = pd.DataFrame({",
+      "    \"trip_date\": [",
+      "        \"2026-10-02\",",
+      "        \"2026-10-03\",",
+      "        \"2026-10-04\",",
+      "        \"2026-10-05\"",
+      "    ]",
+      "})",
+      "print(weekend(four))",
+      "weekend(t)",
+      "",
+      "# Cell 4",
+      "def weekend(d):",
+      "    t = pd.to_datetime(",
+      "        d[\"trip_date\"]",
+      "    )",
+      "    w = t.dt.dayofweek >= 5",
+      "    return w.sum()",
+      "",
+      "# Cell 5",
+      "assert weekend(four) == 2",
+      "weekend(t)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Two of the four days are at the weekend, but the AI's function finds only 1. It forgets Saturday.</li><li>With <code>&gt;= 5</code> the test passes. The weekends have 5,451 trips, not 2,529.</li></ul>",
+     "cheat": [
+      {
+       "code": "t.dt.dayofweek >= 5",
+       "say": "Saturday and Sunday."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/weekend-days.svg",
+      "alt": "Seven days from Mon to Sun have the dayofweek numbers 0 to 6. The test > 5 picks only Sun, which is wrong. The test >= 5 picks Sat and Sun, which is right. Test it on a few days that you know.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Work it out again",
+     "html": "<p>Is there another way to get the same number? Then use it.</p><!--term--><p>Here the AI counts the trips of each station with <code>count</code>. You do it again with <code>size</code>, and add up all the stations.</p>",
+     "terms": [
+      {
+       "word": "Second way",
+       "say": "Work out the same number in another way, and compare.",
+       "eg": "All stations together: 21,303",
+       "mark": "All stations together: 21,303"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "g = t.groupby(\"station\")",
+      "a = g[\"minutes\"].count()",
+      "b = g.size()",
+      "print(a.sum(), b.sum())",
+      "print(len(t))"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>count gives 21,204, but size gives 21,303. The table has 21,303 rows, so size is right.</li><li>count leaves out empty cells. So 99 trips have no minutes.</li></ul>",
+     "cheat": [
+      {
+       "code": "g.size()",
+       "say": "All the rows of each group."
+      },
+      {
+       "code": "g[\"minutes\"].count()",
+       "say": "Only the filled cells."
+      }
+     ],
+     "remember": [
+      "You are responsible for the answer, not the AI.",
+      "Test the code on a tiny table first.",
+      "Ask what each line does. If you cannot explain it, do not use it.",
+      "Never paste names, addresses or other private data into a prompt."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "An AI gives you code. It runs without an error. What do you do now?",
+     "options": [
+      "Test it on a tiny table that you can check",
+      "Put the number in your report straight away",
+      "Ask the AI if it is sure, and then trust it",
+      "Run it again, to see the same number twice"
+     ],
+     "answer": 0,
+     "explain": "Code can run and still be wrong. A tiny table shows it, because you know the right answer."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will the code show? Choose, then run it to check.",
+     "options": [
+      "2 3",
+      "3 3",
+      "2 2",
+      "3 2"
+     ],
+     "answer": 0,
+     "explain": "count leaves out the empty cell, so it gives 2. size counts all the rows, so it gives 3.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "",
+      "# Cell 2",
+      "s = pd.Series([10, None, 20])",
+      "print(s.count(), s.size)"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Test a function with a tiny table before you use it.",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "",
+      "# Cell 2",
+      "def mean_min(d):",
+      "    return d[\"minutes\"].[[mean]]()",
+      "",
+      "# Cell 3",
+      "small = pd.[[DataFrame]]({",
+      "    \"minutes\": [10, None, 20]",
+      "})",
+      "[[assert]] mean_min(small) == 15",
+      "print(\"The test passed\")"
+     ],
+     "extra": [
+      "sum",
+      "raise",
+      "print"
+     ],
+     "explain": "The mean leaves out the empty value: (10 + 20) / 2 = 15. assert stops the code if that is not true."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: repair the AI's function",
+     "html": "<p>An AI wrote <code>growth(old, new)</code>. It should say how much a number grew, as a share of the <strong>old</strong> number. But look: from 100 to 150 it says 0.33, and the right answer is <strong>0.5</strong>.</p><ul><li>Repair the function.</li><li>In cell 2, write an <code>assert</code> for 100 and 150. Then show the growth from September (5,335 trips) to October (4,458 trips).</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "def growth(old, new):",
+      "    return (new - old) / new",
+      "",
+      "# Cell 2",
+      "print(growth(100, 150))",
+      "growth(5335, 4458)"
+     ],
+     "hint": "You compare with the old number, so divide by old.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "growth is right for 100 and 150, and for 20 and 10",
+       "test": "growth(100, 150) == 0.5 and growth(20, 10) == -0.5",
+       "fail": "Divide by <code>old</code>, not by <code>new</code>."
+      },
+      {
+       "type": "py",
+       "label": "Shows about -0.16",
+       "test": "any(abs(x - (-0.1644)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Write <code>growth(5335, 4458)</code> on the last line."
+      },
+      {
+       "type": "code_has",
+       "label": "Has a test with assert",
+       "pattern": "^assert\\s+growth\\s*\\(",
+       "fail": "Write <code>assert growth(100, 150) == 0.5</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "def growth(old, new):",
+      "    return (new - old) / old",
+      "",
+      "# Cell 2",
+      "assert growth(100, 150) == 0.5",
+      "growth(5335, 4458)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the busiest station?",
+     "html": "<p>An AI wrote <code>busiest(d)</code>. It says that Hospital is the busiest station. Test it on the tiny table <code>x</code>: B is there twice, so the answer should be B. Fix the function.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def busiest(d):",
+      "    n = d[\"station\"]",
+      "    n = n.value_counts()",
+      "    return n.index[-1]",
+      "",
+      "# Cell 3",
+      "x = pd.DataFrame({",
+      "    \"station\": [\"A\", \"B\", \"B\"]",
+      "})",
+      "print(busiest(x))",
+      "busiest(t)"
+     ],
+     "hint": "value_counts puts the biggest number first. Which place is that in a list?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Gives B for the tiny table, and Harbour for all the trips",
+       "test": "busiest(x) == \"B\" and busiest(t) == \"Harbour\"",
+       "fail": "The first place in a list is <code>[0]</code>. <code>[-1]</code> is the last one."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"months\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "parts = []",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    d[\"file\"] = p.name",
+      "    parts.append(d)",
+      "t = pd.concat(",
+      "    parts, ignore_index=True",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"month\"] = d.str[:7]",
+      "",
+      "# Cell 2",
+      "def busiest(d):",
+      "    n = d[\"station\"]",
+      "    n = n.value_counts()",
+      "    return n.index[0]",
+      "",
+      "# Cell 3",
+      "x = pd.DataFrame({",
+      "    \"station\": [\"A\", \"B\", \"B\"]",
+      "})",
+      "print(busiest(x))",
+      "busiest(t)"
+     ]
+    }
+   ],
+   "db": "months/2026-07.csv months/2026-08.csv months/2026-09.csv months/2026-10.csv"
+  },
+  {
+   "id": "the-monday-report-robot",
+   "title": "Quiz and Project: The Monday Report Robot",
+   "summary": "Check what you know, then build a script that answers the manager every Monday.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 9 in a nutshell",
+     "html": "<ul><li><strong>Functions:</strong> one function for each job, and <code>main</code> starts them all.</li><li><strong>Folders:</strong> <code>glob</code> finds the files, and <code>concat</code> makes one table.</li><li><strong>Checks:</strong> <code>raise</code> stops bad data. With <code>try</code> and <code>except</code> you skip a bad file and name it.</li><li><strong>Reports:</strong> the code writes every number, and saves the report outside the data folder.</li><li><strong>AI:</strong> test its code on a tiny table, and with <code>assert</code>.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A function uses the name d, but d is not in its brackets. What can happen?",
+     "options": [
+      "It uses an old table, and gives no error",
+      "Python puts d in the brackets for you",
+      "The function becomes faster than before",
+      "It always stops with an error message"
+     ],
+     "answer": 0,
+     "explain": "If there is a d outside the function, Python uses that one. The number can be wrong, and you see no error."
+    },
+    {
+     "type": "quiz",
+     "ask": "Your script puts 12 files together with concat. What do you check first?",
+     "options": [
+      "The rows of all the files add up to the new table",
+      "The new table has exactly 12 rows, one for each file",
+      "The first file has more rows than the last file has",
+      "The names of the files all have the same length"
+     ],
+     "answer": 0,
+     "explain": "concat keeps every row. If the numbers do not add up, a file is missing or was read twice."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is wrong with except Exception: pass?",
+     "options": [
+      "It hides every error, also your own mistakes",
+      "It stops the whole script at the first error",
+      "It works only with files that end in .csv",
+      "It deletes the files that have a mistake"
+     ],
+     "answer": 0,
+     "explain": "A typing mistake is also an exception. With pass, nobody sees it. Catch only the error that you expect."
+    },
+    {
+     "type": "quiz",
+     "ask": "A report says: 3 of 12 files were skipped. Why is this line important?",
+     "options": [
+      "The reader knows that some data is missing",
+      "The reader can see how fast the script was",
+      "It makes the report look longer and better",
+      "The script needs the line to find the files"
+     ],
+     "answer": 0,
+     "explain": "Without the line, the reader thinks that the numbers are complete."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these must you never put in a prompt?",
+     "options": [
+      "The names and addresses of your customers",
+      "The names of the columns in your table",
+      "A sample row that you made up yourself",
+      "The answer that you want the code to give"
+     ],
+     "answer": 0,
+     "explain": "Private data does not belong in a prompt. Column names and a made-up row are enough."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If code from an AI runs without an error, its answer is right.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It can run and still be wrong. Test it on a tiny table where you know the answer."
+    },
+    {
+     "type": "code",
+     "title": "The Monday Report Robot 1 of 6: read the folder (1 mark)",
+     "html": "<p>It is <strong>Monday 30 November 2026, 8:00</strong>. Each Monday, the folder <code>weeks</code> gets a new file with the trips of the week before. The manager asks: <strong>\"Did we have more trips last week than the week before?\"</strong> Build a script that answers this every Monday.</p><p>The name of each file is the Monday on which the week starts. Cell 1 finds the files, and <code>ok</code> holds the right station names.</p><p>Print the name and the number of rows of each file.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"weeks\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 2",
+      "# Step 1"
+     ],
+     "hint": "for p in files: read the file with pd.read_csv(p), then print(p.name, len(d)).",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints 854, 655, 1,011 and 1,043 rows (1 mark)",
+       "test": "any(abs(x - (854)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (655)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (1011)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (1043)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Read each file in a loop, and print <code>len(d)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"weeks\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 2",
+      "for p in files:",
+      "    d = pd.read_csv(p)",
+      "    print(p.name, len(d))"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The Monday Report Robot 2 of 6: load a file (2 marks)",
+     "html": "<p>1,043 trips looks like a rise. But is the file clean?</p><p>Finish <code>load(p)</code>. It reads one file, and then:</p><ul><li>drops the rows that are there twice,</li><li>adds the column <code>week</code> with the name of the file, without <code>.csv</code>.</li></ul><p>Cell 3 shows the rows again. Look at the last file.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"weeks\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 2",
+      "# Step 2",
+      "def load(p):",
+      "    d = pd.read_csv(p)",
+      "    # Your lines here",
+      "    return d",
+      "",
+      "# Cell 3",
+      "for p in files:",
+      "    d = load(p)",
+      "    print(p.name, len(d))"
+     ],
+     "hint": "d = d.drop_duplicates(), then d[\"week\"] = p.stem.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The files have 854, 655, 1,011 and 801 rows (1 mark)",
+       "test": "[len(load(p)) for p in files] == [854, 655, 1011, 801]",
+       "fail": "Write <code>d = d.drop_duplicates()</code>, with nothing in the brackets."
+      },
+      {
+       "type": "py",
+       "label": "The column week says 2026-11-02 for the first file (1 mark)",
+       "test": "list(load(files[0])[\"week\"].unique()) == [\"2026-11-02\"]",
+       "fail": "Write <code>d[\"week\"] = p.stem</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"weeks\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 2",
+      "def load(p):",
+      "    d = pd.read_csv(p)",
+      "    d = d.drop_duplicates()",
+      "    d[\"week\"] = p.stem",
+      "    return d",
+      "",
+      "# Cell 3",
+      "for p in files:",
+      "    d = load(p)",
+      "    print(p.name, len(d))"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The Monday Report Robot 3 of 6: check a file (2 marks)",
+     "html": "<p>Write <code>check(d)</code>. It stops with a <strong>ValueError</strong> and a clear message:</p><ul><li>if a station name is not in <code>ok</code>,</li><li>if the file does not have <strong>7 different days</strong>.</li></ul><p>Cell 4 tries it on the first file, which is fine.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"weeks\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 2",
+      "def load(p):",
+      "    d = pd.read_csv(p)",
+      "    d = d.drop_duplicates()",
+      "    d[\"week\"] = p.stem",
+      "    return d",
+      "",
+      "# Cell 3",
+      "# Step 3",
+      "def check(d):",
+      "    # Your lines here",
+      "    return None",
+      "",
+      "# Cell 4",
+      "check(load(files[0]))",
+      "print(\"The file is fine\")"
+     ],
+     "hint": "if not d[\"station\"].isin(ok).all(): raise ValueError(\"station name\"). For the days, use d[\"trip_date\"].nunique().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Good files pass",
+       "test": "check(load(files[0])) is None and check(load(files[2])) is None",
+       "fail": "The files of 2 and 16 November are fine, so <code>check</code> must not stop there."
+      },
+      {
+       "type": "py",
+       "label": "A wrong station name stops it (1 mark)",
+       "test": "not __import__('unittest').TestCase().assertRaises(ValueError, check, load(files[0]).replace(\"Harbour\", \"Harbor\"))",
+       "fail": "Use <code>isin(ok).all()</code>, and <code>raise ValueError(...)</code> if it is not true."
+      },
+      {
+       "type": "py",
+       "label": "A missing day stops it (1 mark)",
+       "test": "not __import__('unittest').TestCase().assertRaises(ValueError, check, load(files[1]))",
+       "fail": "Count the different days with <code>nunique()</code>, and <code>raise ValueError(...)</code> if there are not 7."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"weeks\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 2",
+      "def load(p):",
+      "    d = pd.read_csv(p)",
+      "    d = d.drop_duplicates()",
+      "    d[\"week\"] = p.stem",
+      "    return d",
+      "",
+      "# Cell 3",
+      "def check(d):",
+      "    s = d[\"station\"]",
+      "    if not s.isin(ok).all():",
+      "        raise ValueError(",
+      "            \"station name\"",
+      "        )",
+      "    n = d[\"trip_date\"]",
+      "    n = n.nunique()",
+      "    if n != 7:",
+      "        raise ValueError(",
+      "            f\"{n} days, not 7\"",
+      "        )",
+      "",
+      "# Cell 4",
+      "check(load(files[0]))",
+      "print(\"The file is fine\")"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The Monday Report Robot 4 of 6: all the files (2 marks)",
+     "html": "<p>Now use <code>load</code> and <code>check</code> on <strong>all</strong> the files.</p><ul><li>Put each good table in the list <code>good</code>.</li><li>If <code>check</code> stops, put the <strong>name</strong> of the file in the list <code>skipped</code>, and print the message.</li><li>After the loop, make one table <code>t</code> from the good ones.</li></ul><p>Print <code>skipped</code>, and show the number of rows of <code>t</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"weeks\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 2",
+      "def load(p):",
+      "    d = pd.read_csv(p)",
+      "    d = d.drop_duplicates()",
+      "    d[\"week\"] = p.stem",
+      "    return d",
+      "",
+      "# Cell 3",
+      "def check(d):",
+      "    s = d[\"station\"]",
+      "    if not s.isin(ok).all():",
+      "        raise ValueError(",
+      "            \"station name\"",
+      "        )",
+      "    n = d[\"trip_date\"]",
+      "    n = n.nunique()",
+      "    if n != 7:",
+      "        raise ValueError(",
+      "            f\"{n} days, not 7\"",
+      "        )",
+      "",
+      "# Cell 4",
+      "# Step 4",
+      "good = []",
+      "skipped = []",
+      "for p in files:",
+      "    d = load(p)",
+      "    # Your lines here"
+     ],
+     "hint": "In the loop: try: check(d), then good.append(d). except ValueError as e: skipped.append(p.name). After the loop: t = pd.concat(good).",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The file of 9 November is skipped, and the other three are good (1 mark)",
+       "test": "skipped == [\"2026-11-09.csv\"] and len(good) == 3",
+       "fail": "Write <code>check(d)</code> first and <code>good.append(d)</code> after it, both in the <code>try</code> block."
+      },
+      {
+       "type": "py",
+       "label": "t has 2,666 rows (1 mark)",
+       "test": "len(t) == 2666",
+       "fail": "After the loop, write <code>t = pd.concat(good)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"weeks\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 2",
+      "def load(p):",
+      "    d = pd.read_csv(p)",
+      "    d = d.drop_duplicates()",
+      "    d[\"week\"] = p.stem",
+      "    return d",
+      "",
+      "# Cell 3",
+      "def check(d):",
+      "    s = d[\"station\"]",
+      "    if not s.isin(ok).all():",
+      "        raise ValueError(",
+      "            \"station name\"",
+      "        )",
+      "    n = d[\"trip_date\"]",
+      "    n = n.nunique()",
+      "    if n != 7:",
+      "        raise ValueError(",
+      "            f\"{n} days, not 7\"",
+      "        )",
+      "",
+      "# Cell 4",
+      "good = []",
+      "skipped = []",
+      "for p in files:",
+      "    d = load(p)",
+      "    try:",
+      "        check(d)",
+      "        good.append(d)",
+      "    except ValueError as e:",
+      "        skipped.append(p.name)",
+      "        print(p.name, e)",
+      "t = pd.concat(good)",
+      "print(skipped)",
+      "len(t)"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The Monday Report Robot 5 of 6: write the report (2 marks)",
+     "html": "<p>The start of <code>report</code> is ready. <code>n</code> holds the trips of each good week, and the last week is <code>n.iloc[-1]</code>. Fill in:</p><ul><li><code>c</code>: the change from the week before, as a share,</li><li><code>top</code>: the busiest station of the last week (<code>mode()</code> gives it).</li></ul><p>Then save the report as <strong>report.txt</strong> in cell 6, and print the file.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"weeks\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 2",
+      "def load(p):",
+      "    d = pd.read_csv(p)",
+      "    d = d.drop_duplicates()",
+      "    d[\"week\"] = p.stem",
+      "    return d",
+      "",
+      "# Cell 3",
+      "def check(d):",
+      "    s = d[\"station\"]",
+      "    if not s.isin(ok).all():",
+      "        raise ValueError(",
+      "            \"station name\"",
+      "        )",
+      "    n = d[\"trip_date\"]",
+      "    n = n.nunique()",
+      "    if n != 7:",
+      "        raise ValueError(",
+      "            f\"{n} days, not 7\"",
+      "        )",
+      "",
+      "# Cell 4",
+      "good = []",
+      "skipped = []",
+      "for p in files:",
+      "    d = load(p)",
+      "    try:",
+      "        check(d)",
+      "        good.append(d)",
+      "    except ValueError as e:",
+      "        skipped.append(p.name)",
+      "        print(p.name, e)",
+      "t = pd.concat(good)",
+      "",
+      "# Cell 5",
+      "# Step 5",
+      "def report(t, skipped):",
+      "    g = t.groupby(\"week\")",
+      "    n = g.size()",
+      "    a = n.iloc[-1]",
+      "    c = 0  # the change",
+      "    w = n.index[-1]",
+      "    d = t[t[\"week\"] == w]",
+      "    top = [\"?\"]  # the busiest",
+      "    return \"\\n\".join([",
+      "        f\"Week of {w}\",",
+      "        f\"Trips: {a:,}\",",
+      "        f\"Change: {c:+.0%}\",",
+      "        f\"Busiest: {top[0]}\",",
+      "        f\"Skipped: {skipped}\"",
+      "    ])",
+      "",
+      "# Cell 6",
+      "out = Path(\"report.txt\")",
+      "print(report(t, skipped))"
+     ],
+     "hint": "c = a / n.iloc[-2] - 1 and top = d[\"station\"].mode(). Then out.write_text(report(t, skipped)) and print(out.read_text()).",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The report says 801 trips, -21% and Harbour (1 mark)",
+       "test": "all(x in __import__('pathlib').Path('report.txt').read_text() for x in ('801', '-21%', 'Harbour')) and '1,043' not in __import__('pathlib').Path('report.txt').read_text()",
+       "fail": "The change is <code>a / n.iloc[-2] - 1</code>. The busiest station is the <code>mode()</code> of <code>d[\"station\"]</code>."
+      },
+      {
+       "type": "py",
+       "label": "report.txt is saved, and names the skipped file (1 mark)",
+       "test": "'2026-11-09.csv' in __import__('pathlib').Path('report.txt').read_text()",
+       "fail": "Save it with <code>out.write_text(report(t, skipped))</code>. Keep the line <code>Skipped</code> in the report."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from pathlib import Path",
+      "folder = Path(\"weeks\")",
+      "files = folder.glob(\"*.csv\")",
+      "files = sorted(files)",
+      "f = \"stations.csv\"",
+      "ok = pd.read_csv(f)[\"name\"]",
+      "",
+      "# Cell 2",
+      "def load(p):",
+      "    d = pd.read_csv(p)",
+      "    d = d.drop_duplicates()",
+      "    d[\"week\"] = p.stem",
+      "    return d",
+      "",
+      "# Cell 3",
+      "def check(d):",
+      "    s = d[\"station\"]",
+      "    if not s.isin(ok).all():",
+      "        raise ValueError(",
+      "            \"station name\"",
+      "        )",
+      "    n = d[\"trip_date\"]",
+      "    n = n.nunique()",
+      "    if n != 7:",
+      "        raise ValueError(",
+      "            f\"{n} days, not 7\"",
+      "        )",
+      "",
+      "# Cell 4",
+      "good = []",
+      "skipped = []",
+      "for p in files:",
+      "    d = load(p)",
+      "    try:",
+      "        check(d)",
+      "        good.append(d)",
+      "    except ValueError as e:",
+      "        skipped.append(p.name)",
+      "        print(p.name, e)",
+      "t = pd.concat(good)",
+      "",
+      "# Cell 5",
+      "def report(t, skipped):",
+      "    g = t.groupby(\"week\")",
+      "    n = g.size()",
+      "    a = n.iloc[-1]",
+      "    c = a / n.iloc[-2] - 1",
+      "    w = n.index[-1]",
+      "    d = t[t[\"week\"] == w]",
+      "    top = d[\"station\"].mode()",
+      "    return \"\\n\".join([",
+      "        f\"Week of {w}\",",
+      "        f\"Trips: {a:,}\",",
+      "        f\"Change: {c:+.0%}\",",
+      "        f\"Busiest: {top[0]}\",",
+      "        f\"Skipped: {skipped}\"",
+      "    ])",
+      "",
+      "# Cell 6",
+      "out = Path(\"report.txt\")",
+      "out.write_text(",
+      "    report(t, skipped)",
+      ")",
+      "print(out.read_text())"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "The Monday Report Robot, step 6 of 6 (1 mark). Choose the sentence for the manager.",
+     "options": [
+      "No. We had 801 trips last week, 21 percent fewer than the week before. One day is missing in the file of 9 November, so please send that file again.",
+      "Yes. We had 1,043 trips last week, 3 percent more than the week before. One day is missing in the file of 9 November, so please send that file again.",
+      "No. We had 801 trips last week, 21 percent fewer than the week before. The robot read all four files, and it found no problems in any of them.",
+      "No. We had 801 trips last week, 21 percent fewer than the week before. This happened because it was colder, so the trips will come back in spring."
+     ],
+     "answer": 0,
+     "explain": "1,043 counts Friday and Saturday twice. To say that there were no problems hides the skipped file. And it was colder (a mean high of 7 degrees, not 10), but one week does not prove the cause.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>Your robot answers the manager every Monday. Add up your marks: the project has 10.</p><p><strong>Why may we drop the repeated rows, but not repair the missing Saturday?</strong> Each trip has its own number, so two equal rows are one trip. But nobody can know the trips of a missing day.</p><p><strong>What the robot still cannot do:</strong> it compares with the last good week. If the file of 16 November were bad, it would compare with 2 November and say -6%, without a warning. A better robot also checks the date.</p><p>The data is made up. <strong>The truth in the files:</strong> we cut them from the big file trips.csv. Then we put in every mistake on purpose.</p><p>In Section 10, you use all of this to choose a place for the new station.</p>"
+    }
+   ],
+   "db": "stations.csv weeks/2026-11-02.csv weeks/2026-11-09.csv weeks/2026-11-16.csv weeks/2026-11-23.csv"
+  }
+ ]
+}
