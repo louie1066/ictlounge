@@ -1,0 +1,427 @@
+{
+ "title": "Section 3 Notes: Breadboards and LEDs",
+ "summary": "Detailed notes for Section 3 of Electronics Basic: how a breadboard joins holes, lighting an LED, choosing its resistor, finding faults and Morse code, with diagrams, worked examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "the-breadboard",
+   "lesson": "the-breadboard",
+   "title": "The breadboard",
+   "intro": "<p>Metal strips under the holes join your parts for you.</p>",
+   "terms": [
+    {
+     "term": "Breadboard",
+     "say": "A board full of holes that joins parts with no glue or solder."
+    },
+    {
+     "term": "Rail",
+     "say": "A long line of joined holes for + or −."
+    },
+    {
+     "term": "Jumper wire",
+     "say": "A short wire with a pin at each end."
+    }
+   ],
+   "steps": [
+    "Join the battery to the rails: red to +, black to −.",
+    "Put each part's legs in different columns.",
+    "Use jumper wires to join the columns and rails.",
+    "Connect the battery last."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s3-inside.svg",
+     "alt": "Inside a breadboard: holes a to e in a column are joined by a metal strip, and so are holes f to j. The gap keeps them apart",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s3-rails.svg",
+     "alt": "A breadboard with a red plus rail and a blue minus rail. The battery is joined to them, and jumper wires take power into the columns",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "power a buzzer",
+    "intro": "<p>The buzzer's legs are in columns 5 and 8.</p>",
+    "explain": [
+     "Join the + rail to a5.",
+     "Join a8 to the − rail.",
+     "The current goes through the buzzer, and it sounds."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Both legs of a part in column 5.",
+     "why": "The strip joins them, so the current misses the part.",
+     "right": "Put one leg in column 5 and one in column 9."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Joined or not?",
+     "task": "<p>Are holes b4 and e4 joined?</p>",
+     "solution": [
+      "Yes. Both are in column 4, between a and e."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Same column, same side of the gap.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Across the gap",
+     "task": "<p>Are holes e4 and f4 joined?</p>",
+     "solution": [
+      "No. The gap is between them."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The gap splits the column.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Add a wire",
+     "task": "<p>A leg is in b6. Another is in h12. Name one jumper wire that joins them.</p>",
+     "solution": [
+      "For example a6 to j12."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use any free hole in each group.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Five holes in a column are joined: a to e, or f to j.",
+    "The gap in the middle keeps the two groups apart.",
+    "A rail is joined along its length. The + and − rails are separate.",
+    "Never put both legs of a part in the same group of five."
+   ]
+  },
+  {
+   "id": "light-an-led",
+   "lesson": "light-an-led",
+   "title": "Lighting an LED",
+   "intro": "<p>An LED gives light, but only the right way round and with a small current.</p>",
+   "terms": [
+    {
+     "term": "LED",
+     "say": "A small light that lets current through one way only."
+    }
+   ],
+   "steps": [
+    "Find the long leg. It is +.",
+    "Put a resistor in the same loop.",
+    "Point the long leg towards the + side of the battery.",
+    "If it stays dark, turn it round."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s3-led-legs.svg",
+     "alt": "A red LED. The long leg is plus and the short leg is minus",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s3-led-loop.svg",
+     "alt": "Circuit diagram: a 9 volt battery, a 470 ohm resistor and an LED in one loop",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "one red LED",
+    "intro": "<p>A 470 Ω resistor and a red LED on a breadboard.</p>",
+    "explain": [
+     "Join the + rail to the resistor.",
+     "Put the LED's long leg in the resistor's other column.",
+     "Join the short leg's column to the − rail."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "An LED straight across the 9 V battery.",
+     "why": "Far too much current goes through, and it burns out.",
+     "right": "Add a resistor, such as 470 Ω."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which leg?",
+     "task": "<p>Which leg of the LED goes towards −?</p>",
+     "solution": [
+      "The short leg."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Long is +, short is −.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Dark LED",
+     "task": "<p>The loop is complete, but the LED is dark. What do you try?</p>",
+     "solution": [
+      "Turn the LED round."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>An LED lets current through one way only.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Resistor place",
+     "task": "<p>Can the resistor go after the LED?</p>",
+     "solution": [
+      "Yes. It only has to be in the same loop."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The current is the same all round one loop.</li></ul>"
+    }
+   ],
+   "remember": [
+    "The long leg is +. The short leg is −.",
+    "An LED needs a resistor in its loop.",
+    "Switches, push buttons and resistors work either way round. LEDs and buzzers do not."
+   ]
+  },
+  {
+   "id": "choose-the-resistor",
+   "lesson": "choose-the-resistor",
+   "title": "Choosing the resistor",
+   "intro": "<p>Work out the resistor before you switch on.</p>",
+   "terms": [
+    {
+     "term": "LED voltage",
+     "say": "The voltage an LED uses while it is lit."
+    },
+    {
+     "term": "Standard value",
+     "say": "A resistor value that shops sell."
+    }
+   ],
+   "steps": [
+    "Take the LED voltage away from the battery voltage.",
+    "Choose the current you want, in amps.",
+    "Divide the voltage by the current.",
+    "Pick the nearest standard value that keeps the current safe."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s3-share.svg",
+     "alt": "A bar of 9 volts split into 2 volts for the LED and 7 volts for the resistor",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "electronics-course/s3-calc.svg",
+     "alt": "Three steps: 9 minus 2 is 7 volts, 7 divided by 470 is 0.015 amps, which is about 15 milliamps",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a dimmer light",
+    "intro": "<p>You want about 7 mA from a 9 V battery and a red LED.</p>",
+    "explain": [
+     "9 − 2 = 7 V.",
+     "7 ÷ 0.007 = 1000 Ω.",
+     "1000 Ω is a standard value."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "9 V ÷ 470 Ω = the LED current.",
+     "why": "The LED uses about 2 V first.",
+     "right": "(9 V − 2 V) ÷ 470 Ω = about 15 mA."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find the current",
+     "task": "<p>A red LED has a 1000 Ω resistor and a 9 V battery. What is the current?</p>",
+     "solution": [
+      "7 ÷ 1000 = 0.007 A, which is 7 mA."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use 7 V, not 9 V.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Find the resistor",
+     "task": "<p>You want 10 mA. What resistance do you need?</p>",
+     "solution": [
+      "7 ÷ 0.01 = 700 Ω."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change mA to A first.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "New battery",
+     "task": "<p>The battery is 6 V and you want 12 mA or less. Is 470 Ω enough?</p>",
+     "solution": [
+      "6 − 2 = 4 V.",
+      "4 ÷ 470 = about 0.0085 A, or 8.5 mA. Yes."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Less voltage gives less current.</li></ul>"
+    }
+   ],
+   "remember": [
+    "First, take away the LED voltage: 9 V − 2 V = 7 V.",
+    "Then divide by the resistance: 7 V ÷ 470 Ω = about 15 mA.",
+    "Keep the LED current at 20 mA or less.",
+    "More ohms means a dimmer LED."
+   ]
+  },
+  {
+   "id": "find-the-fault",
+   "lesson": "find-the-fault",
+   "title": "Finding faults",
+   "intro": "<p>Check in the same order every time, and change one thing at a time.</p>",
+   "terms": [
+    {
+     "term": "Fault",
+     "say": "Something wrong that stops a circuit working properly."
+    }
+   ],
+   "steps": [
+    "Check the battery is connected and the right way round.",
+    "Check that the + and − rails get power.",
+    "Follow the loop through each part and wire.",
+    "Check which way round LEDs and buzzers are.",
+    "Fix one thing and test again."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s3-check.svg",
+     "alt": "A loop to check in order: battery, plus rail, resistor, LED, minus rail",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a dark LED",
+    "intro": "<p>The LED in a new circuit does not light.</p>",
+    "explain": [
+     "The battery is on the rails.",
+     "The resistor ends in column 7, but the LED starts in column 8.",
+     "Add a wire from a7 to a8."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Changing three things at once.",
+     "why": "You do not know which change helped, or what broke.",
+     "right": "Change one thing, then test."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "First check",
+     "task": "<p>Nothing on the board works. Where do you look first?</p>",
+     "solution": [
+      "At the battery and the rails."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>They feed every part.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Wrong rail",
+     "task": "<p>Both ends of a loop go to the − rail. What happens?</p>",
+     "solution": [
+      "Nothing. There is no push from +."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A loop must go from + to −.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Hidden skip",
+     "task": "<p>One leg of an LED is in column 7, and so is the wire to −. The resistor also ends in column 7. Why is the LED dark?</p>",
+     "solution": [
+      "The current goes straight from column 7 to −, so it misses the LED."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Move the wire to the column of the other LED leg.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Check the battery and the rails first.",
+    "Follow the loop from + to −, one part at a time.",
+    "Look for a gap, a part the wrong way round, or two legs in one group.",
+    "Fix one thing, then test again."
+   ]
+  },
+  {
+   "id": "morse-signaller",
+   "lesson": "morse-signaller",
+   "title": "Push buttons and Morse code",
+   "intro": "<p>A push button and a light can send a message.</p>",
+   "terms": [
+    {
+     "term": "Push button",
+     "say": "A switch that is on only while you hold it."
+    },
+    {
+     "term": "Morse code",
+     "say": "A code that sends letters as short and long signals."
+    }
+   ],
+   "steps": [
+    "Build one loop: battery, button, resistor, LED.",
+    "Press for a short time to send a dot.",
+    "Press three times as long to send a dash.",
+    "Leave a longer gap between letters."
+   ],
+   "images": [
+    {
+     "src": "electronics-course/s3-morse.svg",
+     "alt": "SOS in Morse code: three short flashes for S, three long flashes for O, three short flashes for S",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "send SOS",
+    "intro": "<p>SOS is the best-known call for help.</p>",
+    "explain": [
+     "S is three dots.",
+     "O is three dashes.",
+     "Send S, then O, then S."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Dots and dashes that are nearly the same length.",
+     "why": "The reader cannot tell them apart.",
+     "right": "Make each dash three times as long as a dot."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A letter",
+     "task": "<p>How do you send S?</p>",
+     "solution": [
+      "Three short presses."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>S is three dots.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Timing",
+     "task": "<p>A dot lasts half a second. How long is a dash?</p>",
+     "solution": [
+      "1.5 seconds."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A dash is three dots long.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "No light",
+     "task": "<p>The LED stays on even when you let go. What is wrong?</p>",
+     "solution": [
+      "The current does not go through the button."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The button must be part of the loop.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A push button closes the loop only while you press it.",
+    "A dot is a short flash. A dash is three times as long.",
+    "SOS is three dots, three dashes, three dots.",
+    "On a breadboard, know which holes are joined.",
+    "An LED needs to be the right way round, with a resistor."
+   ]
+  }
+ ]
+}
