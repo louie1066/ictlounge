@@ -1,0 +1,1447 @@
+{
+ "title": "Section 8 notes: Predict",
+ "summary": "Step-by-step notes for Section 8: the best line, slope and intercept, errors, training and test data, several inputs and simple forecasts in Python, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "best-line",
+   "lesson": "draw-the-best-line",
+   "title": "The best line",
+   "intro": "<p>The <strong>best line</strong> turns an <strong>input</strong> into a prediction of the <strong>outcome</strong>. It has the smallest sum of squared gaps.</p>",
+   "terms": [
+    {
+     "term": "Outcome",
+     "say": "The number that you want to predict."
+    },
+    {
+     "term": "Input",
+     "say": "A number that you know, and that helps you to predict."
+    },
+    {
+     "term": "Best line",
+     "say": "The line that is closest to the dots: the sum of the squared gaps is as small as possible. Excel calls it a trendline."
+    },
+    {
+     "term": "linregress",
+     "say": "Finds the best line for one input. Write the input first, then the outcome."
+    }
+   ],
+   "steps": [
+    "Choose the outcome.",
+    "Choose an input.",
+    "Find the line with linregress.",
+    "Draw it with the dots.",
+    "Predict."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/two-guesses.svg",
+     "alt": "Three bars show the sum of the squared gaps between a line and the days. The line 50 + 8 × degrees has 961,286. The line 60 + 6 × degrees has 646,570. The best line has 634,146, the smallest."
+    },
+    {
+     "src": "data-course-3/best-line.svg",
+     "alt": "Six dots and a straight line through them. Dashed lines show the gap from each dot to the line. The best line has the smallest sum of the squared gaps."
+    }
+   ],
+   "example": {
+    "title": "five points",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change one value of y.</p>",
+    "code": [
+     "# Cell 1",
+     "import numpy as np",
+     "from scipy import stats",
+     "x = [1, 2, 3, 4, 5]",
+     "y = [12, 15, 21, 24, 28]",
+     "line = stats.linregress(x, y)",
+     "",
+     "# Cell 2",
+     "print(line.slope)",
+     "line.intercept"
+    ],
+    "explain": [
+     "The line goes up by 4.1 for each 1 more.",
+     "At 0 it is 7.7."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "linregress(x, y)",
+     "why": "Write stats in front.",
+     "right": "stats.linregress(x, y)"
+    },
+    {
+     "wrong": "stats.linregress(y, x)",
+     "why": "The input comes first.",
+     "right": "stats.linregress(x, y)"
+    },
+    {
+     "wrong": "line(6)",
+     "why": "The line is not a tool.",
+     "right": "line.intercept+line.slope*6"
+    }
+   ],
+   "remember": [
+    "Input first, outcome second. If you swap them, you get another line.",
+    "\"Best\" means: the smallest sum of squared gaps.",
+    "A prediction is an estimate, not a promise."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Predict for 6",
+     "task": "<p>Predict the value for x = 6.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "from scipy import stats",
+      "x = [1, 2, 3, 4, 5]",
+      "y = [12, 15, 21, 24, 28]",
+      "line = stats.linregress(x, y)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "from scipy import stats",
+      "x = [1, 2, 3, 4, 5]",
+      "y = [12, 15, 21, 24, 28]",
+      "line = stats.linregress(x, y)",
+      "",
+      "# Cell 2",
+      "line.intercept+line.slope*6"
+     ],
+     "explain": "<ul><li>Intercept plus slope times 6.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Beach and temperature",
+     "task": "<p>Find the slope from temperature to Beach trips.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "def daily(name):",
+      "    s = t[\"station\"]",
+      "    d = t[s == name]",
+      "    g = d.groupby(\"trip_date\")",
+      "    n = g.size()",
+      "    n = n.reindex(w.index)",
+      "    return n.fillna(0)",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "def daily(name):",
+      "    s = t[\"station\"]",
+      "    d = t[s == name]",
+      "    g = d.groupby(\"trip_date\")",
+      "    n = g.size()",
+      "    n = n.reindex(w.index)",
+      "    return n.fillna(0)",
+      "",
+      "# Cell 3",
+      "q = stats.linregress(",
+      "    temp, daily(\"Beach\")",
+      ")",
+      "q.slope"
+     ],
+     "explain": "<ul><li>Each degree goes with about 0.66 more trips.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz weather.csv"
+  },
+  {
+   "id": "slope",
+   "lesson": "read-the-slope",
+   "title": "Slope and intercept",
+   "intro": "<p>The <strong>slope</strong> is the change for each 1 more. The <strong>intercept</strong> is the prediction at 0.</p>",
+   "terms": [
+    {
+     "term": "Slope",
+     "say": "How much the prediction changes when the input goes up by 1."
+    },
+    {
+     "term": "Intercept",
+     "say": "The prediction when the input is 0."
+    },
+    {
+     "term": "stderr",
+     "say": "Shows how far the slope could be off. Go 2 of them down and 2 up to get a range."
+    },
+    {
+     "term": "Outside the data",
+     "say": "An input that is smaller or bigger than all the inputs you have. The line may be wrong there."
+    }
+   ],
+   "steps": [
+    "Say the slope with its units.",
+    "Say what 0 means.",
+    "Give a range with stderr.",
+    "Check the smallest and biggest input.",
+    "Do not predict far outside."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/slope-and-intercept.svg",
+     "alt": "The line trips = 68.7 + 5.57 × degrees. At 0 degrees it is at the intercept, about 69 trips. A step of 10 degrees to the right goes about 56 trips up."
+    },
+    {
+     "src": "data-course-3/outside-the-data.svg",
+     "alt": "The line over temperatures. It is solid from -5 to 30 degrees, where there are data, and dashed outside. At -15 degrees it says -15 trips, which is impossible."
+    }
+   ],
+   "example": {
+    "title": "the range of a slope",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>.</p>",
+    "code": [
+     "# Cell 1",
+     "import numpy as np",
+     "from scipy import stats",
+     "x = [1, 2, 3, 4, 5]",
+     "y = [12, 15, 21, 24, 28]",
+     "line = stats.linregress(x, y)",
+     "",
+     "# Cell 2",
+     "e = 2 * line.stderr",
+     "print(line.slope - e)",
+     "line.slope + e"
+    ],
+    "explain": [
+     "The slope is probably between these two numbers."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "line.slope()",
+     "why": "slope is a number, not a tool.",
+     "right": "line.slope"
+    },
+    {
+     "wrong": "line.r",
+     "why": "The number is called rvalue.",
+     "right": "line.rvalue"
+    },
+    {
+     "wrong": "line.slope - line.stderr",
+     "why": "Go 2 stderr for the usual range.",
+     "right": "line.slope - 2*line.stderr"
+    }
+   ],
+   "remember": [
+    "Say the slope with its units: trips for each degree.",
+    "Predict only inside the range of your data.",
+    "A slope shows that two things go together. It does not prove that one causes the other."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Ten degrees",
+     "task": "<p>How many more trips go with 10 degrees more?</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "line = stats.linregress(",
+      "    temp, trips",
+      ")",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "line = stats.linregress(",
+      "    temp, trips",
+      ")",
+      "",
+      "# Cell 3",
+      "10 * line.slope"
+     ],
+     "explain": "<ul><li>About 56 trips.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Smallest and biggest",
+     "task": "<p>Print the smallest and biggest temperature.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "print(temp.min())",
+      "print(temp.max())"
+     ],
+     "explain": "<ul><li>Predict only between -5 and 30 degrees.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz weather.csv"
+  },
+  {
+   "id": "errors",
+   "lesson": "how-wrong-is-it",
+   "title": "Errors",
+   "intro": "<p>An <strong>error</strong> is the real number minus the prediction. The <strong>mean absolute error</strong> sums them up in one number.</p>",
+   "terms": [
+    {
+     "term": "Error",
+     "say": "The real number minus the prediction. Also called a residual."
+    },
+    {
+     "term": "Mean absolute error",
+     "say": "The mean size of the errors, without minus signs. MAE for short."
+    },
+    {
+     "term": "R squared",
+     "say": "The share of the ups and downs that the line explains, from 0 to 1."
+    },
+    {
+     "term": "Prediction range",
+     "say": "From a low to a high number, where most real values fall."
+    }
+   ],
+   "steps": [
+    "Make the predictions.",
+    "Take them away from the real numbers.",
+    "Take the sizes with abs.",
+    "Take the mean.",
+    "Draw the errors."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/error-picture.svg",
+     "alt": "One day on a trip axis. The line said 107.7 trips and there were 124. The error is 124 - 107.7 = 16.3 trips."
+    },
+    {
+     "src": "data-course-3/two-clouds.svg",
+     "alt": "The errors of all days against temperature. Dry days, shown as circles, are mostly above zero. Wet days, shown as crosses, are mostly below zero. So there are two clouds."
+    },
+    {
+     "src": "data-course-3/prediction-range.svg",
+     "alt": "For 20 degrees the line says 180 trips. A band from 125 to 218 trips holds 9 of 10 errors."
+    }
+   ],
+   "example": {
+    "title": "errors of five points",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>.</p>",
+    "code": [
+     "# Cell 1",
+     "import numpy as np",
+     "from scipy import stats",
+     "x = [1, 2, 3, 4, 5]",
+     "y = [12, 15, 21, 24, 28]",
+     "line = stats.linregress(x, y)",
+     "",
+     "# Cell 2",
+     "x = np.array(x)",
+     "s = line.slope * x",
+     "miss = y - line.intercept - s",
+     "abs(miss).mean()"
+    ],
+    "explain": [
+     "The mean size of the five errors."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "miss.mean()",
+     "why": "Plus and minus cancel out.",
+     "right": "abs(miss).mean()"
+    },
+    {
+     "wrong": "line.rvalue",
+     "why": "R squared needs ** 2.",
+     "right": "line.rvalue ** 2"
+    },
+    {
+     "wrong": "abs(miss.mean())",
+     "why": "Take the sizes first, then the mean.",
+     "right": "abs(miss).mean()"
+    }
+   ],
+   "remember": [
+    "Take away the minus signs first. Without that, the mean error is 0 on the data that made the line.",
+    "Compare your error with a plain guess, such as the mean.",
+    "Draw the errors. A pattern means that something is missing."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Biggest error",
+     "task": "<p>Show the biggest error, without minus signs.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "line = stats.linregress(",
+      "    temp, trips",
+      ")",
+      "s = line.slope * temp",
+      "pred = line.intercept + s",
+      "miss = trips - pred",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "line = stats.linregress(",
+      "    temp, trips",
+      ")",
+      "s = line.slope * temp",
+      "pred = line.intercept + s",
+      "miss = trips - pred",
+      "",
+      "# Cell 3",
+      "abs(miss).max()"
+     ],
+     "explain": "<ul><li>It is the day of the festival.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Share within 30",
+     "task": "<p>Which share of days has an error of 30 trips or less?</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "line = stats.linregress(",
+      "    temp, trips",
+      ")",
+      "s = line.slope * temp",
+      "pred = line.intercept + s",
+      "miss = trips - pred",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "line = stats.linregress(",
+      "    temp, trips",
+      ")",
+      "s = line.slope * temp",
+      "pred = line.intercept + s",
+      "miss = trips - pred",
+      "",
+      "# Cell 3",
+      "(abs(miss) <= 30).mean()"
+     ],
+     "explain": "<ul><li>The mean of True and False is the share.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz weather.csv"
+  },
+  {
+   "id": "train-test",
+   "lesson": "train-and-test",
+   "title": "Train and test",
+   "intro": "<p>Make the <strong>model</strong> with <strong>training data</strong>. Judge it with <strong>test data</strong>.</p>",
+   "terms": [
+    {
+     "term": "Model",
+     "say": "A rule that turns inputs into a prediction. Our line is a model."
+    },
+    {
+     "term": "Training data",
+     "say": "The rows that you use to make the model."
+    },
+    {
+     "term": "Test data",
+     "say": "Rows that the model has never seen. You use them to check it."
+    },
+    {
+     "term": "Overfitting",
+     "say": "The model learns the training data by heart, luck included. It is then worse on new data."
+    }
+   ],
+   "steps": [
+    "Split the days by time.",
+    "Train on the past.",
+    "Predict the later days.",
+    "Work out the test error.",
+    "Compare with a plain guess."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/train-and-test.svg",
+     "alt": "The days are in order of time. The 365 days of 2025 are training data and make the model. The 334 days of 2026 are test data and check it."
+    },
+    {
+     "src": "data-course-3/by-heart.svg",
+     "alt": "Errors in trips. Learning by heart: 0 on the days of 2025 and 34.7 on the days of 2026. The line: 23.8 and 24.8."
+    }
+   ],
+   "example": {
+    "title": "split and test",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then look at both errors.</p>",
+    "code": [
+     "# Cell 1",
+     "import numpy as np",
+     "import pandas as pd",
+     "from scipy import stats",
+     "t = pd.read_csv(",
+     "    \"trips.csv\",",
+     "    parse_dates=[\"trip_date\"]",
+     ")",
+     "w = pd.read_csv(",
+     "    \"weather.csv\",",
+     "    parse_dates=[\"date\"]",
+     ")",
+     "w = w.drop_duplicates()",
+     "w = w.set_index(\"date\")",
+     "g = t.groupby(\"trip_date\")",
+     "w[\"trips\"] = g.size()",
+     "temp = w[\"max_temp\"]",
+     "trips = w[\"trips\"]",
+     "def mae(real, pred):",
+     "    miss = abs(real - pred)",
+     "    return miss.mean()",
+     "",
+     "# Cell 2",
+     "train = w.loc[\"2025\"]",
+     "test = w.loc[\"2026\"]",
+     "print(len(train), len(test))",
+     "",
+     "# Cell 3",
+     "line = stats.linregress(",
+     "    train[\"max_temp\"],",
+     "    train[\"trips\"]",
+     ")",
+     "def guess(d):",
+     "    x = d[\"max_temp\"]",
+     "    s = line.slope * x",
+     "    return line.intercept + s",
+     "",
+     "# Cell 4",
+     "for d in [train, test]:",
+     "    p = guess(d)",
+     "    print(mae(d[\"trips\"], p))"
+    ],
+    "explain": [
+     "23.8 on the training days and 24.8 on the test days."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "mae(test[\"trips\"],\n    train[\"trips\"])",
+     "why": "The dates differ, so this gives nan without an error. Use .values, or predict the test days.",
+     "right": "mae(test[\"trips\"],\n    guess(test))"
+    },
+    {
+     "wrong": "w.loc[2025]",
+     "why": "Put the year in quote marks.",
+     "right": "w.loc[\"2025\"]"
+    },
+    {
+     "wrong": "test = w.loc[\"2025\"]",
+     "why": "The test days must be new.",
+     "right": "test = w.loc[\"2026\"]"
+    }
+   ],
+   "remember": [
+    "Judge a model only on data that it has not seen.",
+    "For a forecast, train on the past and test on later days.",
+    "An error of 0 on the training data is a warning, not a success."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the days",
+     "task": "<p>Print how many days each half of 2025 has.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "",
+      "# Cell 2",
+      "a = w.loc[\"2025-01\":\"2025-06\"]",
+      "b = w.loc[\"2025-07\":\"2025-12\"]",
+      "print(len(a), len(b))"
+     ],
+     "explain": "<ul><li>181 and 184 days.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Train on a half year",
+     "task": "<p>Train the line on January to June 2025, and test it on 2026.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "def mae(real, pred):",
+      "    miss = abs(real - pred)",
+      "    return miss.mean()",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "def mae(real, pred):",
+      "    miss = abs(real - pred)",
+      "    return miss.mean()",
+      "",
+      "# Cell 2",
+      "train = w.loc[",
+      "    \"2025-01\":\"2025-06\"",
+      "]",
+      "test = w.loc[\"2026\"]",
+      "",
+      "# Cell 3",
+      "line = stats.linregress(",
+      "    train[\"max_temp\"],",
+      "    train[\"trips\"]",
+      ")",
+      "def guess(d):",
+      "    x = d[\"max_temp\"]",
+      "    s = line.slope * x",
+      "    return line.intercept + s",
+      "",
+      "# Cell 4",
+      "p = guess(test)",
+      "mae(test[\"trips\"], p)"
+     ],
+     "explain": "<ul><li>The test error shows if half a year is enough.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz weather.csv"
+  },
+  {
+   "id": "inputs",
+   "lesson": "more-than-one-cause",
+   "title": "Several inputs",
+   "intro": "<p>Put the inputs side by side with <strong>column_stack</strong>, and find the slopes with <strong>lstsq</strong>.</p>",
+   "terms": [
+    {
+     "term": "0/1 column",
+     "say": "A yes-or-no fact as a number. 1 is yes and 0 is no."
+    },
+    {
+     "term": "column_stack",
+     "say": "Puts columns side by side in one table of numbers."
+    },
+    {
+     "term": "lstsq",
+     "say": "Finds the best slopes for several inputs at once. The slopes are its first result."
+    },
+    {
+     "term": "@",
+     "say": "Multiplies each input by its slope and adds everything up."
+    }
+   ],
+   "steps": [
+    "Make yes-or-no columns as 0 and 1.",
+    "Build a table with a column of ones.",
+    "Find the slopes on the training days.",
+    "Predict with @.",
+    "Test if each input helps."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/more-inputs.svg",
+     "alt": "The model for one day with 20 degrees, dry, on a weekday. Start 92.1, add 5.58 × 20 for temperature, take 53.5 × 0 for wet and 24.1 × 0 for the weekend. The prediction is about 204 trips."
+    },
+    {
+     "src": "data-course-3/useless-inputs.svg",
+     "alt": "Errors with 100 columns of random numbers added. The training error falls from 8.6 to 7.4. The test error rises from 9.7 to 11.4."
+    }
+   ],
+   "example": {
+    "title": "two inputs",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>.</p>",
+    "code": [
+     "# Cell 1",
+     "import numpy as np",
+     "",
+     "# Cell 2",
+     "a = [1, 2, 3, 4]",
+     "w = [0, 1, 0, 1]",
+     "y = [10, 7, 14, 11]",
+     "one = np.ones(4)",
+     "x = np.column_stack(",
+     "    [one, a, w]",
+     ")",
+     "b = np.linalg.lstsq(x, y)[0]",
+     "b.round(2)"
+    ],
+    "explain": [
+     "It finds 8, 2 and -5: the intercept and two slopes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "np.lstsq(x, y)",
+     "why": "It is in np.linalg.",
+     "right": "np.linalg.lstsq(x, y)"
+    },
+    {
+     "wrong": "b = np.linalg.lstsq(x, y)",
+     "why": "The slopes are the first result.",
+     "right": "b = np.linalg.lstsq(x, y)[0]"
+    },
+    {
+     "wrong": "table(test) * b",
+     "why": "Use @ to add up for each day.",
+     "right": "table(test) @ b"
+    }
+   ],
+   "remember": [
+    "Each slope counts with the other inputs held the same. Do not forget the column of ones: it gives the intercept.",
+    "More inputs always fit the training data at least as well. Only the test shows if they help.",
+    "An input that helps to predict is not always a cause."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One day by hand",
+     "task": "<p>Predict a dry weekday with 15 degrees.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "rain = w[\"rain_mm\"] > 0",
+      "end = w.index.dayofweek > 4",
+      "w[\"wet\"] = rain.astype(int)",
+      "w[\"end\"] = end.astype(int)",
+      "",
+      "# Cell 2",
+      "def mae(real, pred):",
+      "    miss = abs(real - pred)",
+      "    return miss.mean()",
+      "train = w.loc[\"2025\"]",
+      "test = w.loc[\"2026\"]",
+      "print(len(train), len(test))",
+      "",
+      "# Cell 3",
+      "def table(d):",
+      "    return np.column_stack([",
+      "        np.ones(len(d)),",
+      "        d[\"max_temp\"],",
+      "        d[\"wet\"],",
+      "        d[\"end\"]",
+      "    ])",
+      "",
+      "# Cell 4",
+      "b = np.linalg.lstsq(",
+      "    table(train),",
+      "    train[\"trips\"]",
+      ")[0]",
+      "",
+      "# Cell 5",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "rain = w[\"rain_mm\"] > 0",
+      "end = w.index.dayofweek > 4",
+      "w[\"wet\"] = rain.astype(int)",
+      "w[\"end\"] = end.astype(int)",
+      "",
+      "# Cell 2",
+      "def mae(real, pred):",
+      "    miss = abs(real - pred)",
+      "    return miss.mean()",
+      "train = w.loc[\"2025\"]",
+      "test = w.loc[\"2026\"]",
+      "print(len(train), len(test))",
+      "",
+      "# Cell 3",
+      "def table(d):",
+      "    return np.column_stack([",
+      "        np.ones(len(d)),",
+      "        d[\"max_temp\"],",
+      "        d[\"wet\"],",
+      "        d[\"end\"]",
+      "    ])",
+      "",
+      "# Cell 4",
+      "b = np.linalg.lstsq(",
+      "    table(train),",
+      "    train[\"trips\"]",
+      ")[0]",
+      "",
+      "# Cell 5",
+      "day = [1, 15, 0, 0]",
+      "day @ b"
+     ],
+     "explain": "<ul><li>About 176 trips.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only the weekend",
+     "task": "<p>Use temperature and weekend only. Show the test error.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "rain = w[\"rain_mm\"] > 0",
+      "end = w.index.dayofweek > 4",
+      "w[\"wet\"] = rain.astype(int)",
+      "w[\"end\"] = end.astype(int)",
+      "",
+      "# Cell 2",
+      "def mae(real, pred):",
+      "    miss = abs(real - pred)",
+      "    return miss.mean()",
+      "train = w.loc[\"2025\"]",
+      "test = w.loc[\"2026\"]",
+      "print(len(train), len(test))",
+      "",
+      "# Cell 3",
+      "def table(d):",
+      "    return np.column_stack([",
+      "        np.ones(len(d)),",
+      "        d[\"max_temp\"],",
+      "        d[\"wet\"]",
+      "    ])",
+      "",
+      "# Cell 4",
+      "b = np.linalg.lstsq(",
+      "    table(train),",
+      "    train[\"trips\"]",
+      ")[0]",
+      "",
+      "# Cell 5",
+      "pred = table(test) @ b",
+      "mae(test[\"trips\"], pred)"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "rain = w[\"rain_mm\"] > 0",
+      "end = w.index.dayofweek > 4",
+      "w[\"wet\"] = rain.astype(int)",
+      "w[\"end\"] = end.astype(int)",
+      "",
+      "# Cell 2",
+      "def mae(real, pred):",
+      "    miss = abs(real - pred)",
+      "    return miss.mean()",
+      "train = w.loc[\"2025\"]",
+      "test = w.loc[\"2026\"]",
+      "print(len(train), len(test))",
+      "",
+      "# Cell 3",
+      "def table(d):",
+      "    return np.column_stack([",
+      "        np.ones(len(d)),",
+      "        d[\"max_temp\"],",
+      "        d[\"end\"]",
+      "    ])",
+      "",
+      "# Cell 4",
+      "b = np.linalg.lstsq(",
+      "    table(train),",
+      "    train[\"trips\"]",
+      ")[0]",
+      "",
+      "# Cell 5",
+      "pred = table(test) @ b",
+      "mae(test[\"trips\"], pred)"
+     ],
+     "explain": "<ul><li>Without rain, the error is much bigger than 9.7.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz weather.csv"
+  },
+  {
+   "id": "forecast",
+   "lesson": "a-simple-forecast-to-beat",
+   "title": "Forecasts",
+   "intro": "<p>A model is useful only if it beats a <strong>simple forecast</strong>. Watch for <strong>data leaks</strong>.</p>",
+   "terms": [
+    {
+     "term": "Simple forecast",
+     "say": "A guess that needs no model. A model is useful only if it does better. Also called a baseline."
+    },
+    {
+     "term": "shift",
+     "say": "Moves a column down, so that each day gets the value of an earlier day."
+    },
+    {
+     "term": "Data leak",
+     "say": "The model uses something that you cannot know yet. It looks better than it is."
+    },
+    {
+     "term": "Safety margin",
+     "say": "An extra amount on top of the prediction, so that you rarely have too few."
+    }
+   ],
+   "steps": [
+    "Make a simple forecast.",
+    "Use the same test days for both.",
+    "Use only what you know the evening before.",
+    "Add a margin from past errors.",
+    "Say how sure you are."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/shift.svg",
+     "alt": "A column of trips, 124, 133 and 126 (made-up numbers), and the same column moved down by one row with shift(1). The first row is then empty."
+    },
+    {
+     "src": "data-course-3/data-leak.svg",
+     "alt": "Eight days in a row, and today is day 8. A mean of the 7 days before today uses days 1 to 7. A mean with a leak uses days 2 to 8, which includes today."
+    },
+    {
+     "src": "data-course-3/safety-margin.svg",
+     "alt": "A forecast of 137 trips and a margin of 14 trips on top of it give a plan for 151 trips."
+    }
+   ],
+   "example": {
+    "title": "the same day last week",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>.</p>",
+    "code": [
+     "# Cell 1",
+     "import numpy as np",
+     "import pandas as pd",
+     "from scipy import stats",
+     "t = pd.read_csv(",
+     "    \"trips.csv\",",
+     "    parse_dates=[\"trip_date\"]",
+     ")",
+     "w = pd.read_csv(",
+     "    \"weather.csv\",",
+     "    parse_dates=[\"date\"]",
+     ")",
+     "w = w.drop_duplicates()",
+     "w = w.set_index(\"date\")",
+     "g = t.groupby(\"trip_date\")",
+     "w[\"trips\"] = g.size()",
+     "temp = w[\"max_temp\"]",
+     "trips = w[\"trips\"]",
+     "def mae(real, pred):",
+     "    miss = abs(real - pred)",
+     "    return miss.mean()",
+     "",
+     "# Cell 2",
+     "p = w[\"trips\"].shift(7)",
+     "mae(w.loc[\"2026\", \"trips\"],",
+     "    p.loc[\"2026\"])"
+    ],
+    "explain": [
+     "The error is 35.5 trips."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "p = real.rolling(7).mean()",
+     "why": "This includes today.",
+     "right": "p = real.shift(1)\np = p.rolling(7).mean()"
+    },
+    {
+     "wrong": "real.shift(-1)",
+     "why": "This takes tomorrow's value.",
+     "right": "real.shift(1)"
+    },
+    {
+     "wrong": "np.floor(y + more)",
+     "why": "Round up, to have enough.",
+     "right": "np.ceil(y + more)"
+    }
+   ],
+   "remember": [
+    "Try the simple forecast first, and use the same test days for both.",
+    "Ask of each input: will I know it the evening before?",
+    "A prediction is a middle number. If too few is a problem, add a safety margin."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Three days",
+     "task": "<p>Show the error of the mean of the last 3 days.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "def mae(real, pred):",
+      "    miss = abs(real - pred)",
+      "    return miss.mean()",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "def mae(real, pred):",
+      "    miss = abs(real - pred)",
+      "    return miss.mean()",
+      "",
+      "# Cell 2",
+      "p = w[\"trips\"].shift(1)",
+      "p = p.rolling(3).mean()",
+      "mae(w.loc[\"2026\", \"trips\"],",
+      "    p.loc[\"2026\"])"
+     ],
+     "explain": "<ul><li>Compare it with 29.3 for 7 days.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A bigger margin",
+     "task": "<p>Show the margin that was enough on 95 of 100 test days.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "rain = w[\"rain_mm\"] > 0",
+      "end = w.index.dayofweek > 4",
+      "w[\"wet\"] = rain.astype(int)",
+      "w[\"end\"] = end.astype(int)",
+      "",
+      "# Cell 2",
+      "def mae(real, pred):",
+      "    miss = abs(real - pred)",
+      "    return miss.mean()",
+      "train = w.loc[\"2025\"]",
+      "test = w.loc[\"2026\"]",
+      "print(len(train), len(test))",
+      "",
+      "# Cell 3",
+      "def table(d):",
+      "    return np.column_stack([",
+      "        np.ones(len(d)),",
+      "        d[\"max_temp\"],",
+      "        d[\"wet\"],",
+      "        d[\"end\"]",
+      "    ])",
+      "",
+      "# Cell 4",
+      "b = np.linalg.lstsq(",
+      "    table(train),",
+      "    train[\"trips\"]",
+      ")[0]",
+      "",
+      "# Cell 5",
+      "pred = table(test) @ b",
+      "e = test[\"trips\"] - pred",
+      "",
+      "# Cell 6",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "temp = w[\"max_temp\"]",
+      "trips = w[\"trips\"]",
+      "rain = w[\"rain_mm\"] > 0",
+      "end = w.index.dayofweek > 4",
+      "w[\"wet\"] = rain.astype(int)",
+      "w[\"end\"] = end.astype(int)",
+      "",
+      "# Cell 2",
+      "def mae(real, pred):",
+      "    miss = abs(real - pred)",
+      "    return miss.mean()",
+      "train = w.loc[\"2025\"]",
+      "test = w.loc[\"2026\"]",
+      "print(len(train), len(test))",
+      "",
+      "# Cell 3",
+      "def table(d):",
+      "    return np.column_stack([",
+      "        np.ones(len(d)),",
+      "        d[\"max_temp\"],",
+      "        d[\"wet\"],",
+      "        d[\"end\"]",
+      "    ])",
+      "",
+      "# Cell 4",
+      "b = np.linalg.lstsq(",
+      "    table(train),",
+      "    train[\"trips\"]",
+      ")[0]",
+      "",
+      "# Cell 5",
+      "pred = table(test) @ b",
+      "e = test[\"trips\"] - pred",
+      "",
+      "# Cell 6",
+      "e.quantile(0.95)"
+     ],
+     "explain": "<ul><li>It is bigger than the margin for 9 of 10.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz weather.csv"
+  }
+ ]
+}

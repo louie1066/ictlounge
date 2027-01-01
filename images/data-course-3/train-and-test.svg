@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The days are in order of time. The 365 days of 2025 are training data and make the model. The 334 days of 2026 are test data and check it.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Train, then test</text>
+  <path d="M60 96H580" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="320" y="80" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">time</text>
+  <rect x="16" y="124" width="316" height="110" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="174.0" y="169.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2025: 365 days</text>
+  <text x="174.0" y="205.28" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">training data</text>
+  <rect x="348" y="124" width="276" height="110" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="486.0" y="169.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2026: 334 days</text>
+  <text x="486.0" y="205.28" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">test data</text>
+  <path d="M174 244V290" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M486 244V290" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="76" y="300" width="196" height="80" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="174.0" y="347.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">make the model</text>
+  <rect x="388" y="300" width="196" height="80" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="486.0" y="347.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">check it</text>
+  <path d="M280 340H378" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="16" y="412" width="608" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The test days are new to the model</text>
+</svg>

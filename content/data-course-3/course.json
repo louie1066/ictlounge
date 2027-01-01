@@ -207,7 +207,16 @@
   {
    "number": 8,
    "title": "Predict",
-   "summary": "Draw the best line through your data, measure how wrong it is, and make a simple forecast."
+   "summary": "Draw the best line through your data, measure how wrong it is, and make a simple forecast.",
+   "picture": {
+    "src": "data-course-3/section-8-predict.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Round dots rising from left to right with a straight line through them. The line goes on as dashes to a question mark"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "db": "trips.csv.gz weather.csv"
   },
   {
    "number": 9,

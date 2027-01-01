@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Errors with 100 columns of random numbers added. The training error falls from 8.6 to 7.4. The test error rises from 9.7 to 11.4.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">100 columns of random numbers</text>
+  <text x="165" y="80" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">training error</text>
+  <rect x="60.0" y="185.2" width="90.0" height="154.8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="105" y="175.20000000000002" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8.6</text>
+  <text x="105" y="370" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">before</text>
+  <rect x="180.0" y="206.8" width="90.0" height="133.2" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="225" y="196.79999999999998" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7.4</text>
+  <text x="225" y="370" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">after</text>
+  <path d="M44 340H286" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="80" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">test error</text>
+  <rect x="370.0" y="165.4" width="90.0" height="174.6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="415" y="155.4" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9.7</text>
+  <text x="415" y="370" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">before</text>
+  <rect x="490.0" y="134.8" width="90.0" height="205.2" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="535" y="124.79999999999998" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">11.4</text>
+  <text x="535" y="370" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">after</text>
+  <path d="M354 340H596" fill="none" stroke="#475569" stroke-width="3"/>
+  <rect x="16" y="412" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Better on old days, worse on new days</text>
+</svg>

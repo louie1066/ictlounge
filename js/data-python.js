@@ -11,7 +11,7 @@
   /* ---------- 1. The engine ---------- */
 
   var LIMIT = 30000;   // ms for one job, not counting the start of Python
-  var SRC = new URL("data-worker.js?v=8", document.currentScript.src).href;
+  var SRC = new URL("data-worker.js?v=9", document.currentScript.src).href;
   var worker = null, ready = null, settle = null, jobs = {}, nextId = 1, wanted = ["pandas"], folder = {};
   var api = { onstate: null, startMs: 0 };
 
@@ -88,22 +88,27 @@
     switch (e.type) {
     case "NameError":
       if (e.name === "stats") { return "Python does not know stats yet. First run a cell with: from scipy import stats"; }
+      if (e.name === "linregress") { return "linregress is in stats. Write stats.linregress(x, y)."; }
       if (e.name === "rng") { return "Python does not know rng yet. First make it: rng = np.random.default_rng(1)"; }
       if (LIBS[e.name]) { return "Python does not know " + e.name + " yet. First run a cell with: import " + LIBS[e.name] + " as " + e.name; }
       return "Python does not know the name " + e.name + "." + (did || " If you make it in another cell, run that cell first. If not, check the spelling.");
     case "KeyError":
+      if (/^20\d\d$/.test(e.name || m.replace(/'/g, ""))) { return "To choose a year, write .loc and put the year in quote marks: w.loc[\"2025\"]"; }
       if (/^\('/.test(e.name)) { return "To choose more than one column, use two pairs of square brackets: df[[\"name\", \"bikes\"]]"; }
       if (/^\d{4}-\d\d(-\d\d)?$/.test(e.name) && !e.near) { return "There are no rows for " + e.name + ". Check that the row labels are real dates, and that you wrote .loc."; }
       if (e.near === e.name && !/not found in axis/.test(m)) { return "This table has no column called " + e.name + ", but another table has one. Check the table name. In a merge, use left_on and right_on when the two tables have different names for the key."; }
       if (/not found in axis/.test(m) && e.near === e.name) { return "drop looks for a row called " + e.name + ". To leave out a column, write: columns=\"" + e.name + "\""; }
       return "There is no column or label called " + e.name + "." + (did || " Check the spelling and the capital letters.");
     case "FileNotFoundError": return "There is no file called " + e.name + "." + (did || " Check the file name.");
-    case "ModuleNotFoundError": return "There is no library called " + e.name + " here." + did;
+    case "ModuleNotFoundError": if (/sklearn/.test(m)) { return "This page does not have scikit-learn. Use stats.linregress for one input, or np.linalg.lstsq for more."; }
+      return "There is no library called " + e.name + " here." + did;
     case "ImportError": return /from 'scipy'/.test(m) ? "Write: from scipy import stats" : "There is no tool with this name in that library. Check the spelling.";
     case "NotImplementedError": return /small SciPy/.test(m) ? "This page has a small SciPy with the common tests. This tool is not in it." : "Read the last line of the message. It says what went wrong.";
     case "AttributeError":
       if (/^'(function|method)' object/.test(m)) { return "Round brackets are missing. Write them after the name of the tool, such as r.confidence_interval()."; }
       if (/^module 'scipy/.test(m) && !e.near) { return "stats has no tool called " + e.name + " here. Check the spelling. This page has a small SciPy with the common tests."; }
+      if (/^'LinregressResult'/.test(m)) { return "The line has no number called " + e.name + ". It has slope, intercept, rvalue, pvalue and stderr."; }
+      if (/^module 'numpy'/.test(m) && e.name === "lstsq") { return "Write np.linalg.lstsq(table, outcome)."; }
       if (/^module 'numpy'/.test(m) && e.name === "default_rng") { return "Write np.random.default_rng(1)."; }
       var tool = /GroupBy' object has no attribute '(\w+)'|^'(\w+)' is not a valid function/.exec(m);
       if (/^'numpy\.ndarray'/.test(m) && /^(plot|bar|barh|hist|scatter|legend|set_\w+)$/.test(e.name)) { return "axs holds several charts. Choose one with axs[0, 0], or use axs.flat in a loop."; }
@@ -129,6 +134,10 @@
       var key = /unexpected keyword argument '(\w+)'\. Did you mean '(\w+)'/.exec(m);
       if (key) { return "This tool has no setting called " + key[1] + ". Did you mean " + key[2] + "?"; }
       if (/^'numpy\.\w+' object is not callable/.test(m)) { return "This is a number, not a tool. Leave out the round brackets after it."; }
+      if (/^'LinregressResult' object is not callable/.test(m)) { return "The line is not a tool. To predict, write line.intercept + line.slope * 20."; }
+      if (/^linregress\(\) missing/.test(m)) { return "linregress needs two columns, first the input and then the outcome: stats.linregress(x, y)"; }
+      if (/^column_stack\(\) takes/.test(m)) { return "Put square brackets around the columns: np.column_stack([a, b])"; }
+      if (/^lstsq\(\) missing/.test(m)) { return "lstsq needs the table and the outcome, with a comma between them."; }
       if (/^ttest_ind\(\) missing/.test(m)) { return "ttest_ind needs two groups: stats.ttest_ind(a, b)"; }
       if (/^crosstab\(\) missing/.test(m)) { return "crosstab needs two columns, with a comma between them."; }
       if (/between instances of '\w+Result'/.test(m)) { return "r holds several numbers. Compare the p-value: r.pvalue < 0.05"; }
@@ -141,6 +150,8 @@
       if (/^ufunc|did not contain a loop/.test(m)) { return "This array holds text, so Python cannot do maths with it. Look for quote marks around a number."; }
       if (/between instances of 'list'/.test(m)) { return "You cannot compare a whole list with a number. Turn the list into an array first: np.array(...)"; }
       if (/must be str|concatenate str|unsupported operand/.test(m)) { return "Text and numbers cannot be used together here. Check the type of each value."; }
+      var few = /^(\w+)\(\) missing (\d+) required positional arg/.exec(m);
+      if (few) { return few[1] + " needs " + (few[2] === "1" ? "one more value" : few[2] + " more values") + " inside the round brackets."; }
       return "One of the values has the wrong type for this.";
     case "MergeError":
       if (/not unique/.test(m)) { return "The merge stopped, because validate found the same key more than once" + (/in right/.test(m) ? " in the second table" : /in left/.test(m) ? " in the first table" : "") + ". Look for repeats with duplicated()."; }
@@ -148,6 +159,11 @@
       return "These two tables cannot be joined like this. Check the keys.";
     case "IntCastingNaNError": return "Whole numbers cannot hold missing values. Leave out those rows with dropna first, or keep the decimals.";
     case "ValueError":
+      if (/concatenation axis must match/.test(m)) { return "The columns do not have the same number of rows."; }
+      if (/^Incompatible dimensions/.test(m)) { return "The table and the outcome do not have the same number of rows. Take both from the same days."; }
+      if (/^setting an array element with a sequence/.test(m) && /@/.test(e.code)) { return "lstsq gives back several results. The slopes are the first one: write [0] after its last bracket."; }
+      if (/^matmul/.test(m)) { return "@ needs one number for each slope. Put the table or the day first, then @ b. A day starts with a 1."; }
+      if (/shapes \(\d+,\) \(\d+,\d+\)/.test(m)) { return "This table has many columns, but you need one number for each day. Use @, not *, to work out the predictions."; }
       if (/expected frequencies has a zero/.test(m)) { return "One row or column of this table has only zeros. Take it out first."; }
       if (/^x and y must (have same first dimension|be the same size)|^shape mismatch: objects cannot be broadcast/.test(m)) { return "The two lists do not have the same length."; }
       if (/^'c' argument has \d+ elements/.test(m)) { return "c needs one number for each dot."; }

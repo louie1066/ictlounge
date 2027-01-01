@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The model for one day with 20 degrees, dry, on a weekday. Start 92.1, add 5.58 × 20 for temperature, take 53.5 × 0 for wet and 24.1 × 0 for the weekend. The prediction is about 204 trips.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A model with three inputs</text>
+  <text x="320" y="74" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">a dry weekday with 20 degrees</text>
+  <text x="30" y="152" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">start</text>
+  <rect x="200" y="124" width="90" height="42" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="245.0" y="152.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="314" y="152" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">×</text>
+  <rect x="338" y="124" width="120" height="42" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="398.0" y="152.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">92.1</text>
+  <text x="482" y="152" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="506" y="124" width="110" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="561.0" y="152.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">92.1</text>
+  <text x="30" y="202" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">temperature</text>
+  <rect x="200" y="174" width="90" height="42" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="245.0" y="202.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">20</text>
+  <text x="314" y="202" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">×</text>
+  <rect x="338" y="174" width="120" height="42" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="398.0" y="202.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5.58</text>
+  <text x="482" y="202" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="506" y="174" width="110" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="561.0" y="202.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">111.6</text>
+  <text x="30" y="252" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">wet</text>
+  <rect x="200" y="224" width="90" height="42" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="245.0" y="252.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="314" y="252" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">×</text>
+  <rect x="338" y="224" width="120" height="42" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="398.0" y="252.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">-53.5</text>
+  <text x="482" y="252" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="506" y="224" width="110" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="561.0" y="252.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="30" y="302" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">weekend</text>
+  <rect x="200" y="274" width="90" height="42" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="245.0" y="302.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="314" y="302" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">×</text>
+  <rect x="338" y="274" width="120" height="42" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="398.0" y="302.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">-24.1</text>
+  <text x="482" y="302" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="506" y="274" width="110" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="561.0" y="302.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="245" y="112" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">day</text>
+  <text x="398" y="112" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">slopes b</text>
+  <path d="M506 330H616" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="561" y="362" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">203.7</text>
+  <rect x="16" y="412" width="608" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">day @ b multiplies and adds</text>
+</svg>

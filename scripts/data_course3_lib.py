@@ -23,11 +23,12 @@ from make_data_course3_pics4 import ALT as ALT4   # noqa: E402
 from make_data_course3_pics5 import ALT as ALT5   # noqa: E402
 from make_data_course3_pics6 import ALT as ALT6   # noqa: E402
 from make_data_course3_pics7 import ALT as ALT7   # noqa: E402
+from make_data_course3_pics8 import ALT as ALT8   # noqa: E402
 
 os.environ["MPLBACKEND"] = "Agg"   # Section 6: charts as pictures, no windows
 
 ROOT = Path(__file__).resolve().parent.parent
-ALT = ALT1 | ALT2 | ALT3 | ALT4 | ALT5 | ALT6 | ALT7
+ALT = ALT1 | ALT2 | ALT3 | ALT4 | ALT5 | ALT6 | ALT7 | ALT8
 DC3, DATA, MAX = ROOT / "content" / "data-course-3", ROOT / "files" / "data-course-3", 30
 LONG = {"import matplotlib.pyplot as plt"}   # 31 characters, and it fits at 390 pixels (approved by Mark, 1 Jan 2027)
 
