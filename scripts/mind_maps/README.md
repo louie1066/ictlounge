@@ -25,7 +25,9 @@ one below it, right column. `=== page 1 / 1 ^ 1 / 2` fixes that (left / above ^ 
 
     lesson item :: words on the map + more words on the map
 
-## Standard branching map (trial, Unit 1)
+## Standard branching maps (all units, not published)
 
-`python3 scripts/mind_maps/branch.py OUT 1` builds `branch-01.txt` as one A3 page: centre, curved branches, no tables.
-`# heading | colour | R or L` starts a main branch on the right or left; `-`, `--`, `---` go deeper. The text is made as large as fits.
+`python3 scripts/mind_maps/branch.py OUT [units]` builds `branch-NN.txt` on A3: centre, curved branches, no tables.
+`# heading | colour | R or L` starts a main branch on the right or left; `-`, `--` go deeper; `{name}` = icon; `=== page` starts another page.
+The text is made as large as fits (8 pt at least); `problems` must be 0. Lesson items it lists as missing need a check by eye.
+`install.py` does not handle these yet.
