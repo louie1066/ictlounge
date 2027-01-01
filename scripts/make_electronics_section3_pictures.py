@@ -38,11 +38,11 @@ def main():
     p = Pic("Inside a breadboard. Holes a to e in a column are joined by a metal strip, and so are holes f to j. The gap keeps them apart")
     p.raw(board([(2, False), (4, True)]))
     labels(p)
-    for x, y, t in ((xs(4) + 40, 345, "a to e joined"), (xs(1) + 20, 145, "f to j joined")):
-        p.rect(x - 20, y - 28, 200 if x > 300 else 190, 44, AMBER, 10)
-        p.text(x - 20 + (100 if x > 300 else 95), y + 3, t, 24, True)
+    for x, y, t in ((xs(3) + 2, 345, "a to e joined"), (xs(1) + 20, 145, "f to j joined")):
+        p.rect(x - 20, y - 28, 200 if x > 200 else 190, 44, AMBER, 10)
+        p.text(x - 20 + (100 if x > 200 else 95), y + 3, t, 24, True)
     p.text(320, 478 - 6, "The gap keeps them apart", 24, True)
-    save("s3-inside.svg", p)
+    save("s3-inside-v2.svg", p)
 
     p = Pic("A breadboard with a red plus rail and a blue minus rail. The battery is joined to them, and jumper wires take power into the columns")
     p.raw(rect(40, 30, 560, 280, "#f8fafc", 14, LINE, 3))

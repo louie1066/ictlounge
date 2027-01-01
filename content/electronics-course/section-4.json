@@ -1517,7 +1517,7 @@
     },
     {
      "type": "learn",
-     "title": "Your own resistor",
+     "title": "One resistor for each LED",
      "html": "<p>In a parallel circuit, give <strong>each LED its own resistor</strong>. Then each LED gets its own safe current.</p>",
      "image": {
       "src": "electronics-course/s4-branch-gap.svg",
@@ -2066,7 +2066,7 @@
       "resistance",
       "colour"
      ],
-     "explain": "Series shares voltage. Parallel shares nothing but the battery.",
+     "explain": "Parts in series share the voltage. Each parallel branch gets all of it.",
      "title": "Question 9 of 10: fill in the blanks"
     },
     {

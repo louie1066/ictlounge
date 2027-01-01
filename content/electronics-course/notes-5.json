@@ -1,6 +1,6 @@
 {
  "title": "Section 5 Notes: Parts That Do More",
- "summary": "Detailed notes for Section 5 of Electronics Basic: diodes, capacitors, microfarads, transistors and a touch light project, with diagrams, worked examples and practice tasks.",
+ "summary": "Notes for Section 5 of Electronics Basic: diodes, capacitors, transistors and a touch light, with diagrams, worked examples and practice tasks.",
  "concepts": [
   {
    "id": "diodes",
@@ -303,7 +303,7 @@
     "intro": "<p>The base is fed from 9 V through 10 kΩ. The base and emitter use about 0.7 V.</p>",
     "explain": [
      "9 − 0.7 = 8.3 V across the resistor.",
-     "8.3 ÷ 10,000 = 0.00083 A, or about 0.83 mA.",
+     "8.3 ÷ 10 000 = 0.00083 A, or about 0.83 mA.",
      "The LED gets about 14.7 mA, which is about 18 times as much."
     ]
    },
@@ -380,7 +380,7 @@
     "intro": "<p>On our bench, a firm finger is about 100 kΩ.</p>",
     "explain": [
      "With the 10 kΩ resistor, that is 110 kΩ.",
-     "8.3 ÷ 110,000 = about 0.000075 A, or 0.075 mA.",
+     "8.3 ÷ 110 000 = about 0.000075 A, or 0.075 mA.",
      "The LED gets about 14.5 mA, which is almost 200 times as much."
     ]
    },

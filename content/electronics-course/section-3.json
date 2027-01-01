@@ -10,7 +10,7 @@
      "title": "Holes joined in groups",
      "html": "<p>A <strong>breadboard</strong> lets you build a circuit by pushing legs into holes.</p><!--term--><p>Under the plastic are strips of metal. They join the holes for you.</p><ul><li>The five holes a, b, c, d and e in one column are joined.</li><li>The five holes f, g, h, i and j in one column are joined.</li><li>The gap in the middle keeps the two groups apart.</li><li>One column is <strong>not</strong> joined to the next.</li></ul>",
      "image": {
-      "src": "electronics-course/s3-inside.svg",
+      "src": "electronics-course/s3-inside-v2.svg",
       "alt": "Inside a breadboard: holes a to e in a column are joined by a metal strip, and so are holes f to j. The gap keeps them apart",
       "width": 640,
       "height": 480
@@ -815,6 +815,10 @@
        },
        {
         "say": "Tap <b>470 Ω</b> under the board.",
+        "tap": [
+         "R1",
+         "value:470"
+        ],
         "done": {
          "type": "amps",
          "of": "led",
@@ -1922,7 +1926,7 @@
     {
      "type": "learn",
      "title": "Project: Morse Signaller",
-     "html": "<p>Before the telephone, people sent messages along wires as clicks. They used <strong>Morse code</strong>. You can send it as flashes or beeps too.</p><!--term--><p>You will send it with a light and a <strong>push button</strong>.</p><!--term--><ul><li>A dot is a short flash.</li><li>A dash is a long flash, three times as long.</li></ul>",
+     "html": "<p>Before the telephone, people sent messages along wires as clicks. They used <strong>Morse code</strong>. You can send it as flashes or beeps too.</p><!--term--><p>You will send it with a light and a <strong>push button</strong>.</p><!--term--><ul><li>A dot is a short flash.</li><li>A dash is a long flash, three times as long.</li></ul><p>With real parts: a push button has four legs. Push it in across the gap in the middle of the breadboard.</p>",
      "image": {
       "src": "electronics-course/s3-morse.svg",
       "alt": "SOS in Morse code: three short flashes for S, three long flashes for O, three short flashes for S",
