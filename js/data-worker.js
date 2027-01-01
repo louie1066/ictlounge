@@ -19,8 +19,8 @@ import { loadPyodide } from "./vendor/pyodide/pyodide.mjs";
 
 // Sizes: printed by scripts/make_python_engine.py (matplotlib: with its helpers). V: change it when that script makes a new Python, not for one more library.
 // LOCK: the list of libraries. A longer list needs a new name, because browsers keep the old one.
-const V = "314.0.8-1", LOCK = "pyodide-lock-2.json", CACHE = "computelounge-python", BASE = new URL("vendor/pyodide/", self.location.href).href;
-const SIZES = { "pyodide.asm.wasm": 3533632, "python_stdlib.zip": 2545550, numpy: 2960568, pandas: 4929180, matplotlib: 4649186 };
+const V = "314.0.8-1", LOCK = "pyodide-lock-3.json", CACHE = "computelounge-python", BASE = new URL("vendor/pyodide/", self.location.href).href;
+const SIZES = { "pyodide.asm.wasm": 3533632, "python_stdlib.zip": 2545550, numpy: 2960568, pandas: 4929180, matplotlib: 4649186, scipy: 2274787 };
 const MAX_OUT = 200000;   // characters printed by one run
 
 const post = self.postMessage.bind(self), realFetch = self.fetch.bind(self), store = self.caches;
@@ -104,6 +104,7 @@ builtins.input = _input
 def _warn(message, category, *a, **k):   # one short line. pandas writes ten
     text = str(message)
     if text.startswith("No artists with labels"): print("There is nothing to put in the legend. Give each line or group a label first."); return
+    if category.__name__ == "SmallSampleWarning": print("One of the groups is empty or too small, so there is no answer (nan)."); return
     if text.startswith("*c* argument looks like"): return   # the error about c says it better
     print(f"{category.__name__}: " + text.split("\\n")[0] + (' Write it in one step: df.loc[mask, "column"] = value' if "row_indexer" in text else ""))
 warnings.showwarning = _warn
@@ -134,6 +135,8 @@ def show(v):
         return {"kind": "text", "text": "The groups are ready, but a tool is missing. Add one after groupby, such as .size() or .sum()."}
     if type(v).__name__.endswith("Resampler"):   # resample, and no tool after it
         return {"kind": "text", "text": "The groups are ready, but a tool is missing. Add one after resample, such as .size() or .mean()."}
+    if type(v).__name__ == "method":   # r.confidence_interval
+        return {"kind": "text", "text": f"{v.__name__} is a tool. Write round brackets after it: {v.__name__}()"}
     if type(v).__name__ == "Rolling":
         return {"kind": "text", "text": "The window is ready, but a tool is missing. Add one after rolling, such as .mean() or .sum()."}
     if pd and isinstance(v, (pd.DataFrame, pd.Series)):
@@ -145,7 +148,7 @@ def show(v):
         return {"kind": "table", "series": series, "columns": [str(c) for c in t.columns[:30]], "index": [label(i) for i in part.index], "rows": [list(r) for r in zip(*cols)],
                 "gap": gap, "total": len(t), "width": t.shape[1], "name": "" if not series or v.name is None else str(v.name)}
     np = sys.modules.get("numpy")
-    text = str(v) if np and isinstance(v, np.number) else stamp(v) if isinstance(v, getattr(pd, "Timestamp", ())) else repr(v)   # 2.36, not np.float64(2.36)
+    text = str(v) if np and isinstance(v, (np.number, np.bool_)) else stamp(v) if isinstance(v, getattr(pd, "Timestamp", ())) else re.sub(r"np\\.\\w+\\(([^()]*)\\)", r"\\1", repr(v)) if type(v).__module__.startswith("scipy") else repr(v)   # 2.36, not np.float64(2.36)
     return {"kind": "text", "text": text if len(text) < 20000 else text[:20000] + " ..."}
 
 def near(word, words):
@@ -304,7 +307,7 @@ function lock() {
 
 async function load(d) {
   const t0 = performance.now(), names = d.packages || [];
-  total = SIZES["pyodide.asm.wasm"] + SIZES["python_stdlib.zip"] + (names.includes("pandas") ? SIZES.numpy + SIZES.pandas : names.includes("numpy") ? SIZES.numpy : 0) + (names.includes("matplotlib") ? SIZES.matplotlib : 0);
+  total = SIZES["pyodide.asm.wasm"] + SIZES["python_stdlib.zip"] + (names.includes("pandas") ? SIZES.numpy + SIZES.pandas : names.includes("numpy") ? SIZES.numpy : 0) + (names.includes("matplotlib") ? SIZES.matplotlib : 0) + (names.includes("scipy") ? SIZES.scipy : 0);
   post({ type: "progress", loaded: 0, total: total, net: false });
   // The packages are fetched at the same time as Python itself
   py = await loadPyodide({ indexURL: BASE, packages: names, lockFileURL: BASE + LOCK });
@@ -313,7 +316,7 @@ async function load(d) {
   space.set("send", function (text) { post({ type: "out", id: current, text: text }); });
   space.set("send_chart", function (data, alt, width) { const png = data.toJs(); data.destroy(); post({ type: "chart", id: current, png: png, alt: alt, width: width }); });
   py.runPython(SETUP, { globals: space });
-  names.forEach(function (n) { py.runPython("import " + n, { globals: space }); });   // the slow part, done before the learner presses Run
+  names.forEach(function (n) { py.runPython("import " + (n === "scipy" ? "scipy.stats" : n), { globals: space }); });   // the slow part, done before the learner presses Run
   if (names.includes("matplotlib")) { py.runPython("ready_charts()", { globals: space }); }
   if (names.includes("pandas")) { py.runPython("warnings.simplefilter('always', pandas.errors.ChainedAssignmentError)", { globals: space }); }   // again on each run, not only on the first
   py.runPython("sys.modules['js'] = sys.modules['pyodide_js'] = None", { globals: space });

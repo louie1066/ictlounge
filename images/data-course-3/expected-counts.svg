@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Chain repairs of blue and red bikes, as bars. Blue: 102 real and 115.2 expected. Red: 134 real and 120.8 expected. p = 0.38 for the whole table, so a difference is not proven.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Chain repairs: real and expected</text>
+  <rect x="110.0" y="60.0" width="26.0" height="20.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="144" y="77" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">real</text>
+  <rect x="240" y="60" width="26" height="20" fill="#e2e8f0" stroke="#475569" stroke-width="3" stroke-dasharray="6 3"/>
+  <text x="274" y="77" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">expected if colour did not matter</text>
+  <rect x="90.0" y="170.6" width="82.0" height="173.4" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="131" y="160.6" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">102</text>
+  <rect x="188" y="148.2" width="82" height="195.8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="8 4"/>
+  <text x="229" y="138.16" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">115.2</text>
+  <text x="180" y="376" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Blue bikes</text>
+  <rect x="370.0" y="116.2" width="82.0" height="227.8" fill="#b91c1c" stroke="#b91c1c" stroke-width="2"/>
+  <text x="411" y="106.20000000000002" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">134</text>
+  <rect x="468" y="138.6" width="82" height="205.4" fill="#fee2e2" stroke="#b91c1c" stroke-width="3" stroke-dasharray="8 4"/>
+  <text x="509" y="128.64000000000001" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">120.8</text>
+  <text x="460" y="376" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Red bikes</text>
+  <path d="M60 344H580" fill="none" stroke="#475569" stroke-width="3"/>
+  <rect x="16" y="412" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">p = 0.38 for the whole table: not proven</text>
+</svg>
