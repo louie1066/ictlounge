@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two LED branches. One branch has a gap and its LED is off. The other LED stays lit</title>
+  <rect width="640" height="480" rx="16" fill="#ffffff"/>
+  <path d="M110 130H250M330 130H560V350H110V130M110 240H560" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="280" width="16" height="30" fill="#ffffff"/>
+  <path d="M76 280H144" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 310H126" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="58" y="287" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700">+</text>
+  <rect x="150" y="112" width="80" height="36" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+  <rect x="416" y="124" width="48" height="12" fill="#ffffff"/><path d="M416 106L464 130L416 154Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="5"/>
+  <path d="M464 106V154M400 130H416M464 130H480" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="150" y="222" width="80" height="36" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+  <rect x="416" y="234" width="48" height="12" fill="#ffffff"/><path d="M416 216L464 240L416 264Z" fill="#fee2e2" stroke="#1e293b" stroke-width="5"/>
+  <path d="M464 216V264M400 240H416M464 240H480" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="290" y="95" font-size="32" text-anchor="middle" fill="#b91c1c" font-weight="700">Gap</text>
+  <text x="440" y="85" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">Off</text>
+  <text x="440" y="305" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">Still lit</text>
+  <text x="320" y="440" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700">Each branch works on its own</text>
+</svg>
