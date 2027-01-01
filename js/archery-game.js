@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const BQ = window.BQ, E = window.ArcheryEngine, S = E.SETTINGS, esc = BQ.esc;
-  const EARNED = 1100, GUST = 1500, LOOSE = 0.8, AFTER = 3600, SLOW = 1.5, PUSH = 0.1, STILL = 0.86, LOOK = 1;   // EARNED: milliseconds for "Correct!". GUST: how long the wind is shown before the player can aim. LOOSE: seconds to raise and draw the bow before the arrow goes, when the player has not just done it. AFTER: how long the result stays. SLOW: the flight is shown this much slower than it is, so it can be followed
+  const EARNED = 1100, GUST = 1500, LOOSE = 0.8, AFTER = 3600, SLOW = 1.2, PUSH = 0.1, STILL = 0.86, LOOK = 1;   // EARNED: milliseconds for "Correct!". GUST: how long the wind is shown before the player can aim. LOOSE: seconds to raise and draw the bow before the arrow goes, when the player has not just done it. AFTER: how long the result stays. SLOW: the flight is shown this much slower than it is, so it can be followed
   // STILL: how far through the flight the camera comes to rest. PUSH: seconds that the string pushes it. LOOK: seconds before the camera moves back to show the crowd
   const WHY = { weak: "Too little power. The arrow dropped short.", low: "Too low.", strong: "Too much power. The arrow went over.", high: "Too high.", wide: "Wide of the target.", wind: "The wind blew it wide.", late: "Time ran out. The arrow slipped." };
   const WILD = { weak: "The arrow dropped short.", wide: "The arrow flew wide.", high: "The arrow flew over the target." };
@@ -189,7 +189,8 @@
         if (back) [0, 1].forEach((i) => { onto[i] = rest[i] * back + seen[i] * (1 - back) + (from[i] - to[i]) * zoom; });   // moving back: the landing place stays put
         art.follow(zoom, from, onto, shake); spot = onto;
       } else art.camera(1 + kick * 0.007, [art.W / 2, art.H / 2], shake);
-      art.background(); art.crowd(sec, landed >= 0 ? feeling(s) : "idle", Math.max(0, landed), s && s.points); art.flag(breeze, sec); art.dim(chase && landed < 0 ? Math.sin(Math.PI * clamp(v * 1.02, 0, 1)) : 0);
+      if (!s && zoom === 1) art.waiting(sec); else { art.background(); art.crowd(sec, landed >= 0 ? feeling(s) : "idle", Math.max(0, landed), s && s.points); }
+      art.flag(breeze, sec); art.dim(chase && landed < 0 ? Math.sin(Math.PI * clamp(v * 1.02, 0, 1)) : 0);
       let heading = 0; const arrow = () => {
         if (t <= PUSH || landed >= 0 && over) return;   // until then it is on the string, and the archer's picture has it
         // The feathers keep it pointing the way it is moving. It wags from side to side at first, and that dies away.
