@@ -1,0 +1,48 @@
+/* Archery Quiz (tools/archery-quiz.html). It uses css/quiz-game.css, css/snakes.css and css/penalty.css, and adds only what is different. */
+.ar-hud { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; width: 100%; max-width: 1400px; justify-self: center; }
+.ar-side { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
+.ar-side .pk-side { border-color: color-mix(in srgb, var(--ring) 45%, transparent); }
+.ar-side .pk-side > b { color: var(--ring); } .ar-side .pk-side > b small { color: #fff; }
+.ar-side .pk-side.is-turn { border-color: var(--ring); background: var(--ring); box-shadow: 0 0 12px 2px var(--ring); }
+.ar-side .is-turn > b, .ar-side .is-turn > b small, .ar-side .is-turn .pk-goals { color: #1b1057; }
+.ar-marks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--each), minmax(0, 30px)); gap: 2px; }
+.ar-marks li { display: grid; place-items: center; height: 20px; border-radius: 5px; background: rgba(12, 5, 48, 0.55); color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 1; overflow: hidden; }
+.ar-marks .is-now { box-shadow: inset 0 0 0 2px #1b1057; background: #fff; }
+.ar-marks .is-40 { background: #ffd21f; color: #1b1057; } .ar-marks .is-20 { background: #c9211d; } .ar-marks .is-10 { background: #1c66ad; } .ar-marks .is-5 { background: #23262f; } .ar-marks .is-0, .ar-marks .is-none { background: #6d6690; }
+
+.pk-scene.ar-scene { background: #57b04a; }
+.ar-scene .pk-pitch.is-live { cursor: none; }
+.ar-foot { display: flex; align-items: center; justify-content: center; gap: 8px 18px; min-height: 56px; }
+.ar-foot .pk-note { min-height: 0; }
+.ar-act { flex: none; min-width: 11rem; min-height: 54px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ar-act:disabled { opacity: 0.55; }
+.ar-wind { position: absolute; z-index: 2; left: 10px; top: 16px; display: grid; grid-template-columns: auto auto; align-items: center; justify-items: center; gap: 0 8px; padding: 6px 12px; border: 2px solid #fff; border-radius: 12px; background: rgba(20, 12, 60, 0.9); font-weight: 700; line-height: 1.15; pointer-events: none; transform-origin: 0 0; transition: transform 0.35s ease-in-out, left 0.35s ease-in-out; }
+.ar-wind > span, .ar-wind small { grid-column: 1 / -1; font-size: 0.8rem; } .ar-wind b { font: 800 1.8rem/1 "Lounge Display", Verdana, sans-serif; color: var(--sun); }
+.ar-wind svg { width: 48px; fill: #7dfcff; }
+.ar-wind.is-big { left: 50%; transform: scale(1.7) translateX(-50%); }
+.ar-turn { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; padding: 12px; background: rgba(12, 5, 48, 0.45); }
+.ar-turn section { display: grid; justify-items: center; gap: 12px; padding: clamp(14px, 3vw, 30px) clamp(18px, 5vw, 56px); border: 6px solid var(--ring); border-radius: 22px; background: #2a1674; text-align: center; animation: bq-pop 0.35s ease-out both; }
+.ar-turn h2 { padding: 4px 20px; border-radius: 12px; background: var(--ring); color: #1b1057; font-size: clamp(1.6rem, 6vw, 3rem); line-height: 1.2; overflow-wrap: anywhere; }
+.ar-turn p { font-size: 1.15rem; overflow-wrap: anywhere; }
+.pk-banner.ar-banner { top: auto; bottom: 0; }   /* under the target, so the arrow can be seen */
+.ar-banner b { font-size: clamp(1.7rem, 6vw, 2.8rem); } .ar-banner.is-missed b { color: #ffb3b3; }
+.sl-end.ar-end { max-width: 640px; } .ar-end .is-first :is(th, td) { background: rgba(255, 216, 77, 0.22); font-weight: 700; }
+.sl-end.ar-end th { text-align: center; } .sl-end.ar-end tr > :nth-child(2) { text-align: left; }
+.ar-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ring); }
+
+@media (max-width: 760px) {
+  .ar-hud { grid-template-columns: minmax(0, 1fr); gap: 3px; } .ar-hud .pk-count { display: flex; justify-content: center; gap: 0.6em; } .ar-hud .pk-count b { display: inline; font-size: inherit; }
+  .ar-side { gap: 5px; } .ar-hud:is([data-n="3"], [data-n="4"]) .ar-marks { display: none; }
+  .ar-hud:is([data-n="3"], [data-n="4"]) .pk-side { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; padding: 3px 4px; text-align: center; } .ar-hud:is([data-n="3"], [data-n="4"]) .pk-side > b { width: 100%; font-size: 0.78rem; } .ar-hud:is([data-n="3"], [data-n="4"]) .pk-side > b small { font-size: 0.64rem; }
+  .ar-marks li { height: 16px; font-size: 0.6rem; } .ar-hud[data-n="2"] .ar-marks { gap: 1px; } .ar-hud[data-n="2"] .ar-marks li { font-size: 0; }   /* two players on a phone: colours only */
+  .ar-foot { flex-direction: column; gap: 4px; min-height: 104px; justify-content: flex-start; } .ar-foot .pk-note { display: grid; place-items: center; min-height: 2.7em; line-height: 1.3; } .ar-act { width: 100%; max-width: 420px; }
+  .ar-wind { padding: 4px 9px; } .ar-wind b { font-size: 1.4rem; } .ar-wind svg { width: 38px; } .ar-end :is(th, td) { padding: 6px 3px !important; font-size: 0.82rem; }
+}
+@media (orientation: landscape) and (max-height: 480px) {   /* phones on their side: the scores share the top line with the buttons */
+  .ar-hud { grid-template-columns: auto minmax(0, 1fr); max-width: none; justify-self: start; width: calc(100% - 150px); gap: 4px 8px; } .ar-hud .pk-count { display: block; } .ar-hud .pk-count b { display: block; }
+  .ar-hud .ar-marks { display: none; } .ar-hud[data-n] .pk-side { grid-template-columns: minmax(0, 1fr) auto; text-align: left; padding: 1px 6px; }
+  .ar-foot { flex-direction: row; min-height: 46px; justify-content: center; } .ar-foot .pk-note { min-height: 0; } .ar-act { width: auto; min-height: 44px; min-width: 9rem; }
+  .ar-banner b { display: inline; margin-right: 0.5em; font-size: 1.4rem; }
+  .ar-turn section { gap: 6px; padding: 8px 24px; } .ar-turn h2 { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ar-turn section { animation: none; } .ar-wind { transition: none; } }

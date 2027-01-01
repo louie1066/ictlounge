@@ -4,7 +4,8 @@
    1. The window   2. Choosing a name and character   3. The board and the panel   4. Showing what happened, step by step
    5. Questions   6. The performance card   7. One screen   8. Several devices
    Penalty Shootout uses this file too. js/penalty-game.js sets window.BoardKind before this file runs: its own rules, name, number of
-   players, and its own versions of the board, panel, moves and end card (see the last lines). Without it, this is Snakes and Ladders. */
+   players, and its own versions of the board, panel, moves and end card (see the last lines). Without it, this is Snakes and Ladders.
+   Archery Quiz (js/archery-game.js) does the same. */
 (function () {
   "use strict";
   const KIND = window.BoardKind || {}, BQ = window.BQ, E = KIND.engine || window.SnakesEngine, B = window.SnakesBoard, C = window.SnakesCharacters, SnakesSound = window.SnakesSound || {}, N = window.PlayerNames, esc = BQ.esc;
@@ -362,9 +363,11 @@
     const b = $("[data-buttons]"); if (!b) return;
     const s = view, asked = driver && driver.online && s.again[s.me], others = driver && driver.online ? s.seats.filter((x, i) => i !== s.me) : [], want = others.filter((x) => s.again[s.seats.indexOf(x)]), n = $("[data-again-note]");
     b.innerHTML = over ? '<button type="button" class="bq-btn bq-btn--go" data-close>Close</button>' : '<button type="button" class="bq-btn bq-btn--go" data-again' + (asked ? " disabled" : "") + ">Play again</button>" + (s.me > 0 ? "" : '<button type="button" class="bq-btn bq-btn--plain" data-change>' + (KIND.change || "Change questions") + "</button>");
+    if (KIND.home) b.insertAdjacentHTML("beforeend", '<button type="button" class="bq-btn bq-btn--plain" data-home>Back to games</button>');   // Archery Quiz
     n.textContent = over || (asked ? "Waiting for " + names(others.filter((x) => !want.includes(x)).map((x) => x.name)) + " to press Play again..." : want.length ? names(want.map((x) => x.name)) + (want.length > 1 ? " want" : " wants") + " to play again." : s.me > 0 ? s.seats[0].name + " can change the questions." : "");
     const on = (sel, fn) => { const x = b.querySelector(sel); if (x) x.addEventListener("click", fn); };
     on("[data-again]", () => driver.again()); on("[data-change]", () => driver.change()); on("[data-close]", leave);
+    on("[data-home]", () => { leave(); setTimeout(() => { location.href = KIND.home; }, 350); });   // after the server has been told
   }
 
   /* ---------- 7. One screen ---------- */
@@ -393,11 +396,11 @@
 
   /* ---------- 8. Several devices ---------- */
   const keep = { get: () => { try { return JSON.parse(sessionStorage.getItem(SEAT)); } catch (e) { return null; } }, set: (v) => { try { if (v) sessionStorage.setItem(SEAT, JSON.stringify(v)); else sessionStorage.removeItem(SEAT); } catch (e) { /* storage is off: a reload cannot rejoin */ } } };
-  const BYE = { nogame: ["No game found", "There is no game with that code. Check the numbers and try again."], full: ["This game is full", (MOST < 3 ? "Two" : "Four") + " players have already joined."], started: ["The game has started", "Players can only join before the first game starts."], left: ["The game has ended", "There are not enough players left."], host: ["The game has ended", "The player who made the game has left."], expired: ["The game has ended", "It was closed because nobody had played for a while."], moved: ["Game moved", "You opened this game in another tab, so this one has stopped."], size: ["Something went wrong", "Please start a new game."] };
+  const BYE = { nogame: ["No game found", "There is no game with that code. Check the numbers and try again."], full: ["This game is full", KIND.full || (MOST < 3 ? "Two" : "Four") + " players have already joined."], started: ["The game has started", "Players can only join before the first game starts."], left: ["The game has ended", "There are not enough players left."], host: ["The game has ended", "The player who made the game has left."], expired: ["The game has ended", "It was closed because nobody had played for a while."], moved: ["Game moved", "You opened this game in another tab, so this one has stopped."], size: ["Something went wrong", "Please start a new game."] };
   const joinUrl = (code) => location.origin + location.pathname + "?code=" + code;
 
-  async function host(questions, limit, each, bounce) {
-    let made; try { const r = await fetch("/api/board" + (KIND.id ? "?game=" + KIND.id : ""), { method: "POST" }); if (!r.ok) throw new Error(String(r.status)); made = await r.json(); } catch (e) { return /429/.test(e.message) ? "Too many games were started at once. Wait a minute and try again." : "The game could not be started. Check your internet connection and try again."; }
+  async function host(questions, limit, each, bounce, seats) {   // seats: how many devices can join (Archery Quiz)
+    let made; try { const r = await fetch("/api/board" + (KIND.id ? "?game=" + KIND.id : "") + (seats ? "&players=" + seats : ""), { method: "POST" }); if (!r.ok) throw new Error(String(r.status)); made = await r.json(); } catch (e) { return /429/.test(e.message) ? "Too many games were started at once. Wait a minute and try again." : "The game could not be started. Check your internet connection and try again."; }
     connect(made.code, made.token, questions, limit, each, bounce); return "";
   }
   function connect(code, token, questions, limit, each, bounce) {
@@ -439,9 +442,9 @@
   }
   // Before the game: everyone chooses a name and character. Then the host, who has the code on screen, starts the game.
   function lobby(s) {
-    const me = s.seats[s.me], n = s.seats.length, host = s.me === 0; musicIcon();
+    const me = s.seats[s.me], n = s.seats.length, host = s.me === 0, MOST = s.most || 4; musicIcon();
     if (s.played) return s.me ? newQuestions(s) : undefined;   // between two games
-    const code = host ? '<section class="sl-join">' + qr(joinUrl(s.code)) + "<div><p>" + (n >= MOST ? "<b>" + (MOST < 3 ? "Both" : "All 4") + " players are here.</b>" : (n > 1 ? "<b>" + n + " players are here.</b> To add more, scan" : "On the other devices, scan") + " this or go to") + "</p>" + (n >= MOST ? "" : '<p class="sl-url">' + esc(location.host.replace(/^www\./, "")) + (KIND.join || "/snakes") + "</p><p>and type this code</p>") + '<p class="bq-code">' + s.code.slice(0, 3) + " " + s.code.slice(3) + "</p></div></section>" : "";
+    const code = host ? '<section class="sl-join">' + qr(joinUrl(s.code)) + "<div><p>" + (n >= MOST ? "<b>" + (MOST < 3 ? "Both" : "All " + MOST) + " players are here.</b>" : (n > 1 ? "<b>" + n + " players are here.</b> To add more, scan" : "On the other devices, scan") + " this or go to") + "</p>" + (n >= MOST ? "" : '<p class="sl-url">' + esc(location.host.replace(/^www\./, "")) + (KIND.join || "/snakes") + "</p><p>and type this code</p>") + '<p class="bq-code">' + s.code.slice(0, 3) + " " + s.code.slice(3) + "</p></div></section>" : "";
     if (!me.ready) {
       if (stage.dataset.screen === "choose") {   // only change what is new, so typing is not lost
         const top = stage.querySelector(".sl-join"); if (top) { const t = document.createElement("div"); t.innerHTML = code; top.replaceWith(t.firstChild); }
@@ -453,7 +456,7 @@
     const slow = s.seats.filter((x) => !x.ready && x.on), can = s.loaded && n > 1 && !slow.length && s.seats.filter((x) => x.ready).length > 1;
     const line = (x, i) => '<li class="' + (x.ready ? "is-ready" : "") + '" style="' + ring(x) + '">' + (KIND.plain ? "" : x.char >= 0 ? character(x.char) : '<span class="sl-blank">?</span>') + "<b>" + esc(x.name || "Player " + (i + 1)) + "</b><span>" + (x.ready ? "Ready" : x.on ? "Choosing..." : "Lost connection") + "</span></li>";
     const title = !host ? "Waiting for " + (s.seats[0].name || "the host") + " to start the game" : n < 2 ? "Waiting for players to join" : slow.length ? "Waiting for everyone to be ready" : !s.loaded ? "Getting the questions..." : "Ready to play!";
-    screen("wait", code + '<div class="sl-card"><h2 tabindex="-1">' + esc(title) + '</h2><ul class="sl-ready">' + s.seats.map(line).join("") + "</ul>" + (host ? '<button type="button" class="bq-btn bq-btn--go" data-begin' + (can ? "" : " disabled") + ">Start the game</button>" + (can && n < MOST ? '<p class="sl-small">Up to 4 can play. Nobody can join once the game has started.</p>' : "") : "") + "</div>");
+    screen("wait", code + '<div class="sl-card"><h2 tabindex="-1">' + esc(title) + '</h2><ul class="sl-ready">' + s.seats.map(line).join("") + "</ul>" + (host ? '<button type="button" class="bq-btn bq-btn--go" data-begin' + (can ? "" : " disabled") + ">Start the game</button>" + (can && n < MOST ? '<p class="sl-small">Up to ' + MOST + ' can play. Nobody can join once the game has started.</p>' : "") : "") + "</div>");
     tell(title); const go = $("[data-begin]"); if (go) { go.addEventListener("click", () => { go.disabled = true; driver.begin(); }); if (can) go.focus({ preventScroll: true }); }
   }
   function qr(text) {

@@ -76,9 +76,11 @@
   const note = (text, bad) => { const n = $("[data-play-note]"); n.textContent = text; n.classList.toggle("is-bad", !!bad); };
   // Penalty Shootout needs enough questions for every player: the choice in "Questions for each player" on the page.
   const each = () => { const el = $("[data-each-player]"); return el ? Number(el.value) : 0; };
-  const players = () => (S.waiting() || mode === "remote" ? 2 : Number(count.value) || 1), wanted = () => each() * players();
+  // Archery Quiz can have 2 to 4 devices ("remote-3" in the Players list). party: how many are in a game that is waiting for new questions.
+  let party = 2;
+  const seats = () => Number(count.value.slice(7)) || 0, players = () => (S.waiting() ? party : mode === "remote" ? seats() || 2 : Number(count.value) || 1), wanted = () => each() * players();
   const whole = () => b.filled().filter((q) => q.q.trim() && right(q) && !gaps(q)).length;   // questions that are ready to use
-  const few = () => "You have " + BQ.plural(whole(), "question") + " ready. " + (players() > 1 ? "Two players need " + wanted() + ", so each player gets " + each() + "." : "You need " + wanted() + ".") + " Add " + (wanted() - whole()) + " more in step 2" + (each() > 5 ? ", or choose fewer questions for each player." : ".");
+  const few = () => "You have " + BQ.plural(whole(), "question") + " ready. " + (players() > 1 ? ["Two", "Three", "Four"][players() - 2] + " players need " + wanted() + ", so each player gets " + each() + "." : "You need " + wanted() + ".") + " Add " + (wanted() - whole()) + " more in step 2" + (each() > 5 ? ", or choose fewer questions for each player." : ".");
   function need() { const el = $("[data-need]"); if (!el) return; const short = whole() < wanted(); el.textContent = short ? few() : "You have " + BQ.plural(whole(), "question") + " ready. That is enough to play."; el.classList.toggle("is-short", short); }
   const ready = () => { const qs = b.readyToPlay(); if (qs && qs.length < wanted()) { note(few(), true); return null; } return qs; };
   const limit = () => Number($("[data-limit]").value);
@@ -92,23 +94,25 @@
   let mode = "1";
   function choose(m) {
     mode = m; root.querySelectorAll("[data-mode]").forEach((el) => el.setAttribute("aria-pressed", el.dataset.mode === m));
-    if (m !== "local") count.value = m; else if (!(Number(count.value) > 1)) count.value = "2";
+    if (m === "1") count.value = m;
+    else if (m === "local" && !(Number(count.value) > 1)) count.value = "2";
+    else if (m === "remote" && !/^remote/.test(count.value)) count.value = count.querySelector('[value^="remote"]').value;
     $("[data-start-game]").textContent = START[m]; if (each()) { note(""); bar(); }
   }
   enough.show = need; enough.test = () => whole() >= wanted(); if ($("[data-each-player]")) $("[data-each-player]").addEventListener("change", () => { note(""); bar(); });
-  choose(mode); count.addEventListener("change", () => choose(count.value === "remote" ? "remote" : count.value === "1" ? "1" : "local"));
+  choose(mode); count.addEventListener("change", () => choose(/^remote/.test(count.value) ? "remote" : count.value === "1" ? "1" : "local"));
   root.querySelectorAll("[data-mode]").forEach((el) => el.addEventListener("click", () => { choose(el.dataset.mode); if (b.filled().length) glide($(".bb-play"), $("[data-start-game]")); else heading("#bb-step1"); }));
   $("[data-open-saved]").addEventListener("click", () => $("[data-open]").click());
   $("[data-start-game]").addEventListener("click", async (e) => {
     const qs = ready(); if (!qs) return; note("");
     if (mode !== "remote") return S.local(Number(count.value), qs, limit(), each(), bounce());
-    e.target.disabled = true; note("Starting your game..."); const error = await S.host(qs, limit(), each(), bounce()); e.target.disabled = false; note(error, !!error);
+    e.target.disabled = true; note("Starting your game..."); const error = await S.host(qs, limit(), each(), bounce(), seats()); e.target.disabled = false; note(error, !!error);
   });
   const waiting = (on) => { $("[data-waiting]").hidden = !on; $("[data-start]").hidden = $("[data-how]").hidden = on; };   // between two games on separate devices
   $("[data-next-game]").addEventListener("click", () => { const qs = ready(); if (!qs) return; waiting(false); S.next(qs, limit(), each(), bounce()); });
   $("[data-end-game]").addEventListener("click", () => S.end());
   S.page.change = (others) => {   // others: the names of the players on other devices.  "Change questions" on the performance card
-    if (others) { waiting(true); $("[data-waiting] p").textContent = (others.length === 1 ? others[0] + " is" : "The other players are") + " waiting. Choose the questions, then carry on. You all keep your names" + ((window.BoardKind || {}).plain ? "." : " and characters."); }
+    if (others) { party = others.length + 1; waiting(true); $("[data-waiting] p").textContent = (others.length === 1 ? others[0] + " is" : "The other players are") + " waiting. Choose the questions, then carry on. You all keep your names" + ((window.BoardKind || {}).plain ? "." : " and characters."); }
     heading("#bb-step1");
   };
   S.page.closed = (text) => { waiting(false); note(text || ""); if (/[?&]code=/.test(location.search)) history.replaceState(null, "", location.pathname); };
