@@ -24,7 +24,9 @@ SECTIONS = [   # title, summary, CSV files, picture file, alt text
     ("Save Time with Automation", "Read a whole folder of files, stop bad data, and let a script write the monthly report.",
      "trips.csv.gz stations.csv months/2026-07.csv months/2026-08.csv months/2026-09.csv months/2026-10.csv new/2026-11.csv", "section-9-save-time-with-automation",
      "A folder with several files. An arrow goes through a gear to a finished report with a tick, and a small clock is next to it"),
-    ("Final Project: Where Should the New Station Go?", "Plan, clean, join, test and report. Then take the final quiz and get your certificate."),
+    ("Final Project: Where Should the New Station Go?", "Plan, clean, join, test and report. Then take the final quiz and get your certificate.",
+     "places.csv van.csv trips.csv.gz weather.csv", "section-10-final-project-new-station",
+     "A map with a road and five places marked by pins. One pin is big and green with a tick, and a bicycle stands next to it"),
 ]
 COURSE = {
     "title": "Data Analysis Advanced: Python and pandas",

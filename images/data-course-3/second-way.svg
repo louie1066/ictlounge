@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two ways to predict the trips at Old Mill on an average day. The best line gives 14.3 trips. The share, 10.0% of 143 city trips, also gives 14.3 trips. The two answers agree.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Check it in a second way</text>
+  <rect x="16" y="60" width="296" height="210" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="164" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The best line</text>
+  <text x="164" y="166" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">slope × 143</text>
+  <text x="164" y="214" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">+ start</text>
+  <rect x="328" y="60" width="296" height="210" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="476" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The share</text>
+  <text x="476" y="166" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10.0%</text>
+  <text x="476" y="214" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">of 143</text>
+  <path d="M164 274L256 318" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M476 274L384 318" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="230" y="320" width="180" height="68" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="364.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">14.3 trips</text>
+  <path d="M426.0 354l9.799999999999999 11.2l18.2 -22.4" fill="none" stroke="#15803d" stroke-width="5"/>
+  <rect x="16" y="412" width="608" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two ways, the same answer</text>
+</svg>
