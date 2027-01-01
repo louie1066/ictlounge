@@ -46,3 +46,23 @@
   .elc-side + .elc-main { margin-left: 252px; }
   .elc-all { display: none; }
 }
+
+/* The parts list on the start page (generate.py, pc_kit). The card itself is .xl-selfcheck */
+.elc-kit { container: kit / inline-size; }
+.lesson .elc-kit ul.elc-parts { display: grid; gap: 10px; margin: 12px 0 20px; padding: 0; list-style: none; }
+.lesson .elc-kit .elc-part { display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 10px; border: 1px solid var(--border); border-radius: 6px; }
+.lesson .elc-kit .elc-part::before { content: none; }
+.elc-part > div { min-width: 0; flex: 1; }
+.elc-part img { flex: none; box-sizing: border-box; width: 84px; height: 84px; margin: 0; padding: 4px; border-radius: 6px; background: #eef3f8; }
+:root[data-theme="dark"] .elc-part img { background: #d9e2ec; }
+.lesson .elc-part p { margin: 0 0 4px; line-height: 1.45; }
+.lesson .elc-part .elc-part-name { font-weight: 700; color: var(--title); }
+.elc-part-count { display: inline-block; margin-left: 4px; padding: 0 9px; border-radius: 999px; background: #1d4ed8; color: #fff; font-size: 0.9rem; white-space: nowrap; }
+.lesson .elc-part .elc-part-from { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+.elc-kit h4 { margin: 0 0 8px; }
+@container kit (min-width: 600px) { .lesson .elc-kit ul.elc-parts { grid-template-columns: 1fr 1fr; } }
+
+/* Lessons still to come: names, not links */
+.pc-section .pc-lesson-link--soon, .pc-section .pc-lesson-link--soon:hover { border-left-color: #8a96a3; background: none; cursor: default; }
+.pc-section .pc-lesson-link--soon .pc-lesson-name { color: var(--text-muted); font-weight: 400; }
+.pc-home .intro > .pc-soon { margin: 4px 0 20px; }
