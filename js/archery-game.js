@@ -4,14 +4,15 @@
 (function () {
   "use strict";
   const BQ = window.BQ, E = window.ArcheryEngine, S = E.SETTINGS, esc = BQ.esc;
-  const EARNED = 1100, GUST = 1500, LOOSE = 0.45, AFTER = 2600, SLOW = 1.7;   // EARNED: milliseconds for "Correct!". GUST: how long the wind is shown before the player can aim. LOOSE: seconds to draw the bow before the arrow goes. AFTER: how long the result stays. SLOW: the flight is shown this much slower than it is, so it can be followed
+  const EARNED = 1100, GUST = 1500, LOOSE = 0.45, AFTER = 2600, SLOW = 1.7, LAST = 0.8, CRAWL = 0.42;   // EARNED: milliseconds for "Correct!". GUST: how long the wind is shown before the player can aim. LOOSE: seconds to draw the bow before the arrow goes. AFTER: how long the result stays. SLOW: the flight is shown this much slower than it is, so it can be followed
+  // LAST, CRAWL: an arrow that will hit is slowed down again, to this part of its speed, for the last part of its flight
   const WHY = { weak: "Too little power. The arrow dropped short.", low: "Too low.", strong: "Too much power. The arrow went over.", high: "Too high.", wide: "Wide of the target.", wind: "The wind blew it wide.", late: "Time ran out. The arrow slipped." };
   const WILD = { weak: "The arrow dropped short.", wide: "The arrow flew wide.", high: "The arrow flew over the target." };
   const points = (n) => BQ.plural(n, "point");
 
   function play(X) {
     const $ = (s) => X.stage.querySelector(s), art = window.ArcheryArt(E);
-    let live = null, shot = null, nextTimer = 0, looping = false, drag = null;   // live: a shot that is being aimed. shot: an arrow that is being shown
+    let live = null, shot = null, nextTimer = 0, looping = false;   // live: a shot that is being aimed. shot: an arrow that is being shown
     const asking = () => !!X.box.querySelector(".bq-ask");   // "End the game?" is open
 
     /* ---------- 1. The scoreboard ---------- */
@@ -27,12 +28,12 @@
     }
 
     function table() {   // draws the whole screen from the state, with no animation
-      live = shot = drag = null; clearTimeout(nextTimer);
-      X.screen("play", '<div class="ar-hud"></div><div class="pk-scene ar-scene"><canvas class="pk-pitch" data-pitch tabindex="0" role="application" aria-label="The target. Move the crosshair with the mouse, your finger or the arrow keys. Press Space to lock your aim, then again to shoot."></canvas><div class="ar-wind" data-wind hidden></div><div data-ready></div><div data-result></div><div data-over></div></div>' +
-        '<div class="ar-foot"><p class="pk-note" data-note></p><button type="button" class="bq-btn bq-btn--go ar-act" data-act hidden>Lock aim</button></div>');
+      live = shot = null; clearTimeout(nextTimer);
+      X.screen("play", '<div class="ar-hud"></div><div class="pk-scene ar-scene"><canvas class="pk-pitch" data-pitch tabindex="0" role="application" aria-label="The target. The crosshair moves by itself. Tap, click or press Space to lock your aim, then again to shoot."></canvas><div class="ar-wind" data-wind hidden></div><p class="ar-tap" data-tap aria-hidden="true" hidden></p><div data-ready></div><div data-result></div><div data-over></div></div>' +
+        '<div class="ar-foot"><p class="pk-note" data-note></p><button type="button" class="visually-hidden" tabindex="-1" data-act hidden>Lock aim</button></div>');
       X.shown = { seq: X.view.seq, pos: [] };
       const c = $("[data-pitch]"), act = $("[data-act]");
-      c.addEventListener("pointerdown", grab); c.addEventListener("pointermove", move); ["pointerup", "pointercancel"].forEach((n) => c.addEventListener(n, () => { drag = null; }));
+      c.addEventListener("pointerdown", (e) => { if (e.button) return; BQ.sound.wake(); if (!ready()) return; e.preventDefault(); c.focus({ preventScroll: true }); press(); });   // a tap anywhere on the picture
       act.addEventListener("pointerdown", (e) => { if (!e.button) { e.preventDefault(); BQ.sound.wake(); press(); } });   // at once, because the power is a matter of timing
       act.addEventListener("click", (e) => { BQ.sound.wake(); if (!e.detail && !e.pointerType) press(); });   // the keyboard, or a screen reader
       if (!X.box.dataset.keys) { X.box.dataset.keys = "1"; X.box.addEventListener("keydown", key); }
@@ -46,7 +47,7 @@
       hud(); $("[data-ready]").innerHTML = ""; clearTimeout(nextTimer);
       if (G.phase === "shot") { if (!live || live.seq !== seq) begin(); return; }
       if (G.phase !== "roll") return;
-      wind(null);
+      wind(null); tapper("");
       if (G.players.length < 2) {   // on your own: the next question comes by itself
         const go = () => { if (!X.box || !X.view || X.view.seq !== seq || !$(".ar-hud")) return; if (asking()) { nextTimer = setTimeout(go, 500); return; } X.driver.roll(); };
         nextTimer = setTimeout(go, 700); return;
@@ -73,9 +74,9 @@
     function begin() {
       const G = X.view.game, s = G.shot, p = G.players[G.turn], mine = X.mine(), now = performance.now(), gust = GUST;
       const left = X.driver.online ? Math.min(S.timeLimit * 1000, s.until - X.view.now - (now - X.view.got) - gust) : S.timeLimit * 1000;   // less after a reload in the middle of a shot
-      live = { seq: X.view.seq, mine: mine, wind: s.wind, aim: { x: -0.7, y: -0.55 }, want: { x: -0.7, y: -0.55 }, base: { x: -0.7, y: -0.55 }, sway: Math.random() * 99, t: 0, began: now, opens: now + gust, ends: now + gust + Math.max(2000, left), locked: 0, drawn: null, sent: 0, last: now, open: false };
+      live = { seq: X.view.seq, mine: mine, wind: s.wind, aim: { x: 0, y: 0 }, start: Math.random() * 99, t: 0, began: now, opens: now + gust, ends: now + gust + Math.max(2000, left), locked: 0, drawn: null, sent: 0, last: now, open: false };
       shot = null; $("[data-result]").innerHTML = ""; wind(s.wind, true); BQ.sound.play("gust");
-      const act = $("[data-act]"); act.hidden = !mine; act.disabled = true; act.textContent = "Lock aim";
+      const act = $("[data-act]"); act.hidden = !mine; act.disabled = true; act.textContent = "Lock aim"; tapper("");
       X.note(mine ? "Look at the wind first." : "Waiting for " + p.name + " to shoot.");
       if (mine && !asking()) $("[data-pitch]").focus({ preventScroll: true });
       loop(); const id = setInterval(() => { if (!live || !X.box) return clearInterval(id); clock(); }, 100);   // keeps the time limit going when the picture is not being drawn
@@ -85,12 +86,9 @@
       const now = performance.now(), gone = now - live.last; live.last = now;
       if (!X.driver.online && asking()) { live.opens += gone; live.ends += gone; if (live.locked) live.locked += gone; }   // one screen: the game waits while "End the game?" is open
       if (!live.open && now >= live.opens) {
-        live.open = true; wind(live.wind); if (live.mine) { $("[data-pitch]").classList.add("is-live"); $("[data-act]").disabled = false; X.note("Your arm sways. Steer the crosshair, allow for the wind, and lock your aim at the right moment."); }
+        live.open = true; wind(live.wind); if (live.mine) { $("[data-pitch]").classList.add("is-live"); $("[data-act]").disabled = false; X.note("The crosshair moves by itself. Tap when it is in the right place for the wind."); tapper("Tap to aim"); }
       }
-      if (live.open && live.mine && !live.locked && live.drawn === null && !asking()) {   // the crosshair follows the player a little late, and never stops drifting
-        live.t += gone / 1000; const k = 1 - Math.exp(-gone / 1000 / S.sway.lag), off = E.swayAt(live.t, live.sway), b = live.base, w = live.want;
-        b.x += (w.x - b.x) * k; b.y += (w.y - b.y) * k; live.aim = reach(b.x + off.x, b.y + off.y);
-      }
+      if (live.open && live.mine && !live.locked && live.drawn === null && !asking()) { live.t += gone / 1000; live.aim = E.sweepAt(live.t, live.start); }   // the crosshair sweeps across the target
       if (live.mine && now >= live.ends && live.drawn === null) live.drawn = -1;   // too late
       if (live.mine && live.drawn !== null && now - live.sent > 1500) { live.sent = now; if (live.drawn < 0) X.driver.shoot(null, null); else X.driver.shoot(live.aim, live.drawn); }   // sent again if the connection has dropped
       if (!live) return;
@@ -99,38 +97,29 @@
     const ready = () => live && live.mine && live.open && live.drawn === null && !asking();
     function press() {   // once to lock the aim and start the power meter, and once more to shoot
       if (!ready()) return;
-      if (!live.locked) { live.locked = performance.now(); drag = null; BQ.sound.play("pull"); $("[data-act]").textContent = "Shoot!"; X.note("Aim locked. Shoot when the power is on green."); return; }
-      live.drawn = (performance.now() - live.locked) / 1000; $("[data-act]").disabled = true; clock();
+      if (!live.locked) { live.locked = performance.now(); BQ.sound.play("pull"); $("[data-act]").textContent = "Shoot!"; X.note("Aim locked. Tap again when the power is on green."); tapper("Tap to shoot"); return; }
+      if (performance.now() - live.locked < 180) return;   // one tap that bounced
+      live.drawn = (performance.now() - live.locked) / 1000; $("[data-act]").disabled = true; tapper(""); clock();
     }
-    const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), reach = (x, y) => ({ x: clamp(x, E.REACH.left, E.REACH.right), y: clamp(y, E.REACH.low, E.REACH.high) }), put = (x, y) => { live.want = reach(x, y); };   // want: where the player is steering to
-    const place = (e) => { const r = $("[data-pitch]").getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    // The crosshair follows the mouse, and a click is a press. A finger drags it from wherever it is, so the finger never covers the target.
-    function grab(e) {
-      if (e.button) return; BQ.sound.wake(); if (!ready()) return; e.preventDefault(); $("[data-pitch]").focus({ preventScroll: true });
-      if (e.pointerType === "mouse" || live.locked) { if (!live.locked) { const q = art.point(...place(e)); put(q.x, q.y); } press(); return; }
-      drag = { id: e.pointerId, at: place(e), from: live.want }; try { $("[data-pitch]").setPointerCapture(e.pointerId); } catch (x) { /* the finger has gone already */ }
-    }
-    function move(e) {
-      if (!ready() || live.locked) return;
-      if (e.pointerType === "mouse") { const q = art.point(...place(e)); put(q.x, q.y); }
-      else if (drag && drag.id === e.pointerId) { const q = place(e); put(drag.from.x + art.metres(q[0] - drag.at[0]), drag.from.y - art.metres(q[1] - drag.at[1])); }
-    }
-    const STEPS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    function tapper(text) { const el = $("[data-tap]"); if (el) { el.hidden = !text; el.textContent = text; } }   // the words at the bottom of the picture
     function key(e) {
       if (!ready() || e.target.closest(".bq-top, [data-act]")) return;
-      const d = STEPS[e.key]; if (d && !live.locked) { e.preventDefault(); const k = e.shiftKey ? 0.1 : 0.025; put(live.want.x + d[0] * k, live.want.y + d[1] * k); }
       if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) { BQ.sound.wake(); press(); } }
     }
 
     /* ---------- 4. Showing the shot ---------- */
     // s: a shot from js/archery-engine.js. Shows the archer letting go, the flight and the landing. Gives false if the screen has changed meanwhile.
+    // How long an arrow is in the air on the screen, and how far through its flight it is after t seconds.
+    const slowed = (s) => s.points && !BQ.calm, airtime = (s) => s.seconds * SLOW * (slowed(s) ? LAST + (1 - LAST) / CRAWL : s.stop);
+    const flown = (s, t) => { const q = t / (s.seconds * SLOW); return clamp(slowed(s) && q > LAST ? LAST + (q - LAST) * CRAWL : q, 0, s.stop); };
     async function fly(s, who) {
-      const was = live; live = null; $("[data-act]").hidden = true; $("[data-pitch]").classList.remove("is-live"); $("[data-ready]").innerHTML = "";
+      const was = live; live = null; tapper(""); $("[data-act]").hidden = true; $("[data-pitch]").classList.remove("is-live"); $("[data-ready]").innerHTML = "";
       const own = was && was.mine && was.drawn !== null && was.drawn >= 0;   // this player has just drawn the bow, so the arrow goes at once
       const me = shot = { s: s, who: who, at: performance.now() - (own ? LOOSE * 1000 : 0), colour: X.ring(X.view.game.players[who]).split(":")[1] }, next = async (ms) => { await X.wait(ms); return X.box && shot === me; };
       loop(); if (!own) { BQ.sound.play("pull"); if (!await next(LOOSE * 1000)) return false; }
-      BQ.sound.play("twang"); if (!await next(s.seconds * SLOW * s.stop * 1000)) return false;
-      if (s.points) BQ.sound.play("thud"); else if (s.stop < 2.2) BQ.sound.play("turf");
+      BQ.sound.play("twang"); if (!await next(airtime(s) * 1000)) return false;
+      if (s.points) { BQ.sound.play("thud"); if (navigator.vibrate) try { navigator.vibrate(s.points === 40 ? [40, 50, 90] : 40); } catch (x) { /* not allowed here */ } } else if (s.stop < 2.19) BQ.sound.play("turf");
       return true;
     }
     function banner(cls, big, small) { $("[data-result]").innerHTML = '<div class="pk-banner ar-banner ' + cls + '"><b>' + big + "</b>" + esc(small) + "</div>"; }
@@ -175,21 +164,28 @@
     /* ---------- 6. One picture ---------- */
     function draw() {
       if (!X.box || !X.view || !X.view.game || !art.size($("[data-pitch]"))) return;
-      const now = performance.now(), sec = now / 1000, G = X.view.game, s = shot && shot.s, t = shot ? (now - shot.at) / 1000 - LOOSE : 0, colour = shot ? shot.colour : X.ring(G.players[Math.min(G.turn, G.players.length - 1)]).split(":")[1];
-      const air = s ? s.seconds * SLOW : 1, u = s ? clamp(t / air, 0, s.stop) : 0, landed = s ? t - air * s.stop : -1, breeze = s ? s.wind : live ? live.wind : 2;
-      const near = s && s.points && !BQ.calm ? clamp((t - air * 0.45) / 0.6, 0, 1) : 0; art.camera(1 + (art.close() - 1) * near * near * (3 - 2 * near));   // closer to the target for an arrow that hits
-      art.background(); art.flag(breeze, BQ.calm ? 0 : sec);
+      const now = performance.now(), sec = BQ.calm ? 0 : now / 1000, G = X.view.game, s = shot && shot.s, t = shot ? (now - shot.at) / 1000 - LOOSE : 0, colour = shot ? shot.colour : X.ring(G.players[Math.min(G.turn, G.players.length - 1)]).split(":")[1];
+      const u = s ? flown(s, t) : 0, landed = s ? t - airtime(s) : -1, breeze = s ? s.wind : live ? live.wind : 2, over = s && s.stop >= 2.19, ease = (v) => v * v * (3 - 2 * v);
+      // The bow is not in the same place on every screen, so the path starts at the bow that is drawn and joins the real path by the time it lands.
+      const hand = art.hand(), path = (v) => { const p = E.flightAt(s, v), k = Math.pow(Math.max(0, 1 - v / Math.min(1, s.stop)), 1.5); p.x += (hand.x - E.START.x) * k; p.y += (hand.y - E.START.y) * k; return p; }, tip = s && path(u);
+      // The camera leaves the archer and moves in on the place where the arrow lands. It jolts when the arrow hits.
+      const close = s && !over && !BQ.calm ? ease(clamp((u / s.stop - 0.22) / 0.7, 0, 1)) : 0, hit = landed > 0 && s.points && !BQ.calm, jolt = hit ? Math.exp(-landed * 11) * 7 : 0;
+      if (close) { const to = s.points ? art.middle() : art.P(path(s.stop)), from = art.P(tip), zoom = s.points ? art.close() : 2.8; art.camera(1 + (zoom - 1) * close + (hit ? Math.exp(-landed * 8) * 0.12 : 0), [from[0] + (to[0] - from[0]) * close, from[1] + (to[1] - from[1]) * close], [Math.sin(landed * 95) * jolt, Math.cos(landed * 80) * jolt]); } else art.camera(1);
+      art.background(); art.flag(breeze, sec);
       const arrow = () => {
-        // The bow is not in the same place on every screen, so the path starts at the bow that is drawn and joins the real path by the time it lands.
-        const shift = art.hand() - E.START.x, path = (v) => { const p = E.flightAt(s, v); p.x += shift * Math.max(0, 1 - v / Math.min(1, s.stop)); return p; };
-        const tip = path(u), b = path(Math.max(0, u - 0.03)), a = path(Math.max(0.03, u)), shake = landed > 0 && !BQ.calm ? Math.exp(-landed * 7) * Math.sin(landed * 55) * 0.05 : 0;
-        // A flying arrow points along its path. Once it has landed, it is turned a little so that its whole length can be seen.
-        const len = 0.72, dz = Math.max(0.001, a.z - b.z), lean = landed > 0 ? 0.16 : 0, tail = { x: tip.x - (a.x - b.x) / dz * len + lean * (tip.x < 0 ? -1 : 1) * 0.8, y: tip.y - (a.y - b.y) / dz * len + lean + shake, z: tip.z - len };
-        if (t > 0 && (landed < 0 || s.stop < 2.19)) { art.arrow(tip, tail, shot.colour, landed < 0 && !BQ.calm ? [0.15, 0.12, 0.09, 0.06, 0.03].map((d) => path(Math.max(0, u - d))) : null); if (landed >= 0) art.mark(tip, landed); }
+        if (t <= 0 || landed >= 0 && over) return;
+        const a = path(Math.max(0.02, u)), b = path(Math.max(0, u - 0.02)), quiver = landed > 0 && !BQ.calm ? Math.exp(-landed * 5) * Math.sin(landed * 75) : 0, look = { colour: shot.colour, spin: u * 26, long: 0.8 - 0.4 * close, edge: 1 - close, held: landed < 0 ? ease(clamp(1 - u / 0.4, 0, 1)) : 0 };
+        if (landed < 0) {   // it bends one way and then the other as it leaves the bow, and soon flies straight
+          look.flex = BQ.calm ? 0 : Math.sin(t * 52) * 0.11 * Math.exp(-t * 4.5); if (!BQ.calm) look.trail = [0.13, 0.11, 0.09, 0.07, 0.05, 0.03, 0.01].map((d) => path(Math.max(0, u - d))); art.shade(tip); art.arrow(tip, { x: tip.x - (a.x - b.x), y: tip.y - (a.y - b.y), z: tip.z - (a.z - b.z) }, look); return;
+        }
+        look.long = 0; look.hole = s.points > 0; look.flex = quiver * 0.16;   // it has stopped dead, and its tail still shakes
+        const tail = s.points ? { x: tip.x - 0.2 + quiver * 0.035, y: tip.y + 0.17 + quiver * 0.05, z: tip.z } : { x: tip.x - 0.2 + quiver * 0.05, y: tip.y + 0.42, z: tip.z };
+        art.arrow(tip, tail, look); if (!BQ.calm) art.burst(tip, landed, s.points === 40 ? "gold" : s.points ? "straw" : "grass");
       };
-      const behind = s && u > 1; if (behind) arrow(); art.target(landed >= 0 && s.points ? s.ring : -1); if (s && !behind) arrow();
-      const turn = s ? s.aim : live ? live.aim : { x: 0, y: 0 }, pull = s ? (t < 0 ? 1 + t / LOOSE : 0) : live && live.locked ? 0.35 + 0.65 * E.powerAt((now - live.locked) / 1000) / 100 : 0;
-      if (near < 1) art.archer({ aim: turn, draw: pull, raise: s ? 1 : live ? clamp((now - live.began) / 600, 0, 1) : 0, armed: s ? t < 0 : !!live, loose: s && t >= 0 ? t : -1, colour: colour, look: shot ? shot.who : G.turn, t: BQ.calm ? 0 : sec, fade: near });
+      const behind = s && u > 1; if (behind) arrow(); art.rocked(hit ? Math.exp(-landed * 4.5) * Math.sin(landed * 21) * 0.035 : 0, () => { art.target(landed >= 0 && s.points ? s.ring : -1); if (s && !behind && landed >= 0) arrow(); }); if (s && !behind && landed < 0) arrow();
+      if (sec && !close) art.breeze(breeze, sec);
+      const turn = s ? s.aim : live ? live.aim : { x: 0, y: 0 }, pull = s ? (t < 0 ? 1 + Math.min(0, t / LOOSE + 0.35) : 0) : live && live.locked ? 0.35 + 0.65 * E.powerAt((now - live.locked) / 1000) / 100 : 0;
+      art.archer({ aim: turn, draw: pull, raise: s ? 1 : live ? ease(clamp((now - live.began) / 700, 0, 1)) : 0, armed: s ? t < 0 : !!live, loose: s && t >= 0 ? t : -1, colour: colour, look: shot ? shot.who : G.turn, t: sec, fade: clamp(close * 1.6, 0, 1) });
       art.camera(1);
       if (live && live.open && live.mine) { art.cross(live.aim, !!live.locked); art.meter(live.locked ? E.powerAt(live.drawn > 0 ? live.drawn : (now - live.locked) / 1000) : 0, !!live.locked, S.power.ideal, S.power.good); }
       if (live && live.open) art.time((live.ends - now) / (S.timeLimit * 1000));
@@ -208,10 +204,10 @@
   const note = BQ.sound.note, noise = BQ.sound.noise;
   BQ.sound.add({
     gust: () => { noise(0, 1.3, 0.12, 350, 900); },
-    pull: () => { [0, 0.1, 0.19, 0.27, 0.34].forEach((t, i) => noise(t, 0.05, 0.12, 500 + i * 90, 380)); },
-    twang: () => { note(50, 0, 0.28, "triangle", 0.4, 38); note(69, 0, 0.12, "sawtooth", 0.06, 57); noise(0.03, 0.4, 0.2, 3200, 700); },
-    thud: () => { note(43, 0, 0.16, "sine", 0.6, 30); noise(0, 0.07, 0.5, 1400, 300); note(57, 0.02, 0.3, "triangle", 0.07, 55); },
-    turf: () => { note(38, 0, 0.14, "sine", 0.4, 28); noise(0, 0.1, 0.3, 500, 150); }
+    pull: () => { [0, 0.1, 0.19, 0.27, 0.34].forEach((t, i) => { noise(t, 0.05, 0.12, 500 + i * 90, 380); note(38 + i * 2, t, 0.06, "sawtooth", 0.03); }); },
+    twang: () => { noise(0, 0.03, 0.6, 4000, 1200); note(50, 0, 0.3, "triangle", 0.45, 36); note(69, 0, 0.14, "sawtooth", 0.07, 57); for (let i = 0; i < 6; i++) note(45, 0.05 + i * 0.045, 0.04, "triangle", 0.16 / (i + 1)); noise(0.04, 0.9, 0.24, 3600, 500); },   // snap, twang, hum and whoosh
+    thud: () => { noise(0, 0.03, 0.8, 3200, 700); note(45, 0, 0.22, "sine", 0.75, 26); noise(0.01, 0.12, 0.45, 900, 180); for (let i = 0; i < 9; i++) note(62 - (i % 2) * 2, 0.05 + i * 0.04, 0.035, "triangle", 0.13 * Math.exp(-i * 0.35)); noise(0.1, 0.35, 0.06, 2600, 1400); },   // crack, thump, then the shaft shaking
+    turf: () => { note(38, 0, 0.14, "sine", 0.45, 28); noise(0, 0.12, 0.35, 600, 150); for (let i = 0; i < 5; i++) note(55, 0.05 + i * 0.045, 0.035, "triangle", 0.07 / (i + 1)); }
   }, {});
 
   window.BoardKind = { id: "archery", name: "Archery Quiz", logo: "Archery <b>Quiz</b>", seat: "computelounge-archery", players: 4, plain: true, full: "All the players have already joined.", join: "/archery", engine: E, quiet: true, first: "Your first question is coming.", home: "./#classroom-and-revision-tools", play: play };

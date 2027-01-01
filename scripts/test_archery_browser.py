@@ -1,7 +1,7 @@
 """Plays Archery Quiz in Chromium: 1 player, 4 players on one screen, and 2, 3 and 4 devices. Build the site, start it with `wrangler dev`
 (take the "ai" binding out of a copy of wrangler.jsonc), then run:
 python3 scripts/test_archery_browser.py http://localhost:8799 [folder for screenshots]
-The mouse, finger and button are real. Only the moment of letting go is timed inside the page, so that every zone can be hit on purpose."""
+One game uses real taps. In the others the crosshair is held still and the shot is timed inside the page, so that every zone can be hit on purpose."""
 import os, re, sys, tempfile
 from playwright.sync_api import sync_playwright
 
@@ -18,8 +18,8 @@ def ok(yes, what):
 SPY = """(() => { const T = window.T = { mark: null, ring: -1, banners: [] };
 const read = (n, left) => { if (!T.mark && left && n.isConnected) return setTimeout(read, 50, n, left - 1); T.banners.push({ text: n.innerText.replace(/\\n/g, ' ') || n.textContent, mark: T.mark, ring: T.ring }); T.mark = null; T.ring = -1; };   // a slow screen may not have drawn the landing yet
   new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => { if (n.classList && n.classList.contains('pk-banner')) setTimeout(read, 400, n, 30); }))).observe(document, { childList: true, subtree: true });
-  let make; Object.defineProperty(window, 'ArcheryArt', { get: () => make, set: (f) => { make = (E) => { const A = f(E), mark = A.mark, target = A.target; T.art = A; const cross = A.cross; A.cross = (aim, locked) => { T.aim = { x: aim.x, y: aim.y, locked }; return cross(aim, locked); };
-    A.mark = (at, t) => { T.mark = { x: at.x, y: at.y, z: at.z }; return mark(at, t); }; A.target = (lit) => { T.ring = lit; return target(lit); }; return A; }; } });
+  let make; Object.defineProperty(window, 'ArcheryArt', { get: () => make, set: (f) => { make = (E) => { const A = f(E), burst = A.burst, target = A.target; T.art = A; const cross = A.cross; A.cross = (aim, locked) => { T.aim = { x: aim.x, y: aim.y, locked }; return cross(aim, locked); };
+    A.burst = (at, t, kind) => { T.mark = { x: at.x, y: at.y, z: at.z }; return burst(at, t, kind); }; A.target = (lit) => { T.ring = lit; return target(lit); }; return A; }; } });
   T.fire = (power) => { const s = ArcheryEngine.SETTINGS.meter.seconds, b = document.querySelector('[data-act]'), wait = Math.acos(1 - power / 50) / (2 * Math.PI) * s * 1000;
     b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0 })); const t0 = performance.now();
     const spin = () => { const left = wait - (performance.now() - t0); if (left > 12) return setTimeout(spin, left - 10); while (performance.now() - t0 < wait); b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0 })); }; spin(); }; })()"""
@@ -44,15 +44,9 @@ def pick(page, right):
     if not right: page.click("[data-next]")
 
 def wind(page): return int(page.get_attribute("[data-wind]", "data-value"))
-def aim(page, x, y, touch=False):
-    """Moves the crosshair to a place on the target, in metres from the middle, allowing for the wind."""
-    page.wait_for_selector("[data-act]:not([disabled]):not([hidden])"); x -= wind(page) * 0.05; page.evaluate("ArcheryEngine.SETTINGS.sway.size = 0")   # a steady hand, so that every zone can be hit on purpose
-    b = page.locator("[data-pitch]").bounding_box(); k = 1 / page.evaluate("T.art.metres(1)"); p = page.evaluate("T.art.point(0, 0)"); at = lambda u, v: (b["x"] + (u - p["x"]) * k, b["y"] + (p["y"] - v) * k)
-    if not touch: page.mouse.move(*at(x, y)); page.wait_for_timeout(1500); return
-    c = page.context.new_cdp_session(page); start, end = at(-0.7, -0.55), at(x, y); go = (b["x"] + b["width"] / 2 - (end[0] - start[0]) / 2, b["y"] + b["height"] * 0.8)   # the finger starts well away from the crosshair
-    c.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": go[0], "y": go[1]}]})
-    for i in range(1, 9): c.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": go[0] + (end[0] - start[0]) * i / 8, "y": go[1] + (end[1] - start[1]) * i / 8}]})
-    c.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); page.wait_for_timeout(1500)
+def aim(page, x, y):
+    """Holds the crosshair over a place on the target, in metres from the middle, allowing for the wind, so that every zone can be hit on purpose."""
+    page.wait_for_selector("[data-pitch].is-live"); x -= wind(page) * 0.05; page.evaluate("([x, y]) => { ArcheryEngine.sweepAt = () => ({ x, y }); }", [x, y]); page.wait_for_timeout(300)
 def banner(page):
     """The next result on this screen that has not been read yet."""
     page.wait_for_function("T.banners.length > (T.read || 0)"); page.T = page.evaluate("T.banners[T.read = (T.read || 0) + 1, T.read - 1]"); return page.T["text"]
@@ -78,8 +72,8 @@ with sync_playwright() as pw:
         pick(p, True); p.wait_for_selector(".ar-wind.is-big"); ok(p.is_disabled("[data-act]"), "the wind is shown before the player can aim") if i == 0 else None
         if say == "late": text = banner(p); ok("Time ran out" in text and points(text) == 0, f"no shot for 25 seconds: {text}"); gone(p); continue
         if i == 0:
-            p.wait_for_selector("[data-act]:not([disabled])"); b0 = p.locator("[data-pitch]").bounding_box(); p.mouse.move(b0["x"] + b0["width"] / 2, b0["y"] + b0["height"] * 0.42); p.wait_for_timeout(900); seen = [p.evaluate("[T.aim.x, T.aim.y]") for _ in range(12) if not p.wait_for_timeout(150)]
-            wide = max(max(q[j] for q in seen) - min(q[j] for q in seen) for j in (0, 1)); ok(wide > 0.12 and len({str(q) for q in seen}) == 12, f"the crosshair keeps swaying while the mouse is still: {wide:.2f} m"); shot(p, "aim")
+            p.wait_for_selector("[data-pitch].is-live"); seen = [p.evaluate("[T.aim.x, T.aim.y]") for _ in range(20) if not p.wait_for_timeout(150)]
+            wide = [max(q[j] for q in seen) - min(q[j] for q in seen) for j in (0, 1)]; ok(wide[0] > 0.6 and wide[1] > 0.1, f"the crosshair moves by itself: {wide[0]:.2f} m across, {wide[1]:.2f} m up and down"); shot(p, "aim")
         aim(p, x, y)
         p.evaluate("(x) => T.fire(x)", power); text = banner(p); m = p.T["mark"]; sum_ += want; shot(p, f"zone-{i}-{want}")
         ok(say in text and points(text) == want and f"total: {sum_}" in text, f"{text} | arrow drawn {far(m):.2f} m from the middle")
@@ -90,6 +84,9 @@ with sync_playwright() as pw:
     p.wait_for_selector(".ar-end"); text = p.inner_text(".ar-end").replace("\n", " "); ok(all(s in text for s in (f"You scored {sum_} points", "8 of 10", "40 (bullseye)", "Play again", "Back to games")), text); shot(p, "end-1")
     p.click("[data-again]"); p.wait_for_selector("[data-pick]"); ok("1 of 10" in p.inner_text(".pk-count").replace("\n", " ") and total(p, "Ana") == 0, "Play again starts from 0")
 
+    print("Real taps on a phone"); p = new(390, 780, **phone); setup(p, 5); p.tap("[data-start-game]"); p.fill("#sl-name", "Ana"); p.tap(".sl-choose .bq-btn--go"); pick(p, True); p.wait_for_selector("text=Tap to aim"); b0 = p.locator("[data-pitch]").bounding_box()
+    tap = lambda: p.touchscreen.tap(b0["x"] + b0["width"] * 0.5, b0["y"] + b0["height"] * 0.7); tap(); p.wait_for_selector("text=Tap to shoot"); p.wait_for_function("T.aim.locked"); held = p.evaluate("[T.aim.x, T.aim.y, T.aim.locked]"); p.wait_for_timeout(500); ok(held[2] and held == p.evaluate("[T.aim.x, T.aim.y, T.aim.locked]"), "one tap stops the crosshair"); tap(); text = banner(p); ok("total" in text, f"a second tap shoots: {text}")
+
     print("4 players, one phone"); p = new(390, 780, **phone); setup(p, 20, "4"); p.tap("[data-start-game]"); names = ["Ana", "Ben", "Cat", "Dee"]
     for n in names: p.fill("#sl-name", n); p.tap(".sl-choose .bq-btn--go")
     order, mine = [], dict.fromkeys(names, 0); winds = []
@@ -99,7 +96,7 @@ with sync_playwright() as pw:
         p.tap("[data-question]"); ok(p.is_visible(".ar-side"), "the scoreboard stays on screen during a question") if i == 0 else None
         right = not (who == "Dee" or i > 15); pick(p, right)
         if right:
-            want, x = {"Ana": (40, 0), "Ben": (20, 0.14), "Cat": (10, 0.3)}[who]; aim(p, x, 0, touch=True); winds.append(wind(p)); shot(p, "phone-aim") if i < 2 else None; p.evaluate("T.fire(60)"); text = banner(p); mine[who] += points(text); ok(points(text) == want, f"{who}, aimed by finger: {text}")
+            want, x = {"Ana": (40, 0), "Ben": (20, 0.14), "Cat": (10, 0.3)}[who]; aim(p, x, 0); winds.append(wind(p)); shot(p, "phone-aim") if i < 2 else None; p.evaluate("T.fire(60)"); text = banner(p); mine[who] += points(text); ok(points(text) == want, f"{who}: {text}")
         else: banner(p)
         ok(total(p, who) == mine[who], f"scoreboard: {who} {mine[who]}") if i in (0, 5, 19) else None; gone(p)
     p.wait_for_selector(".ar-end"); r = rows(p); shot(p, "end-4"); ok(all(order[i] == order[i - 4] for i in range(4, 20)) and len(set(order[:4])) == 4, "turns go round")
@@ -135,7 +132,7 @@ with sync_playwright() as pw:
         if right:
             me.wait_for_selector("[data-act]:not([disabled]):not([hidden])"); ok(o.is_hidden("[data-act]") and f"Waiting for {who} to shoot" in o.inner_text("[data-note]"), "only the active player can shoot") if i < 2 else None
             if i == 1: shot(o, "watching")
-            w = [wind(me), wind(o)]; aim(me, [0, 0.14, -0.3, 0.5][i % 4], 0, touch=me is pair[1]); me.evaluate("(p) => T.fire(p)", 60 if i != 6 else 20)
+            w = [wind(me), wind(o)]; aim(me, [0, 0.14, -0.3, 0.5][i % 4], 0); me.evaluate("(p) => T.fire(p)", 60 if i != 6 else 20)
         else: w = [0, 0]
         s, t = banner(me), banner(o); same = me.T["mark"] and o.T["mark"] and all(abs(me.T["mark"][k] - o.T["mark"][k]) < 1e-9 for k in "xyz")
         ok(s == t and w[0] == w[1] and (same or me.T["mark"] == o.T["mark"]) and me.inner_text(".ar-side") .replace("Your turn", "Playing now") == o.inner_text(".ar-side").replace("Your turn", "Playing now"), f"same wind {w}, landing point and score: {s}"); gone(me); gone(o)
@@ -147,7 +144,7 @@ with sync_playwright() as pw:
 
     print("4 devices, and one leaves"); four, code = devices(4, 20); ok("All 4 players are here" in four[0].inner_text(".sl-join"), "4 devices joined"); four[0].click("[data-begin]:not([disabled])")
     for i in range(2):
-        who, me, others = turn(four); me.click("[data-question]"); pick(me, True); aim(me, 0, 0, touch=me in (four[1], four[3])); me.evaluate("T.fire(60)"); texts = [banner(q) for q in four]; ok(len(set(texts)) == 1 and len({str(q.T['mark']) for q in four}) == 1, f"all 4 devices agree: {texts[0]} {[q.T['mark'] for q in four]}"); [gone(q) for q in four]
+        who, me, others = turn(four); me.click("[data-question]"); pick(me, True); aim(me, 0, 0); me.evaluate("T.fire(60)"); texts = [banner(q) for q in four]; ok(len(set(texts)) == 1 and len({str(q.T['mark']) for q in four}) == 1, f"all 4 devices agree: {texts[0]} {[q.T['mark'] for q in four]}"); [gone(q) for q in four]
     who, me, others = turn(four); me.close(); rest = others; q = rest[0]; q.wait_for_selector(".sl-without", timeout=30000); q.click(".sl-without"); q.wait_for_function("document.querySelectorAll('.ar-side > li').length === 3"); who2, me, others = turn(rest); [q.evaluate("T.read = T.banners.length") for q in rest]
     ok(who2 != who and len(rows(q)) == 0, f"{who} lost connection, the others carried on, and it is {who2}'s turn"); me.click("[data-question]"); pick(me, False); ok(len({banner(z) for z in rest}) == 1, "the wrong-answer arrow is the same on every device")
     ok(not errors, "no script errors " + str(errors[:3])); b.close()

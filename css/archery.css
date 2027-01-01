@@ -11,11 +11,13 @@
 .ar-marks .is-40 { background: #ffd21f; color: #1b1057; } .ar-marks .is-20 { background: #c9211d; } .ar-marks .is-10 { background: #1c66ad; } .ar-marks .is-5 { background: #23262f; } .ar-marks .is-0, .ar-marks .is-none { background: #6d6690; }
 
 .pk-scene.ar-scene { background: #57b04a; }
-.ar-scene .pk-pitch.is-live { cursor: none; }
-.ar-foot { display: flex; align-items: center; justify-content: center; gap: 8px 18px; min-height: 56px; }
+.ar-scene .pk-pitch.is-live { cursor: pointer; }
+
+.ar-scene .ar-tap { position: absolute; z-index: 2; left: 50%; bottom: 14px; margin: 0; padding: 10px 26px; border: 3px solid #fff; border-radius: 999px; background: var(--sun); color: #1b1057; font: 800 clamp(1.1rem, 4.5vw, 1.6rem)/1.2 "Lounge Display", Verdana, sans-serif; white-space: nowrap; pointer-events: none; translate: -50% 0; animation: ar-tap 0.9s ease-in-out infinite alternate; }
+.ar-scene .ar-tap[hidden] { display: none; }
+@keyframes ar-tap { from { transform: scale(0.96); } to { transform: scale(1.05); } }
+.ar-foot { display: flex; align-items: center; justify-content: center; gap: 8px 18px; min-height: 34px; }
 .ar-foot .pk-note { min-height: 0; }
-.ar-act { flex: none; min-width: 11rem; min-height: 54px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.ar-act:disabled { opacity: 0.55; }
 .ar-wind { position: absolute; z-index: 2; left: 10px; top: 16px; display: grid; grid-template-columns: auto auto; align-items: center; justify-items: center; gap: 0 8px; padding: 6px 12px; border: 2px solid #fff; border-radius: 12px; background: rgba(20, 12, 60, 0.9); font-weight: 700; line-height: 1.15; pointer-events: none; transform-origin: 0 0; transition: transform 0.35s ease-in-out, left 0.35s ease-in-out; }
 .ar-wind > span, .ar-wind small { grid-column: 1 / -1; font-size: 0.8rem; } .ar-wind b { font: 800 1.8rem/1 "Lounge Display", Verdana, sans-serif; color: var(--sun); }
 .ar-wind svg { width: 48px; fill: #7dfcff; }
@@ -35,14 +37,14 @@
   .ar-side { gap: 5px; } .ar-hud:is([data-n="3"], [data-n="4"]) .ar-marks { display: none; }
   .ar-hud:is([data-n="3"], [data-n="4"]) .pk-side { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; padding: 3px 4px; text-align: center; } .ar-hud:is([data-n="3"], [data-n="4"]) .pk-side > b { width: 100%; font-size: 0.78rem; } .ar-hud:is([data-n="3"], [data-n="4"]) .pk-side > b small { font-size: 0.64rem; }
   .ar-marks li { height: 16px; font-size: 0.6rem; } .ar-hud[data-n="2"] .ar-marks { gap: 1px; } .ar-hud[data-n="2"] .ar-marks li { font-size: 0; }   /* two players on a phone: colours only */
-  .ar-foot { flex-direction: column; gap: 4px; min-height: 104px; justify-content: flex-start; } .ar-foot .pk-note { display: grid; place-items: center; min-height: 2.7em; line-height: 1.3; } .ar-act { width: 100%; max-width: 420px; }
+  .ar-foot { flex-direction: column; gap: 4px; min-height: 2.8em; justify-content: flex-start; } .ar-foot .pk-note { display: grid; place-items: center; min-height: 2.7em; line-height: 1.3; }
   .ar-wind { padding: 4px 9px; } .ar-wind b { font-size: 1.4rem; } .ar-wind svg { width: 38px; } .ar-end :is(th, td) { padding: 6px 3px !important; font-size: 0.82rem; }
 }
 @media (orientation: landscape) and (max-height: 480px) {   /* phones on their side: the scores share the top line with the buttons */
   .ar-hud { grid-template-columns: auto minmax(0, 1fr); max-width: none; justify-self: start; width: calc(100% - 150px); gap: 4px 8px; } .ar-hud .pk-count { display: block; } .ar-hud .pk-count b { display: block; }
   .ar-hud .ar-marks { display: none; } .ar-hud[data-n] .pk-side { grid-template-columns: minmax(0, 1fr) auto; text-align: left; padding: 1px 6px; }
-  .ar-foot { flex-direction: row; min-height: 46px; justify-content: center; } .ar-foot .pk-note { min-height: 0; } .ar-act { width: auto; min-height: 44px; min-width: 9rem; }
+  .ar-foot { flex-direction: row; min-height: 24px; justify-content: center; } .ar-foot .pk-note { min-height: 0; }
   .ar-banner b { display: inline; margin-right: 0.5em; font-size: 1.4rem; }
   .ar-turn section { gap: 6px; padding: 8px 24px; } .ar-turn h2 { font-size: 1.4rem; }
 }
-@media (prefers-reduced-motion: reduce) { .ar-turn section { animation: none; } .ar-wind { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ar-turn section, .ar-tap { animation: none; } .ar-wind { transition: none; } }
