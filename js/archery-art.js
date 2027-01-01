@@ -192,17 +192,25 @@ window.ArcheryArt = function (E) {
     // The wall in front of them
     const a = P(0, E.BANK.top + 0.42, E.BANK.z), k = a[2], h = k * 0.72, w = k * (STAND.half * 2 + 2); c.fillStyle = down(c, a[1], a[1] + h, [[0, "#46557f"], [1, "#2a3556"]]); c.fillRect(CX - w / 2, a[1], w, h); c.fillStyle = "#e8ecf6"; c.fillRect(CX - w / 2, a[1], w, k * 0.09); c.fillStyle = "rgba(10,14,36,.28)"; for (let i = 1; i < 10; i++) c.fillRect(CX - w / 2 + w * i / 10, a[1] + k * 0.09, Math.max(0.5, k * 0.03), h - k * 0.09);
   };
-  // A flag beside the target flies the way the wind blows, and hangs down when the wind is light.
+  // A tall flag beside the target flies the way the wind blows, and hangs down when there is none. Across the screen is sideways.
+  // Blowing away from us it rises and gets smaller, and blowing towards us it drops and gets bigger.
   A.flag = (wind, t) => {
-    const s = P(1.72, 1.1, FAR), foot = P(1.72, GROUND, FAR), k = Math.abs(wind) / 10, way = Math.sign(wind) || 1, len = unit * 0.66, high = unit * 0.32;
-    dot(c, foot[0], foot[1], unit * 0.12, "rgba(14,50,18,.3)", unit * 0.02); limb([foot, s], [unit * 0.045, unit * 0.03], "#d8dde6", 4); dot(c, s[0], s[1] - unit * 0.02, unit * 0.035, "#ffd21f");
-    const at = (u, v) => { const drop = (1 - k) * 0.95, wave = Math.sin(u * 5 - t * (4 + k * 9) + v * 0.4) * 0.045 * unit * u * (0.4 + k); return [s[0] + way * u * len * (0.3 + 0.7 * k), s[1] + unit * 0.03 + v * high + u * len * drop + wave]; };
-    for (let i = 0; i < 10; i++) { const a = i / 10, b = (i + 1) / 10 + 0.01, light = Math.cos(a * 5 - t * (4 + k * 9)) * 0.22; [[0, 1, "#ff5a36"], [0.36, 0.64, "#ffffff"]].forEach((z) => fill(c, [at(a, z[0]), at(b, z[0]), at(b, z[1]), at(a, z[1])], tone(z[2], light))); }
+    const w = E.parts(wind), k = wind.speed / 10, sx = wind.speed ? w.x / wind.speed : 0, on = wind.speed ? w.on / wind.speed : 0;
+    const s = P(1.75, 1.9, FAR), foot = P(1.75, GROUND, FAR), len = Math.max(40, unit * 1.1), high = len * 0.44, reach = len * (0.55 + 0.45 * k);
+    dot(c, foot[0], foot[1], unit * 0.12, "rgba(14,50,18,.3)", unit * 0.02); line(c, [foot, s], Math.max(3.5, unit * 0.07), "#1b1057"); line(c, [foot, s], Math.max(1.8, unit * 0.04), "#f4f7fc"); dot(c, s[0], s[1] - 2, Math.max(2.5, unit * 0.05), "#ffd21f");
+    const at = (u, v) => {
+      if (!wind.speed) return [s[0] + v * high * 0.3 + Math.sin(t * 1.5) * u * 1.5, s[1] + 2 + u * len * 0.8 + v * high * 0.35];   // hanging
+      const wave = Math.sin(u * 6 - t * (4 + k * 9)) * len * 0.07 * u * (0.5 + k);
+      const size = 1 - (on > 0 ? 0.6 : 0.9) * on * u;   // the flag is right of our line of sight, so away from us also looks a little to the left
+      return [s[0] + u * reach * (sx - 0.55 * on) + wave * Math.abs(on), s[1] + 2 + v * high * size + u * reach * (-0.55 * on + (1 - k) * 0.4) + wave];
+    };
+    for (let i = 0; i < 8; i++) { const a = i / 8, b = (i + 1) / 8 + 0.01, light = Math.cos(a * 6 - t * (4 + k * 9)) * 0.22; [[0, 1, "#ff5a36"], [0.34, 0.66, "#ffffff"]].forEach((z) => fill(c, [at(a, z[0]), at(b, z[0]), at(b, z[1]), at(a, z[1])], tone(z[2], light))); }
+    line(c, [0, 0.25, 0.5, 0.75, 1].map((u) => at(u, 0)).concat([1, 0.75, 0.5, 0.25, 0].map((u) => at(u, 1))), 1.2, "rgba(27,16,87,.8)");
   };
   // Petals that drift across with the wind
   A.breeze = (wind, t) => {
-    const many = Math.round(W / 60); for (let i = 0; i < many; i++) {
-      const deep = 0.4 + any(i) * 0.6, span = W + 40, x = (((any(i + 50) * span + wind * t * 24 * deep) % span) + span) % span - 20, y = H * (0.12 + any(i + 90) * 0.75) + Math.sin(t * (1 + any(i + 7)) + i) * 12 * deep, a = t * (1 + any(i + 3) * 2) + i;
+    const drift = E.parts(wind).x, many = wind.speed ? Math.round(W / 60) : 0; for (let i = 0; i < many; i++) {
+      const deep = 0.4 + any(i) * 0.6, span = W + 40, x = (((any(i + 50) * span + drift * t * 24 * deep) % span) + span) % span - 20, y = H * (0.12 + any(i + 90) * 0.75) + Math.sin(t * (1 + any(i + 7)) + i) * 12 * deep, a = t * (1 + any(i + 3) * 2) + i;
       c.save(); c.translate(x, y); c.rotate(a); c.scale(1, 0.35 + 0.5 * Math.abs(Math.sin(a * 1.3))); dot(c, 0, 0, 3.6 * deep, i % 3 ? "rgba(255,240,244,.75)" : "rgba(255,206,120,.75)", 2 * deep); c.restore();
     }
   };

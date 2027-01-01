@@ -43,10 +43,10 @@ def pick(page, right):
     page.evaluate("(r) => [...document.querySelectorAll('[data-pick]')].find((b) => /right/.test(b.textContent) === r).click()", right)
     if not right: page.click("[data-next]")
 
-def wind(page): return int(page.get_attribute("[data-wind]", "data-value"))
+def wind(page): return (int(page.get_attribute("[data-wind]", "data-value")), int(page.get_attribute("[data-wind]", "data-dir")))
 def aim(page, x, y):
     """Holds the crosshair over a place on the target, in metres from the middle, allowing for the wind, so that every zone can be hit on purpose."""
-    page.wait_for_selector("[data-pitch].is-live"); x -= wind(page) * 0.05; page.evaluate("([x, y]) => { ArcheryEngine.sweepAt = () => ({ x, y }); }", [x, y]); page.wait_for_timeout(300)
+    page.wait_for_selector("[data-pitch].is-live"); w = page.evaluate("(w) => ArcheryEngine.parts({ speed: +w.dataset.value, dir: +w.dataset.dir })", page.query_selector("[data-wind]")); x -= w["x"] * 0.05; y -= w["on"] * 0.02; page.evaluate("([x, y]) => { ArcheryEngine.sweepAt = () => ({ x, y }); }", [x, y]); page.wait_for_timeout(300)
 def banner(page):
     """The next result on this screen that has not been read yet."""
     page.wait_for_function("T.banners.length > (T.read || 0)"); page.T = page.evaluate("T.banners[T.read = (T.read || 0) + 1, T.read - 1]"); return page.T["text"]
@@ -100,7 +100,7 @@ with sync_playwright() as pw:
         else: banner(p)
         ok(total(p, who) == mine[who], f"scoreboard: {who} {mine[who]}") if i in (0, 5, 19) else None; gone(p)
     p.wait_for_selector(".ar-end"); r = rows(p); shot(p, "end-4"); ok(all(order[i] == order[i - 4] for i in range(4, 20)) and len(set(order[:4])) == 4, "turns go round")
-    ok([x[1] for x in r] == names and [int(x[2]) for x in r] == [mine[n] for n in names] and "Ana wins" in p.inner_text("#sl-end"), f"leaderboard: {p.inner_text('#sl-end')} {r}"); ok(all(abs(winds[i]) != abs(winds[i - 1]) for i in range(1, len(winds))), f"a new wind for each shot: {winds}")
+    ok([x[1] for x in r] == names and [int(x[2]) for x in r] == [mine[n] for n in names] and "Ana wins" in p.inner_text("#sl-end"), f"leaderboard: {p.inner_text('#sl-end')} {r}"); ok(all(winds[i][0] != winds[i - 1][0] for i in range(1, len(winds))), f"a new wind for each shot: {winds}")
     p.tap("[data-home]"); p.wait_for_url("**/tools/#classroom-and-revision-tools"); ok(True, "Back to games goes to the games list")
 
     print("A tie"); p = new(); setup(p, 10, "2"); p.click("[data-start-game]")
