@@ -19,12 +19,13 @@
       { points: 5, radius: 0.6, name: "Outer ring" }
     ],
     meter: { seconds: 2.4 },       // seconds for the power to go from 0 to 100 and back
-    power: { ideal: 60, good: 3, slowest: 17.4, fastest: 38.4 },   // ideal: the arrow flies exactly as high as the aim. good: half the width of the green part of the meter. Arrow speeds at power 0 and 100
-    wind: { strongest: 10, push: 0.05 }   // push: how far one point of wind moves an arrow with the ideal power
+    power: { ideal: 60, good: 3, slowest: 48.3, fastest: 106.7 },   // ideal: the arrow flies exactly as high as the aim. good: half the width of the green part of the meter. Arrow speeds at power 0 and 100
+    wind: { strongest: 10, push: 0.05 },  // push: how far one point of wind moves an arrow with the ideal power
+    sway: { size: 0.26, speed: 1.15, lag: 0.16 }   // the crosshair never stays still. size: how far it drifts from where the player steers it. speed: 2 is twice as fast. lag: seconds it takes to follow the mouse or finger
   };
-  const S = SETTINGS, FAR = 18, G = 9.81, GROUND = -1.3, EDGE = S.rings[S.rings.length - 1].radius;   // FAR: distance to the target. GROUND: the grass, below the middle of the target
-  const START = { x: 0, y: -0.2 }, REACH = { left: -1.15, right: 1.15, low: -0.9, high: 1.05 };   // START: where the arrow leaves the bow. REACH: how far the crosshair can move
-  const BANK = { z: 20.5, top: 0.9 };   // the grass bank behind the target, which stops most of the arrows that miss
+  const S = SETTINGS, FAR = 50, G = 9.81, GROUND = -1.3, EDGE = S.rings[S.rings.length - 1].radius;   // FAR: distance to the target. GROUND: the grass, below the middle of the target
+  const START = { x: -1, y: 0.15 }, REACH = { left: -1.15, right: 1.15, low: -0.9, high: 1.05 };   // START: where the arrow leaves the bow. REACH: how far the crosshair can move
+  const BANK = { z: 78, top: 0.9 };   // the grass bank behind the target, which stops most of the arrows that miss
   const LEAD = 5000;   // time for the "Correct!" message, the wind and a slow connection before a shot on separate devices counts as too late
 
   const inBrowser = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
@@ -38,6 +39,11 @@
   }
   const newShot = (random, now, last) => ({ wind: newWind(random, last), until: now + LEAD + S.timeLimit * 1000 });
   const powerAt = (t) => 50 - 50 * Math.cos(2 * Math.PI * t / S.meter.seconds);   // t: seconds since the aim was locked
+  // How far the crosshair has drifted, t seconds after aiming began. Two waves each way, so it wanders and never repeats quickly. start: a random number, so each shot is different.
+  function swayAt(t, start) {
+    const w = (seconds, k) => Math.sin(2 * Math.PI * t * S.sway.speed / seconds + start * k);
+    return { x: S.sway.size * (0.65 * w(2.3, 1) + 0.35 * w(1.1, 2)), y: S.sway.size * (0.6 * w(1.7, 3) + 0.3 * w(0.9, 5)) };
+  }
 
   /* ---------- 3. Where an arrow lands ---------- */
   const seconds = (power) => FAR / (S.power.slowest + (S.power.fastest - S.power.slowest) * power / 100), IDEAL = seconds(S.power.ideal);
@@ -118,5 +124,5 @@
     return players.map((p, i) => ({ i: i, place: 1 + players.filter((q) => q.points > p.points).length })).sort((a, b) => a.place - b.place || a.i - b.i);
   }
 
-  g.ArcheryEngine = { SETTINGS: SETTINGS, FAR: FAR, GROUND: GROUND, EDGE: EDGE, REACH: REACH, BANK: BANK, newWind: newWind, powerAt: powerAt, flightAt: flightAt, judge: judge, wild: wild, newGame: newGame, roll: Deal.roll, asked: Deal.asked, answer: answer, ready: ready, shoot: shoot, remove: remove, ranked: ranked };
+  g.ArcheryEngine = { SETTINGS: SETTINGS, FAR: FAR, GROUND: GROUND, EDGE: EDGE, REACH: REACH, BANK: BANK, START: START, swayAt: swayAt, newWind: newWind, powerAt: powerAt, flightAt: flightAt, judge: judge, wild: wild, newGame: newGame, roll: Deal.roll, asked: Deal.asked, answer: answer, ready: ready, shoot: shoot, remove: remove, ranked: ranked };
 })(globalThis);

@@ -18,7 +18,7 @@ def ok(yes, what):
 SPY = """(() => { const T = window.T = { mark: null, ring: -1, banners: [] };
 const read = (n, left) => { if (!T.mark && left && n.isConnected) return setTimeout(read, 50, n, left - 1); T.banners.push({ text: n.innerText.replace(/\\n/g, ' ') || n.textContent, mark: T.mark, ring: T.ring }); T.mark = null; T.ring = -1; };   // a slow screen may not have drawn the landing yet
   new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => { if (n.classList && n.classList.contains('pk-banner')) setTimeout(read, 400, n, 30); }))).observe(document, { childList: true, subtree: true });
-  let make; Object.defineProperty(window, 'ArcheryArt', { get: () => make, set: (f) => { make = (E) => { const A = f(E), mark = A.mark, target = A.target; T.art = A;
+  let make; Object.defineProperty(window, 'ArcheryArt', { get: () => make, set: (f) => { make = (E) => { const A = f(E), mark = A.mark, target = A.target; T.art = A; const cross = A.cross; A.cross = (aim, locked) => { T.aim = { x: aim.x, y: aim.y, locked }; return cross(aim, locked); };
     A.mark = (at, t) => { T.mark = { x: at.x, y: at.y, z: at.z }; return mark(at, t); }; A.target = (lit) => { T.ring = lit; return target(lit); }; return A; }; } });
   T.fire = (power) => { const s = ArcheryEngine.SETTINGS.meter.seconds, b = document.querySelector('[data-act]'), wait = Math.acos(1 - power / 50) / (2 * Math.PI) * s * 1000;
     b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0 })); const t0 = performance.now();
@@ -46,13 +46,13 @@ def pick(page, right):
 def wind(page): return int(page.get_attribute("[data-wind]", "data-value"))
 def aim(page, x, y, touch=False):
     """Moves the crosshair to a place on the target, in metres from the middle, allowing for the wind."""
-    page.wait_for_selector("[data-act]:not([disabled]):not([hidden])"); x -= wind(page) * 0.05
+    page.wait_for_selector("[data-act]:not([disabled]):not([hidden])"); x -= wind(page) * 0.05; page.evaluate("ArcheryEngine.SETTINGS.sway.size = 0")   # a steady hand, so that every zone can be hit on purpose
     b = page.locator("[data-pitch]").bounding_box(); k = 1 / page.evaluate("T.art.metres(1)"); p = page.evaluate("T.art.point(0, 0)"); at = lambda u, v: (b["x"] + (u - p["x"]) * k, b["y"] + (p["y"] - v) * k)
-    if not touch: page.mouse.move(*at(x, y)); return
+    if not touch: page.mouse.move(*at(x, y)); page.wait_for_timeout(1500); return
     c = page.context.new_cdp_session(page); start, end = at(-0.7, -0.55), at(x, y); go = (b["x"] + b["width"] / 2 - (end[0] - start[0]) / 2, b["y"] + b["height"] * 0.8)   # the finger starts well away from the crosshair
     c.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": go[0], "y": go[1]}]})
     for i in range(1, 9): c.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": go[0] + (end[0] - start[0]) * i / 8, "y": go[1] + (end[1] - start[1]) * i / 8}]})
-    c.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    c.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); page.wait_for_timeout(1500)
 def banner(page):
     """The next result on this screen that has not been read yet."""
     page.wait_for_function("T.banners.length > (T.read || 0)"); page.T = page.evaluate("T.banners[T.read = (T.read || 0) + 1, T.read - 1]"); return page.T["text"]
@@ -77,8 +77,10 @@ with sync_playwright() as pw:
     for i, (say, want, x, y, power) in enumerate(plan):
         pick(p, True); p.wait_for_selector(".ar-wind.is-big"); ok(p.is_disabled("[data-act]"), "the wind is shown before the player can aim") if i == 0 else None
         if say == "late": text = banner(p); ok("Time ran out" in text and points(text) == 0, f"no shot for 25 seconds: {text}"); gone(p); continue
+        if i == 0:
+            p.wait_for_selector("[data-act]:not([disabled])"); b0 = p.locator("[data-pitch]").bounding_box(); p.mouse.move(b0["x"] + b0["width"] / 2, b0["y"] + b0["height"] * 0.42); p.wait_for_timeout(900); seen = [p.evaluate("[T.aim.x, T.aim.y]") for _ in range(12) if not p.wait_for_timeout(150)]
+            wide = max(max(q[j] for q in seen) - min(q[j] for q in seen) for j in (0, 1)); ok(wide > 0.12 and len({str(q) for q in seen}) == 12, f"the crosshair keeps swaying while the mouse is still: {wide:.2f} m"); shot(p, "aim")
         aim(p, x, y)
-        if i == 0: shot(p, "aim")
         p.evaluate("(x) => T.fire(x)", power); text = banner(p); m = p.T["mark"]; sum_ += want; shot(p, f"zone-{i}-{want}")
         ok(say in text and points(text) == want and f"total: {sum_}" in text, f"{text} | arrow drawn {far(m):.2f} m from the middle")
         if want: ok({40: 0, 20: 1, 10: 2, 5: 3}[want] == p.T["ring"] and [(0, .08), (.08, .2), (.2, .4), (.4, .6)][p.T["ring"]][0] <= far(m) <= [.08, .2, .4, .6][p.T["ring"]], "the arrow is drawn in the ring that scored, and that ring is lit")
