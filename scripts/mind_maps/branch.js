@@ -1,6 +1,7 @@
 // Lays out the tree on both sides of the centre and draws the curved branches.
 const W = 1587, H = 1122, EDGE = 16, TOP = 14, BOTTOM = 14, GUTTER = 120;   // GUTTER: centre line to the topic boxes
-const CX = W / 2 + 58;                     // the centre sits a little to the right: the left side has longer lines
+let CX = W / 2;                            // moved left or right to whatever gives the largest text
+const MIN = 10.67, MAXPX = 13;             // 8 pt is the smallest text allowed
 let side = "R";
 const svg = document.getElementById("lines"), nodes = [];
 const PARENT_MAX = [104, 92, 84, 78];        // widest a branch label may be at each level
@@ -49,15 +50,25 @@ function tryFit(size) {
   for (side of ["R", "L"]) {
     const ts = TOPICS.filter(t => t.side === side);
     const used = ts.reduce((s, t) => s + measure(t, GUTTER, gap), 0);
-    spare[side] = (H - TOP - BOTTOM - used) / (ts.length - 1);
+    spare[side] = ts.length > 1 ? (H - TOP - BOTTOM - used) / (ts.length - 1) : H - TOP - BOTTOM - used;
   }
   return spare;
 }
 
 function draw() {
   TOPICS.forEach(t => make(t, 0, t.colour));
-  let size = 13, spare;
-  while (size > 8 && (spare = tryFit(size), Math.min(spare.R, spare.L) < 11)) size -= 0.02;
+  const fits = sp => ["R", "L"].every(k => sp[k] >= (TOPICS.filter(t => t.side === k).length > 1 ? 11 : 0));
+  const wraps = () => nodes.filter(n => !n.kids.length && !n.el.querySelector("svg") && n.h > parseFloat(document.body.style.fontSize) * 1.9);
+  let best = null;
+  for (let off = -140; off <= 140; off += 20) {          // best centre: most text size, then fewest wrapped lines
+    CX = W / 2 + off;
+    let size = MAXPX, sp;
+    while (sp = tryFit(size), (!fits(sp) || wraps().length) && size > MIN) size = Math.max(MIN, size - 0.1);
+    const score = (fits(sp) ? 1000 : Math.min(sp.R, sp.L)) - wraps().length * 20 + size;
+    if (!best || score > best.score) best = { score, size, off };
+  }
+  CX = W / 2 + best.off;
+  const size = best.size, spare = tryFit(size);
   const cy = (TOP + H - BOTTOM) / 2, s = { R: 1, L: -1 };
   for (const side of ["R", "L"]) {
     let y = TOP;
@@ -89,5 +100,7 @@ function draw() {
     if (r.left < 4 || r.right > W - 4 || r.top < 4 || r.bottom > H - 4 || a.el.scrollWidth > a.el.clientWidth + 1) { bad++; console.log("out", a.html); }
     nodes.slice(i + 1).forEach(b => { const q = b.el.getBoundingClientRect(); if (r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1) bad++; });
   });
-  return { textPx: +size.toFixed(2), textPt: +(size * .75).toFixed(1), spareRight: Math.round(spare.R), spareLeft: Math.round(spare.L), problems: bad };
+  tryFit(MIN); const heights = TOPICS.map(t => t.side + Math.round(t.total)).join(' '); tryFit(size);
+  return { heights, textPx: +size.toFixed(2), textPt: +(size * .75).toFixed(1), spareRight: Math.round(spare.R), spareLeft: Math.round(spare.L), centre: best.off, problems: bad,
+    wrapped: wraps().map(n => n.el.textContent) };
 }
