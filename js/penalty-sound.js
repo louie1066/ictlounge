@@ -69,6 +69,7 @@
     }),
     // The crowd at Archery Quiz (js/archery-game.js). hush: the murmur stops as the arrow goes. wow: a bullseye. applause: how: 0 to 1. ooh: so close. aww: a bad miss.
     hush: make((t) => { if (murmur) { murmur.gain.cancelScheduledValues(t); murmur.gain.setTargetAtTime(0.0001, t, 0.1); murmur.list.forEach((s) => s.stop(t + 0.6)); murmur = null; } crowd(t + 0.1, 1.1, 0.1, [[0.7, 1], [1.1, 0]]); }),
+    flight: make((t, len) => { const g = shape(t, [[0.05, 0.3], [len * 0.45, 0.1], [len * 0.93, 0.42], [len, 0]]), s = wind(t, len + 0.05, "bandpass", 900, 1.3, g); s.playbackRate.setValueAtTime(1.5, t); s.playbackRate.linearRampToValueAtTime(0.8, t + len * 0.5); s.playbackRate.linearRampToValueAtTime(1.9, t + len); wind(t, len + 0.05, "highpass", 3200, 0.7, shape(t, [[0.04, 0.07], [len * 0.5, 0.015], [len * 0.95, 0.08], [len, 0]])); }),   // the air rushing past the arrow, louder as it arrives
     wow: make((t) => {
       crowd(t, 4.6, 0.8, [[0.1, 1], [1.6, 0.9], [3, 0.5], [4.6, 0]]); voices(t, 22, 3.2, [240, 560], 1.18, [800, 1300], 0.07); voices(t + 0.5, 12, 2.2, [320, 640], 1.1, [700, 1200], 0.04);
       [0.45, 1.25, 2].forEach((d, i) => { const at = t + d + rand(0, 0.2), g = shape(at, [[0.05, 0.05], [0.4, 0.045], [0.55, 0]]); tone(at, 0.25, "sine", 1500 + i * 180, 2700 + i * 120, g); tone(at + 0.25, 0.3, "sine", 2700 + i * 120, 1700, g); });   // finger whistles

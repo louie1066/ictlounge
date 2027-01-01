@@ -12,25 +12,32 @@ window.ArcheryArt = function (E) {
   /* ---------- 1. Size and camera ---------- */
   // Positions are in metres: x across and y up from the middle of the target, z away from the archer. The camera is behind the archer, a little above the middle of the target.
   const CAM = 0.4; A.EYE = CAM - GROUND;
-  let c, W, H, D, unit, near, hor, stand, BACK, top, old = "", scene = null, layer = null, lens = null;   // unit: pixels for one metre at the target. near: pixels for one metre where the archer is. hor: the height of the horizon. stand: the archer's place across the screen. top: how far down the middle of the target is
-  const P = (x, y, z) => { const k = unit * (FAR + BACK) / (z + BACK); return [W / 2 + x * k, hor + (CAM - y) * k, k]; };
-  A.P = (p) => P(p.x, p.y, p.z); A.reset = () => { old = ""; };
+  let c, W, H, D, CX, unit, near, hor, stand, BACK, top, old = "", scene = null, drawn = "", layer = null, lens = null, most = 2, scale = 1, slope = 0.42, butts = [];   // unit: pixels for one metre at the target. near: pixels for one metre where the archer is. CX: the middle of the target across the screen. hor: the height of the horizon. stand: the archer's place across the screen. top: how far down the middle of the target is
+  const P = (x, y, z) => { const k = unit * (FAR + BACK) / (z + BACK); return [CX + x * k, hor + (CAM - y) * k, k]; };
+  A.P = (p) => P(p.x, p.y, p.z); A.reset = () => { old = drawn = ""; };
   A.size = (el) => {
     if (!el || !el.clientWidth || !el.clientHeight) return false;
-    D = Math.min(2, window.devicePixelRatio || 1); const now = el.clientWidth + "x" + el.clientHeight + "x" + D; c = el.getContext("2d");
+    D = Math.min(most, window.devicePixelRatio || 1); const now = el.clientWidth + "x" + el.clientHeight + "x" + D; c = el.getContext("2d");
     if (now !== old || el.width !== Math.round(el.clientWidth * D)) {
-      old = now; A.W = W = el.clientWidth; A.H = H = el.clientHeight; el.width = Math.round(W * D); el.height = Math.round(H * D); layer = lens = null;
-      unit = Math.min(W / 11, Math.max(H / 13.4, Math.min(H / 7, 35))); near = Math.min(H * 0.37, W * 0.38); BACK = FAR / (near / unit - 1);
-      hor = clamp(H * 0.95 - A.EYE * near, H * 0.3, H * 0.44); top = hor + CAM * unit; stand = Math.max(near * 0.42, W / 2 - near * 1.75); scene = backdrop();
+      old = now; A.W = W = el.clientWidth; A.H = H = el.clientHeight; el.width = Math.round(W * D); el.height = Math.round(H * D); layer = lens = null; butts = [];
+      unit = Math.min(W / 11, Math.max(H / 13.4, Math.min(H / 7, 35))); near = Math.min(H * 0.37, W * 0.335); CX = W * clamp(0.5 + (700 - W) / 1900, 0.5, 0.66); slope = CX - W * 0.5 > W * 0.05 ? 0.6 : 0.42; BACK = FAR / (near / unit - 1);
+      hor = clamp(H * 0.95 - A.EYE * near, H * 0.3, H * 0.44); top = hor + CAM * unit; stand = Math.max(near * 0.4, CX - near * 1.95); if (drawn !== W + "x" + H) { scene = backdrop(); drawn = W + "x" + H; }
     }
     return true;
   };
-  A.hand = (aim) => { const n = A.tilt(aim); return { x: (stand + (0.12 + 0.72 * Math.cos(n)) * near - W / 2) / near, y: GROUND + 1.41 + 0.72 * Math.sin(n) }; };   // where the arrow leaves the bow
-  A.middle = () => [W / 2, top];
-  A.close = () => clamp(Math.min(W, H) * 0.56 / (unit * 1.2), 1.6, 6.5);   // how far to zoom in on an arrow that hits
+  const ARROW = 0.74, REST = 0.33; A.PUSH = 0.38;   // ARROW: its length. REST: how far along the bow arm its tail is when the string is straight. PUSH: how far the string pushes it
+  A.hand = (aim) => { const n = A.tilt(aim), r = REST + ARROW; return { x: (stand + (0.12 + r * Math.cos(n)) * near - CX) / near, y: GROUND + 1.41 + r * Math.sin(n) }; };   // where the tip is when it leaves the string
+  A.length = (p, v) => Math.hypot(lerp(ARROW, 0.44, clamp(v * 3, 0, 1)) * P(p.x, p.y, p.z)[2], clamp(v * 3.5, 0, 1) * Math.min(W, H) * 0.16 / scale);   // how long it looks in the scene, v of the way through its flight. It shrinks fast, because it is flying away from us, but never so much that it is hard to see
+  A.middle = () => [CX, top];
+  A.close = () => clamp(Math.min(W, H * 0.9) * 0.56 / (unit * 1.2), 1.6, 6.5);   // how far to zoom in on an arrow that hits
   A.wide = () => clamp(H * 0.5 / (unit * 5), 1.2, 2.4);   // how far to stay zoomed in to show the target and the crowd together
   // zoom: 1 is the whole scene. at: the place on the screen that stays still while everything else grows. shake: pixels.
-  A.camera = (zoom, at, shake) => { at = at || [W / 2, top]; shake = shake || [0, 0]; c.setTransform(D * zoom, 0, 0, D * zoom, D * (at[0] * (1 - zoom) + shake[0]), D * (at[1] * (1 - zoom) + shake[1])); };
+  A.camera = (zoom, at, shake) => { scale = zoom; at = at || [CX, top]; shake = shake || [0, 0]; c.setTransform(D * zoom, 0, 0, D * zoom, D * (at[0] * (1 - zoom) + shake[0]), D * (at[1] * (1 - zoom) + shake[1])); };
+
+  // The chase camera: puts the point `from` of the scene at the place `onto` on the screen, and makes everything around it `zoom` times bigger.
+  A.follow = (zoom, from, onto, shake) => { scale = zoom; c.setTransform(D * zoom, 0, 0, D * zoom, D * (onto[0] - from[0] * zoom + shake[0]), D * (onto[1] - from[1] * zoom + shake[1])); };
+  // On a slow device the picture is drawn with fewer pixels. Gives false when there is nothing left to save.
+  A.lighter = () => { if (most <= 1) return false; most = most > 1.5 ? 1.5 : 1; old = ""; return true; };
 
   /* ---------- 2. Simple shapes and shading ---------- */
   const path = (g, pts) => { g.beginPath(); pts.forEach((p, i) => g[i ? "lineTo" : "moveTo"](p[0], p[1])); };
@@ -62,7 +69,7 @@ window.ArcheryArt = function (E) {
   };
   const curve = (a, b, d, e, n) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [0, 1].map((j) => u * u * u * a[j] + 3 * u * u * t * b[j] + 3 * u * t * t * d[j] + t * t * t * e[j]); });
 
-  // The ComputeLounge logo, on the grandstand, the boards and the target. Plain letters stand in for it until it has loaded.
+  // The ComputeLounge logo, on the roof of the grandstand. Plain letters stand in for it until it has loaded.
   const LOGO = new Image(); let mark = null; LOGO.onload = () => { mark = document.createElement("canvas"); mark.width = 1320; mark.height = 330; mark.getContext("2d").drawImage(LOGO, 0, 0, 1320, 330); A.reset(); if (A.changed) A.changed(); }; LOGO.src = "../images/brand/computelounge-logo-dark.svg";
   const logo = (g, x, y, w) => { if (mark && LOGO.naturalWidth) return g.drawImage(mark, x - w / 2, y - w / 8, w, w / 4); g.font = "800 " + w * 0.13 + FONT; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff"; g.fillText("ComputeLounge", x, y); };
 
@@ -102,13 +109,13 @@ window.ArcheryArt = function (E) {
       for (let i = 0; i < STAND.rows; i++) { const y = q(0, STAND.base + (i + 0.9) * STAND.rise)[1]; g.fillStyle = "rgba(255,255,255,.1)"; g.fillRect(a[0], y, z, Math.max(1, u * 0.05)); g.fillStyle = "rgba(8,12,36,.25)"; g.fillRect(a[0], y + u * 0.05, z, u * 0.1); }
       [-w + 0.1, -w / 3, w / 3, w - 0.1].forEach((x) => { const t = q(x, STAND.top), m = q(x, 0.9); g.fillStyle = across(g, t[0] - u * 0.07, t[0] + u * 0.07, [[0, "#f4f7fc"], [1, "#98a3ba"]]); g.fillRect(t[0] - u * 0.06, t[1], u * 0.12, m[1] - t[1]); });
       const r0 = q(-w - 0.35, STAND.top + 0.95), h = u * 0.95; g.fillStyle = down(g, r0[1], r0[1] + h, [[0, "#26324c"], [1, "#141c30"]]); g.fillRect(r0[0], r0[1], z + u * 0.7, h); g.fillStyle = "#e8ecf6"; g.fillRect(r0[0], r0[1] - u * 0.07, z + u * 0.7, u * 0.1);
-      ["#ff5252", "#ff9f1c", "#ffd60a", "#4ade80", "#22d3ee"].forEach((v, i) => { g.fillStyle = v; g.fillRect(r0[0] + (z + u * 0.7) * i / 5, r0[1] + h - u * 0.07, (z + u * 0.7) / 5 + 0.5, u * 0.07); }); logo(g, W / 2, r0[1] + h * 0.46, Math.min(h * 4.6, z)); }
+      ["#ff5252", "#ff9f1c", "#ffd60a", "#4ade80", "#22d3ee"].forEach((v, i) => { g.fillStyle = v; g.fillRect(r0[0] + (z + u * 0.7) * i / 5, r0[1] + h - u * 0.07, (z + u * 0.7) / 5 + 0.5, u * 0.07); }); logo(g, CX, r0[1] + h * 0.46, Math.min(h * 4.6, z)); }
     // The bank behind the target, with bunting on each side of the stand
     g.fillStyle = down(g, bank, foot, [[0, "#86b653"], [0.35, "#5f9a43"], [1, "#3d7434"]]); g.fillRect(0, bank, W, foot - bank + 1);
     for (let i = 0; i < W * 1.2; i++) { const x = r() * W, y = lerp(bank, foot, r()), l = m * (0.02 + r() * 0.03); g.strokeStyle = r() < 0.5 ? "rgba(214,240,140,.22)" : "rgba(20,60,26,.2)"; g.lineWidth = 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * l, y - l); g.stroke(); }
     const k = P(0, 0, E.BANK.z)[2], gap = k * 3.2, flags = ["#e5322d", "#ffd21f", "#2f8fe0", "#ffffff", "#ff8a3c", "#2fae62"]; let f = 0;
-    for (let x = W / 2 - Math.ceil(W / 2 / gap) * gap - gap / 2; x < W + gap; x += gap) {
-      if (Math.abs(x + gap / 2 - W / 2) < (STAND.half + 1.4) * k) continue;
+    for (let x = CX - Math.ceil(CX / gap) * gap - gap / 2; x < W + gap; x += gap) {
+      if (Math.abs(x + gap / 2 - CX) < (STAND.half + 1.4) * k) continue;
       const y = bank - k * 0.25; line(g, [[x, bank + k * 0.5], [x, y - k * 0.1]], Math.max(1, k * 0.06), "#6b4a2c"); const at = (t) => [x + gap * t, y + Math.sin(t * Math.PI) * k * 0.34]; line(g, [0, 0.2, 0.4, 0.6, 0.8, 1].map(at), 0.8, "rgba(60,40,30,.8)");
       for (let i = 0; i < 8; i++) { const a = at((i + 0.15) / 8), b = at((i + 0.85) / 8); fill(g, [a, b, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + k * 0.3]], flags[f++ % 6]); }
     }
@@ -172,8 +179,8 @@ window.ArcheryArt = function (E) {
       c.restore();
     }
     if (moving && (mood === "wild" || mood === "cheer") && since < 2.6) for (let i = 0; i < 5; i++) { const n = Math.floor(t * 9) * 7 + i; if (any(n) < (mood === "wild" ? 0.6 : 0.3)) { const p = P((any(n + 1) - 0.5) * STAND.half * 2, STAND.base + 0.7 + any(n + 2) * 1.3, E.BANK.z + 1), r = p[2] * 0.5; c.fillStyle = glow(c, p[0], p[1], r, [[0, "rgba(255,255,255,.95)"], [0.25, "rgba(240,246,255,.6)"], [1, "rgba(255,255,255,0)"]]); c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); } }   // cameras
-    // The boards in front of them
-    const a = P(0, E.BANK.top + 0.42, E.BANK.z), k = a[2], h = k * 0.72, w = k * 3.5; for (let i = -2; i <= 2; i++) { const x = W / 2 + i * w, odd = i % 2; c.fillStyle = down(c, a[1], a[1] + h, odd ? [[0, "#ffffff"], [1, "#d9e0ec"]] : [[0, "#26324c"], [1, "#151d31"]]); c.fillRect(x - w / 2, a[1], w - k * 0.05, h); if (odd) { c.fillStyle = "#1e293b"; c.font = "800 " + k * 0.3 + FONT; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("computelounge.com", x, a[1] + h * 0.52, w * 0.92); } else logo(c, x, a[1] + h * 0.5, h * 3.6); }
+    // The wall in front of them
+    const a = P(0, E.BANK.top + 0.42, E.BANK.z), k = a[2], h = k * 0.72, w = k * (STAND.half * 2 + 2); c.fillStyle = down(c, a[1], a[1] + h, [[0, "#46557f"], [1, "#2a3556"]]); c.fillRect(CX - w / 2, a[1], w, h); c.fillStyle = "#e8ecf6"; c.fillRect(CX - w / 2, a[1], w, k * 0.09); c.fillStyle = "rgba(10,14,36,.28)"; for (let i = 1; i < 10; i++) c.fillRect(CX - w / 2 + w * i / 10, a[1] + k * 0.09, Math.max(0.5, k * 0.03), h - k * 0.09);
   };
   // A flag beside the target flies the way the wind blows, and hangs down when the wind is light.
   A.flag = (wind, t) => {
@@ -195,11 +202,16 @@ window.ArcheryArt = function (E) {
   A.rocked = (tilt, inside) => { const f = P(0, GROUND, FAR); c.save(); c.translate(f[0], f[1]); c.rotate(tilt); c.scale(1, 1 - Math.abs(tilt) * 0.5); c.translate(-f[0], -f[1]); inside(); c.restore(); };
   // lit: the ring that was hit (0 is the bullseye), or -1. Its edge glows.
   A.target = (lit) => {
-    const edge = R[R.length - 1].radius * unit, x = W / 2, y = top, u = unit, at = (a, b, z) => P(a, b, FAR + (z || 0)), wood = "#a06a38";
+    const big = scale > 1.8 ? 1 : 0, q = big ? Math.min(A.close(), 1500 / (unit * 3.2 * D)) : 1.25, w = unit * 3.2, x = CX - w * 0.5, y = top - unit * 0.95;   // drawn once for near and once for far away, and then copied
+    if (!butts[big]) { const real = c, el = butts[big] = document.createElement("canvas"); el.width = el.height = Math.ceil(w * q * D); c = el.getContext("2d"); c.setTransform(D * q, 0, 0, D * q, -x * D * q, -y * D * q); butt(); c = real; }
+    c.imageSmoothingQuality = "high"; c.drawImage(butts[big], x, y, w, w); if (lit >= 0) halo(lit);
+  };
+  const halo = (lit) => [[0.05, 0.25], [0.022, 1]].forEach((w) => { c.beginPath(); c.arc(CX, top, R[lit].radius * unit, 0, TAU); c.lineWidth = Math.max(1.4, unit * w[0]); c.strokeStyle = "rgba(109,255,196," + w[1] + ")"; c.stroke(); });
+  const butt = () => {
+    const edge = R[R.length - 1].radius * unit, x = CX, y = top, u = unit, at = (a, b, z) => P(a, b, FAR + (z || 0)), wood = "#a06a38";
     const foot = at(0, GROUND); dot(c, foot[0] + u * 0.16, foot[1], u * 0.82, "rgba(12,44,16,.3)", u * 0.07); dot(c, foot[0] + u * 0.06, foot[1], u * 0.6, "rgba(12,44,16,.25)", u * 0.04);
     limb([at(0.05, 0.3), at(0.12, GROUND, 1.6)], [u * 0.05, u * 0.05], tone2(wood)); limb([at(-0.28, 0.7), at(-0.58, GROUND)], [u * 0.06, u * 0.075], wood); limb([at(0.28, 0.7), at(0.58, GROUND)], [u * 0.06, u * 0.075], wood); limb([at(-0.5, -0.78), at(0.5, -0.78)], [u * 0.055, u * 0.055], wood);
     // The round straw boss behind the face
-    { const s = at(0, -0.79), w = u * 0.84; box(c, s[0] - w / 2, s[1] - u * 0.1, w, u * 0.22, u * 0.03); c.fillStyle = down(c, s[1] - u * 0.1, s[1] + u * 0.12, [[0, "#2b3854"], [1, "#151d31"]]); c.fill(); c.lineWidth = Math.max(0.5, u * 0.008); c.strokeStyle = "rgba(255,255,255,.7)"; c.stroke(); logo(c, s[0], s[1] + u * 0.01, w * 0.94); }   // the sign
     dot(c, x + u * 0.045, y + u * 0.05, edge * 1.13, "#5b4120"); dot(c, x + u * 0.02, y + u * 0.025, edge * 1.13, "#8a6530"); dot(c, x, y, edge * 1.13, glow(c, x - edge * 0.4, y - edge * 0.5, edge * 1.9, [[0, "#f3d793"], [0.6, "#d3a857"], [1, "#a47a38"]]));
     c.lineWidth = Math.max(0.5, u * 0.008); c.strokeStyle = "rgba(112,76,28,.55)"; [1.1, 1.065, 1.03].forEach((q) => { c.beginPath(); c.arc(x, y, edge * q, 0, TAU); c.stroke(); });
     for (let i = 0; i < 44; i++) { const a = i / 44 * TAU, q = edge * 1.12, l = u * (0.01 + any(i) * 0.05), w = a + (any(i + 60) - 0.5); line(c, [[x + Math.cos(a) * q, y + Math.sin(a) * q], [x + Math.cos(a) * q + Math.cos(w) * l, y + Math.sin(a) * q + Math.sin(w) * l]], Math.max(0.5, u * 0.009), i % 2 ? "#e6c479" : "#b98f48"); }
@@ -210,28 +222,43 @@ window.ArcheryArt = function (E) {
     c.font = "700 " + u * 0.075 + FONT; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#fff"; for (let i = 1; i < R.length; i++) c.fillText(R[i].points, x, y + (R[i].radius * 0.5 + R[i - 1].radius * 0.5) * u);
     [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach((d) => dot(c, x + d[0] * edge * 0.745, y + d[1] * edge * 0.745, Math.max(0.8, u * 0.014), "#e9edf3"));   // the pins
     c.save(); c.beginPath(); c.arc(x, y, edge, 0, TAU); c.clip(); c.fillStyle = glow(c, x - edge * 0.5, y - edge * 0.6, edge * 1.3, [[0, "rgba(255,255,255,.22)"], [1, "rgba(255,255,255,0)"]]); c.fillRect(x - edge, y - edge, edge * 2, edge * 2); c.restore();
-    if (lit >= 0) { [[0.05, 0.25], [0.022, 1]].forEach((w) => { c.beginPath(); c.arc(x, y, R[lit].radius * u, 0, TAU); c.lineWidth = Math.max(1.4, u * w[0]); c.strokeStyle = "rgba(109,255,196," + w[1] + ")"; c.stroke(); }); }
   };
   const tone2 = () => "#6e4826";   // the back leg is in the shade
 
   /* ---------- 6. The arrow ---------- */
-  // tip: { x, y, z } in metres. way: the direction it is moving on the screen, as an angle. long: its length on the screen, in metres at that distance.
+  // tip: { x, y, z } in metres. way: the direction it is moving on the screen, as an angle. long: its length in the scene, in pixels. fat: how thick it is, as pixels for one metre.
   // o: { colour, flex: how far the shaft is bent, as a part of its length, spin: an angle, trail: the last places it has been, edge: 1 to 0, a light line around it, hole: it is in the target }
   A.arrow = (tip, way, long, o) => {
-    if (o.trail) { const q = o.trail.map((p) => A.P(p)), n = q.length; for (let i = 1; i < n; i++) { const w = i / n; line(c, [q[i - 1], q[i]], Math.max(2.5 * w, q[i][2] * 0.045 * w), "rgba(255,255,255," + 0.55 * w * w + ")"); } }
-    const a = A.P(tip), b = [a[0] - Math.cos(way) * long * a[2], a[1] - Math.sin(way) * long * a[2], a[2]];
-    const len = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, dx = (a[0] - b[0]) / len, dy = (a[1] - b[1]) / len, nx = -dy, ny = dx, k = a[2], bend = (o.flex || 0) * len;
+    const fat = Math.max(long / ARROW, 185 / scale), a = A.P(tip), b = [a[0] - Math.cos(way) * long, a[1] - Math.sin(way) * long];
+    if (o.trail) {   // one soft ribbon that gets thinner and fainter behind it
+      const q = o.trail.map((p) => A.P(p)), n = q.length - 1, side = (i, s) => { const p = q[Math.max(0, i - 1)], e = q[Math.min(n, i + 1)], l = Math.hypot(e[0] - p[0], e[1] - p[1]) || 1, w = fat * 0.03 * i / n; return [q[i][0] - (e[1] - p[1]) / l * w * s, q[i][1] + (e[0] - p[0]) / l * w * s]; };
+      const f = c.createLinearGradient(q[0][0], q[0][1], q[n][0], q[n][1]); f.addColorStop(0, "rgba(255,255,255,0)"); f.addColorStop(1, "rgba(255,255,255,.6)"); fill(c, q.map((_, i) => side(i, 1)).concat(q.map((_, i) => side(n - i, -1))), f);
+    }
+    const len = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, dx = (a[0] - b[0]) / len, dy = (a[1] - b[1]) / len, nx = -dy, ny = dx, k = fat, bend = (o.flex || 0) * len;
     const at = (t) => { const s = Math.sin(t * Math.PI) * bend; return [lerp(b[0], a[0], t) + nx * s, lerp(b[1], a[1], t) + ny * s]; }, shaft = Array.from({ length: 9 }, (_, i) => at(i / 8 * (o.hole ? 1 : 0.95)));
-    if (o.hole) { c.save(); c.globalAlpha = 0.28; line(c, [a, [b[0] + len * 0.24, b[1] + len * 0.4]], Math.max(1, k * 0.016), "#0b0a20"); c.restore(); dot(c, a[0], a[1], k * 0.02, "#14102e"); }   // its shadow, and the hole
-    if (!o.hole) line(c, shaft, Math.max(5, k * 0.045), "rgba(255,255,255," + 0.6 * (o.edge === undefined ? 1 : o.edge) + ")");   // a light edge, so it can be seen against the trees
-    line(c, shaft, Math.max(1.8, k * 0.02), "#1d1410"); line(c, shaft, Math.max(1.1, k * 0.013), "#3a3f4d"); line(c, shaft.map((p) => [p[0] - k * 0.002, p[1] - k * 0.003]), Math.max(0.5, k * 0.004), "#c9d3e6");
-    if (!o.hole) { const p = at(0.94), w = Math.max(1.1, k * 0.012); fill(c, [a, [p[0] + nx * w, p[1] + ny * w], [p[0] - nx * w, p[1] - ny * w]], "#eef3f8"); }
+    if (o.hole) { c.save(); c.globalAlpha = 0.28; line(c, [a, [b[0] + len * 0.24, b[1] + len * 0.4]], k * 0.016, "#0b0a20"); c.restore(); dot(c, a[0], a[1], k * 0.02, "#14102e"); }   // its shadow, and the hole
+    if (!o.hole) line(c, shaft, k * 0.045, "rgba(255,255,255," + 0.6 * (o.edge === undefined ? 1 : o.edge) + ")");   // a light edge, so it can be seen against the trees
+    line(c, shaft, k * 0.02, "#1d1410"); line(c, shaft, k * 0.013, "#3a3f4d"); line(c, shaft.map((p) => [p[0] - k * 0.002, p[1] - k * 0.003]), k * 0.004, "#c9d3e6");
+    if (!o.hole) { const p = at(0.94), w = k * 0.012; fill(c, [a, [p[0] + nx * w, p[1] + ny * w], [p[0] - nx * w, p[1] - ny * w]], "#eef3f8"); }
     [0, 1, 2].map((i) => (o.spin || 0) + 0.6 + i * TAU / 3).sort((p, q) => Math.sin(p) - Math.sin(q)).forEach((v) => {   // three feathers, turning with the shaft
-      const h = Math.cos(v) * Math.max(2.2, k * 0.045), p = at(0.03), q = at(0.07), e = at(0.25), m = at(0.2); fill(c, [p, [q[0] + nx * h - dx * k * 0.012, q[1] + ny * h - dy * k * 0.012], [m[0] + nx * h * 0.75, m[1] + ny * h * 0.75], e], tone(o.colour, Math.sin(v) * 0.3));
+      const h = Math.cos(v) * k * 0.045, p = at(0.03), q = at(0.07), e = at(0.25), m = at(0.2); fill(c, [p, [q[0] + nx * h - dx * k * 0.012, q[1] + ny * h - dy * k * 0.012], [m[0] + nx * h * 0.75, m[1] + ny * h * 0.75], e], tone(o.colour, Math.sin(v) * 0.3));
     });
-    dot(c, b[0], b[1], Math.max(1, k * 0.014), "#fff6c8");
+    dot(c, b[0], b[1], k * 0.014, "#fff6c8");
   };
   A.shade = (p) => { const s = P(p.x, GROUND, p.z); dot(c, s[0], s[1], Math.max(3, s[2] * 0.16), "rgba(10,40,14,.38)", Math.max(1, s[2] * 0.022)); };   // the arrow's shadow on the grass
+
+  // Darkens what is behind the arrow, so the eye stays on it. how: 0 to 1.
+  A.dim = (how) => { if (how > 0.01) { c.save(); c.setTransform(D, 0, 0, D, 0, 0); c.fillStyle = "rgba(12,14,44," + 0.34 * how + ")"; c.fillRect(0, 0, W, H); c.restore(); } };
+  // Streaks of air that rush past the arrow. at: the arrow's place on the screen, hard: 0 to 1, t: seconds.
+  A.rush = (at, way, hard, t) => {
+    if (hard <= 0.02) return; const L = Math.max(W, H) * 0.75, cos = Math.cos(way), sin = Math.sin(way);
+    for (let i = 0; i < 16; i++) { const along = (0.5 - (any(i + 11) + t * (2.1 + any(i + 23))) % 1) * L * 1.5, off = (any(i + 37) - 0.5) * L * 0.9, s = L * (0.06 + any(i + 53) * 0.12), x = at[0] + cos * along - sin * off, y = at[1] + sin * along + cos * off, f = Math.cos(along / (L * 1.5) * Math.PI) * hard * Math.min(1, Math.abs(off) / (L * 0.08)); line(c, [[x, y], [x + cos * s, y + sin * s]], 1 + any(i + 61) * 1.6, "rgba(255,255,255," + 0.34 * f + ")"); }
+  };
+  // The points, which jump out of the target. at: where the arrow went in, on the screen.
+  A.score = (at, text, t, gold) => {
+    if (t < 0 || t > 1.5) return; const grow = t < 0.16 ? 1.45 * (t / 0.16) : 1 + 0.45 * Math.exp(-(t - 0.16) * 13), size = clamp(Math.min(W, H) * 0.13, 40, 84) * grow, y = Math.max(size * 0.7, at[1] - size * 1.3 - 46 * (1 - Math.exp(-t * 3)));
+    c.save(); c.globalAlpha = clamp((1.5 - t) * 3, 0, 1); c.font = "800 " + size + FONT; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.lineWidth = size * 0.2; c.strokeStyle = "#1b1057"; c.strokeText(text, at[0], y); c.fillStyle = gold ? "#ffd84d" : "#ffffff"; c.fillText(text, at[0], y); c.restore();
+  };
 
   /* ---------- 7. Bits that fly up ---------- */
   // at: where the arrow went in. t: seconds since then. kind: "straw", "gold" (a bullseye) or "grass".
@@ -249,7 +276,7 @@ window.ArcheryArt = function (E) {
   /* ---------- 8. The archer ---------- */
   // A person seen from behind and to the right, standing side-on to the target. Sizes are in metres: x to the right, y up from the grass.
   // o: { aim, draw: 0 to 1, how far the string is pulled back, raise: 0 (bow down) to 1 (ready), armed: an arrow is on the string,
-  // loose: seconds since the arrow went, or -1, colour: the shirt, look: a number that picks the hair and skin, t: seconds, for breathing, fade: 0 to 1 }
+  // let: seconds since the fingers let go, or -1, loose: seconds since the arrow left the string, or -1, colour: the shirt, look: a number that picks the hair and skin, t: seconds, for breathing, fade: 0 to 1 }
   const LOOKS = [["#e0a47a", "#4a2c1a", 1], ["#8d5a3a", "#1c1412", 0], ["#f2c8a4", "#b0662c", 1], ["#bd8052", "#2a1c17", 0]];   // skin, hair, 1 for a ponytail
   A.archer = (o) => {
     if (o.fade >= 1) return;
@@ -258,10 +285,10 @@ window.ArcheryArt = function (E) {
     c = layer.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, layer.width, layer.height); c.setTransform(m); figure(o); c = real;
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - o.fade; c.drawImage(layer, 0, 0); c.restore();
   };
-  A.tilt = (aim) => 0.4 + aim.y * 0.12;   // how steeply the bow points up when it is ready, as an angle
+  A.tilt = (aim) => slope + aim.y * 0.1;   // how steeply the bow points up when it is ready, as an angle
   function figure(o) {
     const k = near, look = LOOKS[o.look % LOOKS.length], skin = look[0], hair = look[1], px = (p) => [stand + p[0] * k, hor + (A.EYE - p[1]) * k], body = (pts, wide, colour, flat) => limb(pts.map(px), wide.map((w) => w * k), colour, flat);
-    const b = Math.sin(o.t * 1.8) * 0.005, d = o.draw, off = o.loose, went = off >= 0, free = went ? 1 - Math.pow(1 - clamp(off / 0.22, 0, 1), 3) : 0, kick = went ? Math.exp(-off * 9) * Math.sin(off * 34) : 0, tremble = d > 0.5 ? Math.sin(o.t * 31) * 0.0022 * d : 0;
+    const b = Math.sin(o.t * 1.8) * 0.005, d = o.draw, off = o.loose, went = off >= 0, open = o.let >= 0, free = open ? 1 - Math.pow(1 - clamp(o.let / 0.26, 0, 1), 3) : 0, kick = went ? Math.exp(-off * 9) * Math.sin(off * 34) : 0, tremble = d > 0.5 ? Math.sin(o.t * 31) * 0.0022 * d : 0;
     const turn = lerp(-0.95, A.tilt(o.aim) + tremble + kick * 0.05, o.raise), cos = Math.cos(turn), sin = Math.sin(turn), front = [0.12, 1.41 + b], back = [-0.14, 1.42 + b];
     const arm = (x, y) => [front[0] + x * cos - y * sin, front[1] + x * sin + y * cos];   // x: along the bow arm, y: across it
     const g = px([0, 0]); dot(c, g[0] + 0.2 * k, g[1] + 0.01 * k, 0.62 * k, "rgba(8,36,12,.26)", 0.085 * k); dot(c, g[0] + 0.06 * k, g[1], 0.42 * k, "rgba(8,36,12,.3)", 0.06 * k);
@@ -273,7 +300,7 @@ window.ArcheryArt = function (E) {
     body([front, arm(0.13, -0.012), arm(0.25, -0.02)], [0.125, 0.112, 0.092], o.colour); body([arm(0.235, -0.02), arm(0.34, -0.012), arm(0.45, 0)], [0.076, 0.07, 0.052], skin); body([arm(0.29, -0.017), arm(0.4, -0.006)], [0.082, 0.066], "#2a2d3e"); line(c, [px(arm(0.32, 0.02)), px(arm(0.32, -0.05))], 0.01 * k, o.colour);
     // The bow. When the arrow goes, it jumps forward and then swings down in the hand.
     const swing = went ? -0.42 * (1 - Math.cos(clamp((off - 0.1) / 0.55, 0, 1) * Math.PI)) / 2 : 0, jump = went ? 0.035 * Math.exp(-off * 7) : 0, sc = Math.cos(swing), ss = Math.sin(swing);
-    const bow = (x, y) => arm(0.48 + jump + x * sc - y * ss, x * ss + y * sc), flick = kick * 0.05, tip = (e) => bow(-0.15 - d * 0.11 + flick, e * (0.72 - d * 0.075)), held = mix(arm(0.35, 0.02), arm(-0.03, 0.07), d);
+    const bow = (x, y) => arm(0.48 + jump + x * sc - y * ss, x * ss + y * sc), flick = kick * 0.05, tip = (e) => bow(-0.15 - d * 0.11 + flick, e * (0.72 - d * 0.075)), held = mix(arm(REST, 0.004), arm(REST - A.PUSH, 0.07), d), point = [Math.cos(Math.atan2(arm(0.5, 0.004)[1] - held[1], arm(0.5, 0.004)[0] - held[0])), Math.sin(Math.atan2(arm(0.5, 0.004)[1] - held[1], arm(0.5, 0.004)[0] - held[0]))], on = (x, y) => [held[0] + point[0] * x - point[1] * y, held[1] + point[1] * x + point[0] * y];   // on: along the arrow, from its tail
     [1, -1].forEach((e) => {
       const q = curve(bow(0, e * 0.15), bow(0.07, e * 0.36), bow(0.01 - d * 0.07 + flick * 0.6, e * 0.57), tip(e), 12); q.push(bow(-0.115 - d * 0.1 + flick, e * (0.77 - d * 0.075))); body(q, q.map((_, i) => lerp(0.046, 0.016, i / 13)), "#b8692f");
       line(c, [px(bow(0.016, e * 0.2)), px(bow(-0.016, e * 0.19))], 0.014 * k, o.colour);
@@ -282,8 +309,8 @@ window.ArcheryArt = function (E) {
     const hum = went ? Math.sin(off * 120) * 0.045 * Math.exp(-off * 7) : 0, string = (bulge) => { const a = px(tip(1)), z = px(tip(-1)), m = o.armed ? px(held) : px(bow(-0.15 + bulge, 0)); if (o.armed) line(c, [a, m, z], Math.max(1, 0.007 * k), "#fdfbf0"); else { c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(m[0], m[1], z[0], z[1]); c.lineWidth = Math.max(1, 0.006 * k); c.strokeStyle = "#fdfbf0"; c.stroke(); } };
     if (went && off < 0.5) { c.save(); c.globalAlpha *= 0.35; string(-hum * 2); string(hum); c.restore(); } string(hum * 2);   // blurred while it hums
     if (o.armed) {
-      const p = arm(0.66, 0.004), q = [-sin, cos], a = px(held), z = px(p); line(c, [a, z], Math.max(2, 0.019 * k), "#1d1410"); line(c, [a, z], Math.max(1.2, 0.012 * k), "#3a3f4d"); line(c, [[a[0], a[1] - 0.003 * k], [z[0], z[1] - 0.003 * k]], Math.max(0.6, 0.004 * k), "#c9d3e6");
-      const u = (t, h) => { const m = mix(held, p, t); return px([m[0] + q[0] * h, m[1] + q[1] * h]); }; fill(c, [u(0.03, 0), u(0.05, 0.034), u(0.15, 0.026), u(0.2, 0)], tone(o.colour, 0.15)); fill(c, [u(0.03, 0), u(0.05, -0.03), u(0.15, -0.022), u(0.2, 0)], tone(o.colour, -0.25)); fill(c, [px(arm(0.72, 0.004)), px(arm(0.65, 0.02)), px(arm(0.65, -0.012))], "#eef3f8");
+      const p = on(ARROW * 0.95, 0), a = px(held), z = px(p); line(c, [a, z], Math.max(2, 0.019 * k), "#1d1410"); line(c, [a, z], Math.max(1.2, 0.012 * k), "#3a3f4d"); line(c, [[a[0], a[1] - 0.003 * k], [z[0], z[1] - 0.003 * k]], Math.max(0.6, 0.004 * k), "#c9d3e6");
+      const u = (t, h) => px(on(t * ARROW, h)); fill(c, [u(0.03, 0), u(0.05, 0.034), u(0.15, 0.026), u(0.2, 0)], tone(o.colour, 0.15)); fill(c, [u(0.03, 0), u(0.05, -0.03), u(0.15, -0.022), u(0.2, 0)], tone(o.colour, -0.25)); fill(c, [px(on(ARROW, 0)), px(on(ARROW * 0.93, 0.013)), px(on(ARROW * 0.93, -0.013))], "#eef3f8");
     }
     const fist = arm(0.475 + jump, -0.005); body([arm(0.44 + jump * 0.7, 0), fist], [0.055, 0.082], skin); [0.02, -0.002, -0.024].forEach((y) => line(c, [px(arm(0.5 + jump, y)), px(arm(0.465 + jump, y - 0.004))], 0.006 * k, "rgba(60,24,14,.45)"));   // fingers
     // The ponytail, then the body
@@ -309,23 +336,23 @@ window.ArcheryArt = function (E) {
     shape([h(0.86, -0.46), h(0.8, -1.1), h(0.3, -1.45), h(-0.2, -1.42), h(-0.9, -1.38), h(-1.25, -0.9), h(-1.16, -0.3), h(-0.6, -0.52), h(0.2, -0.56), h(0.86, -0.46)]); c.fillStyle = glow(c, ...h(-0.45, -1.1), r * 1.9, [[0, tone(o.colour, 0.3)], [0.5, o.colour], [1, tone(o.colour, -0.4)]]); c.fill();   // the cap
     shape([h(0.5, -0.62), h(0.9, -0.66), h(1.3, -0.52), h(1.5, -0.36), h(1.3, -0.34), h(0.9, -0.42), h(0.5, -0.5), h(0.48, -0.54), h(0.48, -0.58), h(0.5, -0.62)]); c.fillStyle = tone(o.colour, -0.38); c.fill(); dot(c, ...h(-0.2, -1.42), r * 0.07, tone(o.colour, -0.3)); c.beginPath(); c.moveTo(...h(0.1, -0.55)); c.quadraticCurveTo(...h(0.12, -1.1), ...h(-0.18, -1.4)); c.lineWidth = Math.max(0.5, r * 0.04); c.strokeStyle = "rgba(20,12,56,.3)"; c.stroke();
     // The drawing arm is nearest to us. It pulls the string to the chin, and flies back when the arrow goes.
-    const hand = went ? mix(arm(-0.03, 0.07), [-0.2, 1.53], free) : o.raise < 1 ? mix([0.03, 1.0], held, o.raise) : held, elbow = went ? mix([-0.42, 1.54], [-0.47, 1.44], free) : mix([-0.13, 1.15], mix([0.07, 1.3], [-0.42, 1.54], d), o.raise), sleeve = mix(back, elbow, 0.8);
-    body([elbow, mix(elbow, hand, 0.5), hand], [0.084, 0.076, 0.052], skin); body([back, mix(back, elbow, 0.5), sleeve], [0.14, 0.122, 0.108], o.colour); line(c, [px(mix(back, elbow, 0.79)), px(mix(back, elbow, 0.8))], 0.1 * k, "rgba(255,255,255,.28)"); body([mix(elbow, hand, 0.9), hand], [0.05, 0.078], skin); const t = mix(elbow, hand, 1.06), v = went && free > 0.3 ? 0.035 : 0.012; [-1, 0, 1].forEach((i) => line(c, [px(hand), px([t[0] + 0.02, t[1] + i * v])], 0.018 * k, tone(skin, i * 0.12)));
+    const from = arm(REST - A.PUSH, 0.07), hand = open ? mix(from, [-0.22, 1.53], free) : o.raise < 1 ? mix([0.03, 1.0], held, o.raise) : held, elbow = open ? mix([-0.42, 1.54], [-0.47, 1.44], free) : mix([-0.13, 1.15], mix([0.07, 1.3], [-0.42, 1.54], d), o.raise), sleeve = mix(back, elbow, 0.8);
+    body([elbow, mix(elbow, hand, 0.5), hand], [0.084, 0.076, 0.052], skin); body([back, mix(back, elbow, 0.5), sleeve], [0.14, 0.122, 0.108], o.colour); line(c, [px(mix(back, elbow, 0.79)), px(mix(back, elbow, 0.8))], 0.1 * k, "rgba(255,255,255,.28)"); body([mix(elbow, hand, 0.9), hand], [0.05, 0.078], skin); const t = mix(elbow, hand, 1.06), v = open && free > 0.3 ? 0.035 : 0.012; [-1, 0, 1].forEach((i) => line(c, [px(hand), px([t[0] + 0.02, t[1] + i * v])], 0.018 * k, tone(skin, i * 0.12)));
   }
   const tone1 = (skin) => { const n = parseInt(skin.slice(1), 16); return "#" + [n >> 16, n >> 8 & 255, n & 255].map((v) => Math.round(v * 0.84).toString(16).padStart(2, "0")).join(""); };   // the neck is in the shade of the head
 
   /* ---------- 9. Crosshair, scope, power meter and time bar ---------- */
   const cross = (aim, locked, size) => {
-    const x = W / 2 + aim.x * unit, y = top - aim.y * unit, r = size, draw = (wide, colour) => { c.lineWidth = wide; c.strokeStyle = colour; c.lineCap = "butt"; c.beginPath(); c.arc(x, y, r, 0, TAU); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach((d) => { c.moveTo(x + d[0] * r * 0.62, y + d[1] * r * 0.62); c.lineTo(x + d[0] * r * 1.5, y + d[1] * r * 1.5); }); c.stroke(); }, q = size / 14;
+    const x = CX + aim.x * unit, y = top - aim.y * unit, r = size, draw = (wide, colour) => { c.lineWidth = wide; c.strokeStyle = colour; c.lineCap = "butt"; c.beginPath(); c.arc(x, y, r, 0, TAU); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach((d) => { c.moveTo(x + d[0] * r * 0.62, y + d[1] * r * 0.62); c.lineTo(x + d[0] * r * 1.5, y + d[1] * r * 1.5); }); c.stroke(); }, q = size / 14;
     draw(4 * q, "rgba(15,8,45,.85)"); draw(2 * q, locked ? "#6dffc4" : "#fff"); dot(c, x, y, 2.6 * q, "#14102e"); dot(c, x, y, 1.5 * q, locked ? "#6dffc4" : "#ff4d4d");
   };
   // The crosshair on the range, and the same view made bigger in a round scope, because the target is far away.
   A.cross = (aim, locked) => {
     cross(aim, locked, 12); const r = Math.min(W * 0.19, H * 0.17, 120), x = W < 600 ? W * 0.6 : W * 0.69, y = r + 18, q = r / (unit * 0.86);
     if (!lens) {   // what the scope shows never changes, so it is drawn once
-      const real = c; lens = document.createElement("canvas"); lens.width = lens.height = Math.ceil(r * 2 * D); c = lens.getContext("2d"); c.setTransform(D * q, 0, 0, D * q, D * (r - W / 2 * q), D * (r - top * q)); A.background(); A.crowd(0, "idle", 0); A.target(-1); c = real;
+      const real = c; lens = document.createElement("canvas"); lens.width = lens.height = Math.ceil(r * 2 * D); c = lens.getContext("2d"); c.setTransform(D * q, 0, 0, D * q, D * (r - CX * q), D * (r - top * q)); A.background(); A.crowd(0, "idle", 0); A.target(-1); c = real;
     }
-    c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); c.drawImage(lens, x - r, y - r, r * 2, r * 2); c.translate(x, y); c.scale(q, q); c.translate(-W / 2, -top); cross(aim, locked, 13 / q); c.restore();
+    c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); c.drawImage(lens, x - r, y - r, r * 2, r * 2); c.translate(x, y); c.scale(q, q); c.translate(-CX, -top); cross(aim, locked, 13 / q); c.restore();
     c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); const f = c.createRadialGradient(x, y, r * 0.72, x, y, r); f.addColorStop(0, "rgba(8,6,30,0)"); f.addColorStop(1, "rgba(8,6,30,.55)"); c.fillStyle = f; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore();
     [[8, "#14102e"], [4, locked ? "#6dffc4" : "#e8ecf6"]].forEach((w) => { c.beginPath(); c.arc(x, y, r, 0, TAU); c.lineWidth = w[0]; c.strokeStyle = w[1]; c.stroke(); });
   };
