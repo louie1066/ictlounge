@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A crosstab of stations and riders, then the same table with shares. Counts: Harbour has 9,758 member and 12,084 visitor trips, Hospital 4,302 and 342. With normalize="index", each row adds up to 1: Harbour 0.45 and 0.55, Hospital 0.93 and 0.07.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From counts to shares</text>
+  <text x="320" y="74" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">counts</text>
+  <rect x="130" y="86" width="380" height="114" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="131" y="87" width="378" height="37" fill="#f1f5f9"/>
+  <text x="138" y="111.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">station</text>
+  <text x="288" y="111.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Member</text>
+  <text x="398" y="111.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Visitor</text>
+  <text x="138" y="149.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <text x="288" y="149.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">9,758</text>
+  <text x="398" y="149.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">12,084</text>
+  <text x="138" y="187.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Hospital</text>
+  <text x="288" y="187.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">4,302</text>
+  <text x="398" y="187.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">342</text>
+  <path d="M280 86V200" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M390 86V200" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M130 124H510" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M130 162H510" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M320 212V246" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="150" y="254" width="340" height="44" rx="10" fill="#0b1220"/>
+  <text x="212.9 225.5 238.1 250.7 263.3 275.9 288.5 301.1 313.7 326.3 338.9 351.5 364.1 376.7 389.3 401.9 414.5" y="283.56" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">normalize=</tspan><tspan fill="#86efac">"index"</tspan></text>
+  <rect x="130" y="312" width="380" height="114" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="131" y="313" width="378" height="37" fill="#f1f5f9"/>
+  <text x="138" y="337.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">station</text>
+  <text x="288" y="337.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Member</text>
+  <text x="398" y="337.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Visitor</text>
+  <text x="138" y="375.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <rect x="282" y="352" width="106" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="288" y="375.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">0.45</text>
+  <rect x="392" y="352" width="116" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="398" y="375.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">0.55</text>
+  <text x="138" y="413.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Hospital</text>
+  <rect x="282" y="390" width="106" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="288" y="413.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">0.93</text>
+  <rect x="392" y="390" width="116" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="398" y="413.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">0.07</text>
+  <path d="M280 312V426" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M390 312V426" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M130 350H510" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M130 388H510" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="320" y="456" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each row adds up to 1</text>
+</svg>

@@ -11,7 +11,7 @@
   /* ---------- 1. The engine ---------- */
 
   var LIMIT = 30000;   // ms for one job, not counting the start of Python
-  var SRC = new URL("data-worker.js?v=5", document.currentScript.src).href;
+  var SRC = new URL("data-worker.js?v=6", document.currentScript.src).href;
   var worker = null, ready = null, settle = null, jobs = {}, nextId = 1, wanted = ["pandas"], folder = {};
   var api = { onstate: null, startMs: 0 };
 
@@ -90,6 +90,7 @@
       return "Python does not know the name " + e.name + "." + (did || " If you make it in another cell, run that cell first. If not, check the spelling.");
     case "KeyError":
       if (/^\('/.test(e.name)) { return "To choose more than one column, use two pairs of square brackets: df[[\"name\", \"bikes\"]]"; }
+      if (/^\d{4}-\d\d(-\d\d)?$/.test(e.name) && !e.near) { return "There are no rows for " + e.name + ". Check that the row labels are real dates, and that you wrote .loc."; }
       if (e.near === e.name && !/not found in axis/.test(m)) { return "This table has no column called " + e.name + ", but another table has one. Check the table name. In a merge, use left_on and right_on when the two tables have different names for the key."; }
       if (/not found in axis/.test(m) && e.near === e.name) { return "drop looks for a row called " + e.name + ". To leave out a column, write: columns=\"" + e.name + "\""; }
       return "There is no column or label called " + e.name + "." + (did || " Check the spelling and the capital letters.");
@@ -114,6 +115,7 @@
     case "ZeroDivisionError": return "You cannot divide by zero.";
     case "IndexError": return "There is no value at this position. Positions start at 0.";
     case "TypeError":
+      if (/Only valid with DatetimeIndex/.test(m)) { return "resample needs real dates as row labels. Use parse_dates, then set_index."; }
       var op = /does not support operation '(\w+)'|reduction '(\w+)' with string/.exec(m);
       if (op) { return "This column holds text, so pandas cannot work out its " + (op[1] || op[2]) + ". Choose a column of numbers."; }
       if (/for [&|]:|'r?(and|or)_'/.test(m)) { return "Python works out & and | first. Put round brackets around each test: (test 1) & (test 2)"; }
@@ -128,6 +130,11 @@
     case "IntCastingNaNError": return "Whole numbers cannot hold missing values. Leave out those rows with dropna first, or keep the decimals.";
     case "ValueError":
       if (/trying to merge on/.test(m)) { return "The key is text in one table and a number in the other. Change one of them with astype, so that both have the same type."; }
+      if (/could not convert string to float: '[^£$€]*'$/.test(m) && /\.corr\s*\(/.test(e.code)) { return "corr needs numbers. Choose number columns, or write numeric_only=True."; }   // the same message as for £ text: the code line tells them apart
+      if (/Invalid frequency/.test(m)) { return "Use \"D\" for days, \"W\" for weeks or \"MS\" for months."; }
+      if (/(percentiles should all be|Quantiles must be) in the (interval|range) \[0, 1\]/.test(m)) { return "quantile needs a share from 0 to 1. For 95 percent, write 0.95."; }
+      if (/Bin labels must be one fewer/.test(m)) { return "Three groups need four edges and three labels."; }
+      if (/bins must increase monotonically/.test(m)) { return "Write the edges from small to big."; }
       if (/Unable to parse string|could not convert string to float|invalid literal for int/.test(m)) { return "This text is not a number. Take out signs such as £ first. With pd.to_numeric, errors=\"coerce\" makes a value that is not a number empty."; }
       if (/match format|unconverted data/.test(m)) { return "A date does not fit this order of day, month and year. Say the right order with format, such as format=\"%d/%m/%Y\"."; }
       if (/broadcast|lengths must match|same length/i.test(m)) { return "The two arrays do not have the same length."; }
@@ -136,7 +143,10 @@
       return "The type is right, but the value is not possible here.";
     case "MemoryError": return "This needs more memory than the browser has.";
     case "TooMuch": return "The program printed too much, so it was stopped. Look for a loop that never ends.";
-    default: return "Read the last line of the message. It says what went wrong.";
+    default:
+      if (/matplotlib is required/.test(m)) { return "Charts come in Section 6. They do not work on this page yet."; }
+      if (e.type === "DataError" && /No numeric types|non-numeric type/.test(m)) { return "rolling needs a column of numbers."; }
+      return "Read the last line of the message. It says what went wrong.";
     }
   }
   api.help = help;

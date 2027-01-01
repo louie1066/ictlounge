@@ -15,13 +15,18 @@ ROOT = Path(__file__).resolve().parent.parent
 ARGS = [a for a in sys.argv[1:] if a.isdigit()]
 WIDTH, SECTION = int(ARGS[0]) if ARGS else 1280, int(ARGS[1]) if len(ARGS) > 1 else 1
 SHOTS = Path(sys.argv[sys.argv.index("--shots") + 1]) if "--shots" in sys.argv else None
-PLANNED = {"Two arrays need the same length": "ValueError", "Turn text into numbers": "ValueError", "Let pandas stop you": "MergeError", "Text on one side, numbers on the other": "ValueError"}   # examples that stop on purpose
+PLANNED = {"Two arrays need the same length": "ValueError", "Turn text into numbers": "ValueError", "Let pandas stop you": "MergeError", "Text on one side, numbers on the other": "ValueError", "Dates that are only text": "TypeError"}   # examples that stop on purpose
 bad = []
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
+
+    def do_POST(self):   # js/views.js counts the page view. This file server has no counter: take it and say nothing
+        self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        self.send_response(204)
+        self.end_headers()
 
 
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT / "build")))
