@@ -1,0 +1,102 @@
+{
+ "title": "Electronics Basic: Build Your First Circuits",
+ "page_title": "Electronics for Beginners: Free Course with Simulator",
+ "intro": "Learn electronics by building. You start with one battery and a buzzer. You finish with a night light that stays on for a while, then fades out. You build and test every circuit on a free virtual bench, right on the lesson page.",
+ "description": "A free electronics course for beginners. Build circuits on a virtual bench, use a multimeter and a breadboard, and make a door alarm and a night light.",
+ "level": "Beginner",
+ "workload": "PT9H30M",
+ "teaches": "Electronics for beginners: electrical safety, circuits, voltage, current, resistance, Ohm's law, circuit diagrams, series and parallel circuits, breadboards, multimeters, LEDs, diodes, capacitors and transistors",
+ "before": "You do not need to know any electronics, and you do not need to buy anything. You only need simple maths: adding, taking away, multiplying and dividing. For ages 11 and up, and for adults.",
+ "device_note": "Best on a tablet or computer. It works on a phone too.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea with a picture.",
+  "<strong>Check:</strong> answer quick quiz questions and fill in the blanks.",
+  "<strong>Build:</strong> make each circuit on the Circuit Bench. Numbered steps tell you what to tap. <strong>Submit</strong> tests your circuit and tells you what to fix.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the bench. It can show you the steps, or the finished circuit.",
+  "<strong>Real builds:</strong> you can also build the circuits with real parts. This is optional (see the <a href=\"#parts-list\">parts list</a> below).",
+  "<strong>Save:</strong> your progress and your circuits are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below)."
+ ],
+ "kit": {
+  "title": "Parts for real builds (optional)",
+  "intro": "You can finish the whole course on the Circuit Bench, without any real parts. If you want to build the circuits for real too, this is everything one learner needs. Many shops sell a beginner electronics kit with most of these parts in it.",
+  "summary": "Show the parts list",
+  "before": "The parts are in the order you need them, so you can buy them a few at a time.",
+  "items": [
+   {"name": "9 V battery", "count": "2", "say": "The small block kind, also called PP3. Choose <strong>alkaline</strong>. One is a spare.", "from": 1, "src": "electronics-course/part-battery.svg", "alt": "A 9 volt battery with its + and − posts side by side on top"},
+   {"name": "Battery snap", "count": "1", "say": "A clip that fits on top of a 9 V battery. It has a red wire (+) and a black wire (−).", "from": 1, "src": "electronics-course/part-snap.svg", "alt": "A battery snap: a black clip with a red wire and a black wire"},
+   {"name": "Crocodile clip leads", "count": "4", "say": "Wires with a clip at each end. They join parts quickly.", "from": 1, "src": "electronics-course/part-crocodile-lead.svg", "alt": "A red wire with a crocodile clip at each end"},
+   {"name": "Buzzer", "count": "1", "say": "It must be an <strong>active</strong> buzzer, and it must say that it works at 9 V. A passive buzzer does not beep when you join it to a battery.", "from": 1, "src": "electronics-course/part-buzzer.svg", "alt": "A round black buzzer with a small hole on top, a + sign and two legs"},
+   {"name": "Card, foil and tape", "count": "From home", "say": "Thin card, kitchen foil and sticky tape, to make your own switch.", "from": 1, "src": "electronics-course/part-from-home.svg", "alt": "A piece of card, a sheet of foil and a roll of tape"},
+   {"name": "Multimeter", "count": "1", "say": "A meter that measures circuits. It needs DC volts, DC milliamps (mA), ohms (Ω) and a continuity test (a beep).", "from": 2, "src": "electronics-course/part-multimeter.svg", "alt": "A yellow multimeter. Its screen shows 9.0 V"},
+   {"name": "Resistors, ¼ watt", "count": "11", "say": "Five of 470 Ω, three of 1 kΩ, one of 4.7 kΩ and two of 10 kΩ. The picture shows 470 Ω.", "from": 2, "src": "electronics-course/part-resistor.svg", "alt": "A resistor with yellow, violet, brown and gold bands, and a leg at each end"},
+   {"name": "Breadboard, 400 holes", "count": "1", "say": "A board that holds parts and joins them, with no glue and no solder.", "from": 3, "src": "electronics-course/part-breadboard.svg", "alt": "A white breadboard full of small holes"},
+   {"name": "Jumper wires", "count": "20", "say": "Short wires with a pin at <strong>both</strong> ends (also called male to male). The pins fit the breadboard.", "from": 3, "src": "electronics-course/part-jumper-wires.svg", "alt": "Three jumper wires, red, blue and green, with a metal pin at each end"},
+   {"name": "LEDs, 5 mm", "count": "7", "say": "Three red, two yellow and two green. An LED is a small light.", "from": 3, "src": "electronics-course/part-leds.svg", "alt": "A red, a yellow and a green LED. Each has one long leg and one short leg"},
+   {"name": "Push buttons", "count": "3", "say": "Small square buttons with four legs that fit a breadboard.", "from": 3, "src": "electronics-course/part-push-button.svg", "alt": "A square push button with a round red cap and four legs"},
+   {"name": "Diodes, 1N4001", "count": "2", "say": "A diode lets current through one way only. One is a spare.", "from": 5, "src": "electronics-course/part-diode.svg", "alt": "A black diode with a silver stripe at one end"},
+   {"name": "Capacitors", "count": "3", "say": "One each of 100 µF, 470 µF and 1000 µF. Choose ones marked <strong>16 V or more</strong>.", "from": 5, "src": "electronics-course/part-capacitor.svg", "alt": "A blue capacitor with a pale stripe down one side, one long leg and one short leg"},
+   {"name": "Transistors, 2N3904", "count": "2", "say": "A transistor is a switch that is worked by a tiny current. One is a spare.", "from": 5, "src": "electronics-course/part-transistor.svg", "alt": "A small black transistor with a flat front marked 2N3904 and three legs"},
+   {"name": "Slide switch", "count": "1", "say": "A small switch with three legs that fit a breadboard.", "from": 6, "src": "electronics-course/part-slide-switch.svg", "alt": "A slide switch with a small knob and three legs"}
+  ],
+  "after": {
+   "title": "Stay safe with real parts",
+   "items": [
+    "<strong>Use the battery only.</strong> Never connect a circuit to a wall socket.",
+    "<strong>Children:</strong> build real circuits with an adult.",
+    "<strong>Cover the battery posts</strong> with tape when you put the battery away. Keep it away from keys, coins and foil. Metal across both posts can start a fire.",
+    "<strong>Never put a meter set to mA straight across a battery.</strong> It can blow the fuse in the meter.",
+    "<strong>Check the legs of the transistor.</strong> Other types, such as the BC547, have their outside legs the other way round. The maker's data sheet shows which leg is which."
+   ]
+  }
+ },
+ "sections": [
+  {
+   "number": 1,
+     "picture": {"src": "electronics-course/section-1-first-circuit.svg", "width": 480, "height": 340,
+                 "alt": "A battery and a buzzer joined in a loop by a red wire and a black wire. The buzzer makes a sound"},
+   "title": "Your First Circuit",
+   "summary": "Stay safe, make a buzzer sound, test what lets current through, and build a door alarm.",
+   "planned": ["Stay Safe", "Make a Loop", "What Lets Current Through?", "Switches", "Circuit Diagrams", "Quiz and Project: Door Alarm"]
+  },
+  {
+   "number": 2,
+     "picture": {"src": "electronics-course/section-2-measure.svg", "width": 480, "height": 340,
+                 "alt": "A multimeter measures a resistor. Its screen shows 470 ohms"},
+   "title": "Volts, Amps and Ohms",
+   "summary": "Measure circuits with a multimeter, read resistor colours and use Ohm's law.",
+   "planned": ["Voltage and the Multimeter", "Current", "Resistance and Resistors", "Ohm's Law", "Quiz and Project: Mystery Resistors"]
+  },
+  {
+   "number": 3,
+     "picture": {"src": "electronics-course/section-3-breadboard.svg", "width": 480, "height": 340,
+                 "alt": "A breadboard with a resistor and a lit red LED. Two wires join it to a battery"},
+   "title": "Breadboards and LEDs",
+   "summary": "Build on a breadboard, light an LED safely, find faults and send Morse code.",
+   "planned": ["The Breadboard", "Light an LED", "Choose the Resistor", "Find the Fault", "Quiz and Project: Morse Signaller"]
+  },
+  {
+   "number": 4,
+     "picture": {"src": "electronics-course/section-4-traffic-lights.svg", "width": 480, "height": 340,
+                 "alt": "Three paths side by side between a red wire and a black wire. Each path has a push button and an LED: red, yellow and green. All three are lit"},
+   "title": "Series and Parallel",
+   "summary": "Join parts on one path or on two, and build a set of traffic lights.",
+   "planned": ["One Path: Series", "Sharing the Voltage", "Two Paths: Parallel", "Two Switches", "Quiz and Project: Traffic Lights"]
+  },
+  {
+   "number": 5,
+     "picture": {"src": "electronics-course/section-5-more-parts.svg", "width": 480, "height": 340,
+                 "alt": "A diode, a capacitor and a transistor in a row. Below them, a finger on a touch pad lights an LED"},
+   "title": "Parts That Do More",
+   "summary": "Meet diodes, capacitors and transistors, and build a light that you switch on with a finger.",
+   "planned": ["Diodes", "Capacitors", "Make It Last Longer", "Transistors", "Quiz and Project: Touch Light"]
+  },
+  {
+   "number": 6,
+     "picture": {"src": "electronics-course/section-6-goodnight-light.svg", "width": 480, "height": 340,
+                 "alt": "Three LEDs at night under a moon and stars. The first is bright, the second is dim and the last is off"},
+   "title": "Final Project: Goodnight Light",
+   "summary": "Plan, build, test and improve a night light that stays on for a while, then fades out.",
+   "planned": ["Plan It", "Build It", "Test and Improve It", "Final Quiz and Certificate"]
+  }
+ ]
+}
