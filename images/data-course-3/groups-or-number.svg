@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two ways to show a third column. Dry or wet is a group: use two colours, two shapes and a legend. Millimetres of rain is a number: use a scale of colours and a colour bar, from yellow for a little rain to dark purple for a lot.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is the third column a group or a number?</text>
+  <rect x="16" y="58" width="296" height="340" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="328" y="58" width="296" height="340" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="164" y="88" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a group: dry or wet</text>
+  <text x="476" y="88" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a number: how much rain</text>
+  <path d="M44 108V298H290" fill="none" stroke="#475569" stroke-width="2"/>
+  <path d="M356 108V298H536" fill="none" stroke="#475569" stroke-width="2"/>
+  <circle cx="85.0" cy="245.3" r="6" fill="#d2691e" stroke="#d2691e" stroke-width="1.5"/>
+  <circle cx="111.2" cy="232.0" r="6" fill="#d2691e" stroke="#d2691e" stroke-width="1.5"/>
+  <circle cx="128.7" cy="208.7" r="6" fill="#d2691e" stroke="#d2691e" stroke-width="1.5"/>
+  <circle cx="154.9" cy="205.3" r="6" fill="#d2691e" stroke="#d2691e" stroke-width="1.5"/>
+  <circle cx="172.4" cy="178.7" r="6" fill="#d2691e" stroke="#d2691e" stroke-width="1.5"/>
+  <circle cx="198.6" cy="172.0" r="6" fill="#d2691e" stroke="#d2691e" stroke-width="1.5"/>
+  <circle cx="216.1" cy="152.0" r="6" fill="#d2691e" stroke="#d2691e" stroke-width="1.5"/>
+  <circle cx="242.3" cy="145.3" r="6" fill="#d2691e" stroke="#d2691e" stroke-width="1.5"/>
+  <circle cx="259.8" cy="132.0" r="6" fill="#d2691e" stroke="#d2691e" stroke-width="1.5"/>
+  <path d="M87.7 256.0l12 12m0 -12l-12 12" stroke="#000080" stroke-width="3" fill="none"/>
+  <path d="M113.9 246.0l12 12m0 -12l-12 12" stroke="#000080" stroke-width="3" fill="none"/>
+  <path d="M140.1 232.7l12 12m0 -12l-12 12" stroke="#000080" stroke-width="3" fill="none"/>
+  <path d="M157.6 222.0l12 12m0 -12l-12 12" stroke="#000080" stroke-width="3" fill="none"/>
+  <path d="M183.9 212.7l12 12m0 -12l-12 12" stroke="#000080" stroke-width="3" fill="none"/>
+  <path d="M201.3 199.3l12 12m0 -12l-12 12" stroke="#000080" stroke-width="3" fill="none"/>
+  <path d="M227.6 192.7l12 12m0 -12l-12 12" stroke="#000080" stroke-width="3" fill="none"/>
+  <path d="M253.8 179.3l12 12m0 -12l-12 12" stroke="#000080" stroke-width="3" fill="none"/>
+  <circle cx="92" cy="334" r="7" fill="#d2691e"/>
+  <text x="108" y="341" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dry</text>
+  <path d="M173.0 327.0l14 14m0 -14l-14 14" stroke="#000080" stroke-width="3" fill="none"/>
+  <text x="196" y="341" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Wet</text>
+  <circle cx="391.9" cy="262.0" r="8" fill="#fde725" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="411.0" cy="252.0" r="8" fill="#1fa187" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="430.1" cy="238.7" r="8" fill="#a0da39" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="442.8" cy="228.0" r="8" fill="#365c8d" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="461.9" cy="218.7" r="8" fill="#4ac16d" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="474.7" cy="205.3" r="8" fill="#440154" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="493.8" cy="198.7" r="8" fill="#277f8e" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="512.9" cy="185.3" r="8" fill="#46327e" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="556" y="274.00" width="22" height="24" fill="#fde725"/>
+  <rect x="556" y="250.25" width="22" height="24" fill="#a0da39"/>
+  <rect x="556" y="226.50" width="22" height="24" fill="#4ac16d"/>
+  <rect x="556" y="202.75" width="22" height="24" fill="#1fa187"/>
+  <rect x="556" y="179.00" width="22" height="24" fill="#277f8e"/>
+  <rect x="556" y="155.25" width="22" height="24" fill="#365c8d"/>
+  <rect x="556" y="131.50" width="22" height="24" fill="#46327e"/>
+  <rect x="556" y="107.75" width="22" height="24" fill="#440154"/>
+  <text x="584" y="298" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="584" y="122" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">35</text>
+  <text x="540" y="341" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">a colour bar, in mm</text>
+  <text x="164" y="380" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">label= and ax.legend()</text>
+  <text x="476" y="380" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">c= and fig.colorbar()</text>
+  <rect x="16" y="414" width="608" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Groups: a legend. A number: a colour bar</text>
+</svg>
