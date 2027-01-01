@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The parts of a picture made with Matplotlib. The outer box is the figure, fig: the whole picture. Inside it is the axes, ax: one chart with a line. Under it are the three steps: make it with plt.subplots(), draw on it with ax.plot(month, n), and show it with plt.show().</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The figure and the axes</text>
+  <rect x="60" y="58" width="520" height="240" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="80" y="88" font-size="21" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">fig: the whole picture</text>
+  <rect x="150" y="102" width="340" height="180" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="174" y="130" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">ax: one chart</text>
+  <path d="M190 142V246H460" fill="none" stroke="#475569" stroke-width="2"/>
+  <path d="M200.0 198.7 L222.7 198.7 L245.5 190.5 L268.2 176.3 L290.9 166.0 L313.6 158.5 L336.4 153.4 L359.1 160.0 L381.8 166.7 L404.5 176.1 L427.3 185.8 L450.0 194.3" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>
+  <text x="325" y="271" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Month</text>
+  <text x="178" y="194" font-size="17" text-anchor="middle" fill="#475569" transform="rotate(-90 178 194)">Trips</text>
+  <text x="114" y="338" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. Make it</text>
+  <rect x="16" y="352" width="196" height="44" rx="10" fill="#0b1220"/>
+  <text x="42.6 52.8 63.0 73.2 83.4 93.6 103.8 114.0 124.2 134.4 144.6 154.8 165.0 175.2" y="380.12" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">plt.subplots()</tspan></text>
+  <text x="320" y="338" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Draw on it</text>
+  <rect x="222" y="352" width="196" height="44" rx="10" fill="#0b1220"/>
+  <text x="233.3 243.5 253.7 263.9 274.1 284.3 294.5 304.7 314.9 325.1 335.3 345.5 355.7 365.9 376.1 386.3 396.5" y="380.12" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">ax.plot(month, n)</tspan></text>
+  <text x="526" y="338" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Show it</text>
+  <rect x="428" y="352" width="196" height="44" rx="10" fill="#0b1220"/>
+  <text x="475.0 485.2 495.4 505.6 515.8 526.0 536.2 546.4 556.6 566.8" y="380.12" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">plt.show()</tspan></text>
+  <rect x="16" y="416" width="608" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You draw on ax, not on fig</text>
+</svg>

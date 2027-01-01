@@ -7,6 +7,7 @@ import gzip
 import io
 import json
 import os
+import pickle
 import re
 import sys
 import tempfile
@@ -20,10 +21,14 @@ from make_data_course3_pics2 import ALT as ALT2   # noqa: E402
 from make_data_course3_pics3 import ALT as ALT3   # noqa: E402
 from make_data_course3_pics4 import ALT as ALT4   # noqa: E402
 from make_data_course3_pics5 import ALT as ALT5   # noqa: E402
+from make_data_course3_pics6 import ALT as ALT6   # noqa: E402
+
+os.environ["MPLBACKEND"] = "Agg"   # Section 6: charts as pictures, no windows
 
 ROOT = Path(__file__).resolve().parent.parent
-ALT = ALT1 | ALT2 | ALT3 | ALT4 | ALT5
+ALT = ALT1 | ALT2 | ALT3 | ALT4 | ALT5 | ALT6
 DC3, DATA, MAX = ROOT / "content" / "data-course-3", ROOT / "files" / "data-course-3", 30
+LONG = {"import matplotlib.pyplot as plt"}   # 31 characters, and it fits at 390 pixels (approved by Mark, 1 Jan 2027)
 
 
 def img(name):
@@ -43,7 +48,7 @@ def lines(code):
 
 
 def py(label, test, fail):
-    """A check: test is a Python expression that is true after every cell has run (_out: printed text, _last: the value on the last line)"""
+    """A check: test is a Python expression that is true after every cell has run (_out: printed text, _last: the value on the last line, _charts: the Matplotlib figures, in order)"""
     return {"type": "py", "label": plain(label), "test": test, "fail": inline(fail)}
 
 
@@ -89,9 +94,23 @@ def cells(code):   # the same as split() in js/data-cells.js
     return ["\n".join(c).strip("\n") for c in out]
 
 
+def collect(charts):
+    """Takes the open figures, as draw() in js/data-worker.js. A copy: what a later cell does to a finished chart does not count"""
+    plt = sys.modules.get("matplotlib.pyplot")
+    figs = [f for f in map(plt.figure, plt.get_fignums()) if f.axes] if plt else []
+    if plt:
+        plt.close("all")
+        plt.show = lambda *a, **k: collect(charts)
+    charts += [pickle.loads(pickle.dumps(f)) for f in figs]
+
+
 def run(code):
-    """(variables with _out and _last, None) or (None, the kind of error)"""
-    ns, last, out = {"__name__": "__main__"}, None, io.StringIO()
+    """(variables with _out, _last and _charts, None) or (None, the kind of error)"""
+    ns, last, out, charts = {"__name__": "__main__"}, None, io.StringIO(), []
+    if any("matplotlib" in line for line in code):
+        import matplotlib.pyplot   # noqa: F401
+        collect([])
+        collect(charts)
     with contextlib.redirect_stdout(out):
         for cell in cells(code):
             try:
@@ -99,9 +118,10 @@ def run(code):
                 tail = tree.body.pop() if tree.body and isinstance(tree.body[-1], ast.Expr) and not cell.rstrip().endswith(";") else None
                 exec(compile(tree, "cell", "exec"), ns)
                 last = eval(compile(ast.Expression(tail.value), "cell", "eval"), ns) if tail else None
+                collect(charts)
             except Exception as e:
                 return None, next(c.__name__ for c in type(e).__mro__ if c.__module__ == "builtins")
-    return ns | {"_out": out.getvalue(), "_last": last}, None
+    return ns | {"_out": out.getvalue(), "_last": last, "_charts": charts}, None
 
 
 def passes(checks, code):
@@ -134,13 +154,13 @@ def finish(n, lessons, notes):
     def look(where, code, stops=None, fill=False):   # [[ ]] marks a gap in a fill step. In other code it chooses columns
         code = [x.replace("[[", "").replace("]]", "") for x in code] if fill else code
         for line in code:
-            if len(line) > MAX:
+            if len(line) > MAX and line not in LONG:
                 say("long line", len(line), where, repr(line))
         ns, err = run(code)
         if err != stops:
             say("gives", err, "not", stops, where)
         if show:
-            print(where, "|", " / ".join(code), "\n    ->", err or repr(ns["_last"])[:300], "| OUT", ns and ns["_out"])
+            print(where, "|", " / ".join(code), "\n    ->", err or repr(ns["_last"])[:300], "| OUT", ns and ns["_out"], "| CHARTS", ns and len(ns["_charts"]))
     for les in lessons:
         for st in les["steps"]:
             where, stops, wrong = (les["id"], st.get("title") or st.get("ask")), st.pop("_stops", None), st.pop("_wrong", [])
@@ -154,7 +174,7 @@ def finish(n, lessons, notes):
                     if passes(st["checks"], w):
                         say("wrong answer passes", where, w)
                 for line in st["starter"]:
-                    if len(line) > MAX:
+                    if len(line) > MAX and line not in LONG:
                         say("long line", where, repr(line))
             elif st.get("code"):
                 look(where, st["code"], stops, st["type"] == "fill")

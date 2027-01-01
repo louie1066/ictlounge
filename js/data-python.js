@@ -11,7 +11,7 @@
   /* ---------- 1. The engine ---------- */
 
   var LIMIT = 30000;   // ms for one job, not counting the start of Python
-  var SRC = new URL("data-worker.js?v=6", document.currentScript.src).href;
+  var SRC = new URL("data-worker.js?v=7", document.currentScript.src).href;
   var worker = null, ready = null, settle = null, jobs = {}, nextId = 1, wanted = ["pandas"], folder = {};
   var api = { onstate: null, startMs: 0 };
 
@@ -48,6 +48,7 @@
       else if (d.type === "ready") { settle.resolve(); }
       else if (d.type === "failed") { kill("failed"); settle.reject(new Error(d.message)); state("failed", d); }
       else if (d.type === "out" && job) { job.text += d.text; if (job.onout) { job.onout(d.text); } }
+      else if (d.type === "chart" && job) { if (job.onout) { job.onout(d); } }
       else if (d.type === "done" && job) {
         delete jobs[d.id];
         clearTimeout(job.timer);
@@ -98,6 +99,9 @@
     case "ModuleNotFoundError": return "There is no library called " + e.name + " here." + did;
     case "AttributeError":
       var tool = /GroupBy' object has no attribute '(\w+)'|^'(\w+)' is not a valid function/.exec(m);
+      if (/^'numpy\.ndarray'/.test(m) && /^(plot|bar|barh|hist|scatter|legend|set_\w+)$/.test(e.name)) { return "axs holds several charts. Choose one with axs[0, 0], or use axs.flat in a loop."; }
+      if (/got an unexpected keyword argument 'colour'/.test(m)) { return "Write color. Python uses the American spelling here."; }
+      if (/^'Axes'/.test(m) && /^[xy](label|lim)$/.test(e.name)) { return "On ax, this tool is called set_" + e.name + "."; }
       if (tool) { return "Groups have no tool called " + (tool[1] || tool[2]) + ". Use a name such as mean, median, sum, min, max, count or size."; }
       if (/\.dt accessor/.test(m)) { return "This column holds text, not real dates. Change it with pd.to_datetime first."; }
       if (/\.str accessor/.test(m)) { return ".str works only on a column of text. This column has another type."; }
@@ -115,6 +119,7 @@
     case "ZeroDivisionError": return "You cannot divide by zero.";
     case "IndexError": return "There is no value at this position. Positions start at 0.";
     case "TypeError":
+      if (/^'Text' object is not callable/.test(m) && /\.title\s*\(/.test(e.code)) { return "To write a title, use ax.set_title(\"...\")."; }
       if (/Only valid with DatetimeIndex/.test(m)) { return "resample needs real dates as row labels. Use parse_dates, then set_index."; }
       var op = /does not support operation '(\w+)'|reduction '(\w+)' with string/.exec(m);
       if (op) { return "This column holds text, so pandas cannot work out its " + (op[1] || op[2]) + ". Choose a column of numbers."; }
@@ -129,12 +134,17 @@
       return "These two tables cannot be joined like this. Check the keys.";
     case "IntCastingNaNError": return "Whole numbers cannot hold missing values. Leave out those rows with dropna first, or keep the decimals.";
     case "ValueError":
+      if (/^x and y must (have same first dimension|be the same size)|^shape mismatch: objects cannot be broadcast/.test(m)) { return "The two lists do not have the same length."; }
+      if (/^'c' argument has \d+ elements/.test(m)) { return "c needs one number for each dot."; }
+      if (/^'c' argument must be a color.*, not [^']/.test(m)) { return "c needs one number for each dot. For one colour, write color=\"navy\"."; }
+      if (/is not a valid value for cmap/.test(m)) { return "Python does not know this colour scale. Try cmap=\"viridis\"."; }
+      if (/is not a valid (value for )?\w*color|^'.+' (argument|kwarg) must be a (valid )?color|Invalid RGBA argument/.test(m)) { return "Python does not know this colour. Check the spelling, such as \"navy\" or \"grey\"."; }
       if (/trying to merge on/.test(m)) { return "The key is text in one table and a number in the other. Change one of them with astype, so that both have the same type."; }
       if (/could not convert string to float: '[^£$€]*'$/.test(m) && /\.corr\s*\(/.test(e.code)) { return "corr needs numbers. Choose number columns, or write numeric_only=True."; }   // the same message as for £ text: the code line tells them apart
       if (/Invalid frequency/.test(m)) { return "Use \"D\" for days, \"W\" for weeks or \"MS\" for months."; }
       if (/(percentiles should all be|Quantiles must be) in the (interval|range) \[0, 1\]/.test(m)) { return "quantile needs a share from 0 to 1. For 95 percent, write 0.95."; }
       if (/Bin labels must be one fewer/.test(m)) { return "Three groups need four edges and three labels."; }
-      if (/bins must increase monotonically/.test(m)) { return "Write the edges from small to big."; }
+      if (/`?bins`? must increase monotonically/.test(m)) { return "Write the edges from small to big."; }
       if (/Unable to parse string|could not convert string to float|invalid literal for int/.test(m)) { return "This text is not a number. Take out signs such as £ first. With pd.to_numeric, errors=\"coerce\" makes a value that is not a number empty."; }
       if (/match format|unconverted data/.test(m)) { return "A date does not fit this order of day, month and year. Say the right order with format, such as format=\"%d/%m/%Y\"."; }
       if (/broadcast|lengths must match|same length/i.test(m)) { return "The two arrays do not have the same length."; }
@@ -144,7 +154,7 @@
     case "MemoryError": return "This needs more memory than the browser has.";
     case "TooMuch": return "The program printed too much, so it was stopped. Look for a loop that never ends.";
     default:
-      if (/matplotlib is required/.test(m)) { return "Charts come in Section 6. They do not work on this page yet."; }
+      if (/matplotlib is required/.test(m)) { return "To draw a chart, add this line to your first cell: import matplotlib.pyplot as plt"; }
       if (e.type === "DataError" && /No numeric types|non-numeric type/.test(m)) { return "rolling needs a column of numbers."; }
       return "Read the last line of the message. It says what went wrong.";
     }

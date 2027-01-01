@@ -1,0 +1,1204 @@
+{
+ "title": "Section 6 notes: Charts with Matplotlib",
+ "summary": "Step-by-step notes for Section 6: line charts, bars, histograms, scatter plots, small multiples, labels and contrast in Matplotlib, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "first-plot",
+   "lesson": "your-first-plot",
+   "title": "Your first plot",
+   "intro": "<p><strong>Matplotlib</strong> draws a chart in three steps: make a <strong>figure</strong>, draw on <strong>ax</strong>, and show it.</p>",
+   "terms": [
+    {
+     "term": "Matplotlib",
+     "say": "The Python library that draws charts."
+    },
+    {
+     "term": "Figure",
+     "say": "The whole picture. It can hold one chart or many."
+    },
+    {
+     "term": "Axes",
+     "say": "One chart inside the figure. You draw on it."
+    },
+    {
+     "term": "plt.show()",
+     "say": "Shows the finished chart."
+    }
+   ],
+   "steps": [
+    "Make the figure and the chart with <code>plt.subplots()</code>.",
+    "Draw on <code>ax</code>.",
+    "Write a label for both axes.",
+    "Decide whether it starts at zero.",
+    "End the cell with <code>plt.show()</code>."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/figure-and-axes.svg",
+     "alt": "The parts of a picture made with Matplotlib. The outer box is the figure, fig: the whole picture. Inside it is the axes, ax: one chart with a line. Under it are the three steps: make it with plt.subplots(), draw on it with ax.plot(month, n), and show it with plt.show()."
+    },
+    {
+     "src": "data-course-3/zero-or-not.svg",
+     "alt": "The trips of each month of 2025, drawn twice. On the left, the side starts at 2,600, and February looks almost empty. On the right, it starts at 0, and February, with 2,768 trips, is nearly half as high as July, with 5,959."
+    }
+   ],
+   "example": {
+    "title": "trips each month",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change <code>2025</code> into <code>2026</code> and look at the end of the line.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "import matplotlib.pyplot as plt",
+     "t = pd.read_csv(",
+     "    \"trips.csv\",",
+     "    parse_dates=[\"trip_date\"]",
+     ")",
+     "t = t.set_index(\"trip_date\")",
+     "",
+     "# Cell 2",
+     "y = t.loc[\"2025\"]",
+     "n = y.resample(\"MS\").size()",
+     "month = n.index.month",
+     "fig, ax = plt.subplots()",
+     "ax.plot(month, n)",
+     "ax.set_ylim(0)",
+     "ax.set_xlabel(\"Month\")",
+     "ax.set_ylabel(\"Trips\")",
+     "plt.show()"
+    ],
+    "explain": [
+     "The line is highest in July.",
+     "It starts at zero, so you can compare the months."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "ax.title(\"Trips\")",
+     "why": "The tool is called set_title.",
+     "right": "ax.set_title(\"Trips\")"
+    },
+    {
+     "wrong": "plt.show",
+     "why": "Without brackets, nothing is called.",
+     "right": "plt.show()"
+    },
+    {
+     "wrong": "fig.plot(month, n)",
+     "why": "You draw on ax, not on fig.",
+     "right": "ax.plot(month, n)"
+    }
+   ],
+   "remember": [
+    "Make the figure, draw on ax, then show it. Keep all three in one cell.",
+    "Write what both axes show.",
+    "A line chart may start above zero, but then say so. <code>ax.set_ylim(0)</code> starts it at zero."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The days of July",
+     "task": "<p>Draw the trips of each day of July 2026 as a line, from zero.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "j = t.loc[\"2026-07\"]",
+      "n = j.resample(\"D\").size()",
+      "fig, ax = plt.subplots()",
+      "ax.plot(n.index.day, n)",
+      "ax.set_ylim(0)",
+      "ax.set_xlabel(\"July 2026\")",
+      "ax.set_ylabel(\"Trips\")",
+      "plt.show()"
+     ],
+     "explain": "<ul><li><code>n.index.day</code> gives the numbers 1 to 31.</li><li>The line jumps, because each day is different.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two years in one chart",
+     "task": "<p>Draw the months of 2025 and of 2026 as two lines in <strong>one</strong> chart.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "n = t.resample(\"MS\").size()",
+      "a = n.loc[\"2025\"]",
+      "b = n.loc[\"2026\"]",
+      "fig, ax = plt.subplots()",
+      "ax.plot(a.index.month, a)",
+      "ax.plot(",
+      "    b.index.month, b,",
+      "    linestyle=\"--\"",
+      ")",
+      "ax.set_ylim(0)",
+      "ax.set_xlabel(\"Month\")",
+      "ax.set_ylabel(\"Trips\")",
+      "ax.set_title(",
+      "    \"2025 and 2026 (broken)\"",
+      ")",
+      "plt.show()"
+     ],
+     "explain": "<ul><li>Two times <code>ax.plot</code> before <code>plt.show()</code> gives two lines.</li><li>2026 stops in November, because the data ends there.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz"
+  },
+  {
+   "id": "choose-a-chart",
+   "lesson": "bars-lines-and-histograms",
+   "title": "Choose the chart",
+   "intro": "<p>Groups need <strong>bars</strong>, time needs a <strong>line</strong>, and the shape of one column needs a <strong>histogram</strong>.</p>",
+   "terms": [
+    {
+     "term": "barh",
+     "say": "Draws bars that go to the right, so long names fit beside them."
+    },
+    {
+     "term": "bins",
+     "say": "The edges of the groups in a histogram. You choose them."
+    },
+    {
+     "term": "Legend",
+     "say": "A small box that says what each colour or line means. It uses the labels that you give."
+    },
+    {
+     "term": "autofmt_xdate",
+     "say": "Turns the dates under a chart, so that they do not cover each other."
+    }
+   ],
+   "steps": [
+    "Ask: groups, time, or the shape of one column?",
+    "For bars, sort the values first.",
+    "For a histogram, choose the edges with bins.",
+    "Count the values outside the bins.",
+    "With two lines, add labels and a legend."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/which-chart.svg",
+     "alt": "Four questions and their charts. Compare groups, such as stations: bars. Follow time, such as months: a line. See the shape of one column, such as minutes: a histogram. Look at two columns of numbers, such as temperature and trips: a scatter chart."
+    },
+    {
+     "src": "data-course-3/edge-of-a-bin.svg",
+     "alt": "Where does a trip of 15 minutes go, with the edges 0, 15 and 30? In a histogram it goes to the right group, the one that starts at 15. With pd.cut it goes to the left group, the one that ends at 15."
+    }
+   ],
+   "example": {
+    "title": "the days of the week",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then take away <code>.sort_values()</code> and compare.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "import matplotlib.pyplot as plt",
+     "t = pd.read_csv(",
+     "    \"trips.csv\",",
+     "    parse_dates=[\"trip_date\"]",
+     ")",
+     "t = t.set_index(\"trip_date\")",
+     "",
+     "# Cell 2",
+     "d = t.index.day_name()",
+     "s = pd.Series(d)",
+     "s = s.value_counts()",
+     "s = s.sort_values()",
+     "fig, ax = plt.subplots()",
+     "ax.barh(s.index, s)",
+     "ax.set_xlabel(\"Trips\")",
+     "plt.show()"
+    ],
+    "explain": [
+     "<code>day_name()</code> turns a date into the name of its day.",
+     "Wednesday has the most trips, and Sunday the fewest."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "ax.hist(names, trips)",
+     "why": "A histogram takes one column. Use bars for groups.",
+     "right": "ax.barh(names, trips)"
+    },
+    {
+     "wrong": "bins=5",
+     "why": "This means 5 groups, not groups of 5.",
+     "right": "bins=range(0, 95, 5)"
+    },
+    {
+     "wrong": "ax.legend()",
+     "why": "A legend needs labels.",
+     "right": "ax.plot(n, label=\"Day\")\nax.legend()"
+    }
+   ],
+   "remember": [
+    "Groups: bars. Time: a line. The shape of one column: a histogram.",
+    "Sort the bars, so that the longest is easy to find.",
+    "In a histogram, 15 belongs to the group that starts at 15. In pd.cut, it belongs to the group that ends at 15.",
+    "Values outside the bins disappear without a warning. Count them."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two kinds of riders",
+     "task": "<p>Draw two bars: the trips of members and of visitors.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "s = t[\"rider\"]",
+      "s = s.value_counts()",
+      "s = s.sort_values()",
+      "fig, ax = plt.subplots()",
+      "ax.barh(s.index, s)",
+      "ax.set_xlabel(\"Trips\")",
+      "plt.show()"
+     ],
+     "explain": "<ul><li>There are two groups, so there are two bars.</li><li>Members have more trips: 61,396.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "How visitors ride",
+     "task": "<p>Draw a histogram of the minutes of visitors, in groups of 10 from 0 to 120. How many visitor trips are longer?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "r = t[\"rider\"]",
+      "v = t[r == \"Visitor\"]",
+      "m = v[\"minutes\"]",
+      "fig, ax = plt.subplots()",
+      "ax.hist(",
+      "    m, bins=range(0, 130, 10),",
+      "    edgecolor=\"white\"",
+      ")",
+      "ax.set_xlabel(\"Minutes\")",
+      "ax.set_ylabel(\"Visitor trips\")",
+      "plt.show()",
+      "print((m > 120).sum())"
+     ],
+     "explain": "<ul><li>The tallest bar is 30 to 39 minutes.</li><li>The code counts the trips that are not in the chart.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz"
+  },
+  {
+   "id": "scatter",
+   "lesson": "scatter-plots-with-a-third-column",
+   "title": "Dots and a third column",
+   "intro": "<p><strong>scatter</strong> shows two columns of numbers. Colours, <strong>markers</strong> or a <strong>colour bar</strong> add a third one.</p>",
+   "terms": [
+    {
+     "term": "scatter",
+     "say": "Draws one dot for each row, from two columns of numbers."
+    },
+    {
+     "term": "Marker",
+     "say": "The shape of a dot."
+    },
+    {
+     "term": "alpha",
+     "say": "How solid a colour is, from 0 (invisible) to 1. Where dots overlap, the colour gets darker."
+    },
+    {
+     "term": "Colour bar",
+     "say": "A scale beside the chart. It shows which colour stands for which number."
+    }
+   ],
+   "steps": [
+    "Draw one dot for each row.",
+    "Use alpha when dots overlap.",
+    "For a few groups, use colours, markers and a legend.",
+    "For a number, use c and a colour bar.",
+    "Check what you see with numbers."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/colour-and-shape.svg",
+     "alt": "The same small scatter chart three times. With one colour, you cannot see the groups. With two colours, most people can. With two colours and two shapes, dots for dry days and crosses for wet days, everybody can."
+    },
+    {
+     "src": "data-course-3/groups-or-number.svg",
+     "alt": "Two ways to show a third column. Dry or wet is a group: use two colours, two shapes and a legend. Millimetres of rain is a number: use a scale of colours and a colour bar, from yellow for a little rain to dark purple for a lot."
+    }
+   ],
+   "example": {
+    "title": "dry and wet days",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change <code>\"x\"</code> into <code>\"^\"</code> and look at the shape.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "import matplotlib.pyplot as plt",
+     "t = pd.read_csv(",
+     "    \"trips.csv\",",
+     "    parse_dates=[\"trip_date\"]",
+     ")",
+     "t = t.set_index(\"trip_date\")",
+     "",
+     "# Cell 2",
+     "w = pd.read_csv(",
+     "    \"weather.csv\",",
+     "    parse_dates=[\"date\"]",
+     ")",
+     "w = w.drop_duplicates()",
+     "w = w.set_index(\"date\")",
+     "",
+     "# Cell 3",
+     "day = t.resample(\"D\").size()",
+     "d = pd.DataFrame({",
+     "    \"trips\": day,",
+     "    \"temp\": w[\"max_temp\"],",
+     "    \"rain\": w[\"rain_mm\"]",
+     "})",
+     "",
+     "# Cell 4",
+     "wet = d[d[\"rain\"] > 0]",
+     "dry = d[d[\"rain\"] == 0]",
+     "fig, ax = plt.subplots()",
+     "ax.scatter(",
+     "    dry[\"temp\"], dry[\"trips\"],",
+     "    color=\"chocolate\",",
+     "    alpha=0.5, label=\"Dry\"",
+     ")",
+     "ax.scatter(",
+     "    wet[\"temp\"], wet[\"trips\"],",
+     "    color=\"navy\",",
+     "    marker=\"x\", label=\"Wet\"",
+     ")",
+     "ax.set_xlabel(\"Temperature\")",
+     "ax.set_ylabel(\"Trips a day\")",
+     "ax.legend()",
+     "plt.show()"
+    ],
+    "explain": [
+     "Each <code>ax.scatter</code> draws one group.",
+     "The wet days are below the dry days."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "colour=\"red\"",
+     "why": "Python uses the American spelling.",
+     "right": "color=\"red\""
+    },
+    {
+     "wrong": "c=\"rain\"",
+     "why": "c needs the numbers, not the name.",
+     "right": "c=d[\"rain\"]"
+    },
+    {
+     "wrong": "alpha=50",
+     "why": "alpha goes from 0 to 1.",
+     "right": "alpha=0.5"
+    }
+   ],
+   "remember": [
+    "Use two markers as well as two colours, so that everyone can tell the groups apart.",
+    "A few groups: colours and a legend. A number: a colour bar.",
+    "A pattern in the dots does not say why."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Rain and trips",
+     "task": "<p>Draw one dot for each day: the rain below and the trips at the side.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "",
+      "# Cell 3",
+      "day = t.resample(\"D\").size()",
+      "d = pd.DataFrame({",
+      "    \"trips\": day,",
+      "    \"temp\": w[\"max_temp\"],",
+      "    \"rain\": w[\"rain_mm\"]",
+      "})",
+      "",
+      "# Cell 4",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "",
+      "# Cell 3",
+      "day = t.resample(\"D\").size()",
+      "d = pd.DataFrame({",
+      "    \"trips\": day,",
+      "    \"temp\": w[\"max_temp\"],",
+      "    \"rain\": w[\"rain_mm\"]",
+      "})",
+      "",
+      "# Cell 4",
+      "fig, ax = plt.subplots()",
+      "ax.scatter(",
+      "    d[\"rain\"], d[\"trips\"],",
+      "    alpha=0.5",
+      ")",
+      "ax.set_xlabel(\"Rain (mm)\")",
+      "ax.set_ylabel(\"Trips a day\")",
+      "plt.show()"
+     ],
+     "explain": "<ul><li>Most dots are at 0, because most days are dry.</li><li>To the right, there are fewer and fewer dots.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The temperature as a colour",
+     "task": "<p>Draw the dates below and the trips at the side. Show the temperature as a colour, with a colour bar.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "",
+      "# Cell 3",
+      "day = t.resample(\"D\").size()",
+      "d = pd.DataFrame({",
+      "    \"trips\": day,",
+      "    \"temp\": w[\"max_temp\"],",
+      "    \"rain\": w[\"rain_mm\"]",
+      "})",
+      "",
+      "# Cell 4",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "",
+      "# Cell 3",
+      "day = t.resample(\"D\").size()",
+      "d = pd.DataFrame({",
+      "    \"trips\": day,",
+      "    \"temp\": w[\"max_temp\"],",
+      "    \"rain\": w[\"rain_mm\"]",
+      "})",
+      "",
+      "# Cell 4",
+      "fig, ax = plt.subplots()",
+      "dots = ax.scatter(",
+      "    d.index, d[\"trips\"],",
+      "    c=d[\"temp\"],",
+      "    cmap=\"viridis\"",
+      ")",
+      "fig.colorbar(",
+      "    dots, label=\"Temperature\"",
+      ")",
+      "ax.set_ylabel(\"Trips a day\")",
+      "fig.autofmt_xdate()",
+      "plt.show()"
+     ],
+     "explain": "<ul><li><code>d.index</code> holds the dates.</li><li>In summer the dots are yellow (warm) and high. In winter they are dark and low.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz weather.csv"
+  },
+  {
+   "id": "small-multiples",
+   "lesson": "small-multiples",
+   "title": "Small multiples",
+   "intro": "<p><strong>Small multiples</strong> are many small charts with the same scale. A loop draws them.</p>",
+   "terms": [
+    {
+     "term": "Small multiples",
+     "say": "Many small charts of the same kind, with the same scale."
+    },
+    {
+     "term": "axs.flat",
+     "say": "Gives you the charts of a figure one by one, for a loop."
+    },
+    {
+     "term": "sharey",
+     "say": "Gives all the charts the same scale at the side."
+    },
+    {
+     "term": "figsize",
+     "say": "The width and the height of the figure, in inches."
+    }
+   ],
+   "steps": [
+    "Choose the number of rows and columns.",
+    "Use sharey=True.",
+    "Put the names in a list.",
+    "Go through charts and names with zip.",
+    "Write each name as a title.",
+    "Start at zero after the loop."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/axs-and-names.svg",
+     "alt": "plt.subplots(2, 2) makes four places: axs[0, 0], axs[0, 1], axs[1, 0] and axs[1, 1]. axs.flat gives them one by one, and zip gives each one a name: Beach, Castle, Lighthouse and Market."
+    },
+    {
+     "src": "data-course-3/same-scale.svg",
+     "alt": "Harbour and Hospital in 2026, drawn twice. With their own scales, up to 1,500 and up to 250, the two lines look about the same. With the same scale, up to 1,500, Hospital is a low, flat line."
+    }
+   ],
+   "example": {
+    "title": "four stations",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change one of the names and run it again.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "import matplotlib.pyplot as plt",
+     "t = pd.read_csv(",
+     "    \"trips.csv\",",
+     "    parse_dates=[\"trip_date\"]",
+     ")",
+     "t = t.set_index(\"trip_date\")",
+     "",
+     "# Cell 2",
+     "y = t.loc[\"2026\"]",
+     "g = y.groupby(\"station\")",
+     "n = g.resample(\"MS\").size()",
+     "names = [",
+     "    \"Beach\", \"Castle\",",
+     "    \"Lighthouse\", \"Market\"",
+     "]",
+     "fig, axs = plt.subplots(",
+     "    2, 2, sharey=True,",
+     "    layout=\"constrained\"",
+     ")",
+     "pairs = zip(axs.flat, names)",
+     "for ax, name in pairs:",
+     "    s = n[name]",
+     "    ax.plot(s.index.month, s)",
+     "    ax.set_title(name)",
+     "for ax in axs.flat:",
+     "    ax.set_ylim(0)",
+     "plt.show()"
+    ],
+    "explain": [
+     "The loop runs four times, once for each chart.",
+     "Only Lighthouse has a hole in spring."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "axs.plot(month, n)",
+     "why": "axs holds many charts. Choose one.",
+     "right": "axs[0, 0].plot(month, n)"
+    },
+    {
+     "wrong": "plt.subplots(4)",
+     "why": "This gives 4 rows with one chart each.",
+     "right": "plt.subplots(2, 2)"
+    },
+    {
+     "wrong": "for ax in names:",
+     "why": "Go through charts and names together.",
+     "right": "for ax, name in pairs:"
+    }
+   ],
+   "remember": [
+    "Use the same scale in every chart, or you cannot compare them.",
+    "With one scale, a small station looks flat. That is honest.",
+    "<code>layout=\"constrained\"</code> stops the charts covering each other."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two stations",
+     "task": "<p>Draw Beach and Park side by side (1 row, 2 columns), for the months of 2026.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "y = t.loc[\"2026\"]",
+      "g = y.groupby(\"station\")",
+      "n = g.resample(\"MS\").size()",
+      "names = [\"Beach\", \"Park\"]",
+      "fig, axs = plt.subplots(",
+      "    1, 2, sharey=True,",
+      "    layout=\"constrained\"",
+      ")",
+      "pairs = zip(axs.flat, names)",
+      "for ax, name in pairs:",
+      "    s = n[name]",
+      "    ax.plot(s.index.month, s)",
+      "    ax.set_title(name)",
+      "for ax in axs.flat:",
+      "    ax.set_ylim(0)",
+      "plt.show()"
+     ],
+     "explain": "<ul><li>1 row and 2 columns: <code>plt.subplots(1, 2)</code>.</li><li>Both are busy in spring and summer.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Four histograms",
+     "task": "<p>How long do trips from Harbour, Hospital, Beach and Market take? Draw four histograms, in groups of 10 minutes up to 90. Here each chart should have its <strong>own</strong> scale at the side. Why?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "names = [",
+      "    \"Harbour\", \"Hospital\",",
+      "    \"Beach\", \"Market\"",
+      "]",
+      "s = t[\"station\"]",
+      "m = t[\"minutes\"]",
+      "fig, axs = plt.subplots(",
+      "    2, 2, sharex=True,",
+      "    layout=\"constrained\"",
+      ")",
+      "b = range(0, 100, 10)",
+      "pairs = zip(axs.flat, names)",
+      "for ax, name in pairs:",
+      "    x = m[s == name]",
+      "    ax.hist(",
+      "        x, bins=b,",
+      "        edgecolor=\"white\"",
+      "    )",
+      "    ax.set_title(name)",
+      "plt.show()"
+     ],
+     "explain": "<ul><li>Here you compare the <strong>shapes</strong>, not how many trips there are. With one scale, Hospital would be too flat to see.</li><li>Hospital has mostly short trips. Harbour has many long ones too.</li><li>When you do this, tell your reader that the scales differ.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz"
+  },
+  {
+   "id": "clear-charts",
+   "lesson": "labels-colour-and-contrast",
+   "title": "Clear and honest charts",
+   "intro": "<p>The title says what you found. One strong colour shows where to look, and enough <strong>contrast</strong> lets everybody see it.</p>",
+   "terms": [
+    {
+     "term": "set_title",
+     "say": "Writes the title. Use it to say what you found."
+    },
+    {
+     "term": "bar_label",
+     "say": "Writes the number at the end of each bar."
+    },
+    {
+     "term": "Highlight",
+     "say": "One strong colour for the bar you talk about, and grey for the others."
+    },
+    {
+     "term": "Contrast ratio",
+     "say": "How different two colours are in brightness, from 1 (the same) to 21 (black on white)."
+    }
+   ],
+   "steps": [
+    "Write your finding as the title.",
+    "Say what the numbers are, with a label.",
+    "Use one strong colour, and grey for the rest.",
+    "Check the contrast.",
+    "Start bars at zero."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/contrast.svg",
+     "alt": "Four colours on white with their contrast ratio. Yellow has 1.1 and silver 1.8, which is too pale. Grey has 3.9, enough for bars, lines and dots. Navy has 16.0, enough for text too."
+    },
+    {
+     "src": "data-course-3/cut-axis.svg",
+     "alt": "August 2025, with 5,493 trips, and August 2026, with 5,808, as two bars. When the axis starts at 5,400, the second bar looks 4.4 times as tall. When it starts at 0, the bars are almost the same: the difference is 5.7 percent."
+    }
+   ],
+   "example": {
+    "title": "a highlight",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then highlight the second bar from the top. Change the list of colours and the title.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "import matplotlib.pyplot as plt",
+     "t = pd.read_csv(",
+     "    \"trips.csv\",",
+     "    parse_dates=[\"trip_date\"]",
+     ")",
+     "t = t.set_index(\"trip_date\")",
+     "",
+     "# Cell 2",
+     "s = t[\"station\"]",
+     "s = s.value_counts()",
+     "s = s.sort_values()",
+     "c = [\"grey\"] * 9 + [\"navy\"]",
+     "fig, ax = plt.subplots()",
+     "ax.barh(",
+     "    s.index, s, color=c",
+     ")",
+     "ax.set_xlabel(\"Trips\")",
+     "ax.set_title(",
+     "    \"Harbour is far ahead\"",
+     ")",
+     "plt.show()"
+    ],
+    "explain": [
+     "The list has one colour for each bar.",
+     "The last colour is for the bar at the top."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "ax.set_title(\"Chart 1\")",
+     "why": "This does not say what you found.",
+     "right": "ax.set_title(\n    \"Harbour is far ahead\"\n)"
+    },
+    {
+     "wrong": "ax.set_ylim(5400, 5900)",
+     "why": "Bars must start at zero.",
+     "right": "ax.set_ylim(0)"
+    },
+    {
+     "wrong": "color=\"yellow\"",
+     "why": "Too pale on white: 1.1.",
+     "right": "color=\"navy\""
+    }
+   ],
+   "remember": [
+    "The title says what you found. The labels say what the numbers are.",
+    "Bars start at zero.",
+    "Use 3 or more contrast for bars, lines and dots, and 4.5 or more for text.",
+    "Do not use colour alone to say something."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Better words",
+     "task": "<p>This chart has no words. Add a label below and a title that says what you found.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "s = t[\"rider\"]",
+      "s = s.value_counts()",
+      "fig, ax = plt.subplots()",
+      "ax.barh(s.index, s)",
+      "plt.show()"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "s = t[\"rider\"]",
+      "s = s.value_counts()",
+      "fig, ax = plt.subplots()",
+      "ax.barh(s.index, s)",
+      "ax.set_xlabel(\"Trips\")",
+      "ax.set_title(",
+      "    \"Members make more trips\"",
+      ")",
+      "plt.show()"
+     ],
+     "explain": "<ul><li>The title is a finding.</li><li>The label says what the numbers count.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Highlight the building work",
+     "task": "<p>Draw the trips of Lighthouse for each month of 2026 as bars that stand up (<code>ax.bar</code>). Highlight April and May, and say in the title what happened.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "s = t[\"station\"]",
+      "one = t[s == \"Lighthouse\"]",
+      "one = one.loc[\"2026\"]",
+      "n = one.resample(\"MS\").size()",
+      "c = [\"grey\"] * 11",
+      "c[3] = \"navy\"",
+      "c[4] = \"navy\"",
+      "fig, ax = plt.subplots()",
+      "ax.bar(",
+      "    n.index.month, n, color=c",
+      ")",
+      "ax.set_xlabel(\"Month of 2026\")",
+      "ax.set_ylabel(\"Trips\")",
+      "ax.set_title(",
+      "    \"Closed in April and May\"",
+      ")",
+      "plt.show()"
+     ],
+     "explain": "<ul><li>Positions start at 0. So April is <code>c[3]</code> and May is <code>c[4]</code>.</li><li>The station was closed from 13 April to 24 May, so both months still have some trips.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz"
+  },
+  {
+   "id": "one-page",
+   "lesson": "one-page-four-charts",
+   "title": "Many charts on one page",
+   "intro": "<p>Put each chart in a <strong>function</strong> that gets <code>ax</code>. Then you can draw it alone, or on a page with others.</p>",
+   "terms": [],
+   "steps": [
+    "Write a function that draws on ax.",
+    "Draw it alone, and check it.",
+    "Make a figure with one place for each chart.",
+    "Call each function with its own place.",
+    "Read the page as your reader would."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/charts-as-functions.svg",
+     "alt": "Two functions, line(ax) and bars(ax), each draw one chart. On a page with two places, line(axs[0]) draws in the top place and bars(axs[1]) draws in the one below."
+    }
+   ],
+   "example": {
+    "title": "two charts on one page",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change the order of the two charts.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "import matplotlib.pyplot as plt",
+     "t = pd.read_csv(",
+     "    \"trips.csv\",",
+     "    parse_dates=[\"trip_date\"]",
+     ")",
+     "t = t.set_index(\"trip_date\")",
+     "",
+     "# Cell 2",
+     "def months(ax):",
+     "    y = t.loc[\"2025\"]",
+     "    r = y.resample(\"MS\")",
+     "    n = r.size()",
+     "    ax.plot(n.index.month, n)",
+     "    ax.set_ylim(0)",
+     "    ax.set_xlabel(\"Month\")",
+     "    ax.set_title(\"Top: July\")",
+     "",
+     "def riders(ax):",
+     "    s = t[\"rider\"]",
+     "    s = s.value_counts()",
+     "    ax.barh(s.index, s)",
+     "    ax.set_xlabel(\"Trips\")",
+     "    ax.set_title(",
+     "        \"Members ride more\"",
+     "    )",
+     "",
+     "# Cell 3",
+     "fig, axs = plt.subplots(",
+     "    2, 1, figsize=(4.8, 7),",
+     "    layout=\"constrained\"",
+     ")",
+     "months(axs[0])",
+     "riders(axs[1])",
+     "plt.show()"
+    ],
+    "explain": [
+     "Each function draws in the place that it gets.",
+     "The last cell only puts the charts together."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "months()",
+     "why": "The function needs a place to draw.",
+     "right": "months(axs[0])"
+    },
+    {
+     "wrong": "months(axs)",
+     "why": "axs holds all the charts. Choose one.",
+     "right": "months(axs[0])"
+    },
+    {
+     "wrong": "def months(ax)",
+     "why": "This line needs a colon at the end.",
+     "right": "def months(ax):"
+    }
+   ],
+   "remember": [
+    "A chart in a function can be used again.",
+    "<code>axs[0]</code> is the chart at the top.",
+    "On a phone, charts below each other are easier to read than side by side."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One function, one chart",
+     "task": "<p>Write a function <code>bars(ax)</code> that draws the ten stations as sorted bars. Then draw it.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "def bars(ax):",
+      "    s = t[\"station\"]",
+      "    s = s.value_counts()",
+      "    s = s.sort_values()",
+      "    ax.barh(s.index, s)",
+      "    ax.set_xlabel(\"Trips\")",
+      "",
+      "fig, ax = plt.subplots()",
+      "bars(ax)",
+      "plt.show()"
+     ],
+     "explain": "<ul><li>The lines inside the function have four spaces in front.</li><li>Nothing is drawn until you call the function.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "One function for every station",
+     "task": "<p>Write a function <code>year(ax, name)</code> that draws the months of 2025 for one station. Use it for Harbour and for Beach, one below the other.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import matplotlib.pyplot as plt",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "def year(ax, name):",
+      "    s = t[\"station\"]",
+      "    x = t[s == name]",
+      "    r = x.resample(\"MS\")",
+      "    n = r.size().loc[\"2025\"]",
+      "    ax.plot(n.index.month, n)",
+      "    ax.set_title(name)",
+      "",
+      "# Cell 3",
+      "fig, axs = plt.subplots(",
+      "    2, 1, sharey=True,",
+      "    layout=\"constrained\"",
+      ")",
+      "year(axs[0], \"Harbour\")",
+      "year(axs[1], \"Beach\")",
+      "axs[0].set_ylim(0)",
+      "plt.show()"
+     ],
+     "explain": "<ul><li>The function gets two things: the place and the name.</li><li>sharey=True works here too. So one <code>set_ylim(0)</code> is enough for both charts.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz"
+  }
+ ]
+}

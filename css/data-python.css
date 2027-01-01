@@ -1,4 +1,4 @@
-/* The data page of Data Analysis Advanced (js/data-cells.js, js/data-python.js): cells, output and result tables. Colours come from styles.css. */
+/* The data page of Data Analysis Advanced (js/data-cells.js, js/data-python.js): cells, output, result tables and charts. Colours come from styles.css. */
 .dp [hidden] { display: none !important; }
 .dp-state { margin: 0 0 8px; min-height: 1.5em; font-weight: 600; }
 .dp-bar { display: block; width: 100%; height: 10px; margin: 0 0 12px; accent-color: #2563eb; }
@@ -41,3 +41,7 @@
 .dp-error-head { font-weight: 700; }
 .dp-error-code { display: block; overflow-x: auto; white-space: pre; }
 .dp-error-raw { font-size: 0.9rem; overflow-wrap: anywhere; }
+/* A chart: always on white, in dark mode too, so its colours keep their contrast */
+.dp-chart { margin: 0; }
+.dp-chart img { display: block; max-width: 100%; height: auto; padding: 6px; box-sizing: border-box; background: #fff; border: 1px solid var(--border); border-radius: 4px; }
+.dp-chart a { display: inline-flex; align-items: center; min-height: 32px; margin-top: 6px; }
