@@ -117,7 +117,7 @@ BUZ_W = RAILS + [W("W3", h(5, 16), h(5, 14), "red"), W("W4", h(8, 14), h(8, 17),
 l1 = [
     learn("Holes joined in groups",
           "<p>A <strong>breadboard</strong> lets you build a circuit by pushing legs into holes.</p><!--term--><p>Under the plastic are strips of metal. They join the holes for you.</p><ul><li>The five holes a, b, c, d and e in one column are joined.</li><li>The five holes f, g, h, i and j in one column are joined.</li><li>The gap in the middle keeps the two groups apart.</li><li>One column is <strong>not</strong> joined to the next.</li></ul>",
-          image=pic("s3-inside", "Inside a breadboard: holes a to e in a column are joined by a metal strip, and so are holes f to j. The gap keeps them apart"),
+          image=pic("s3-inside-v2", "Inside a breadboard: holes a to e in a column are joined by a metal strip, and so are holes f to j. The gap keeps them apart"),
           terms=[T["bb"]], cheat=cheat(("a to e", "One column, joined"), ("f to j", "One column, joined"))),
     quiz("Which hole is joined to hole a3?", ["c3", "a4", "f3", "c4"], "Holes a to e in column 3 are joined. f3 is on the other side of the gap."),
     learn("Rails and jumper wires",
@@ -190,7 +190,7 @@ l3 = [
     task("Brighten the LED", "This LED is very dim. Its resistor is 4.7 kΩ. Choose a better one.", "You want about 15 mA.",
          DIM, MEASURE_W, [BAT, RES(), LEDP()], MEASURE_W,
          [tap("Tap the <b>resistor</b> to pick it.", "R1"),
-          {"say": "Tap <b>470 Ω</b> under the board.", "done": {"type": "amps", "of": "led", "min": 10, "max": 20, "fail": ""}},
+          {"say": "Tap <b>470 Ω</b> under the board.", "tap": ["R1", "value:470"], "done": {"type": "amps", "of": "led", "min": 10, "max": 20, "fail": ""}},
           nxt("Now tap the <b>LED</b>. Read its mA under the board, and answer the question. Then tap <b>Next</b>.")],
          [{"type": "amps", "of": "led", "min": 10, "max": 20, "label": "Gives the LED between 10 and 20 mA", "fail": "Choose 470 Ω."},
           {"type": "asks", "label": "Has the right answer", "fail": ""}, SAFE],
@@ -277,7 +277,7 @@ l5 = [
     fill("Fill in the blanks.", ["The [[long]] leg of an LED is +.", "An LED needs a [[resistor]] in its loop."], ["short", "buzzer"], "Long leg to +, with a resistor in the loop.", title="Question 9 of 10: fill in the blanks"),
     fill("Fill in the blanks.", ["9 V − 2 V = [[7]] V for the resistor.", "More ohms means [[less]] current."], ["11", "more"], "The resistor gets 7 V, and more ohms lets less current through.", title="Question 10 of 10: fill in the blanks"),
     learn("Project: Morse Signaller",
-          "<p>Before the telephone, people sent messages along wires as clicks. They used <strong>Morse code</strong>. You can send it as flashes or beeps too.</p><!--term--><p>You will send it with a light and a <strong>push button</strong>.</p><!--term--><ul><li>A dot is a short flash.</li><li>A dash is a long flash, three times as long.</li></ul>",
+          "<p>Before the telephone, people sent messages along wires as clicks. They used <strong>Morse code</strong>. You can send it as flashes or beeps too.</p><!--term--><p>You will send it with a light and a <strong>push button</strong>.</p><!--term--><ul><li>A dot is a short flash.</li><li>A dash is a long flash, three times as long.</li></ul><p>With real parts: a push button has four legs. Push it in across the gap in the middle of the breadboard.</p>",
           image=pic("s3-morse", "SOS in Morse code: three short flashes for S, three long flashes for O, three short flashes for S"),
           terms=[T["morse"], T["push"]], cheat=cheat(("S", "···"), ("O", "−−−")), remember=REMEMBER[4]),
     task("Build and send SOS", "The button, resistor and LED are in place. Add two wires, then send <strong>SOS</strong>, the call for help.",
@@ -324,7 +324,7 @@ def img(lesson, n):
 
 notes = {
     "title": "Section 3 Notes: Breadboards and LEDs",
-    "summary": "Detailed notes for Section 3 of Electronics Basic: how a breadboard joins holes, lighting an LED, choosing its resistor, finding faults and Morse code, with diagrams, worked examples and practice tasks.",
+    "summary": "Notes for Section 3 of Electronics Basic: how a breadboard joins holes, LEDs and their resistors, finding faults and Morse code, with practice tasks.",
     "concepts": [
         concept("the-breadboard", "the-breadboard", "The breadboard", "Metal strips under the holes join your parts for you.", ["bb", "rail", "jump"],
                 ["Join the battery to the rails: red to +, black to −.", "Put each part's legs in different columns.", "Use jumper wires to join the columns and rails.", "Connect the battery last."],

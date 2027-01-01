@@ -216,7 +216,7 @@ l3 = [
          [{"type": "meter", "mode": "mA", "min": 17, "max": 19, "label": "Measures both currents together", "fail": "It should show about 18 mA."}, SAFE],
          ["Set the meter to mA.", "Delete the wire from a7 to the − rail.", "Put the red probe in a7 and the black probe in the − rail."],
          "The branch currents add up to about 18 mA.", meter=True, modes=["V", "mA"], probes=[h(7, 14), h(7, 17)], mode="mA"),
-    learn("Your own resistor",
+    learn("One resistor for each LED",
           "<p>In a parallel circuit, give <strong>each LED its own resistor</strong>. Then each LED gets its own safe current.</p>",
           image=pic("s4-branch-gap", "Two LED branches. One branch has a gap and its LED is off. The other LED stays lit"),
           remember=REMEMBER[2]),
@@ -299,7 +299,7 @@ l5 = [
     learn("Quiz time", "<p>Here are 10 questions about this section. After them, you build a set of traffic lights.</p>"),
     *[quiz(a, o, e, title=f"Question {n} of 10") for n, (a, o, e) in enumerate(QUIZ, 1)],
     fill("Fill in the blanks.", ["In series, the [[current]] is the same everywhere.", "In parallel, each branch gets the full [[voltage]]."], ["resistance", "colour"],
-         "Series shares voltage. Parallel shares nothing but the battery.", title="Question 9 of 10: fill in the blanks"),
+         "Parts in series share the voltage. Each parallel branch gets all of it.", title="Question 9 of 10: fill in the blanks"),
     fill("Fill in the blanks.", ["9 V − 2 V − 2 V = [[5]] V for the resistor.", "9 mA + 9 mA = [[18]] mA."], ["7", "9"],
          "Two LEDs take 4 V, and branch currents add up.", title="Question 10 of 10: fill in the blanks"),
     learn("Project: Traffic Lights",
@@ -347,7 +347,7 @@ def img(lesson):
 
 notes = {
     "title": "Section 4 Notes: Series and Parallel",
-    "summary": "Detailed notes for Section 4 of Electronics Basic: series and parallel circuits, how voltage and current behave, AND and OR with two switches, and a traffic lights project, with diagrams, worked examples and practice tasks.",
+    "summary": "Notes for Section 4 of Electronics Basic: series and parallel circuits, AND and OR with two switches, and traffic lights, with practice tasks.",
     "concepts": [
         concept("series", "Series circuits", "In series, parts sit one after another on a single path.", ["series"],
                 ["Join the parts end to end.", "Add the resistances.", "Divide the battery voltage by the total to get the current."],

@@ -32,7 +32,7 @@
    {"name": "Breadboard, 400 holes", "count": "1", "say": "A board that holds parts and joins them, with no glue and no solder.", "from": 3, "src": "electronics-course/part-breadboard.svg", "alt": "A white breadboard full of small holes"},
    {"name": "Jumper wires", "count": "20", "say": "Short wires with a pin at <strong>both</strong> ends (also called male to male). The pins fit the breadboard.", "from": 3, "src": "electronics-course/part-jumper-wires.svg", "alt": "Three jumper wires, red, blue and green, with a metal pin at each end"},
    {"name": "LEDs, 5 mm", "count": "7", "say": "Three red, two yellow and two green. An LED is a small light.", "from": 3, "src": "electronics-course/part-leds.svg", "alt": "A red, a yellow and a green LED. Each has one long leg and one short leg"},
-   {"name": "Push buttons", "count": "3", "say": "Small square buttons with four legs that fit a breadboard.", "from": 3, "src": "electronics-course/part-push-button.svg", "alt": "A square push button with a round red cap and four legs"},
+   {"name": "Push buttons", "count": "3", "say": "Small square buttons with four legs. Push each one in <strong>across the gap</strong> in the middle of the breadboard.", "from": 3, "src": "electronics-course/part-push-button.svg", "alt": "A square push button with a round red cap and four legs"},
    {"name": "Diodes, 1N4001", "count": "2", "say": "A diode lets current through one way only. One is a spare.", "from": 5, "src": "electronics-course/part-diode.svg", "alt": "A black diode with a silver stripe at one end"},
    {"name": "Capacitors", "count": "3", "say": "One each of 100 µF, 470 µF and 1000 µF. Choose ones marked <strong>16 V or more</strong>.", "from": 5, "src": "electronics-course/part-capacitor.svg", "alt": "A blue capacitor with a pale stripe down one side, one long leg and one short leg"},
    {"name": "Transistors, 2N3904", "count": "2", "say": "A transistor is a switch that is worked by a tiny current. One is a spare.", "from": 5, "src": "electronics-course/part-transistor.svg", "alt": "A small black transistor with a flat front marked 2N3904 and three legs"},
@@ -42,7 +42,7 @@
    "title": "Stay safe with real parts",
    "items": [
     "<strong>Use the battery only.</strong> Never connect a circuit to a wall socket.",
-    "<strong>Children:</strong> build real circuits with an adult.",
+    "<strong>Children:</strong> build real circuits with an adult. Keep the small parts and the battery away from young children.",
     "<strong>Cover the battery posts</strong> with tape when you put the battery away. Keep it away from keys, coins and foil. Metal across both posts can start a fire.",
     "<strong>Never put a meter set to mA straight across a battery.</strong> It can blow the fuse in the meter.",
     "<strong>Check the legs of the transistor.</strong> Other types, such as the BC547, have their outside legs the other way round. The maker's data sheet shows which leg is which."
@@ -79,8 +79,8 @@
   },
   {
    "number": 4,
-     "picture": {"src": "electronics-course/section-4-traffic-lights.svg", "width": 480, "height": 340,
-                 "alt": "Three paths side by side between a red wire and a black wire. Each path has a push button and an LED: red, yellow and green. All three are lit"},
+     "picture": {"src": "electronics-course/section-4-traffic-lights-v2.svg", "width": 480, "height": 340,
+                 "alt": "Three paths side by side between a red wire and a black wire. Each path has a push button, a resistor and an LED: red, yellow and green. All three are lit"},
    "title": "Series and Parallel",
    "summary": "Join parts on one path or on two, and build a set of traffic lights.",
     "file": "section-4.json",
@@ -101,7 +101,8 @@
                  "alt": "Three LEDs at night under a moon and stars. The first is bright, the second is dim and the last is off"},
    "title": "Final Project: Goodnight Light",
    "summary": "Plan, build, test and improve a night light that stays on for a while, then fades out.",
-   "planned": ["Plan It", "Build It", "Test and Improve It", "Final Quiz and Certificate"]
+   "file": "section-6.json",
+   "notes": "notes-6.json"
   }
  ]
 }

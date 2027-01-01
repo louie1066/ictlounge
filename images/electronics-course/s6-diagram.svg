@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Circuit diagram of the Goodnight Light. Battery plus goes through a slide switch and a diode to the plus line. One path goes through a push button and 470 ohms to point A. A 1000 microfarad capacitor joins point A to minus, and 10 kilohms joins point A to the base. Another path goes through 470 ohms and an LED to the collector. The emitter goes to minus</title>
+  <rect width="640" height="480" rx="16" fill="#ffffff"/>
+  <path d="M70 80H500V228M500 352V430H70V80" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 80V430" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 290H418" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="62" y="240" width="16" height="30" fill="#ffffff"/>
+  <path d="M36 240H104" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54 270H86" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="18" y="247" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700">+</text>
+  <rect x="108" y="72" width="64" height="16" fill="#ffffff"/>
+  <path d="M110 80L164 50" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="108" cy="80" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <circle cx="172" cy="80" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <text x="140" y="36" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Slide switch</text>
+  <rect x="226" y="74" width="48" height="12" fill="#ffffff"/><path d="M226 56L274 80L226 104Z" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+  <path d="M274 56V104M210 80H226M274 80H290" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="255" y="36" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Diode</text>
+  <rect x="310" y="132" width="20" height="46" fill="#ffffff"/>
+  <path d="M298 128V182M298 155H276" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="320" cy="132" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <circle cx="320" cy="178" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <text x="266" y="152" font-size="24" text-anchor="end" fill="#1e293b" font-weight="700">Push</text>
+  <text x="266" y="180" font-size="24" text-anchor="end" fill="#1e293b" font-weight="700">button</text>
+  <rect x="303" y="200" width="34" height="64" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+  <text x="292" y="241" font-size="24" text-anchor="end" fill="#1e293b" font-weight="700">470 Ω</text>
+  <rect x="312" y="351" width="16" height="22" fill="#ffffff"/>
+  <path d="M286 350H354M286 374H354" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="298" y="343" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">+</text>
+  <text x="274" y="370" font-size="24" text-anchor="end" fill="#1e293b" font-weight="700">1000 µF</text>
+  <rect x="332" y="273" width="84" height="34" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+  <text x="374" y="336" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">10 kΩ</text>
+  <rect x="483" y="98" width="34" height="64" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+  <text x="530" y="139" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700">470 Ω</text>
+  <rect x="490" y="184" width="20" height="36" fill="#ffffff"/><path d="M478 184H522L500 216Z" fill="#fee2e2" stroke="#1e293b" stroke-width="5"/>
+  <path d="M478 218H522M500 216V224" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M528 188l22 -14m-12 0h12v11M532 208l22 -14m-12 0h12v11" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="566" y="218" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700">LED</text>
+  <circle cx="480" cy="290" r="52" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <path d="M418 290H464M464 262V318M464 278L500 256V228M464 302L500 324V352" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M501 325L481 323L491 308Z" fill="#1e293b"/>
+  <text x="540" y="298" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700">2N3904</text>
+  <circle cx="320" cy="80" r="9" fill="#1e293b" stroke="#1e293b" stroke-width="3"/>
+  <circle cx="320" cy="290" r="9" fill="#1e293b" stroke="#1e293b" stroke-width="3"/>
+  <circle cx="320" cy="430" r="9" fill="#1e293b" stroke="#1e293b" stroke-width="3"/>
+  <text x="288" y="300" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">A</text>
+  <text x="420" y="62" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">+ line</text>
+  <text x="190" y="465" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">− line</text>
+</svg>

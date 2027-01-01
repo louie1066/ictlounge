@@ -1,0 +1,3082 @@
+{
+ "lessons": [
+  {
+   "id": "plan-it",
+   "title": "Plan It",
+   "summary": "Decide what your night light must do, and what each part is for.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The Goodnight Light",
+     "html": "<p>Your final project is a night light.</p><ol><li>Hold the button for 2 seconds.</li><li>Let go. The light stays bright.</li><li>Later, it fades out by itself.</li></ol><p>It uses a diode, a capacitor and a transistor together.</p>",
+     "cheat": [
+      {
+       "code": "Goodnight Light",
+       "say": "Hold, let go, it fades"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What must it do?",
+     "html": "<p>Before you build, write a <strong>success checklist</strong>.</p><!--term--><ul><li>It is off before you press.</li><li>It stays bright for 15 s or more, then fades.</li><li>The LED gets 20 mA or less.</li><li>It is safe if the battery is the wrong way round.</li><li>You can explain each part.</li></ul>",
+     "terms": [
+      {
+       "word": "Success checklist",
+       "say": "A list of what the finished project must do.",
+       "eg": "“Stays bright for 15 seconds”"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Checklist",
+       "say": "What it must do"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one belongs on the success checklist?",
+     "options": [
+      "The LED gets 20 mA or less",
+      "The board is a nice colour",
+      "The wires are all very long",
+      "The button is the best part"
+     ],
+     "answer": 0,
+     "explain": "A checklist says what the project must do, so that you can test it."
+    },
+    {
+     "type": "learn",
+     "title": "A job for each part",
+     "html": "<p>The 9 V battery gives the power. Each part then has one main job.</p><p>The resistors help too. The 470 Ω resistors limit current. The 10 kΩ resistor keeps the base current small.</p>",
+     "image": {
+      "src": "electronics-course/s6-plan.svg",
+      "alt": "Six boxes in a chain, each with a part and its job: slide switch, on or off. Diode, guard. Push button, start. Capacitor, store. Transistor, switch. LED, light",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Diode",
+       "say": "Guard"
+      },
+      {
+       "code": "Capacitor",
+       "say": "Store"
+      },
+      {
+       "code": "Transistor",
+       "say": "Switch"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part keeps the light on after you let go of the button?",
+     "options": [
+      "The capacitor",
+      "The diode",
+      "The push button",
+      "The slide switch"
+     ],
+     "answer": 0,
+     "explain": "The capacitor stores electricity and gives it back after you let go."
+    },
+    {
+     "type": "learn",
+     "title": "A switch that stays",
+     "html": "<p>The main on/off switch is a <strong>slide switch</strong>.</p><!--term--><p>It has three legs. The middle leg is always used, with one outside leg.</p>",
+     "terms": [
+      {
+       "word": "Slide switch",
+       "say": "A switch that stays where you slide it.",
+       "eg": "The on/off switch on a toy"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Slide switch",
+       "say": "Stays where you slide it"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Try a slide switch",
+     "html": "<p>A slide switch has three legs. The middle leg is always used. Add two wires, then slide the switch.</p>",
+     "hint": "The + line goes to the middle leg of the switch, in column 3.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 2,
+         "y": 13,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 4,
+         "y": 11,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 8,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 2,
+         "y": 13,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 4,
+         "y": 11,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 8,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:9,14",
+         "b": "h:9,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Feed the middle leg. Tap hole 3 in the <b>red + line</b>. Then tap hole <b>a3</b>.",
+        "tap": [
+         "h:3,16",
+         "h:3,14"
+        ],
+        "word": [
+         "slide switch",
+         "A switch that stays where you slide it."
+        ]
+       },
+       {
+        "say": "Tap hole <b>a9</b>. Then tap hole 9 in the <b>blue − line</b>.",
+        "tap": [
+         "h:9,14",
+         "h:9,17"
+        ]
+       },
+       {
+        "say": "Tap the <b>slide switch</b>. It slides to the right, and the LED lights.",
+        "tap": [
+         "L1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Look: the switch stays on when you take your finger away. A push button does not. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Lights the LED when the switch is on",
+       "fail": "Check both wires.",
+       "when": {
+        "slide": true
+       }
+      },
+      {
+       "type": "works",
+       "on": [],
+       "label": "Turns off with the switch",
+       "fail": "The + line must go to the middle leg.",
+       "off": [
+        "led"
+       ],
+       "when": {
+        "slide": false
+       }
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Join the + rail to a3.",
+      "Join a9 to the − rail.",
+      "Slide the switch."
+     ],
+     "done": "A slide switch stays where you leave it, so it is a good main switch."
+    },
+    {
+     "type": "learn",
+     "title": "Three paths",
+     "html": "<p>Follow each path in the circuit diagram with your finger.</p><ol><li><strong>Supply:</strong> battery +, slide switch, diode, + line.</li><li><strong>Charging:</strong> + line, button, 470 Ω, capacitor, −.</li><li><strong>LED:</strong> + line, 470 Ω, LED, transistor, −.</li></ol><p>The capacitor also feeds the base through 10&nbsp;kΩ, from point A.</p>",
+     "image": {
+      "src": "electronics-course/s6-diagram.svg",
+      "alt": "Circuit diagram of the Goodnight Light. Battery plus goes through a slide switch and a diode to the plus line. One path goes through a push button and 470 ohms to point A. A 1000 microfarad capacitor joins point A to minus, and 10 kilohms joins point A to the base. Another path goes through 470 ohms and an LED to the collector. The emitter goes to minus",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Supply",
+       "say": "Switch, diode, + line"
+      },
+      {
+       "code": "Charging",
+       "say": "Button, 470 Ω, capacitor"
+      },
+      {
+       "code": "LED",
+       "say": "470 Ω, LED, transistor"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which path fills the capacitor when you hold the button?",
+     "options": [
+      "The charging path",
+      "The LED path",
+      "The path through 10 kΩ",
+      "No path, it is always full"
+     ],
+     "answer": 0,
+     "explain": "Current goes from the + line through the button and 470 Ω into the capacitor."
+    },
+    {
+     "type": "learn",
+     "title": "Why it lasts so long",
+     "html": "<p>In Section 5, a 1000 µF capacitor fed an LED directly. The LED was out after about 1.7 s.</p><p>Now the capacitor feeds only the base, through 10 kΩ. That takes under 1 mA, so the capacitor empties much more slowly.</p><p>The battery still lights the LED.</p>",
+     "cheat": [
+      {
+       "code": "Base only",
+       "say": "Tiny current, longer light"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does the capacitor last so much longer now?",
+     "options": [
+      "It feeds only a tiny current into the base",
+      "It is filled again by the light from the LED",
+      "The diode makes more electricity for it",
+      "The slide switch holds the light on"
+     ],
+     "answer": 0,
+     "explain": "A smaller current empties the capacitor more slowly."
+    },
+    {
+     "type": "fill",
+     "ask": "Work out the LED current. The diode uses 0.7 V and the LED uses 2 V.",
+     "code": [
+      "9 − 0.7 − 2 = [[6.3]] V for the resistor.",
+      "6.3 ÷ 470 = about [[13]] mA."
+     ],
+     "extra": [
+      "8.3",
+      "26"
+     ],
+     "explain": "About 13 mA is under 20 mA, so the LED is safe.",
+     "remember": [
+      "Plan first: say what it must do, then choose the parts.",
+      "The diode guards the circuit. The capacitor stores electricity. The transistor switches the LED.",
+      "The capacitor feeds only the base. That tiny current makes it last much longer.",
+      "The battery lights the LED. The transistor controls it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build-it",
+   "title": "Build It",
+   "summary": "Build the Goodnight Light in three stages, testing each one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Build in stages",
+     "html": "<p>Do not build everything at once. Build one <strong>stage</strong>, test it, then add the next.</p><!--term--><p>If something is wrong, you know where to look: in the newest stage.</p>",
+     "image": {
+      "src": "electronics-course/s6-stages.svg",
+      "alt": "Three stages. Stage 1: slide switch, diode and LED, and the LED lights. Stage 2: add the button and transistor, and the LED lights while you hold. Stage 3: add the capacitor, and the light stays on, then fades",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Stage",
+       "say": "A small part of a build that you test before you go on.",
+       "eg": "Stage 1: switch and diode"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Stage",
+       "say": "Build a bit, then test"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you test after each stage?",
+     "options": [
+      "So that you find a fault early",
+      "So that the battery gets fuller",
+      "So that the LED gets brighter",
+      "So that you can skip the checklist"
+     ],
+     "answer": 0,
+     "explain": "A small test is easier to fix than a whole build."
+    },
+    {
+     "type": "learn",
+     "title": "Stage 1 adds power and light",
+     "html": "<p>First you join the guarded supply and the LED. The slide switch turns it on. The diode guards it.</p>",
+     "cheat": [
+      {
+       "code": "Stage 1",
+       "say": "Switch, diode, LED"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Stage 1: switch, diode and LED",
+     "html": "<p>The battery, the slide switch and the diode feed the <strong>top + line</strong>. The LED and its resistor are in place. Add three wires.</p>",
+     "hint": "The stripe end of the diode goes to the top + line. The LED goes to the top − line.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 16,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W5",
+         "a": "h:11,3",
+         "b": "h:11,1",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Join the diode to the top + line. Tap hole <b>j3</b>. Then tap hole 3 in the <b>top red + line</b>.",
+        "tap": [
+         "h:3,3",
+         "h:3,0"
+        ]
+       },
+       {
+        "say": "Join the LED to −. Tap hole <b>j11</b>. Then tap hole 11 in the <b>top blue − line</b>.",
+        "tap": [
+         "h:11,3",
+         "h:11,1"
+        ]
+       },
+       {
+        "say": "Join the two − lines. Tap hole 16 in the <b>bottom blue − line</b>. Then tap hole 16 in the <b>top blue − line</b>.",
+        "tap": [
+         "h:16,17",
+         "h:16,1"
+        ]
+       },
+       {
+        "say": "Test it. Tap the <b>slide switch</b>. The LED lights.",
+        "tap": [
+         "L1"
+        ],
+        "once": true
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Lights the LED when the switch is on",
+       "fail": "Check all three wires.",
+       "when": {
+        "slide": true
+       }
+      },
+      {
+       "type": "works",
+       "on": [],
+       "label": "Turns off with the switch",
+       "fail": "The current must go through the switch.",
+       "off": [
+        "led"
+       ],
+       "when": {
+        "slide": false
+       }
+      },
+      {
+       "type": "series",
+       "of": [
+        "diode",
+        "led"
+       ],
+       "label": "Sends the current through the diode",
+       "fail": "The diode must feed the top + line."
+      },
+      {
+       "type": "safe",
+       "flip": true,
+       "label": "Is safe, even with the battery the wrong way round",
+       "fail": "The diode must guard the whole circuit."
+      }
+     ],
+     "solution": [
+      "Join j3 to the top + rail.",
+      "Join j11 to the top − rail.",
+      "Join the two − rails in column 16.",
+      "Turn on the slide switch."
+     ],
+     "done": "Stage 1 works. The supply is guarded, and the LED is good."
+    },
+    {
+     "type": "quiz",
+     "ask": "In Stage 1, what turns the LED on and off?",
+     "options": [
+      "The slide switch",
+      "The diode",
+      "The resistor",
+      "The capacitor"
+     ],
+     "answer": 0,
+     "explain": "The slide switch makes or closes the gap in the supply path."
+    },
+    {
+     "type": "learn",
+     "title": "Stage 2 adds control",
+     "html": "<p>Next, the transistor goes into the LED's path. The push button feeds current towards its base.</p>",
+     "cheat": [
+      {
+       "code": "Stage 2",
+       "say": "Button and transistor"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Stage 2: transistor and button",
+     "html": "<p>Now the transistor takes over. Take out the LED's wire to −, so that its current must go through the transistor. Then add two wires.</p>",
+     "hint": "The emitter is the left leg, in column 9. The button is fed from the top + line.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 16,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": true
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W5",
+         "a": "h:11,3",
+         "b": "h:11,1",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": true
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:9,3",
+         "b": "h:9,1",
+         "color": "black"
+        },
+        {
+         "id": "W7",
+         "a": "h:4,0",
+         "b": "h:4,3",
+         "color": "red"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the black wire from <b>j11</b> to the <b>top − line</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W5",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Join the emitter to −. Tap hole <b>j9</b>. Then tap hole 9 in the <b>top blue − line</b>.",
+        "tap": [
+         "h:9,3",
+         "h:9,1"
+        ],
+        "word": [
+         "emitter",
+         "The leg where both currents come out."
+        ]
+       },
+       {
+        "say": "Feed the button. Tap hole 4 in the <b>top red + line</b>. Then tap hole <b>j4</b>.",
+        "tap": [
+         "h:4,0",
+         "h:4,3"
+        ]
+       },
+       {
+        "say": "Test it. Hold the <b>red push button</b>. The LED lights.",
+        "tap": [
+         "K1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Let go. The LED goes out at once. Nothing stores electricity yet. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Lights the LED when you press",
+       "fail": "Check the emitter and the button.",
+       "when": {
+        "slide": true,
+        "button": true
+       }
+      },
+      {
+       "type": "works",
+       "on": [],
+       "label": "Is off before you press",
+       "fail": "Nothing should join the base to + before you press.",
+       "off": [
+        "led"
+       ],
+       "when": {
+        "slide": true,
+        "button": false
+       }
+      },
+      {
+       "type": "safe",
+       "flip": true,
+       "label": "Is safe, even with the battery the wrong way round",
+       "fail": "The diode must guard the whole circuit."
+      }
+     ],
+     "solution": [
+      "Delete the wire from j11 to the top − rail.",
+      "Join j9 to the top − rail.",
+      "Join the top + rail to j4."
+     ],
+     "done": "Stage 2 works. The button switches the transistor, and the transistor switches the LED."
+    },
+    {
+     "type": "quiz",
+     "ask": "In Stage 2 the light works, but it goes out at once when you let go. Why?",
+     "options": [
+      "Nothing stores electricity yet",
+      "The diode is blocking the button",
+      "The LED needs no resistor",
+      "The slide switch has turned itself off"
+     ],
+     "answer": 0,
+     "explain": "The capacitor is not joined yet, so the base gets no current after you let go."
+    },
+    {
+     "type": "learn",
+     "title": "Stage 3 adds time",
+     "html": "<p>Last, join the capacitor. It fills while you hold the button. After you let go, it keeps feeding the base.</p>",
+     "cheat": [
+      {
+       "code": "Stage 3",
+       "say": "Capacitor"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Stage 3: the capacitor",
+     "html": "<p>The capacitor is on the board, but its − leg is not joined yet. One wire finishes the Goodnight Light.</p>",
+     "hint": "The − leg of the capacitor is in column 11, in the bottom half.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 16,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": true
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        },
+        {
+         "id": "C1",
+         "type": "capacitor",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:9,3",
+         "b": "h:9,1",
+         "color": "black"
+        },
+        {
+         "id": "W7",
+         "a": "h:4,0",
+         "b": "h:4,3",
+         "color": "red"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": true
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        },
+        {
+         "id": "C1",
+         "type": "capacitor",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:9,3",
+         "b": "h:9,1",
+         "color": "black"
+        },
+        {
+         "id": "W7",
+         "a": "h:4,0",
+         "b": "h:4,3",
+         "color": "red"
+        },
+        {
+         "id": "W8",
+         "a": "h:11,14",
+         "b": "h:11,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Join the capacitor's − leg. Tap hole <b>a11</b>. Then tap hole 11 in the <b>bottom blue − line</b>.",
+        "tap": [
+         "h:11,14",
+         "h:11,17"
+        ]
+       },
+       {
+        "say": "Hold the <b>red push button</b> for 2 seconds. The capacitor charges.",
+        "tap": [
+         "K1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Let go and watch. The LED stays bright for about 24 seconds, then it fades. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [],
+       "label": "Is off before you press",
+       "fail": "Nothing should join the base to + before you press.",
+       "off": [
+        "led"
+       ],
+       "when": {
+        "slide": true,
+        "button": false
+       }
+      },
+      {
+       "type": "stays_on",
+       "of": "led",
+       "hold": "button",
+       "seconds": 2,
+       "bright": 15,
+       "out": 120,
+       "label": "Stays bright for 15 seconds or more",
+       "fail": "Check the wire from a11 to the − line."
+      },
+      {
+       "type": "safe",
+       "flip": true,
+       "label": "Is safe, even with the battery the wrong way round",
+       "fail": "The diode must guard the whole circuit."
+      }
+     ],
+     "solution": [
+      "Join a11 to the bottom − rail.",
+      "Hold the button for 2 seconds, then let go."
+     ],
+     "done": "You have built the Goodnight Light."
+    },
+    {
+     "type": "quiz",
+     "ask": "While the light stays on, what feeds the base?",
+     "options": [
+      "The capacitor",
+      "The push button",
+      "The LED",
+      "The diode"
+     ],
+     "answer": 0,
+     "explain": "The button is open, so only the capacitor feeds the base."
+    },
+    {
+     "type": "learn",
+     "title": "Real parts (optional)",
+     "html": "<p>Build a real one only with an adult. Take the battery out before you build or change anything.</p><ul><li>The capacitor must be marked 16 V or more.</li><li>The slide switch has three legs. Use the middle leg and one outside leg.</li></ul><p>Check every direction and leg before the battery goes in.</p>",
+     "cheat": [
+      {
+       "code": "Real build",
+       "say": "With an adult, battery out"
+      }
+     ],
+     "remember": [
+      "Build in stages, and test each one.",
+      "With real parts, take the battery out before you change anything.",
+      "Check three parts for direction: the stripe on the diode, the stripe on the capacitor, and the long leg of the LED.",
+      "Check the transistor's legs: emitter, base, collector (2N3904, flat side facing you)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-and-improve",
+   "title": "Test and Improve It",
+   "summary": "Test your checklist, run a fair test and try a second LED.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Test your checklist",
+     "html": "<p>A build is not finished until you test it. Go through your success checklist, one point at a time.</p><p>Start with the current, then the wrong-way battery, then the time. The final quiz checks that you can explain each part.</p>",
+     "cheat": [
+      {
+       "code": "Test",
+       "say": "One point at a time"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Test 1: is the current safe?",
+     "html": "<p>Your checklist says 20 mA or less. Turn on the main switch, light the LED and read its current.</p>",
+     "hint": "Tap the LED while it is bright. Its current shows under the board.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 16,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        },
+        {
+         "id": "C1",
+         "type": "capacitor",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:9,3",
+         "b": "h:9,1",
+         "color": "black"
+        },
+        {
+         "id": "W7",
+         "a": "h:4,0",
+         "b": "h:4,3",
+         "color": "red"
+        },
+        {
+         "id": "W8",
+         "a": "h:11,14",
+         "b": "h:11,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        },
+        {
+         "id": "C1",
+         "type": "capacitor",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:9,3",
+         "b": "h:9,1",
+         "color": "black"
+        },
+        {
+         "id": "W7",
+         "a": "h:4,0",
+         "b": "h:4,3",
+         "color": "red"
+        },
+        {
+         "id": "W8",
+         "a": "h:11,14",
+         "b": "h:11,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the <b>slide switch</b> to turn it on. The LED is still off. That is right.",
+        "tap": [
+         "L1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Hold the <b>red push button</b> for 2 seconds, then let go.",
+        "tap": [
+         "K1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Tap the <b>LED</b> while it is bright.",
+        "tap": [
+         "D1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Read its mA under the board. Answer the question. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "numbers": true,
+      "ask": [
+       {
+        "say": "How many milliamps go through the LED while it is bright?",
+        "unit": "mA",
+        "answer": 13.2,
+        "tol": 5,
+        "fail": "that is not right. Hold the button again, then tap the LED while it is bright."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "asks",
+       "label": "Has the right answer",
+       "fail": ""
+      },
+      {
+       "type": "amps",
+       "of": "led",
+       "min": 10,
+       "max": 20,
+       "when": {
+        "button": true,
+        "slide": true
+       },
+       "label": "Keeps the LED current under 20 mA",
+       "fail": "It should be about 13 mA."
+      },
+      {
+       "type": "works",
+       "on": [],
+       "label": "Is off before you press",
+       "fail": "Nothing should join the base to + before you press.",
+       "off": [
+        "led"
+       ],
+       "when": {
+        "slide": true,
+        "button": false
+       }
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Turn on the slide switch.",
+      "Hold the button for 2 seconds.",
+      "Tap the LED. It shows about 13.2 mA."
+     ],
+     "done": "About 13 mA is under 20 mA, so the LED is safe."
+    },
+    {
+     "type": "quiz",
+     "ask": "The LED gets about 13 mA. Does it pass the checklist?",
+     "options": [
+      "Yes, it is 20 mA or less",
+      "No, it must be exactly 20 mA",
+      "No, it must be over 20 mA",
+      "No, it must be under 10 mA"
+     ],
+     "answer": 0,
+     "explain": "13 mA is under the limit of 20 mA."
+    },
+    {
+     "type": "code",
+     "title": "Test 2: the battery the wrong way round",
+     "html": "<p>Someone joined this battery the wrong way round. See what the diode does. Then put it right.</p>",
+     "hint": "Battery + goes to a2, the middle leg of the slide switch. Battery − goes to the bottom − line.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 16,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": true
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        },
+        {
+         "id": "C1",
+         "type": "capacitor",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:1",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:0",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:9,3",
+         "b": "h:9,1",
+         "color": "black"
+        },
+        {
+         "id": "W7",
+         "a": "h:4,0",
+         "b": "h:4,3",
+         "color": "red"
+        },
+        {
+         "id": "W8",
+         "a": "h:11,14",
+         "b": "h:11,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": true
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        },
+        {
+         "id": "C1",
+         "type": "capacitor",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:9,3",
+         "b": "h:9,1",
+         "color": "black"
+        },
+        {
+         "id": "W7",
+         "a": "h:4,0",
+         "b": "h:4,3",
+         "color": "red"
+        },
+        {
+         "id": "W8",
+         "a": "h:11,14",
+         "b": "h:11,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Hold the <b>red push button</b>. Nothing lights, and there is no warning. The diode blocks the current.",
+        "tap": [
+         "K1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Now put it right. Tap the <b>red wire</b> at the battery. Then tap <b>Delete</b>.",
+        "tap": [
+         "W1",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>black wire</b> at the battery. Then tap <b>Delete</b>.",
+        "tap": [
+         "W2",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>+ dot</b> on the battery. Then tap hole <b>a2</b>.",
+        "tap": [
+         "p:B1:0",
+         "h:2,14"
+        ]
+       },
+       {
+        "say": "Tap the <b>− dot</b> on the battery. Then tap hole 4 in the <b>bottom blue − line</b>.",
+        "tap": [
+         "p:B1:1",
+         "h:4,17"
+        ]
+       },
+       {
+        "say": "Hold the <b>red push button</b> again. The LED lights. Nothing was broken.",
+        "tap": [
+         "K1"
+        ],
+        "once": true
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Lights the LED when you press",
+       "fail": "Battery + must go to the slide switch.",
+       "when": {
+        "slide": true,
+        "button": true
+       }
+      },
+      {
+       "type": "safe",
+       "flip": true,
+       "label": "Is safe, even with the battery the wrong way round",
+       "fail": "The diode must guard the whole circuit."
+      }
+     ],
+     "solution": [
+      "Delete both battery wires.",
+      "Join battery + to a2.",
+      "Join battery − to the bottom − rail."
+     ],
+     "done": "The diode kept every part safe."
+    },
+    {
+     "type": "learn",
+     "title": "Change one thing",
+     "html": "<p>Which part sets the time? To find out, do a <strong>fair test</strong>.</p><!--term--><p>If you change two things, you cannot tell which one made the difference.</p>",
+     "terms": [
+      {
+       "word": "Fair test",
+       "say": "A test where you change one thing and keep the rest the same.",
+       "eg": "Change only the capacitor"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Fair test",
+       "say": "Change one thing only"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Test 3: a fair test",
+     "html": "<p>Does the capacitor set the time? Change only the capacitor, and keep the rest the same. Start with 100 µF.</p>",
+     "hint": "Tap the capacitor. Then choose 1000 µF under the board.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 16,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": true
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        },
+        {
+         "id": "C1",
+         "type": "capacitor",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": 100
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:9,3",
+         "b": "h:9,1",
+         "color": "black"
+        },
+        {
+         "id": "W7",
+         "a": "h:4,0",
+         "b": "h:4,3",
+         "color": "red"
+        },
+        {
+         "id": "W8",
+         "a": "h:11,14",
+         "b": "h:11,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": true
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        },
+        {
+         "id": "C1",
+         "type": "capacitor",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:9,3",
+         "b": "h:9,1",
+         "color": "black"
+        },
+        {
+         "id": "W7",
+         "a": "h:4,0",
+         "b": "h:4,3",
+         "color": "red"
+        },
+        {
+         "id": "W8",
+         "a": "h:11,14",
+         "b": "h:11,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "This one is 100 µF. Hold the <b>red push button</b> for 2 seconds.",
+        "tap": [
+         "K1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Let go. The light is bright for only about 2 or 3 seconds. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Tap the <b>capacitor</b>, the blue part with a stripe.",
+        "tap": [
+         "C1"
+        ]
+       },
+       {
+        "say": "Tap <b>1000 µF</b> under the board.",
+        "tap": [
+         "C1",
+         "value:1000"
+        ],
+        "done": {
+         "type": "part",
+         "kind": "capacitor:1000",
+         "fail": ""
+        },
+        "once": true
+       },
+       {
+        "say": "Hold the <b>red push button</b> for 2 seconds.",
+        "tap": [
+         "K1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Let go and watch. Answer the question under the board. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "1000 µF is 10 times 100 µF. About how many times as long is the light bright?",
+        "options": [
+         "Twice as long",
+         "10 times as long",
+         "100 times as long"
+        ],
+        "answer": 1,
+        "fail": "Try both again, and count the seconds."
+       }
+      ],
+      "values": {
+       "capacitor": [
+        100,
+        470,
+        1000
+       ]
+      }
+     },
+     "checks": [
+      {
+       "type": "part",
+       "kind": "capacitor:1000",
+       "label": "Uses the 1000 µF capacitor",
+       "fail": "Choose 1000 µF."
+      },
+      {
+       "type": "stays_on",
+       "of": "led",
+       "hold": "button",
+       "seconds": 2,
+       "bright": 15,
+       "out": 120,
+       "label": "Stays bright for 15 seconds or more",
+       "fail": "Choose a capacitor with more µF."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer",
+       "fail": ""
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Tap the capacitor.",
+      "Choose 1000 µF."
+     ],
+     "done": "Only the capacitor changed, so the capacitor made the difference."
+    },
+    {
+     "type": "learn",
+     "title": "Bright times",
+     "html": "<p>These are the times on our bench. Real transistors and capacitors vary, so your times may not match.</p>",
+     "image": {
+      "src": "electronics-course/s6-times.svg",
+      "alt": "Bright time on our bench: 100 microfarads about 2.5 seconds, 470 microfarads about 12 seconds, 1000 microfarads about 24 seconds",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "More µF",
+       "say": "Bright for longer"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "An improvement",
+     "html": "<p>You could add a second LED, with its own 470 Ω resistor. The transistor then switches both.</p><p>More light, but what happens to the time? Try it.</p>",
+     "cheat": [
+      {
+       "code": "Second LED",
+       "say": "Its own 470 Ω resistor"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Improve it: add a second LED",
+     "html": "<p>A second LED and its own 470 Ω resistor are on the board. Join it to the collector, so that the transistor switches both.</p>",
+     "hint": "The short leg of the new LED is in column 13. The collector is in column 11.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 16,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": true
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        },
+        {
+         "id": "C1",
+         "type": "capacitor",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "D2",
+         "type": "led",
+         "x": 14,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R4",
+         "type": "resistor",
+         "x": 14,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:9,3",
+         "b": "h:9,1",
+         "color": "black"
+        },
+        {
+         "id": "W7",
+         "a": "h:4,0",
+         "b": "h:4,3",
+         "color": "red"
+        },
+        {
+         "id": "W8",
+         "a": "h:11,14",
+         "b": "h:11,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "L1",
+         "type": "slide",
+         "x": 1,
+         "y": 13,
+         "turn": 0,
+         "on": true
+        },
+        {
+         "id": "P1",
+         "type": "diode",
+         "x": 3,
+         "y": 10,
+         "turn": 3
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 12,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 12,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 4,
+         "y": 7,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 6,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 10,
+         "y": 6,
+         "turn": 1,
+         "value": 10000
+        },
+        {
+         "id": "T1",
+         "type": "npn",
+         "x": 9,
+         "y": 4,
+         "turn": 0
+        },
+        {
+         "id": "C1",
+         "type": "capacitor",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "D2",
+         "type": "led",
+         "x": 14,
+         "y": 7,
+         "turn": 2,
+         "value": "red"
+        },
+        {
+         "id": "R4",
+         "type": "resistor",
+         "x": 14,
+         "y": 0,
+         "turn": 1,
+         "value": 470
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,14",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:16,17",
+         "b": "h:16,1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "h:3,3",
+         "b": "h:3,0",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:9,3",
+         "b": "h:9,1",
+         "color": "black"
+        },
+        {
+         "id": "W7",
+         "a": "h:4,0",
+         "b": "h:4,3",
+         "color": "red"
+        },
+        {
+         "id": "W8",
+         "a": "h:11,14",
+         "b": "h:11,17",
+         "color": "black"
+        },
+        {
+         "id": "W9",
+         "a": "h:13,3",
+         "b": "h:11,3",
+         "color": "green"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap hole <b>j13</b>. Then tap hole <b>j11</b>.",
+        "tap": [
+         "h:13,3",
+         "h:11,3"
+        ]
+       },
+       {
+        "say": "Hold the <b>red push button</b> for 2 seconds. Both LEDs light. On a phone, slide the board to see them both.",
+        "tap": [
+         "K1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Let go and watch. The light is bright for a shorter time than before. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "D1",
+        "D2"
+       ],
+       "label": "Lights both LEDs when you press",
+       "fail": "Check the wire from j13 to j11.",
+       "when": {
+        "slide": true,
+        "button": true
+       }
+      },
+      {
+       "type": "parallel",
+       "of": [
+        "D1",
+        "D2"
+       ],
+       "label": "Gives each LED its own path",
+       "fail": "Each LED needs its own resistor and path."
+      },
+      {
+       "type": "stays_on",
+       "of": "led",
+       "hold": "button",
+       "seconds": 2,
+       "bright": 10,
+       "out": 120,
+       "label": "Stays bright for 10 seconds or more",
+       "fail": "Use the 1000 µF capacitor."
+      },
+      {
+       "type": "safe",
+       "flip": true,
+       "label": "Is safe, even with the battery the wrong way round",
+       "fail": "The diode must guard the whole circuit."
+      }
+     ],
+     "solution": [
+      "Join j13 to j11."
+     ],
+     "done": "Two LEDs give more light, but for a shorter time."
+    },
+    {
+     "type": "learn",
+     "title": "Why a shorter time?",
+     "html": "<p>With two LEDs, the transistor must pass twice the current: about 26 mA. So it needs about twice the base current.</p><p>The capacitor's current falls as it empties. It becomes too small sooner: after about 18 s on our bench, not 24 s.</p>",
+     "cheat": [
+      {
+       "code": "2 LEDs",
+       "say": "About 26 mA, shorter time"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is the light bright for a shorter time with two LEDs?",
+     "options": [
+      "The transistor needs more base current",
+      "The second LED stores no electricity",
+      "The diode uses up twice as much",
+      "The battery is the wrong way round"
+     ],
+     "answer": 0,
+     "explain": "The falling base current becomes too small sooner."
+    },
+    {
+     "type": "learn",
+     "title": "Find the fault",
+     "html": "<ul><li><strong>Never on:</strong> check the slide switch, the battery, and which way round the diode and LED are.</li><li><strong>Always on:</strong> look for a wire that joins + to the base.</li><li><strong>Goes out at once:</strong> check both legs of the capacitor.</li></ul>",
+     "cheat": [
+      {
+       "code": "Never on",
+       "say": "Switch, battery, directions"
+      },
+      {
+       "code": "Out at once",
+       "say": "Check the capacitor"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The light works while you hold the button, but goes out at once. What do you check?",
+     "options": [
+      "The capacitor and its wires",
+      "The slide switch and battery",
+      "The colour of the LED",
+      "The length of the red wire"
+     ],
+     "answer": 0,
+     "explain": "Without the capacitor, nothing feeds the base after you let go.",
+     "remember": [
+      "Test every point on your success checklist.",
+      "On our bench, the light stays bright for about 24 seconds. It goes out after just over a minute. Real parts can be different.",
+      "Change one thing at a time, then test again.",
+      "A second LED needs its own 470 Ω resistor. The light is then bright for a shorter time."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final-quiz",
+   "title": "Final Quiz and Certificate",
+   "summary": "Answer 15 questions about the whole course, then print your certificate.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The last quiz",
+     "html": "<p>Here are 15 questions about the whole course. Take your time.</p>",
+     "cheat": [
+      {
+       "code": "Final quiz",
+       "say": "Sections 1 to 6"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which power source may you use for your circuits?",
+     "options": [
+      "A battery of 9 V or less",
+      "A mains wall socket",
+      "A 12 V car battery",
+      "Any plug with a switch"
+     ],
+     "answer": 0,
+     "explain": "Never use mains electricity.",
+     "title": "Question 1 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a circuit need so that current can flow?",
+     "options": [
+      "A complete loop",
+      "A single wire",
+      "A gap in the middle",
+      "Two batteries"
+     ],
+     "answer": 0,
+     "explain": "A gap anywhere stops the current.",
+     "title": "Question 2 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is a conductor?",
+     "options": [
+      "A steel paper clip",
+      "A plastic ruler",
+      "A glass marble",
+      "A rubber band"
+     ],
+     "answer": 0,
+     "explain": "Metals are conductors.",
+     "title": "Question 3 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the meter go to measure current?",
+     "options": [
+      "In a gap in the loop",
+      "Straight across the battery",
+      "One probe on each side of a part",
+      "On the plastic of a wire"
+     ],
+     "answer": 0,
+     "explain": "The current must go through the meter.",
+     "title": "Question 4 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "A 9 V battery is joined to a 1 kΩ resistor. What is the current?",
+     "options": [
+      "9 mA",
+      "90 mA",
+      "1 mA",
+      "900 mA"
+     ],
+     "answer": 0,
+     "explain": "9 V ÷ 1000 Ω = 0.009 A, which is 9 mA.",
+     "title": "Question 5 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "On a breadboard, which holes are joined?",
+     "options": [
+      "a7, b7 and c7",
+      "a7, a8 and a9",
+      "e7 and f7 only",
+      "Every hole on the board"
+     ],
+     "answer": 0,
+     "explain": "Five holes in a column are joined.",
+     "title": "Question 6 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does an LED need a resistor?",
+     "options": [
+      "To keep its current small enough",
+      "To turn it round the right way",
+      "To store electricity for later",
+      "To make the battery stronger"
+     ],
+     "answer": 0,
+     "explain": "Keep the LED current at 20 mA or less.",
+     "title": "Question 7 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "Two branches are in parallel. One has a gap. What happens to the other?",
+     "options": [
+      "It still works",
+      "It stops too",
+      "It gets no voltage",
+      "It becomes a switch"
+     ],
+     "answer": 0,
+     "explain": "Each branch has its own path.",
+     "title": "Question 8 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a diode do?",
+     "options": [
+      "Lets current through one way only",
+      "Stores electricity for later use",
+      "Controls a bigger current",
+      "Measures the volts in a loop"
+     ],
+     "answer": 0,
+     "explain": "The end with the stripe faces −.",
+     "title": "Question 9 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a capacitor do?",
+     "options": [
+      "Stores a little electricity",
+      "Lets current go one way only",
+      "Measures how much current flows",
+      "Makes a gap when you slide it"
+     ],
+     "answer": 0,
+     "explain": "It charges, then it discharges.",
+     "title": "Question 10 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which leg of a transistor takes the small control current?",
+     "options": [
+      "The base",
+      "The collector",
+      "The emitter",
+      "The long leg"
+     ],
+     "answer": 0,
+     "explain": "The base controls the bigger current.",
+     "title": "Question 11 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the diode protect the Goodnight Light from?",
+     "options": [
+      "A battery the wrong way round",
+      "A button held for too long",
+      "A light that fades too slowly",
+      "A capacitor with more µF"
+     ],
+     "answer": 0,
+     "explain": "The diode blocks current that tries to go the wrong way.",
+     "title": "Question 12 of 15"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the Goodnight Light to be bright for longer. What helps?",
+     "options": [
+      "A capacitor with more µF",
+      "A capacitor with fewer µF",
+      "A second LED on the transistor",
+      "Taking out the capacitor"
+     ],
+     "answer": 0,
+     "explain": "More microfarads means more stored electricity.",
+     "title": "Question 13 of 15"
+    },
+    {
+     "type": "fill",
+     "ask": "Fill in the blanks.",
+     "code": [
+      "V = I × [[R]].",
+      "Current needs a complete [[loop]]."
+     ],
+     "extra": [
+      "µF",
+      "gap"
+     ],
+     "explain": "Volts equal amps times ohms, and current needs a loop.",
+     "title": "Question 14 of 15: fill in the blanks"
+    },
+    {
+     "type": "fill",
+     "ask": "Fill in the blanks.",
+     "code": [
+      "In the Goodnight Light, the [[capacitor]] feeds the base.",
+      "The [[transistor]] switches the LED."
+     ],
+     "extra": [
+      "diode",
+      "battery"
+     ],
+     "explain": "The capacitor feeds the base, and the transistor controls the LED.",
+     "title": "Question 15 of 15: fill in the blanks"
+    },
+    {
+     "type": "learn",
+     "title": "Course complete",
+     "html": "<p>Well done. You can now:</p><ul><li>stay safe and make a complete loop</li><li>measure circuits and use Ohm's law</li><li>build on a breadboard and find faults</li><li>use diodes, capacitors and transistors</li><li>plan, build, test and improve a project</li></ul><p>Tap <strong>Finish lesson</strong>. Your certificate then appears at the bottom of this page. Type your name and print it.</p><p>A good next step is our <a href=\"../logic-course/index.html\">Logic Gates Basic</a> course.</p>",
+     "cheat": [
+      {
+       "code": "Next",
+       "say": "Logic Gates Basic"
+      }
+     ],
+     "remember": [
+      "Current needs a complete loop.",
+      "Give every LED a resistor.",
+      "Plan, build in stages, test, then improve.",
+      "Use only a battery of 9 V or less. Never use mains electricity."
+     ]
+    }
+   ],
+   "certificate": true,
+   "certificate_text": "and can plan, build, test and improve a battery circuit.",
+   "certificate_note": "This is a Compute Lounge course certificate. It does not train you to work on mains electricity."
+  }
+ ]
+}

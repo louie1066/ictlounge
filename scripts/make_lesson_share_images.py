@@ -24,6 +24,7 @@ PICK = {
     "lessons/direct-input-devices": "lessons/direct-input-barcode-gun.webp",
     "lessons/control-and-monitoring-systems": "lessons/control-thermostat.webp",
     "lessons/effects-of-ict-in-the-home": "lessons/homeict-smart-home.svg",
+    "courses/electronics-course": "electronics-course/section-3-breadboard.svg",
     "courses/igcse-ict": "units/types-of-computers-overview.svg",
 }
 

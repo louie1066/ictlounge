@@ -135,6 +135,8 @@ def show(v):
         return {"kind": "text", "text": "The groups are ready, but a tool is missing. Add one after groupby, such as .size() or .sum()."}
     if type(v).__name__.endswith("Resampler"):   # resample, and no tool after it
         return {"kind": "text", "text": "The groups are ready, but a tool is missing. Add one after resample, such as .size() or .mean()."}
+    if type(v).__name__ == "LinregressResult" and v.slope != v.slope:
+        return {"kind": "text", "text": "There is no line (nan). Look for an empty value, or for an input that is always the same."}
     if type(v).__name__ == "method":   # r.confidence_interval
         return {"kind": "text", "text": f"{v.__name__} is a tool. Write round brackets after it: {v.__name__}()"}
     if type(v).__name__ == "Rolling":

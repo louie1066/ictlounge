@@ -26,12 +26,20 @@
     chr.classList.toggle("is-word", name.length > 1);
   }
 
+  function set(bit, on) {
+    bit.setAttribute("aria-pressed", String(on));
+    bit.querySelector(".bit-digit").textContent = on ? "1" : "0";
+  }
+
   bits.forEach(function (bit) {
     bit.addEventListener("click", function () {
-      var on = bit.getAttribute("aria-pressed") !== "true";
-      bit.setAttribute("aria-pressed", String(on));
-      bit.querySelector(".bit-digit").textContent = on ? "1" : "0";
+      set(bit, bit.getAttribute("aria-pressed") !== "true");
       update();
     });
   });
+
+  // A random byte on every load: 33 to 126, so there is always a character to show. Nothing is stored in the browser.
+  var n = 33 + Math.floor(Math.random() * 94);
+  bits.forEach(function (bit) { set(bit, (n & Number(bit.dataset.worth)) !== 0); });
+  update();
 })();

@@ -15,6 +15,7 @@
               two points           they are joined by wires            ["add:led"]          there is one more LED than before
               a switch             it is on (or off, with on: false)  a button or pad      it is pressed
               ["probe0", point]    the red probe is on that point     ["W1", "do:delete"]  it is gone
+              ["R1", "value:470"]  pick the part, then that value (use it with "done")
               another part or button: it is picked, or that button was used
      done   a check (below) that decides instead. "next": the learner presses Next, for a step such as "Look at the meter"
      once   true: the step stays ticked, also when a later step takes it apart again
@@ -175,6 +176,7 @@
   const CHECKS = {
     part: function (b, c) {
       const n = pick(b, c.kind).length, least = c.min === undefined ? 1 : c.min;
+      if (!n && /^(resistor|capacitor):/.test(c.kind) && pick(b, c.kind.split(":")[0]).length) { return c.fail; }   // the part is there, but with another value
       return n < least ? n ? "You have " + n + " of the " + least + " you need: " + called(c.kind) + "." : missing(c.kind) : c.max !== undefined && n > c.max ? "There are too many: " + n + ". You need " + c.max + "." : "";
     },
     works: function (b, c) {
