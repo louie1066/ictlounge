@@ -12,19 +12,21 @@ window.ArcheryArt = function (E) {
   /* ---------- 1. Size and camera ---------- */
   // Positions are in metres: x across and y up from the middle of the target, z away from the archer. The camera is behind the archer, a little above the middle of the target.
   const CAM = 0.4; A.EYE = CAM - GROUND;
-  let c, W, H, D, CX, unit, near, hor, stand, BACK, top, old = "", scene = null, drawn = "", layer = null, lens = null, most = 2, scale = 1, slope = 0.42, butts = [];   // unit: pixels for one metre at the target. near: pixels for one metre where the archer is. CX: the middle of the target across the screen. hor: the height of the horizon. stand: the archer's place across the screen. top: how far down the middle of the target is
+  let c, W, H, D, CX, unit, near, hor, stand, BACK, top, old = "", scene = null, flat = null, held = null, heldAt = 0, drawn = "", layer = null, lens = null, most = 2, scale = 1, slope = 0.42, butts = [];   // unit: pixels for one metre at the target. near: pixels for one metre where the archer is. CX: the middle of the target across the screen. hor: the height of the horizon. stand: the archer's place across the screen. top: how far down the middle of the target is
   const P = (x, y, z) => { const k = unit * (FAR + BACK) / (z + BACK); return [CX + x * k, hor + (CAM - y) * k, k]; };
   A.P = (p) => P(p.x, p.y, p.z); A.reset = () => { old = drawn = ""; };
   A.size = (el) => {
     if (!el || !el.clientWidth || !el.clientHeight) return false;
-    D = Math.min(most, window.devicePixelRatio || 1); const now = el.clientWidth + "x" + el.clientHeight + "x" + D; c = el.getContext("2d");
+    D = Math.min(most, window.devicePixelRatio || 1); const sized = (w, h) => w + "x" + h + "x" + D, now = el.clientWidth + "x" + el.clientHeight + "x" + D; c = el.getContext("2d");
     if (now !== old || el.width !== Math.round(el.clientWidth * D)) {
-      old = now; A.W = W = el.clientWidth; A.H = H = el.clientHeight; el.width = Math.round(W * D); el.height = Math.round(H * D); layer = lens = null; butts = [];
+      old = now; A.W = W = el.clientWidth; A.H = H = el.clientHeight; el.width = Math.round(W * D); el.height = Math.round(H * D); layer = lens = flat = held = null; butts = [];
       unit = Math.min(W / 12.8, Math.max(H / 15.6, Math.min(H / 8, 30))); near = Math.min(H * 0.37, W * 0.335); CX = W * clamp(0.5 + (700 - W) / 1900, 0.5, 0.66); slope = CX - W * 0.5 > W * 0.05 ? 0.6 : 0.42; BACK = FAR / (near / unit - 1);
       hor = clamp(H * 0.95 - A.EYE * near, H * 0.3, H * 0.44); top = hor + CAM * unit; stand = Math.max(near * 0.4, CX - near * 1.95); if (drawn !== W + "x" + H) { scene = backdrop(); drawn = W + "x" + H; }
+      flat = copy(); flat.getContext("2d").drawImage(scene, 0, 0, flat.width, flat.height);
     }
     return true;
   };
+  const copy = () => { const e = document.createElement("canvas"); e.width = Math.round(W * D); e.height = Math.round(H * D); return e; };
   const ARROW = 0.74, REST = 0.33; A.PUSH = 0.38;   // ARROW: its length. REST: how far along the bow arm its tail is when the string is straight. PUSH: how far the string pushes it
   A.hand = (aim) => { const n = A.tilt(aim), r = REST + ARROW; return { x: (stand + (0.12 + r * Math.cos(n)) * near - CX) / near, y: GROUND + 1.41 + r * Math.sin(n) }; };   // where the tip is when it leaves the string
   A.length = (p, v) => Math.hypot(lerp(ARROW, 0.44, clamp(v * 3, 0, 1)) * P(p.x, p.y, p.z)[2], clamp(v * 3.5, 0, 1) * Math.min(W, H) * 0.16 / scale);   // how long it looks in the scene, v of the way through its flight. It shrinks fast, because it is flying away from us, but never so much that it is hard to see
@@ -55,8 +57,9 @@ window.ArcheryArt = function (E) {
   };
   // A rounded, shaded shape along a line of points: an arm, a leg, a bow. wide: the width at each point, in pixels. The light comes from the upper left.
   const SHADES = [[1, 0, -0.5], [0.86, 0.05, -0.26], [0.66, 0.13, 0], [0.4, 0.2, 0.14], [0.17, 0.25, 0.3]];   // part of the width, how far towards the light, tone
+  const PHONE = [SHADES[0], SHADES[2], SHADES[3]];
   const limb = (pts, wide, colour, flat) => {
-    SHADES.slice(0, flat || 5).forEach((s) => {
+    (flat || W >= 600 ? SHADES.slice(0, flat || 5) : PHONE).forEach((s) => {
       c.fillStyle = tone(colour, s[2]);
       const side = pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; let n = [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; if (n[0] * -0.6 + n[1] * -0.8 < 0) n = [-n[0], -n[1]]; return n; });
       const mid = pts.map((p, i) => [p[0] + side[i][0] * wide[i] * s[1], p[1] + side[i][1] * wide[i] * s[1]]);
@@ -77,7 +80,7 @@ window.ArcheryArt = function (E) {
   // Sky, mountains, woods, a bank with bunting, and the mown field. Drawn once for each size, sharper than the screen, because the camera moves in on it.
   const STAND = { half: 7, rows: 3, rise: 0.52, base: 1.05, top: 3.35 };   // half: half its width. rise: from one row to the next. Metres
   function backdrop() {
-    let seed = 11; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647, S = Math.min(Math.max(3, D * 2), 4096 / W);
+    let seed = 11; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647, S = Math.min(W < 600 ? 3 : Math.max(3, D * 2), 4096 / W);   // less sharp on a phone, to save memory
     const el = document.createElement("canvas"); el.width = Math.ceil(W * S); el.height = Math.ceil(H * S); const g = el.getContext("2d"); g.setTransform(S, 0, 0, S, 0, 0);
     const bank = P(0, E.BANK.top, E.BANK.z)[1], foot = P(0, GROUND, E.BANK.z)[1], m = Math.max(unit, H * 0.1);   // m: the size of far away things
     g.fillStyle = down(g, 0, bank, [[0, "#2f7fd0"], [0.45, "#7fbdec"], [0.8, "#cfe8f6"], [1, "#fbeed3"]]); g.fillRect(0, 0, W, bank + 2);
@@ -140,7 +143,14 @@ window.ArcheryArt = function (E) {
     const v = g.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.45, W / 2, H * 0.5, Math.hypot(W, H) * 0.62); v.addColorStop(0, "rgba(10,16,50,0)"); v.addColorStop(1, "rgba(10,16,50,.3)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
     return el;
   }
-  A.background = () => { c.drawImage(scene, 0, 0, W, H); };
+  A.background = () => { c.drawImage(scale > 1.02 ? scene : flat, 0, 0, W, H); };
+  // While the player aims, nothing behind moves fast. The backdrop and the crowd are kept as one picture, drawn again 10 times a second.
+  A.waiting = (t) => {
+    if (!held || t - heldAt >= 0.1 || t < heldAt) {
+      const real = c; held = held || copy(); heldAt = t; c = held.getContext("2d"); c.setTransform(D, 0, 0, D, 0, 0); c.drawImage(flat, 0, 0, W, H); A.crowd(t, "idle", 0); c = real;
+    }
+    c.drawImage(held, 0, 0, W, H);
+  };
 
   /* ---------- 4. The crowd, flag and breeze ---------- */
   // Every person is drawn once in four poses on one sheet, and then copied from it: 0 watching, 1 clapping, 2 arms up, 3 hands on head.
