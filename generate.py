@@ -2764,24 +2764,35 @@ def mind_back(key):
 
 
 # ---------- Unit summary videos (files/videos and images/videos; titles and descriptions in content/units/videos.json) ----------
-# IGCSE ICT only. A unit gets its player and links when its video, its poster picture and its entry in videos.json all exist.
+# IGCSE ICT only. A video gets its player and links when its file, its poster picture and its entry in videos.json all exist.
 # Keep each video under 25 MB (Cloudflare's limit for one file) and give a changed video a new file name ("file" in videos.json).
+# A unit with a long video has a list of entries in videos.json, each with its "part" number.
 UNIT_VIDEOS = json.loads((ROOT / "content" / "units" / "videos.json").read_text(encoding="utf-8"))
 
 
-def unit_video(key, unit):
-    """The summary video of a unit: its videos.json entry plus {"number", "file", "poster"}, or None when it has none."""
+def unit_videos(key, unit):
+    """The summary videos of a unit, in part order: each videos.json entry plus {"number", "file", "poster", "label",
+    "anchor"}. [] when it has none."""
     topics = [slug(t) for _, names in MENU.get(key, []) for t in names]
     if key != MIND_COURSE or unit not in topics or unit not in UNIT_VIDEOS:
-        return None
+        return []
     n = topics.index(unit) + 1
-    found = {**UNIT_VIDEOS[unit], "number": n, "file": "files/videos/" + UNIT_VIDEOS[unit].get("file", f"unit-{n}-summary-video.mp4"), "poster": f"images/videos/unit-{n}-summary-video.webp"}
-    return found if (ROOT / found["file"]).exists() and (ROOT / found["poster"]).exists() else None
+    entries = UNIT_VIDEOS[unit] if isinstance(UNIT_VIDEOS[unit], list) else [UNIT_VIDEOS[unit]]
+    videos = []
+    for entry in entries:
+        part = entry.get("part")
+        stem = f"unit-{n}-summary-video" + (f"-part-{part}" if part else "")
+        found = {**entry, "number": n, "file": "files/videos/" + entry.get("file", f"{stem}.mp4"),
+                 "poster": f"images/videos/{stem}.webp", "label": f" Part {part}" if part else "",
+                 "anchor": "summary-video" + (f"-part-{part}" if part and part > 1 else "")}
+        if (ROOT / found["file"]).exists() and (ROOT / found["poster"]).exists():
+            videos.append(found)
+    return videos
 
 
 def unit_video_player(video):
     """The video under its own heading in the "Study for this unit" card. Nothing but the poster loads until Play is pressed."""
-    return (f'<h3 id="summary-video">Unit {video["number"]} Summary Video</h3>\n'
+    return (f'<h3 id="{video["anchor"]}">Unit {video["number"]} Summary Video{video["label"]}</h3>\n'
             f'<video class="unit-video" controls playsinline preload="none" width="1920" height="1080" poster="../{video["poster"]}" '
             f'aria-label="{esc(video["name"])}">\n<source src="../{video["file"]}" type="video/mp4">\n'
             f'<a href="../{video["file"]}">Watch the video</a>\n</video>\n')
@@ -2809,9 +2820,8 @@ def unit_revision_links(key, unit, built):
         links.append(f'<a class="quiz-button pdf-secondary" href="../lessons/{esc(summary["id"])}.html">Summary Notes</a>')
     if found:
         links.append(f'<a class="quiz-button pdf-secondary" href="../{found["pdf"]}" {NEW_TAB}>Mind Map</a>')
-    video = unit_video(key, unit)
-    if video:
-        links.append(f'<a class="quiz-button pdf-secondary" href="../{video["file"]}" {NEW_TAB}>Summary Video</a>')
+    for video in unit_videos(key, unit):
+        links.append(f'<a class="quiz-button pdf-secondary" href="../{video["file"]}" {NEW_TAB}>Summary Video{video["label"]}</a>')
     if test:
         after = f'<a class="quiz-button pdf-secondary" href="../lessons/{esc(test["id"])}.html">Summary Test</a>'
     return "".join(links), after
@@ -3310,8 +3320,7 @@ def unit_tools_card(key, topic, built):
     links = notes + quiz + test + paper
     if not links:
         return ""
-    video = unit_video(key, slug(topic))
-    player = unit_video_player(video) if video else ""
+    player = "".join(unit_video_player(video) for video in unit_videos(key, slug(topic)))
     return f'<section class="lesson-card unit-practise">\n<h2>Study for this unit</h2>\n<p class="quiz-buttons">{links}</p>\n{player}</section>\n'
 
 
@@ -3502,10 +3511,11 @@ def unit_card(key, topic, lessons, preview):
         in_unit = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and not i.get("hidden")]
         numbers = {i["id"]: f"{n}. " for n, i in enumerate(in_unit, 1) if not i.get("is_test") and not i.get("is_summary")}
     rows = [f'{li_open(i)}<a href="../lessons/{esc(i["id"])}.html">{numbers.get(i["id"], "")}{esc(i["title"])}</a></li>' for i in built]
-    if unit_video(key, unit):   # straight after the summary
+    videos = unit_videos(key, unit)
+    if videos:   # straight after the summary
         at = next((n for n, i in enumerate(built, 1) if i.get("is_summary")), len(rows))
-        rows.insert(at, f'<li><a href="{unit}.html#summary-video">Unit Summary Video</a></li>')
-        built = built[:at] + [{}] + built[at:]   # keeps the places in step for the mind map below
+        rows[at:at] = [f'<li><a href="{unit}.html#{v["anchor"]}">Unit Summary Video{v["label"]}</a></li>' for v in videos]
+        built = built[:at] + [{}] * len(videos) + built[at:]   # keeps the places in step for the mind map below
     found = mind_map(key, unit)
     if found:   # after the summary, before the test
         at = next((n for n, i in enumerate(built) if i.get("is_test")), len(rows))
@@ -12048,7 +12058,7 @@ def main():
                 template, root="../", title=f"{exam_title(unit_title, key, f'Unit {unit_number(key, topic)}')} | Compute Lounge",
                 description=description, nav_active=key, content=content, path=f"{key}/{unit}.html",
                 share=unit_booklet(unit) is not None,   # a unit with a booklet gets the Share button beside its title
-                extra_head=unit_video_json_ld(unit_video(key, unit)) if unit_video(key, unit) else "",
+                extra_head="".join(unit_video_json_ld(video) for video in unit_videos(key, unit)),
             ))
             paths.append(f"{key}/{unit}.html")
             page_count += 1
