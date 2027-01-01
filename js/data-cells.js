@@ -46,6 +46,7 @@
     document.querySelectorAll("[data-task]").forEach(function (b) { (JSON.parse(b.getAttribute("data-task")).db || "").split(/\s+/).forEach(function (n) { if (n) { names[n] = 1; } }); });
     packages = /\bpandas\b/.test(all.join("\n")) ? ["pandas"] : ["numpy"];   // NumPy alone starts sooner
     if (/\bmatplotlib\b/.test(all.join("\n"))) { packages.push("matplotlib"); }   // only on pages with charts: 4.65 MB more
+    if (/\bscipy\b/.test(all.join("\n"))) { packages.push("scipy"); }   // only on pages with tests: 2.27 MB more
     Py.load(packages).catch(function () { /* said by tell() */ });
     filesReady = getFiles(Object.keys(names)).catch(function (e) { filesReady = null; last = { name: "nofile", info: { file: e.message } }; tellAll(); throw e; });
     filesReady.catch(function () { /* said above */ });
@@ -310,7 +311,7 @@
     function prepare(fresh) {
       var code = text(), quit = new Promise(function (done) { giveUp = function () { done(false); }; });
       start();
-      var more = ["pandas", "matplotlib"].filter(function (p) { return new RegExp("\\b" + p + "\\b").test(code) && packages.indexOf(p) < 0; });   // the learner's own code may need more
+      var more = ["pandas", "matplotlib", "scipy"].filter(function (p) { return new RegExp("\\b" + p + "\\b").test(code) && packages.indexOf(p) < 0; });   // the learner's own code may need more
       if (more.length) { packages = packages.concat(more); Py.change(packages).catch(function () { /* said above */ }); }
       if (!ready) { say("Your code runs as soon as Python is ready."); }
       var go = (filesReady || Promise.reject(new Error("file"))).then(function () { return Py.load(); }).then(function () {

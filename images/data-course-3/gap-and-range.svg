@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two gaps, each with its range on a number line. Red and blue bikes: the gap is 0.24 and the range is from -0.40 to 0.88. 0 is inside, so it is not proven. Dry and wet days: the gap is 51 trips and the range is from 45 to 57. 0 is outside.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The gap and its range</text>
+  <rect x="16" y="56" width="608" height="180" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="86" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Red and blue bikes: gap 0.24 repairs</text>
+  <path d="M48 168H592" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M320.0 122V168" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M60.0 168v8" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="60" y="196" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">-1</text>
+  <path d="M190.0 168v8" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="190" y="196" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">-0.5</text>
+  <path d="M320.0 168v8" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="196" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <path d="M450.0 168v8" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="450" y="196" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">0.5</text>
+  <path d="M580.0 168v8" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="580" y="196" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="216.0" y="138.0" width="332.8" height="16.0" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="382.4" cy="146" r="9" fill="#b45309"/>
+  <text x="216" y="126" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">-0.40</text>
+  <text x="382" y="126" font-size="19" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">0.24</text>
+  <text x="549" y="126" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0.88</text>
+  <text x="320" y="224" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">0 is inside: not proven</text>
+  <rect x="16" y="246" width="608" height="180" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="276" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Dry and wet days: gap 51 trips</text>
+  <path d="M48 358H592" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M125.0 312V358" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M125.0 358v8" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="125" y="386" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <path d="M255.0 358v8" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="255" y="386" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">20</text>
+  <path d="M385.0 358v8" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="385" y="386" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">40</text>
+  <path d="M515.0 358v8" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="515" y="386" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">60</text>
+  <rect x="417.5" y="328.0" width="78.0" height="16.0" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="456.5" cy="336" r="9" fill="#15803d"/>
+  <text x="418" y="316" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">45</text>
+  <text x="456" y="316" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">51</text>
+  <text x="496" y="316" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">57</text>
+  <text x="320" y="414" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">0 is outside</text>
+  <text x="320" y="456" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Each line has its own scale</text>
+</svg>

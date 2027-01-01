@@ -1,0 +1,3947 @@
+{
+ "lessons": [
+  {
+   "id": "chance-or-real-change",
+   "title": "Chance or a Real Change?",
+   "summary": "See how chance alone makes groups differ, and make random numbers that you can repeat.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Is that gap real?",
+     "html": "<p>In Section 4 you counted the repairs of each bike. Here is a question about them: do red bikes need more repairs than blue ones?</p><!--term--><p>In this course the data is made up, but we test it like real data.</p>",
+     "terms": [
+      {
+       "word": "Chance",
+       "say": "Luck. It makes a difference even when there is no reason for one.",
+       "eg": "10 fair coins: 4 heads, then 6",
+       "mark": "10 fair coins: 4 heads, then 6"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "print(len(red), len(blue))",
+      "print(red.mean())",
+      "print(blue.mean())"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>The question from Section 4: red bikes had 6.24 repairs each and blue bikes 6.00. Is that real?</li><li>There are 123 red bikes and 122 blue bikes.</li></ul>",
+     "cheat": [
+      {
+       "code": "n[c == \"Red\"]",
+       "say": "The repairs of the red bikes."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ten coins, eight times",
+     "html": "<p>A fair coin gives heads half of the time. So do 10 coins always give 5 heads? Let the computer toss them.</p><!--term--><!--term--><p><code>rng.integers(0, 2, 10)</code> gives 10 numbers, each 0 or 1. The 2 is not included. We say that 1 means heads, so the sum counts the heads.</p>",
+     "terms": [
+      {
+       "word": "Random generator",
+       "say": "The part of NumPy that makes random numbers. We call it rng.",
+       "eg": "np.random.default_rng(1)",
+       "mark": "default_rng"
+      },
+      {
+       "word": "Seed",
+       "say": "The start number of a random generator. The same seed gives the same \"random\" numbers again.",
+       "eg": "The 1 in default_rng(1)",
+       "mark": "1"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "for i in range(8):",
+      "    x = rng.integers(0, 2, 10)",
+      "    print(x.sum(), \"heads\")"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Ten tosses of a fair coin, eight times: from 3 to 6 heads. The coin is the same each time.</li><li>Run it again: you get the same numbers, because the seed is the same.</li></ul>",
+     "cheat": [
+      {
+       "code": "np.random.default_rng(1)",
+       "say": "A generator with seed 1."
+      },
+      {
+       "code": "rng.integers(0, 2, 10)",
+       "say": "Ten numbers, each 0 or 1."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/same-seed.svg",
+      "alt": "default_rng(1) is run twice and gives the same numbers both times with rng.integers(0, 2, 10): 0 1 1 1 0 0 1 1 0 0. default_rng(2), with another seed, gives other numbers: 1 0 0 0 0 1 0 0 0 1.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "More tosses, calmer numbers",
+     "html": "<p>What happens with more coins? The mean of the 0s and 1s is the share of heads. Try 10, 100 and 10,000 tosses.</p>",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "for k in [10, 100, 10000]:",
+      "    x = rng.integers(0, 2, k)",
+      "    print(k, x.mean())"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>With 10,000 tosses, the share of heads is 0.5002. That is very close to one half.</li><li>A few tosses can land far from one half. Many tosses rarely do.</li></ul>",
+     "cheat": [
+      {
+       "code": "x.mean()",
+       "say": "The share of 1s."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Split the bikes by chance",
+     "html": "<p>Now forget the colours. Put the 245 bikes in a random order with <code>rng.permutation(n)</code>. Then call the first 123 one group, and the other 122 the second group.</p><p><code>s[:123]</code> takes the first 123 values, and <code>s[123:]</code> takes the rest. The two groups are made by chance alone. Is there still a gap?</p>",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "for i in range(6):",
+      "    s = rng.permutation(n)",
+      "    x = s[:123].mean()",
+      "    y = s[123:].mean()",
+      "    print(round(x - y, 2))"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>We split the same 245 bikes by chance, six times. The gaps are -0.05, -0.13, -0.44, 0.26, -0.26 and -0.08.</li><li>Three of them are further from 0 than the 0.24 of red and blue.</li><li>So chance alone can make a gap like ours.</li></ul>",
+     "cheat": [
+      {
+       "code": "rng.permutation(n)",
+       "say": "The same values, mixed."
+      },
+      {
+       "code": "s[:123]",
+       "say": "The first 123 values."
+      },
+      {
+       "code": "s[123:]",
+       "say": "All values after them."
+      }
+     ],
+     "remember": [
+      "Two groups are almost never exactly the same.",
+      "The question is not \"Is there a gap?\" but \"Is the gap too big for luck?\"",
+      "Small groups jump around more than big ones."
+     ],
+     "image": {
+      "src": "data-course-3/two-random-splits.svg",
+      "alt": "The same 245 bikes are split by chance into a group of 123 and a group of 122, six times. The six gaps between the groups are -0.05, -0.13, -0.44, 0.26, -0.26 and -0.08, shown as bars left and right of a zero line. A dashed line marks 0.24, the gap between the red and blue bikes.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Two groups of bikes have 6.24 and 6.00 repairs each. What should you ask first?",
+     "options": [
+      "Could chance alone make a gap of this size?",
+      "Which group has the bigger number of repairs?",
+      "How can both groups be made exactly equal?",
+      "Which colour should the company stop buying?"
+     ],
+     "answer": 0,
+     "explain": "Two groups almost always differ a little. The question is whether the gap is too big for luck."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: two generators have the same seed. What will the code show? Choose, then run it to check.",
+     "options": [
+      "5",
+      "0",
+      "1",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "The same seed gives the same numbers, so all 5 pairs are equal.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "",
+      "# Cell 2",
+      "a = np.random.default_rng(7)",
+      "b = np.random.default_rng(7)",
+      "x = a.integers(0, 100, 5)",
+      "y = b.integers(0, 100, 5)",
+      "(x == y).sum()"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Toss 10 coins with seed 1 and count the heads.",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "",
+      "# Cell 2",
+      "rng = np.random.[[default_rng]](1)",
+      "x = rng.[[integers]](0, 2, [[10]])",
+      "x.sum()"
+     ],
+     "extra": [
+      "seed",
+      "shuffle",
+      "100"
+     ],
+     "explain": "default_rng makes the generator, integers makes the numbers, and 10 says how many."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: five small groups",
+     "html": "<p>The table <code>w</code> has the trips of each day, and <code>dry</code> holds the trips of the days without rain. <code>rng.choice(dry, 30)</code> takes 30 values by chance from <code>dry</code>. The same day can come twice.</p><ul><li>Make a generator with <strong>seed 1</strong>.</li><li>Five times: take 30 dry days and print their mean.</li><li>Then show the mean of <strong>all</strong> dry days.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "Use a loop with range(5). Inside it: s = rng.choice(dry, 30), then print(s.mean()). After the loop: dry.mean().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Five means of 30 dry days",
+       "test": "any(abs(x - (164.3)) <= 0.06 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (160.0)) <= 0.06 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (169.9)) <= 0.06 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (159.8)) <= 0.06 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (159.7)) <= 0.06 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Use seed 1, and take <code>rng.choice(dry, 30)</code> five times."
+      },
+      {
+       "type": "py",
+       "label": "The mean of all dry days",
+       "test": "any(abs(x - (159.16)) <= 0.2 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Write <code>dry.mean()</code> on the last line, after the loop."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "for i in range(5):",
+      "    s = rng.choice(dry, 30)",
+      "    print(round(s.mean(), 1))",
+      "dry.mean()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: seven heads or more",
+     "html": "<p>How often do 10 fair coins give <strong>7 heads or more</strong>? Toss 10 coins <strong>1,000 times</strong> with <strong>seed 1</strong>, and print how many times that happens.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "Start with hits = 0. In a loop with range(1000), add 1 to hits when x.sum() >= 7.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints the number of times: 171",
+       "test": "any(x == 171 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Use seed 1, make the generator before the loop, and count with <code>x.sum() &gt;= 7</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "hits = 0",
+      "for i in range(1000):",
+      "    x = rng.integers(0, 2, 10)",
+      "    if x.sum() >= 7:",
+      "        hits = hits + 1",
+      "print(hits)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no heads at all",
+     "html": "<p>This code should toss 10 coins eight times, as in the lesson. But every line says 0 heads. Fix it.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "for i in range(8):",
+      "    x = rng.integers(0, 1, 10)",
+      "    print(x.sum(), \"heads\")"
+     ],
+     "hint": "Which numbers can rng.integers(0, 1, 10) give? Is the second number included?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints eight goes, with heads in them",
+       "test": "_out.count(\"heads\") == 8 and len(set(_out.split(\"\\n\"))) > 2",
+       "fail": "The numbers must be 0 or 1. Write <code>rng.integers(0, 2, 10)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "for i in range(8):",
+      "    x = rng.integers(0, 2, 10)",
+      "    print(x.sum(), \"heads\")"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz weather.csv bikes.csv repairs.csv"
+  },
+  {
+   "id": "the-null-hypothesis",
+   "title": "The Null Hypothesis",
+   "summary": "Write down two ideas before you look, and see what chance alone does to the colours.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The boring idea",
+     "html": "<p>How can you decide whether a gap is too big for luck? Start by writing two ideas down.</p><!--term--><!--term--><p>Then choose a limit: how rare must your gap be, before you stop believing in luck? Most people take 0.05. Lesson 4 looks at this number.</p>",
+     "terms": [
+      {
+       "word": "Null hypothesis",
+       "say": "The boring idea: there is no real difference, only chance. You test this idea.",
+       "eg": "The colour of a bike does not matter",
+       "mark": "The colour of a bike does not matter"
+      },
+      {
+       "word": "Alternative hypothesis",
+       "say": "The other idea: there is a real difference.",
+       "eg": "The colour does matter",
+       "mark": "The colour does matter"
+      }
+     ],
+     "after": "<ul><li>You test the boring idea, not the exciting one.</li><li>If the data does not fit the boring idea, you have a reason to doubt it.</li></ul>",
+     "image": {
+      "src": "data-course-3/two-ideas.svg",
+      "alt": "Two ideas about the bikes. The null hypothesis: the colour does not matter. The gap is chance. The alternative hypothesis: the colour does matter. The gap is real.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Move the colours around",
+     "html": "<p>Take the null hypothesis: \"The colour does not matter.\" Then we may move the colours around. Each bike keeps its repairs, but gets a colour by chance.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Permutation",
+       "say": "The same values in a new, random order.",
+       "eg": "rng.permutation(c)",
+       "mark": "permutation"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "s = rng.permutation(c)",
+      "pd.DataFrame({",
+      "    \"n\": n,",
+      "    \"colour\": c,",
+      "    \"shuffled\": s",
+      "}).head(4)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Compare the last two columns. Bike 1 was red, and now it is blue.</li><li>The column <code>n</code> did not move.</li></ul>",
+     "cheat": [
+      {
+       "code": "rng.permutation(c)",
+       "say": "The colours in a new order."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/shuffle-the-labels.svg",
+      "alt": "Bikes 1 to 4 have 12, 6, 6 and 6 repairs. Their real colours are Red, Blue, Red, Blue. After a shuffle the colours are Blue, Blue, Blue, Red. The repairs stay where they are and only the colours move.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A gap from pure chance",
+     "html": "<p>Now work out the gap between \"red\" and \"blue\" again, with the shuffled colours. Whatever comes out, chance made it.</p>",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "s = rng.permutation(c)",
+      "pd.DataFrame({",
+      "    \"n\": n,",
+      "    \"colour\": c,",
+      "    \"shuffled\": s",
+      "}).head(4)",
+      "",
+      "# Cell 3",
+      "x = n[s == \"Red\"]",
+      "y = n[s == \"Blue\"]",
+      "print(len(x), len(y))",
+      "x.mean() - y.mean()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>There are still 123 red and 122 blue. Only the bikes behind the colours changed.</li><li>One shuffle gives a gap of 0.49, twice the real one.</li></ul>",
+     "cheat": [
+      {
+       "code": "n[s == \"Red\"]",
+       "say": "The bikes that are now red."
+      },
+      {
+       "code": "x.mean() - y.mean()",
+       "say": "The gap between the means."
+      }
+     ],
+     "remember": [
+      "Write both ideas and your limit before you look at the numbers.",
+      "You never prove the null hypothesis. You only say: not proven.",
+      "If the colour does not matter, you can move the colours around and nothing real changes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which sentence is a null hypothesis?",
+     "options": [
+      "Wet days and dry days have the same mean trips",
+      "Wet days have fewer trips than dry days have",
+      "Rain is the reason why people ride bikes less",
+      "Dry days are the best days for our bike company"
+     ],
+     "answer": 0,
+     "explain": "A null hypothesis says that there is no real difference."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: how many of the shuffled labels are Red? Choose, then run it to check.",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "A permutation has the same values in a new order. So there are still two of Red.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "c = [\"Red\", \"Red\", \"Blue\"]",
+      "s = rng.permutation(c)",
+      "(s == \"Red\").sum()"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Shuffle the colours and work out the gap.",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "s = rng.[[permutation]](c)",
+      "x = n[s [[==]] \"Red\"]",
+      "y = n[s == \"Blue\"]",
+      "x.[[mean]]() - y.mean()"
+     ],
+     "extra": [
+      "shuffle",
+      "=",
+      "sum"
+     ],
+     "explain": "permutation mixes the colours, == compares, and mean works out the mean of each group."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: another shuffle",
+     "html": "<p>Shuffle the colours with <strong>seed 2</strong>. Then show the gap: the mean of the shuffled red bikes minus the mean of the shuffled blue bikes.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "Make rng with default_rng(2), then s = rng.permutation(c). Compare s with \"Red\" and \"Blue\".",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows the gap for seed 2, about -0.07",
+       "test": "any(abs(abs(x) - 0.0663) <= 0.004 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Use <code>default_rng(2)</code>, shuffle <code>c</code>, and take the difference of the two means."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(2)",
+      "s = rng.permutation(c)",
+      "x = n[s == \"Red\"]",
+      "y = n[s == \"Blue\"]",
+      "x.mean() - y.mean()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: five shuffles, five gaps",
+     "html": "<p>How much does a gap from chance change? With <strong>seed 1</strong>, shuffle the colours <strong>five times</strong>. Print the gap (red minus blue) each time.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "Make rng once, before the loop. Then shuffle inside a loop with range(5).",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints the five gaps",
+       "test": "any(abs(x - (0.489)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (0.44)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (0.21)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (-0.26)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (0.18)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Make <code>rng</code> with seed 1 <strong>before</strong> the loop, shuffle <code>c</code> inside it and print red minus blue."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "for i in range(5):",
+      "    s = rng.permutation(c)",
+      "    x = n[s == \"Red\"]",
+      "    y = n[s == \"Blue\"]",
+      "    print(x.mean() - y.mean())"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the shuffle is not used",
+     "html": "<p>This code shuffles the colours, but the gap is still the real one, 0.24. Fix it, so that it uses the shuffled colours.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "s = rng.permutation(c)",
+      "x = n[c == \"Red\"]",
+      "y = n[c == \"Blue\"]",
+      "x.mean() - y.mean()"
+     ],
+     "hint": "Which name holds the shuffled colours?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows the gap of the shuffled colours, 0.49",
+       "test": "any(abs(x - (0.4888)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Use <code>s</code>, not <code>c</code>, to choose the two groups."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "s = rng.permutation(c)",
+      "x = n[s == \"Red\"]",
+      "y = n[s == \"Blue\"]",
+      "x.mean() - y.mean()"
+     ]
+    }
+   ],
+   "db": "bikes.csv repairs.csv"
+  },
+  {
+   "id": "the-shuffle-test",
+   "title": "Shuffle the Labels: a p-value You Can See",
+   "summary": "Shuffle 1,000 times, draw the gaps and count how often chance is as big as the real gap.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A thousand shuffles",
+     "html": "<p>One shuffle gives one gap from chance. To see what chance can do, you need many.</p><!--term--><p>The list <code>gaps</code> starts empty, and each turn of the loop adds one gap with <code>append</code>.</p>",
+     "terms": [
+      {
+       "word": "Shuffle test",
+       "say": "Mix the labels many times, and count how often chance makes a gap as big as yours.",
+       "eg": "1,000 shuffles",
+       "mark": "1,000 shuffles"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "gaps = []",
+      "for i in range(1000):",
+      "    s = rng.permutation(n)",
+      "    x = s[:123].mean()",
+      "    y = s[123:].mean()",
+      "    gaps.append(x - y)",
+      "gaps = np.array(gaps)",
+      "len(gaps)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Now <code>gaps</code> holds 1,000 gaps that chance made. It takes a moment.</li></ul>",
+     "cheat": [
+      {
+       "code": "gaps.append(x - y)",
+       "say": "Add one gap to the list."
+      },
+      {
+       "code": "np.array(gaps)",
+       "say": "Turn the list into an array."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "See them all",
+     "html": "<p>Draw the gaps as a histogram. Then draw a red line at the real gap of 0.24, and one at -0.24 on the other side.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "axvline",
+       "say": "Draws a line from the bottom to the top of a chart.",
+       "eg": "ax.axvline(real)",
+       "mark": "axvline"
+      },
+      {
+       "word": "Two-sided",
+       "say": "You count big gaps in both directions.",
+       "eg": "Red higher, or blue higher",
+       "mark": "Red higher, or blue higher"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "gaps = []",
+      "for i in range(1000):",
+      "    s = rng.permutation(n)",
+      "    x = s[:123].mean()",
+      "    y = s[123:].mean()",
+      "    gaps.append(x - y)",
+      "gaps = np.array(gaps)",
+      "len(gaps)",
+      "",
+      "# Cell 3",
+      "import matplotlib.pyplot as plt",
+      "real = red.mean()-blue.mean()",
+      "fig, ax = plt.subplots()",
+      "ax.hist(",
+      "    gaps, bins=30,",
+      "    edgecolor=\"white\"",
+      ")",
+      "ax.axvline(real, color=\"red\")",
+      "ax.axvline(-real, color=\"red\")",
+      "ax.set_xlabel(\"Repair gap\")",
+      "ax.set_ylabel(\"Shuffles\")",
+      "plt.show()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Most gaps from chance are near 0. Many lie outside the red lines.</li><li>We did not know before which colour would be higher. So both sides count.</li></ul>",
+     "cheat": [
+      {
+       "code": "ax.axvline(real)",
+       "say": "A line from bottom to top."
+      },
+      {
+       "code": "ax.axvline(-real)",
+       "say": "The same, on the other side."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The p-value",
+     "html": "<p>Now count the shuffles that are at least as far from 0 as the real gap. <code>abs</code> takes away the minus sign.</p><!--term-->",
+     "terms": [
+      {
+       "word": "p-value",
+       "say": "If there is only chance, how often do you get a gap at least as big as yours?",
+       "eg": "0.47: almost every second time",
+       "mark": "0.47"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "gaps = []",
+      "for i in range(1000):",
+      "    s = rng.permutation(n)",
+      "    x = s[:123].mean()",
+      "    y = s[123:].mean()",
+      "    gaps.append(x - y)",
+      "gaps = np.array(gaps)",
+      "len(gaps)",
+      "",
+      "# Cell 3",
+      "import matplotlib.pyplot as plt",
+      "real = red.mean()-blue.mean()",
+      "fig, ax = plt.subplots()",
+      "ax.hist(",
+      "    gaps, bins=30,",
+      "    edgecolor=\"white\"",
+      ")",
+      "ax.axvline(real, color=\"red\")",
+      "ax.axvline(-real, color=\"red\")",
+      "ax.set_xlabel(\"Repair gap\")",
+      "ax.set_ylabel(\"Shuffles\")",
+      "plt.show()",
+      "",
+      "# Cell 4",
+      "far = abs(gaps) >= abs(real)",
+      "print(far.sum())",
+      "far.mean()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>470 shuffles are as far out or further: p = 0.47.</li><li><strong>The gap between red and blue can easily be luck</strong>. That does not prove that the colour never matters. A difference is not proven.</li></ul>",
+     "cheat": [
+      {
+       "code": "abs(gaps) >= abs(real)",
+       "say": "True where as big or bigger."
+      },
+      {
+       "code": "far.mean()",
+       "say": "The share of True: p."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/p-value-picture.svg",
+      "alt": "A histogram of the gaps from 1,000 shuffles, around 0, with two dashed lines at -0.24 and 0.24. The parts outside the lines are coloured and striped. They hold 470 of the 1,000 shuffles, so p = 0.47.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The same steps as a function",
+     "html": "<p>You will test other gaps too. So put the steps into a function, <code>luck(a, b, k)</code>. It takes two groups and the number of shuffles, and gives back p.</p><p><code>np.append(a, b)</code> puts the two groups into one long array.</p>",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "rng = np.random.default_rng(1)",
+      "luck(red, blue, 1000)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>It gives 0.459. That is close to 0.47, but not the same, because these are other shuffles.</li><li>A p-value from shuffles is an estimate.</li></ul>",
+     "cheat": [
+      {
+       "code": "luck(red, blue, 1000)",
+       "say": "p from 1,000 shuffles."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Dry days and wet days",
+     "html": "<p>Now try a gap that you expect to be real: trips on dry days and on wet days.</p>",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "rng = np.random.default_rng(1)",
+      "print(dry.mean(), wet.mean())",
+      "luck(dry, wet, 1000)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Dry days have 159 trips and wet days 108. Not one of 1,000 shuffles gives such a gap: p &lt; 0.001.</li><li>The code shows 0.0, but write p &lt; 0.001. With more shuffles, one could still reach the gap.</li><li>The test says that chance alone rarely does this. It does not say why.</li></ul>",
+     "cheat": [
+      {
+       "code": "luck(dry, wet, 1000)",
+       "say": "Test another pair of groups."
+      }
+     ],
+     "remember": [
+      "A small p means: chance alone rarely does this.",
+      "p is not the chance that your idea is wrong.",
+      "No shuffle reached your gap? Write p &lt; 0.001, not p = 0."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A shuffle test gives p = 0.47. What does it mean?",
+     "options": [
+      "Chance alone often makes a gap this big",
+      "There is a 47% chance that colour is all luck",
+      "Red bikes need 47% more repairs than blue",
+      "The test has shown that the colour never counts"
+     ],
+     "answer": 0,
+     "explain": "p says how often chance alone gives a gap at least as big. It is not the chance that an idea is true."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will the code show? Choose, then run it to check.",
+     "options": [
+      "0.4",
+      "0.2",
+      "0.6",
+      "2.0"
+     ],
+     "answer": 0,
+     "explain": "Only -0.5 and 0.4 are at least 0.3 away from 0. That is 2 of 5, or 0.4.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "",
+      "# Cell 2",
+      "gaps = np.array(",
+      "    [-0.5, -0.1, 0, 0.2, 0.4]",
+      ")",
+      "far = abs(gaps) >= 0.3",
+      "far.mean()"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Draw the real gap as a line, and work out p.",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "gaps = []",
+      "for i in range(1000):",
+      "    s = rng.permutation(n)",
+      "    x = s[:123].mean()",
+      "    y = s[123:].mean()",
+      "    gaps.append(x - y)",
+      "gaps = np.array(gaps)",
+      "len(gaps)",
+      "",
+      "# Cell 3",
+      "import matplotlib.pyplot as plt",
+      "real = red.mean()-blue.mean()",
+      "fig, ax = plt.subplots()",
+      "ax.hist(gaps, bins=30)",
+      "ax.[[axvline]](real)",
+      "plt.show()",
+      "",
+      "# Cell 4",
+      "far = [[abs]](gaps) >= abs(real)",
+      "far.[[mean]]()"
+     ],
+     "extra": [
+      "max",
+      "sum",
+      "axhline"
+     ],
+     "explain": "axvline draws a line up the chart, abs takes away minus signs, and the mean of True and False is the share."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two Julys",
+     "html": "<p>Is July 2026 really different from July 2025? Test the trips a day in the two months with <code>luck</code>.</p><ul><li>Print both means.</li><li>Show p, from <strong>1,000</strong> shuffles with <strong>seed 1</strong>.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "hint": "x = w.loc[\"2025-07\", \"trips\"] gives the days of July 2025. Make rng, then call luck(x, y, 1000).",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints the means, about 192 and 184",
+       "test": "any(abs(x - (192.23)) <= 0.5 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (183.94)) <= 0.5 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Use <code>w.loc[\"2025-07\", \"trips\"]</code> and <code>w.loc[\"2026-07\", \"trips\"]</code>, and print both means."
+      },
+      {
+       "type": "py",
+       "label": "p is about 0.41: not proven",
+       "test": "any(0.37 <= x <= 0.46 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Make <code>rng</code> with seed 1, and show <code>luck(x, y, 1000)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "x = w.loc[\"2025-07\", \"trips\"]",
+      "y = w.loc[\"2026-07\", \"trips\"]",
+      "print(x.mean(), y.mean())",
+      "rng = np.random.default_rng(1)",
+      "luck(x, y, 1000)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the cost of repairs",
+     "html": "<p>Cell 3 joins the two tables. <code>x</code> holds the cost of each repair of a red bike, and <code>y</code> of a blue bike.</p><p>Print both mean costs, and test the gap with <code>luck</code>, <strong>1,000</strong> shuffles and <strong>seed 1</strong>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "j = r.merge(",
+      "    pd.read_csv(\"bikes.csv\"),",
+      "    on=\"bike_id\"",
+      ")",
+      "q = j[\"colour\"]",
+      "x = j.loc[q == \"Red\", \"cost\"]",
+      "y = j.loc[q == \"Blue\", \"cost\"]",
+      "",
+      "# Cell 4",
+      "# Your code here"
+     ],
+     "hint": "print(x.mean(), y.mean()), then rng = np.random.default_rng(1) and luck(x, y, 1000).",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints the means, about 20.24 and 20.89",
+       "test": "any(abs(x - (20.24)) <= 0.05 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (20.89)) <= 0.05 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Print <code>x.mean()</code> and <code>y.mean()</code>."
+      },
+      {
+       "type": "py",
+       "label": "p is about 0.28: not proven",
+       "test": "any(0.24 <= x <= 0.32 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Make <code>rng</code> with seed 1, and show <code>luck(x, y, 1000)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "j = r.merge(",
+      "    pd.read_csv(\"bikes.csv\"),",
+      "    on=\"bike_id\"",
+      ")",
+      "q = j[\"colour\"]",
+      "x = j.loc[q == \"Red\", \"cost\"]",
+      "y = j.loc[q == \"Blue\", \"cost\"]",
+      "",
+      "# Cell 4",
+      "print(x.mean(), y.mean())",
+      "rng = np.random.default_rng(1)",
+      "luck(x, y, 1000)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: only one side",
+     "html": "<p>This function counts only the shuffles that are big in one direction. So p is about half as big as it should be. Fix the line with <code>if</code>, so that the test is <strong>two-sided</strong>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if d >= gap:",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "rng = np.random.default_rng(1)",
+      "luck(red, blue, 1000)"
+     ],
+     "hint": "A gap of -0.5 is big too. Take away the minus signs of d and gap.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "p is about 0.46",
+       "test": "any(0.4 <= x <= 0.52 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Compare <code>abs(d)</code> with <code>abs(gap)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "rng = np.random.default_rng(1)",
+      "luck(red, blue, 1000)"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz weather.csv bikes.csv repairs.csv"
+  },
+  {
+   "id": "two-kinds-of-mistake",
+   "title": "Two Kinds of Mistake",
+   "summary": "Choose a limit for p, and see how a test can be wrong in two ways.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Choose the limit first",
+     "html": "<p>When is p small enough? You decide that <strong>before</strong> you look. Most people choose 0.05, which is 1 time in 20.</p><!--term--><!--term--><p>A test can then be wrong in two ways. The picture shows them.</p>",
+     "terms": [
+      {
+       "word": "Significance level",
+       "say": "The limit for p. You choose it before you look.",
+       "eg": "0.05",
+       "mark": "0.05"
+      },
+      {
+       "word": "Significant",
+       "say": "p is below the limit. It does not mean big or important.",
+       "eg": "p = 0.007",
+       "mark": "p = 0.007"
+      }
+     ],
+     "after": "<ul><li>If you choose the limit after you see p, you can always get the answer that you want.</li><li>\"Not significant\" means: not proven.</li></ul>",
+     "image": {
+      "src": "data-course-3/two-mistakes.svg",
+      "alt": "A table of two by two. The truth is no difference or a real difference, and the test says not proven or different. No difference and not proven: right. A real difference and not proven: a missed effect, Type II. No difference and different: a false alarm, Type I. A real difference and different: right.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "False alarms",
+     "html": "<p>What does a test say when nothing is there? Take two groups of 20 days, both by chance from the same dry days. Then test them. Do that 100 times.</p><!--term--><p>The function <code>count</code> uses <code>luck</code> and counts the tests with p below 0.05.</p>",
+     "terms": [
+      {
+       "word": "False alarm",
+       "say": "You say there is a difference, but it was only chance. Also called a Type I error.",
+       "eg": "About 5 of 100 tests",
+       "mark": "About 5 of 100 tests"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "def count(a, b, num):",
+      "    low = 0",
+      "    for i in range(100):",
+      "        x = rng.choice(a, num)",
+      "        y = rng.choice(b, num)",
+      "        p = luck(x, y, 200)",
+      "        if p < 0.05:",
+      "            low = low + 1",
+      "    return low",
+      "",
+      "# Cell 4",
+      "rng = np.random.default_rng(1)",
+      "count(dry, dry, 20)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>. It takes a few seconds.</li><li>False alarms: 20 dry days against 20 dry days, 100 times. 6 of 100 tests say \"different\", but nothing is there.</li><li>Both groups are taken by chance from the dry days, so a day can be in both. There is no real difference to find.</li></ul>",
+     "cheat": [
+      {
+       "code": "rng.choice(a, num)",
+       "say": "Take num values by chance."
+      },
+      {
+       "code": "count(dry, dry, 20)",
+       "say": "Count the p below 0.05."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Missed effects",
+     "html": "<p>Now the other mistake. Dry days and wet days really are different. Does a test with only a few days find it?</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Missed effect",
+       "say": "There is a real difference, but you do not find it. Also called a Type II error.",
+       "eg": "Too few days",
+       "mark": "Too few days"
+      },
+      {
+       "word": "Power",
+       "say": "How often a test finds a difference that is really there.",
+       "eg": "80 of 100 times",
+       "mark": "80 of 100 times"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "def count(a, b, num):",
+      "    low = 0",
+      "    for i in range(100):",
+      "        x = rng.choice(a, num)",
+      "        y = rng.choice(b, num)",
+      "        p = luck(x, y, 200)",
+      "        if p < 0.05:",
+      "            low = low + 1",
+      "    return low",
+      "",
+      "# Cell 4",
+      "rng = np.random.default_rng(1)",
+      "for num in [5, 10, 20]:",
+      "    k = count(dry, wet, num)",
+      "    print(num, k)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>. This one takes longer.</li><li>Missed effects: dry days against wet days, 100 times. With 5 days in each group the test finds the difference 37 times, with 10 days 80 times, with 20 days 100 times.</li><li>So with 5 days, the test missed it 63 times out of 100.</li></ul>",
+     "cheat": [
+      {
+       "code": "for num in [5, 10, 20]:",
+       "say": "Try three group sizes."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/power.svg",
+      "alt": "Three bars show how often a test found the difference between dry days and wet days in 100 tries. With 5 days it was found 37 of 100 times, with 10 days 80 of 100 and with 20 days 100 of 100.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A false alarm in our own file",
+     "html": "<p>Here is one more test. Do bikes that were bought in 2022 have a different number of repairs from newer bikes?</p>",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "old = b[\"bought\"] < \"2023\"",
+      "x = n[old]",
+      "y = n[~old]",
+      "print(len(x), len(y))",
+      "print(x.mean(), y.mean())",
+      "rng = np.random.default_rng(1)",
+      "luck(x, y, 1000)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li><strong>A false alarm in our own file:</strong> bikes bought in 2022 had 5.6 repairs, and newer bikes 6.5, with p = 0.01.</li><li>But we made this data, and chance chose the bike for each repair. So even a small p can be wrong. Only new data can show it.</li></ul>",
+     "cheat": [
+      {
+       "code": "b[\"bought\"] < \"2023\"",
+       "say": "True for bikes from 2022."
+      }
+     ],
+     "remember": [
+      "With the limit 0.05, about 5 of 100 tests give a false alarm when nothing is there.",
+      "A big p can also mean: too little data.",
+      "More data means fewer missed effects, not fewer false alarms."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A test with very few days gives p = 0.30. What can you say?",
+     "options": [
+      "Not proven. There may be too little data",
+      "Proven: the two groups are just the same",
+      "There is a 30% chance that both are equal",
+      "The test is broken, because p is above 0.05"
+     ],
+     "answer": 0,
+     "explain": "A big p never proves that two groups are the same. A small test often misses a real difference."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: how many of these p-values are significant with the limit 0.05? Choose, then run it to check.",
+     "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Only 0.01 and 0.04 are below 0.05. The value 0.05 is not below the limit.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "ps = [",
+      "    0.01, 0.04, 0.05,",
+      "    0.2, 0.6",
+      "]",
+      "low = 0",
+      "for p in ps:",
+      "    if p < 0.05:",
+      "        low = low + 1",
+      "low"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Finish the function that counts the small p-values.",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "def count(a, b, num):",
+      "    low = 0",
+      "    for i in range(100):",
+      "        x = rng.[[choice]](a, num)",
+      "        y = rng.choice(b, num)",
+      "        p = luck(x, y, 200)",
+      "        if p [[<]] 0.05:",
+      "            low = [[low]] + 1",
+      "    return low"
+     ],
+     "extra": [
+      ">",
+      "permutation",
+      "num"
+     ],
+     "explain": "choice takes values by chance. A p below 0.05 adds 1 to low."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: 15 days",
+     "html": "<p>How often does the test find the difference between dry and wet days, with <strong>15 days</strong> in each group? Use <strong>seed 1</strong> and show the count.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "def count(a, b, num):",
+      "    low = 0",
+      "    for i in range(100):",
+      "        x = rng.choice(a, num)",
+      "        y = rng.choice(b, num)",
+      "        p = luck(x, y, 200)",
+      "        if p < 0.05:",
+      "            low = low + 1",
+      "    return low",
+      "",
+      "# Cell 4",
+      "# Your code here"
+     ],
+     "hint": "Make rng with seed 1, then count(dry, wet, 15).",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows the count for 15 days, about 94",
+       "test": "any(88 <= x <= 99 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Make <code>rng</code> with seed 1, and show <code>count(dry, wet, 15)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "def count(a, b, num):",
+      "    low = 0",
+      "    for i in range(100):",
+      "        x = rng.choice(a, num)",
+      "        y = rng.choice(b, num)",
+      "        p = luck(x, y, 200)",
+      "        if p < 0.05:",
+      "            low = low + 1",
+      "    return low",
+      "",
+      "# Cell 4",
+      "rng = np.random.default_rng(1)",
+      "count(dry, wet, 15)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a stricter limit",
+     "html": "<p>What happens with a stricter limit? In the function <code>count</code>, change the limit to <strong>0.01</strong>. Then count dry against wet days with <strong>10 days</strong> in each group, with <strong>seed 1</strong>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "def count(a, b, num):",
+      "    low = 0",
+      "    for i in range(100):",
+      "        x = rng.choice(a, num)",
+      "        y = rng.choice(b, num)",
+      "        p = luck(x, y, 200)",
+      "        if p < 0.05:",
+      "            low = low + 1",
+      "    return low",
+      "",
+      "# Cell 4",
+      "rng = np.random.default_rng(1)",
+      "count(dry, wet, 10)"
+     ],
+     "hint": "Change 0.05 to 0.01 in the line with if. Then run all again.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Finds the difference about 40 times, not 80",
+       "test": "any(33 <= x <= 48 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Change the limit inside <code>count</code> to 0.01, and keep 10 days."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "def count(a, b, num):",
+      "    low = 0",
+      "    for i in range(100):",
+      "        x = rng.choice(a, num)",
+      "        y = rng.choice(b, num)",
+      "        p = luck(x, y, 200)",
+      "        if p < 0.01:",
+      "            low = low + 1",
+      "    return low",
+      "",
+      "# Cell 4",
+      "rng = np.random.default_rng(1)",
+      "count(dry, wet, 10)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: too many false alarms",
+     "html": "<p>This code should count the false alarms. It says that about 93 of 100 tests find a difference between dry days and dry days. Fix it.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "def count(a, b, num):",
+      "    low = 0",
+      "    for i in range(100):",
+      "        x = rng.choice(a, num)",
+      "        y = rng.choice(b, num)",
+      "        p = luck(x, y, 200)",
+      "        if p > 0.05:",
+      "            low = low + 1",
+      "    return low",
+      "",
+      "# Cell 4",
+      "rng = np.random.default_rng(1)",
+      "count(dry, dry, 20)"
+     ],
+     "hint": "Which p-values are significant: those below the limit, or those above it?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Counts only a few false alarms",
+       "test": "0 < int(_last if _last is not None else _out.split()[-1]) <= 10",
+       "fail": "A test is significant when p is <strong>below</strong> 0.05."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "",
+      "# Cell 2",
+      "def luck(a, b, k):",
+      "    z = np.append(a, b)",
+      "    m = len(a)",
+      "    gap = a.mean() - b.mean()",
+      "    hits = 0",
+      "    for i in range(k):",
+      "        s = rng.permutation(z)",
+      "        d = s[:m].mean()",
+      "        d = d - s[m:].mean()",
+      "        if abs(d) >= abs(gap):",
+      "            hits = hits + 1",
+      "    return hits / k",
+      "",
+      "# Cell 3",
+      "def count(a, b, num):",
+      "    low = 0",
+      "    for i in range(100):",
+      "        x = rng.choice(a, num)",
+      "        y = rng.choice(b, num)",
+      "        p = luck(x, y, 200)",
+      "        if p < 0.05:",
+      "            low = low + 1",
+      "    return low",
+      "",
+      "# Cell 4",
+      "rng = np.random.default_rng(1)",
+      "count(dry, dry, 20)"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz weather.csv bikes.csv repairs.csv"
+  },
+  {
+   "id": "the-t-test",
+   "title": "The t-test",
+   "summary": "Test the gap between two means with SciPy, and give the range where the real gap probably is.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A test without shuffling",
+     "html": "<p>There is a faster way to get a p-value for two means. The library SciPy has it, in a part called <code>stats</code>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "t-test",
+       "say": "Compares the means of two groups, without shuffling.",
+       "eg": "stats.ttest_ind(a, b)",
+       "mark": "ttest_ind"
+      },
+      {
+       "word": "equal_var=False",
+       "say": "Says that one group may be more spread out than the other. Always write it.",
+       "eg": "Wet days and dry days",
+       "mark": "Wet days and dry days"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "r = stats.ttest_ind(",
+      "    red, blue,",
+      "    equal_var=False",
+      ")",
+      "r.pvalue"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>. The first time, your browser now gets SciPy too (about 2 MB).</li><li>The t-test for red and blue: p = 0.45, almost the same as with 1,000 shuffles.</li></ul>",
+     "cheat": [
+      {
+       "code": "from scipy import stats",
+       "say": "Import the tests."
+      },
+      {
+       "code": "stats.ttest_ind(a, b)",
+       "say": "Test two groups."
+      },
+      {
+       "code": "r.pvalue",
+       "say": "The p-value of the test."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How big is the gap?",
+     "html": "<p>A p-value does not say how big the gap can be. The range does. In Data Analysis Intermediate you met the <strong>confidence interval</strong>: the real value is probably between two numbers.</p><!--term-->",
+     "terms": [
+      {
+       "word": "confidence_interval",
+       "say": "Gives the range where the real gap probably is.",
+       "eg": "From 45 to 57 trips",
+       "mark": "From 45 to 57 trips"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "r = stats.ttest_ind(",
+      "    red, blue,",
+      "    equal_var=False",
+      ")",
+      "r.pvalue",
+      "",
+      "# Cell 3",
+      "ci = r.confidence_interval()",
+      "print(ci.low, ci.high)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>The real gap is probably between -0.4 and 0.9 repairs. Zero is in the range.</li><li>So a difference between red and blue is not proven.</li></ul>",
+     "cheat": [
+      {
+       "code": "r.confidence_interval()",
+       "say": "The range of the gap."
+      },
+      {
+       "code": "ci.low, ci.high",
+       "say": "Its two ends."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/gap-and-range.svg",
+      "alt": "Two gaps, each with its range on a number line. Red and blue bikes: the gap is 0.24 and the range is from -0.40 to 0.88. 0 is inside, so it is not proven. Dry and wet days: the gap is 51 trips and the range is from 45 to 57. 0 is outside.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Dry days and wet days",
+     "html": "<p>Now the days. The p-value is so small that Python writes it in a short way.</p><!--term-->",
+     "terms": [
+      {
+       "word": "e-08",
+       "say": "A short way to write a very small number: move the point 8 places to the left.",
+       "eg": "6.8e-08 is 0.000000068",
+       "mark": "e-08"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "r = stats.ttest_ind(",
+      "    dry, wet,",
+      "    equal_var=False",
+      ")",
+      "r.pvalue",
+      "",
+      "# Cell 3",
+      "ci = r.confidence_interval()",
+      "print(ci.low, ci.high)",
+      "",
+      "# Cell 4",
+      "r.pvalue < 0.001"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Dry and wet days: 51 trips fewer on a wet day, probably between 45 and 57. p = 2.1e-53.</li><li>Here <code>e-53</code> means: move the point 53 places to the left. In a report, write p &lt; 0.001.</li></ul>",
+     "cheat": [
+      {
+       "code": "r.pvalue < 0.001",
+       "say": "True for a very small p."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Empty values",
+     "html": "<p>In Section 5 you asked whether members ride longer at the weekend. Test it. But the column <code>minutes</code> has some empty values.</p>",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "m = t[t[\"rider\"] == \"Member\"]",
+      "d = m[\"trip_date\"]",
+      "end = d.dt.dayofweek >= 5",
+      "x = m.loc[end, \"minutes\"]",
+      "y = m.loc[~end, \"minutes\"]",
+      "stats.ttest_ind(",
+      "    x, y, equal_var=False",
+      ").pvalue",
+      "",
+      "# Cell 3",
+      "x = x.dropna()",
+      "y = y.dropna()",
+      "print(x.mean(), y.mean())",
+      "stats.ttest_ind(",
+      "    x, y, equal_var=False",
+      ").pvalue"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li><strong>The empty values:</strong> weekend and weekday trips of members give p = nan. That means: no answer.</li><li>After dropna, 15.3 and 15.3 minutes, p = 0.82. This agrees with Section 5: there is no sign that members ride longer at the weekend.</li><li>But the test does not prove that the two are equal. A longer ride is not proven.</li></ul>",
+     "cheat": [
+      {
+       "code": "x.dropna()",
+       "say": "Take out the empty values."
+      }
+     ],
+     "remember": [
+      "Take out the empty values first. With one empty value, p is nan.",
+      "Give the gap and its range, not only p.",
+      "If the range contains 0, the difference is not proven.",
+      "Each row must be its own case."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The range of a gap goes from -0.4 to 0.9. What does this tell you?",
+     "options": [
+      "A difference is not proven, as 0 is inside",
+      "The two groups have been shown to be equal",
+      "The first group is bigger by 0.9 on average",
+      "The test has failed, because -0.4 is below 0"
+     ],
+     "answer": 0,
+     "explain": "The real gap is probably somewhere in the range. It could be 0, or a little below or above."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will the code show? Choose, then run it to check.",
+     "options": [
+      "True",
+      "False",
+      "3.5",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "3.5e-04 is 0.00035. That is smaller than 0.001.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "p = 3.5e-04",
+      "p < 0.001"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Test red against blue bikes, and print the range.",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "r = stats.[[ttest_ind]](",
+      "    red, blue,",
+      "    [[equal_var]]=False",
+      ")",
+      "ci = r.[[confidence_interval]]()",
+      "print(ci.low, ci.[[high]])"
+     ],
+     "extra": [
+      "equal_vars",
+      "chi2_contingency",
+      "mean"
+     ],
+     "explain": "ttest_ind does the test, equal_var=False allows different spreads, and confidence_interval gives the range."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: weekdays and weekends",
+     "html": "<p>Do weekdays and weekends differ? Cell 2 makes <code>x</code> (trips of each weekday) and <code>y</code> (trips of each weekend day), and prints the means.</p><p>Do a t-test, print the <strong>range</strong> of the gap and show <strong>p</strong>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "end = w.index.dayofweek >= 5",
+      "x = w.loc[~end, \"trips\"]",
+      "y = w.loc[end, \"trips\"]",
+      "print(x.mean(), y.mean())",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "hint": "r = stats.ttest_ind(x, y, equal_var=False), then ci = r.confidence_interval().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints the range, about 14 to 29 trips",
+       "test": "any(abs(abs(x) - 13.67) <= 0.6 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(abs(x) - 28.88) <= 0.6 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Print <code>ci.low</code> and <code>ci.high</code> of the test of <code>x</code> and <code>y</code>."
+      },
+      {
+       "type": "py",
+       "label": "Shows p, about 6.8e-08",
+       "test": "any(abs(x - (6.79e-08)) <= 2e-09 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Write <code>r.pvalue</code> on the last line, and use <code>equal_var=False</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "end = w.index.dayofweek >= 5",
+      "x = w.loc[~end, \"trips\"]",
+      "y = w.loc[end, \"trips\"]",
+      "print(x.mean(), y.mean())",
+      "",
+      "# Cell 3",
+      "r = stats.ttest_ind(",
+      "    x, y, equal_var=False",
+      ")",
+      "ci = r.confidence_interval()",
+      "print(ci.low, ci.high)",
+      "r.pvalue"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two summers",
+     "html": "<p>Was the summer of 2026 different from the summer of 2025? Take the days of <strong>June to August</strong> of each year from <code>w[\"trips\"]</code>.</p><ul><li>Print both means.</li><li>Do a t-test, print the range and show p.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "d = w[\"trips\"], then x = d.loc[\"2026-06\":\"2026-08\"] and the same for 2025.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints the means, about 182 and 185",
+       "test": "any(abs(abs(x) - 181.73) <= 0.6 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(abs(x) - 185.39) <= 0.6 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Use the days from June to August of both years, and print both means."
+      },
+      {
+       "type": "py",
+       "label": "Prints the range, about -17 to 9",
+       "test": "any(abs(abs(x) - 16.56) <= 0.6 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(abs(x) - 9.24) <= 0.6 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Print <code>ci.low</code> and <code>ci.high</code>."
+      },
+      {
+       "type": "py",
+       "label": "Shows p, about 0.58",
+       "test": "any(abs(x - (0.576)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Write <code>r.pvalue</code> on the last line, and use <code>equal_var=False</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "d = w[\"trips\"]",
+      "x = d.loc[\"2026-06\":\"2026-08\"]",
+      "y = d.loc[\"2025-06\":\"2025-08\"]",
+      "print(x.mean(), y.mean())",
+      "r = stats.ttest_ind(",
+      "    x, y, equal_var=False",
+      ")",
+      "ci = r.confidence_interval()",
+      "print(ci.low, ci.high)",
+      "r.pvalue"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: p is nan",
+     "html": "<p>This code compares the minutes of <strong>visitors</strong> at the weekend and on weekdays. The answer is nan. Fix it.</p>",
+     "starter": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "v = t[t[\"rider\"] == \"Visitor\"]",
+      "d = v[\"trip_date\"]",
+      "end = d.dt.dayofweek >= 5",
+      "x = v.loc[end, \"minutes\"]",
+      "y = v.loc[~end, \"minutes\"]",
+      "stats.ttest_ind(",
+      "    x, y, equal_var=False",
+      ").pvalue"
+     ],
+     "hint": "Some trips have no minutes. Which tool takes empty values out?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows p, about 0.37",
+       "test": "any(abs(x - (0.372)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Use <code>dropna()</code> on both groups before the test."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "w = pd.read_csv(",
+      "    \"weather.csv\",",
+      "    parse_dates=[\"date\"]",
+      ")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "g = t.groupby(\"trip_date\")",
+      "w[\"trips\"] = g.size()",
+      "rain = w[\"rain_mm\"] > 0",
+      "wet = w.loc[rain, \"trips\"]",
+      "dry = w.loc[~rain, \"trips\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "v = t[t[\"rider\"] == \"Visitor\"]",
+      "d = v[\"trip_date\"]",
+      "end = d.dt.dayofweek >= 5",
+      "x = v.loc[end, \"minutes\"]",
+      "y = v.loc[~end, \"minutes\"]",
+      "x = x.dropna()",
+      "y = y.dropna()",
+      "stats.ttest_ind(",
+      "    x, y, equal_var=False",
+      ").pvalue"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz weather.csv bikes.csv repairs.csv"
+  },
+  {
+   "id": "the-chi-square-test",
+   "title": "The Chi-square Test",
+   "summary": "Test whether two columns of words have a link, with a table of counts.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two columns of words",
+     "html": "<p>A t-test needs numbers. But what if both columns hold words, such as the problem of a repair and the colour of the bike?</p><!--term--><p>First make the table of counts with <code>pd.crosstab</code>.</p>",
+     "terms": [
+      {
+       "word": "Chi-square test",
+       "say": "Compares counts in a table. Use it when both columns hold words.",
+       "eg": "Problem and colour",
+       "mark": "Problem and colour"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "j = r.merge(b, on=\"bike_id\")",
+      "c = pd.crosstab(",
+      "    j[\"problem\"], j[\"colour\"]",
+      ")",
+      "",
+      "# Cell 2",
+      "c"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Six problems and two colours. Each cell says how many repairs there were.</li></ul>",
+     "cheat": [
+      {
+       "code": "pd.crosstab(a, b)",
+       "say": "A table of counts."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/which-test.svg",
+      "alt": "Which test to use. With two columns of words, such as colour and repair type, use a chi-square test on a table of counts. With words and a number, such as colour and number of repairs, use a t-test on two groups.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What would we expect?",
+     "html": "<p>If colour and problem have nothing to do with each other, what would the table look like? The test works that out, and compares it with your table.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Expected count",
+       "say": "The count you would get if the two columns had nothing to do with each other.",
+       "eg": "Chain, red: 120.8",
+       "mark": "120.8"
+      },
+      {
+       "word": "chi2_contingency",
+       "say": "Does the chi-square test on a table of counts.",
+       "eg": "stats.chi2_contingency(c)",
+       "mark": "chi2_contingency"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "j = r.merge(b, on=\"bike_id\")",
+      "c = pd.crosstab(",
+      "    j[\"problem\"], j[\"colour\"]",
+      ")",
+      "",
+      "# Cell 2",
+      "c",
+      "",
+      "# Cell 3",
+      "r = stats.chi2_contingency(c)",
+      "r.pvalue",
+      "",
+      "# Cell 4",
+      "e = pd.DataFrame(",
+      "    r.expected_freq,",
+      "    index=c.index,",
+      "    columns=c.columns",
+      ")",
+      "e.round(1)"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Red bikes had 134 chain repairs, and 120.8 were expected. It looks like a lot, but p = 0.38: not proven.</li><li>The p-value is for the whole table, not for one cell.</li></ul>",
+     "cheat": [
+      {
+       "code": "stats.chi2_contingency(c)",
+       "say": "Test the table."
+      },
+      {
+       "code": "r.pvalue",
+       "say": "The p-value."
+      },
+      {
+       "code": "r.expected_freq",
+       "say": "The expected counts."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/expected-counts.svg",
+      "alt": "Chain repairs of blue and red bikes, as bars. Blue: 102 real and 115.2 expected. Red: 134 real and 120.8 expected. p = 0.38 for the whole table, so a difference is not proven.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The shares mistake",
+     "html": "<p>You know shares from Section 5. But the test needs <strong>counts</strong>. Look what happens with shares.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "j = r.merge(b, on=\"bike_id\")",
+      "c = pd.crosstab(",
+      "    j[\"problem\"], j[\"colour\"]",
+      ")",
+      "",
+      "# Cell 2",
+      "share = c / c.sum()",
+      "r = stats.chi2_contingency(",
+      "    share",
+      ")",
+      "r.pvalue"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li><strong>The shares mistake:</strong> the same table as shares gives p = 1.0, without an error.</li><li>The test thinks that there were only two repairs.</li></ul>",
+     "cheat": [
+      {
+       "code": "c / c.sum()",
+       "say": "Shares: not for this test."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Who rides at the weekend?",
+     "html": "<p>Here is another pair of words: weekday or weekend, and member or visitor.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "d = t[\"trip_date\"]",
+      "t[\"end\"] = d.dt.dayofweek >= 5",
+      "",
+      "# Cell 2",
+      "pd.crosstab(",
+      "    t[\"end\"], t[\"rider\"],",
+      "    normalize=\"index\"",
+      ")",
+      "",
+      "# Cell 3",
+      "c = pd.crosstab(",
+      "    t[\"end\"], t[\"rider\"]",
+      ")",
+      "r = stats.chi2_contingency(c)",
+      "print(r.pvalue)",
+      "c"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Visitors made 35 percent of the trips on weekdays and 48 percent at the weekend. p = 2.4e-270.</li><li>Cell 2 shows shares, for you to read. Cell 3 gives the test the counts.</li><li>The test says that there is a link. It does not say why.</li></ul>",
+     "cheat": [
+      {
+       "code": "normalize=\"index\"",
+       "say": "Shares in each row."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Too few to test",
+     "html": "<p>The test needs enough cases. Here are two groups of only 8 bikes. Each row of the list is one group: with a problem, and without.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "few = [[3, 5], [1, 7]]",
+      "r = stats.chi2_contingency(",
+      "    few",
+      ")",
+      "print(r.expected_freq)",
+      "r.pvalue"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Too few: 3 of 8 bikes and 1 of 8. The expected counts are 2 and 6, so we do not trust the test.</li><li>SciPy still gives a p-value. You have to look at the expected counts yourself.</li></ul>",
+     "cheat": [
+      {
+       "code": "[[3, 5], [1, 7]]",
+       "say": "A table: two rows."
+      }
+     ],
+     "remember": [
+      "Give the test counts, never shares or percentages.",
+      "Look at the expected counts: each one should be 5 or more. SciPy does not warn you.",
+      "The test says that there is a link. It does not say where, or why."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which question needs a chi-square test?",
+     "options": [
+      "Do members and visitors use different stations?",
+      "Do members ride more minutes than visitors?",
+      "Do warm days have more bike trips than cold days?",
+      "Do red bikes get more repairs for each bike?"
+     ],
+     "answer": 0,
+     "explain": "Rider and station are both words. The other questions compare numbers."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what count is expected in the first cell? Choose, then run it to check.",
+     "options": [
+      "20.0",
+      "30.0",
+      "10.0",
+      "40.0"
+     ],
+     "answer": 0,
+     "explain": "80 cases in 4 cells, and both rows and both columns have 40. So each cell expects 20.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "few = [",
+      "    [30, 10],",
+      "    [10, 30]",
+      "]",
+      "r = stats.chi2_contingency(",
+      "    few",
+      ")",
+      "float(r.expected_freq[0][0])"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Make the table and test it.",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "j = r.merge(b, on=\"bike_id\")",
+      "c = pd.[[crosstab]](",
+      "    j[\"problem\"], j[\"colour\"]",
+      ")",
+      "",
+      "# Cell 2",
+      "r = stats.[[chi2_contingency]](c)",
+      "print(r.[[pvalue]])",
+      "r.[[expected_freq]]"
+     ],
+     "extra": [
+      "ttest_ind",
+      "value_counts",
+      "mean"
+     ],
+     "explain": "crosstab counts, chi2_contingency tests, pvalue gives p and expected_freq gives the expected counts."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two years",
+     "html": "<p>Did the kinds of problems change from year to year? The table <code>j</code> has one row for each repair, and <code>repair_date</code> starts with the year.</p><ul><li>Make a table of counts of <strong>problem</strong> and <strong>year</strong>.</li><li>Test it and print p.</li><li>Show the smallest expected count.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "j = r.merge(b, on=\"bike_id\")",
+      "c = pd.crosstab(",
+      "    j[\"problem\"], j[\"colour\"]",
+      ")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "y = j[\"repair_date\"].str[:4] gives the year. Then crosstab, chi2_contingency and r.expected_freq.min().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints p, about 0.19: not proven",
+       "test": "any(abs(x - (0.187)) <= 0.004 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Test the table of counts of <code>j[\"problem\"]</code> and the year."
+      },
+      {
+       "type": "py",
+       "label": "Shows the smallest expected count, about 31.9",
+       "test": "any(abs(x - (31.88)) <= 0.3 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Write <code>r.expected_freq.min()</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "j = r.merge(b, on=\"bike_id\")",
+      "c = pd.crosstab(",
+      "    j[\"problem\"], j[\"colour\"]",
+      ")",
+      "",
+      "# Cell 2",
+      "y = j[\"repair_date\"].str[:4]",
+      "c = pd.crosstab(",
+      "    j[\"problem\"], y",
+      ")",
+      "r = stats.chi2_contingency(c)",
+      "print(r.pvalue)",
+      "r.expected_freq.min()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Castle and Museum",
+     "html": "<p>Is the mix of members and visitors different at <strong>Castle</strong> and <strong>Museum</strong>? The table <code>two</code> has only the trips of these stations.</p><p>Make a table of counts of station and rider, test it and show p.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "s = t[\"station\"]",
+      "two = t[s.isin(",
+      "    [\"Castle\", \"Museum\"]",
+      ")]",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "hint": "pd.crosstab(two[\"station\"], two[\"rider\"]), then stats.chi2_contingency(c).",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows p, about 0.088: not proven",
+       "test": "any(abs(x - (0.088)) <= 0.004 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Give the test the counts of <code>two[\"station\"]</code> and <code>two[\"rider\"]</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "s = t[\"station\"]",
+      "two = t[s.isin(",
+      "    [\"Castle\", \"Museum\"]",
+      ")]",
+      "",
+      "# Cell 3",
+      "c = pd.crosstab(",
+      "    two[\"station\"],",
+      "    two[\"rider\"]",
+      ")",
+      "print(c)",
+      "r = stats.chi2_contingency(c)",
+      "r.pvalue"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a sum that does not belong",
+     "html": "<p>The table has an extra row and column, called <code>All</code>, with the totals. The test counts them as real groups, so p is wrong. Fix it.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "j = r.merge(b, on=\"bike_id\")",
+      "c = pd.crosstab(",
+      "    j[\"problem\"], j[\"colour\"],",
+      "    margins=True",
+      ")",
+      "",
+      "# Cell 2",
+      "r = stats.chi2_contingency(c)",
+      "r.pvalue"
+     ],
+     "hint": "Look at the table c. Which setting adds the totals?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows p, about 0.38",
+       "test": "any(abs(x - (0.3787)) <= 0.004 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Leave out <code>margins=True</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "j = r.merge(b, on=\"bike_id\")",
+      "c = pd.crosstab(",
+      "    j[\"problem\"], j[\"colour\"]",
+      ")",
+      "",
+      "# Cell 2",
+      "r = stats.chi2_contingency(c)",
+      "r.pvalue"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz bikes.csv repairs.csv"
+  },
+  {
+   "id": "ab-tests-and-effect-size",
+   "title": "A/B Tests, Effect Size and Too Many Tests",
+   "summary": "Run a fair experiment, ask how big a difference is, and take care with many tests.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A fair test of two versions",
+     "html": "<p>Is a new button better than the old one? Do not give it only to your friends. In Data Analysis Intermediate you met the <strong>experiment</strong>: you change one thing on purpose.</p><!--term--><!--term--><p>Chance makes the two groups alike in everything else, on average. So if the gap is too big for luck, the change is the likely reason.</p>",
+     "terms": [
+      {
+       "word": "A/B test",
+       "say": "An experiment with two versions. Chance decides who gets which one.",
+       "eg": "Old screen, new screen",
+       "mark": "Old screen, new screen"
+      },
+      {
+       "word": "Control group",
+       "say": "The people who get no change. You compare with them.",
+       "eg": "The old screen",
+       "mark": "The old screen"
+      }
+     ],
+     "after": "<ul><li>First check that the groups were alike before the test.</li><li>Then count what happened in each group.</li></ul>",
+     "image": {
+      "src": "data-course-3/ab-test.svg",
+      "alt": "An A/B test. People are split by chance. One group sees the old screen and is the control group. The other group sees the new screen. Then the two results are compared.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Big or significant?",
+     "html": "<p>Here are two tests. In each row of a table, the first number is \"yes\" and the second is \"no\". In the small test, 8 of 20 people said yes with the new version, and 4 of 20 with the old one.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Effect size",
+       "say": "How big the difference is, in units that people understand.",
+       "eg": "8 more people in every 100",
+       "mark": "8 more people in every 100"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "small = [[8, 12], [4, 16]]",
+      "r = stats.chi2_contingency(",
+      "    small",
+      ")",
+      "r.pvalue",
+      "",
+      "# Cell 3",
+      "huge = [[10300, 89700],",
+      "        [10000, 90000]]",
+      "r = stats.chi2_contingency(",
+      "    huge",
+      ")",
+      "r.pvalue"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Small test: 8 of 20 people and 4 of 20. That is 40 and 20 percent, but p = 0.30.</li><li>Huge test: 10.3 and 10.0 percent of 100,000 people each, p = 0.027.</li><li>The first gap is big and not proven. The second is significant and tiny.</li></ul>",
+     "cheat": [
+      {
+       "code": "[[8, 12], [4, 16]]",
+       "say": "Yes and no, for two groups."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/significant-or-big.svg",
+      "alt": "Two tests. A small test: 8 of 20 against 4 of 20 is a gap of 20 points with p = 0.30, a big gap but not proven. A huge test: 10.3% against 10.0% of 100,000 each is a gap of 0.3 points with p = 0.027, significant but tiny.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Twenty tests on nothing",
+     "html": "<p>What if you test many things? Shuffle the bikes 20 times, so that every gap is only chance. Then do 20 t-tests, and print each p below 0.05.</p>",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "low = 0",
+      "for i in range(20):",
+      "    s = rng.permutation(n)",
+      "    r = stats.ttest_ind(",
+      "        s[:123], s[123:],",
+      "        equal_var=False",
+      "    )",
+      "    if r.pvalue < 0.05:",
+      "        low = low + 1",
+      "        print(r.pvalue)",
+      "low"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Twenty tests on shuffled bikes, where every gap is only chance: one has p = 0.038.</li><li>Someone who shows only this one test would seem to have found something.</li></ul>",
+     "cheat": [
+      {
+       "code": "for i in range(20):",
+       "say": "Twenty tests."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/many-tests.svg",
+      "alt": "20 small boxes stand for 20 tests where every gap is only chance. One box, with p = 0.038, is below 0.05: a false alarm. The chance of at least one false alarm in 20 tests is 64%. The new limit is 0.05 / 20 = 0.0025.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A new limit",
+     "html": "<p>One false alarm in 20 tests is no surprise. Use a stricter limit when you do many tests.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Limit for many tests",
+       "say": "Divide 0.05 by the number of tests. Also called the Bonferroni correction.",
+       "eg": "20 tests: 0.0025",
+       "mark": "0.0025"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "low = 0",
+      "for i in range(20):",
+      "    s = rng.permutation(n)",
+      "    r = stats.ttest_ind(",
+      "        s[:123], s[123:],",
+      "        equal_var=False",
+      "    )",
+      "    if r.pvalue < 0.05:",
+      "        low = low + 1",
+      "        print(r.pvalue)",
+      "low",
+      "",
+      "# Cell 3",
+      "print(1 - 0.95 ** 20)",
+      "0.05 / 20"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>With 20 such tests, the chance of at least one false alarm is 64 percent. The new limit is 0.0025.</li><li>The p of 0.038 is above 0.0025. So it is not significant.</li></ul>",
+     "cheat": [
+      {
+       "code": "0.05 / 20",
+       "say": "The limit for 20 tests."
+      }
+     ],
+     "remember": [
+      "Chance must choose the groups. Check that they were alike before the test.",
+      "With very many people, a tiny difference has a small p. Ask if it is big enough to matter.",
+      "Say how many tests you did, not only the one that worked."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In an A/B test, who should decide which version a person gets?",
+     "options": [
+      "Chance, so that the groups are alike",
+      "The people, who choose what they like",
+      "The manager, who knows the customers",
+      "The date: old in May and new in June"
+     ],
+     "answer": 0,
+     "explain": "If people or dates decide, the groups can differ in other ways too."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: you do 5 tests. Which limit does the code show? Choose, then run it to check.",
+     "options": [
+      "0.01",
+      "0.25",
+      "0.05",
+      "0.1"
+     ],
+     "answer": 0,
+     "explain": "Divide 0.05 by the number of tests: 0.05 / 5 is 0.01.",
+     "predict": true,
+     "code": [
+      "# Cell 1",
+      "tests = 5",
+      "0.05 / tests"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Do 20 tests and work out the new limit.",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "import pandas as pd",
+      "b = pd.read_csv(\"bikes.csv\")",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "k = r[\"bike_id\"]",
+      "b = b.set_index(\"bike_id\")",
+      "b[\"n\"] = k.value_counts()",
+      "b[\"n\"] = b[\"n\"].fillna(0)",
+      "n = b[\"n\"]",
+      "c = b[\"colour\"]",
+      "red = n[c == \"Red\"]",
+      "blue = n[c == \"Blue\"]",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "rng = np.random.default_rng(1)",
+      "for i in range([[20]]):",
+      "    s = rng.permutation(n)",
+      "    r = stats.ttest_ind(",
+      "        s[:123], s[123:],",
+      "        equal_var=False",
+      "    )",
+      "    if r.pvalue [[<]] 0.05:",
+      "        print(r.pvalue)",
+      "0.05 [[/]] 20"
+     ],
+     "extra": [
+      ">",
+      "*",
+      "100"
+     ],
+     "explain": "range(20) gives 20 turns, a p below 0.05 is printed, and the limit is 0.05 divided by 20."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: more people",
+     "html": "<p>A test has 200 people in each group: 80 said yes with the new version, and 40 with the old one. The shares are those of the small test.</p><p>Print both shares, then test the table and show p.</p>",
+     "starter": [
+      "# Cell 1",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "Each row is yes and no: [[80, 120], [40, 160]]. The shares are 80 / 200 and 40 / 200.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints the shares 40 and 20 percent",
+       "test": "any(x in (0.4, 40) for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(x in (0.2, 20) for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Print <code>80 / 200</code> and <code>40 / 200</code>."
+      },
+      {
+       "type": "py",
+       "label": "Shows a very small p",
+       "test": "any(1e-06 < x < 0.0001 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Give the test the counts of yes and no for both groups."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "mid = [[80, 120], [40, 160]]",
+      "print(80 / 200, 40 / 200)",
+      "r = stats.chi2_contingency(",
+      "    mid",
+      ")",
+      "r.pvalue"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: five tests",
+     "html": "<p>A team made five changes to a web page and tested each one. The dictionary <code>ps</code> holds the p-values (made up).</p><ul><li>Work out the limit for five tests and print it.</li><li>Print the names of the changes with p below that limit.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "ps = {",
+      "    \"Colour\": 0.04,",
+      "    \"Font\": 0.003,",
+      "    \"Logo\": 0.2,",
+      "    \"Sound\": 0.012,",
+      "    \"Menu\": 0.7",
+      "}",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "hint": "limit = 0.05 / len(ps). Then go through ps.items() and print the name when p < limit.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints the limit, 0.01",
+       "test": "any(abs(x - (0.01)) <= 1e-09 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Divide 0.05 by the number of tests."
+      },
+      {
+       "type": "py",
+       "label": "Prints only the change that is below the limit",
+       "test": "\"Font\" in _out + str(_last) and not any(x in _out + str(_last) for x in (\"Colour\", \"Logo\", \"Sound\", \"Menu\"))",
+       "fail": "Print a name only when its p is below the limit."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "ps = {",
+      "    \"Colour\": 0.04,",
+      "    \"Font\": 0.003,",
+      "    \"Logo\": 0.2,",
+      "    \"Sound\": 0.012,",
+      "    \"Menu\": 0.7",
+      "}",
+      "",
+      "# Cell 2",
+      "limit = 0.05 / len(ps)",
+      "print(limit)",
+      "for name, p in ps.items():",
+      "    if p < limit:",
+      "        print(name)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: yes and total",
+     "html": "<p>The test is the small one again: 8 of 20 and 4 of 20. But p is not 0.30. Look at the table. The test needs yes and <strong>no</strong>, not yes and total.</p>",
+     "starter": [
+      "# Cell 1",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "small = [[8, 20], [4, 20]]",
+      "r = stats.chi2_contingency(",
+      "    small",
+      ")",
+      "r.pvalue"
+     ],
+     "hint": "8 of 20 said yes. How many said no?",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows p, about 0.30",
+       "test": "any(abs(x - (0.3006)) <= 0.004 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Write the counts of yes and no in each row."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "from scipy import stats",
+      "",
+      "# Cell 2",
+      "small = [[8, 12], [4, 16]]",
+      "r = stats.chi2_contingency(",
+      "    small",
+      ")",
+      "r.pvalue"
+     ]
+    }
+   ],
+   "db": "bikes.csv repairs.csv"
+  },
+  {
+   "id": "the-new-app-screen",
+   "title": "Quiz and Project: The New App Screen",
+   "summary": "Check what you know, then test a new app screen and advise the manager.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 7 in a nutshell",
+     "html": "<ul><li><strong>Chance:</strong> two groups are almost never exactly the same.</li><li><strong>Two ideas:</strong> the null hypothesis says that the gap is only chance. The alternative says that it is real.</li><li><strong>p-value:</strong> if there is only chance, how often is the gap at least this big?</li><li><strong>Two mistakes:</strong> a false alarm and a missed effect.</li><li><strong>Tests:</strong> a t-test for two means, and a chi-square test for a table of counts.</li><li><strong>A/B tests:</strong> chance chooses the groups. Give the size of the gap and its range, and be careful with many tests.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A colleague says: p = 0.03, so there is a 3% chance that it was luck. Is that right?",
+     "options": [
+      "No. p says how often luck gives such a gap",
+      "Yes. It was luck in 3 of every 100 such cases",
+      "Yes. So the other idea is 97% sure to be true",
+      "No. It means that the gap is 3% of the mean"
+     ],
+     "answer": 0,
+     "explain": "p is worked out as if there is only chance. So it cannot be the chance that chance is the reason."
+    },
+    {
+     "type": "quiz",
+     "ask": "You have the columns city and favourite sport. Which test do you use?",
+     "options": [
+      "A chi-square test on a table of counts",
+      "A t-test that compares the two columns",
+      "A confidence interval of the two means",
+      "A t-test on the shares of each sport"
+     ],
+     "answer": 0,
+     "explain": "Both columns hold words, so count them in a table and use chi-square."
+    },
+    {
+     "type": "quiz",
+     "ask": "None of 1,000 shuffles reaches your gap. What do you write?",
+     "options": [
+      "p < 0.001",
+      "p = 0, exactly",
+      "p = 1.0",
+      "p > 0.999"
+     ],
+     "answer": 0,
+     "explain": "More shuffles could still reach the gap. So p is very small, but not 0."
+    },
+    {
+     "type": "quiz",
+     "ask": "You test 10 products and use the limit for many tests. What is the limit?",
+     "options": [
+      "0.005",
+      "0.05",
+      "0.0005",
+      "0.01"
+     ],
+     "answer": 0,
+     "explain": "Divide 0.05 by the number of tests: 0.05 / 10 = 0.005."
+    },
+    {
+     "type": "quiz",
+     "ask": "A test with a million people finds a gap of 0.1 seconds, p < 0.001. What do you say?",
+     "options": [
+      "Significant, but perhaps too small to matter",
+      "Very important, since p is far below the limit",
+      "Not proven, as 0.1 seconds is very little",
+      "Wrong, as a big test cannot have a small p"
+     ],
+     "answer": 0,
+     "explain": "Significant does not mean big or important. Ask what 0.1 seconds means for people."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A p-value of 0.60 proves that the two groups are the same.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "A big p means: not proven. There may be a difference that the test missed."
+    },
+    {
+     "type": "code",
+     "title": "The New App Screen 1 of 7: who got which screen? (1 mark)",
+     "html": "<p>The manager says: <strong>\"We tested a new screen in our app for four weeks. 1,200 people took part, and chance decided who got it. Should everybody get the new screen?\"</strong></p><p><strong>app.csv</strong> has one row for each person: <code>screen</code> (Old or New), <code>station</code>, <code>before</code> (bookings in the month before the test), <code>booked</code> (1 or 0, in the four weeks) and <code>seconds</code> (the time that the booking took, empty if there was none). The data is made up.</p><p>Open the file. How many people had each screen?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "# Step 1"
+     ],
+     "hint": "Read app.csv into a. Then print(len(a)) and a[\"screen\"].value_counts().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows 1,200 people: 593 New and 607 Old (1 mark)",
+       "test": "any(abs(x - (1200)) <= 0 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (593)) <= 0 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (607)) <= 0 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Print <code>len(a)</code> and count the values of the column <code>screen</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "a = pd.read_csv(\"app.csv\")",
+      "",
+      "# Cell 2",
+      "print(len(a))",
+      "a[\"screen\"].value_counts()"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The New App Screen 2 of 7: was the start fair? (2 marks)",
+     "html": "<p>Was the start fair? Compare the bookings before the test.</p><p>The cells above make <code>new</code> and <code>old</code>. Print both means of <code>before</code>, and test the gap.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "a = pd.read_csv(\"app.csv\")",
+      "",
+      "# Cell 2",
+      "new = a[a[\"screen\"] == \"New\"]",
+      "old = a[a[\"screen\"] == \"Old\"]",
+      "",
+      "# Cell 3",
+      "# Step 2"
+     ],
+     "hint": "Take new[\"before\"] and old[\"before\"], print both means, then stats.ttest_ind with equal_var=False.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints the means, 3.99 and 3.97 (1 mark)",
+       "test": "any(abs(x - (3.9865)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (3.9703)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Print the mean of <code>before</code> for both groups."
+      },
+      {
+       "type": "py",
+       "label": "Shows p, about 0.95: no sign of a difference (1 mark)",
+       "test": "any(abs(x - (0.9477)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Do a t-test on the two columns <code>before</code>, and show <code>pvalue</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "a = pd.read_csv(\"app.csv\")",
+      "",
+      "# Cell 2",
+      "new = a[a[\"screen\"] == \"New\"]",
+      "old = a[a[\"screen\"] == \"Old\"]",
+      "",
+      "# Cell 3",
+      "x = new[\"before\"]",
+      "y = old[\"before\"]",
+      "print(x.mean(), y.mean())",
+      "stats.ttest_ind(",
+      "    x, y, equal_var=False",
+      ").pvalue"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The New App Screen 3 of 7: who booked? (2 marks)",
+     "html": "<p>Which part of each group booked? Test it with a table of counts.</p><p>Print the share of <code>booked</code> for each group, then test a table of <code>screen</code> and <code>booked</code>, and show p.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "a = pd.read_csv(\"app.csv\")",
+      "",
+      "# Cell 2",
+      "new = a[a[\"screen\"] == \"New\"]",
+      "old = a[a[\"screen\"] == \"Old\"]",
+      "",
+      "# Cell 3",
+      "# Step 3"
+     ],
+     "hint": "The mean of booked is the share. Then pd.crosstab(a[\"screen\"], a[\"booked\"]) and stats.chi2_contingency.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints the shares, 50.3 and 42.3 percent (1 mark)",
+       "test": "all(any(abs(x - v) <= 0.004 or abs(x - 100 * v) <= 0.4 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) for v in (0.5025, 0.4234))",
+       "fail": "Print the mean of <code>booked</code> for <code>new</code> and for <code>old</code>."
+      },
+      {
+       "type": "py",
+       "label": "Shows p, about 0.007 (1 mark)",
+       "test": "any(0.005 <= x <= 0.0078 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Give the test the counts of <code>screen</code> and <code>booked</code>, not shares."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "a = pd.read_csv(\"app.csv\")",
+      "",
+      "# Cell 2",
+      "new = a[a[\"screen\"] == \"New\"]",
+      "old = a[a[\"screen\"] == \"Old\"]",
+      "",
+      "# Cell 3",
+      "print(new[\"booked\"].mean())",
+      "print(old[\"booked\"].mean())",
+      "c = pd.crosstab(",
+      "    a[\"screen\"], a[\"booked\"]",
+      ")",
+      "r = stats.chi2_contingency(c)",
+      "r.pvalue"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The New App Screen 4 of 7: how big is the gain? (1 mark)",
+     "html": "<p>How big is the gain? Give the range.</p><p>Do a t-test on <code>booked</code>, <strong>new</strong> first and <strong>old</strong> second. Print both ends of the range. A share of 0.01 is one percentage point.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "a = pd.read_csv(\"app.csv\")",
+      "",
+      "# Cell 2",
+      "new = a[a[\"screen\"] == \"New\"]",
+      "old = a[a[\"screen\"] == \"Old\"]",
+      "",
+      "# Cell 3",
+      "# Step 4"
+     ],
+     "hint": "x = new[\"booked\"] and y = old[\"booked\"]. Then r.confidence_interval().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints the range, from 2 to 14 percentage points (1 mark)",
+       "test": "all(any(abs(x - v) <= 0.006 or abs(x - 100 * v) <= 0.6 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) for v in (0.0228, 0.1355))",
+       "fail": "Print <code>ci.low</code> and <code>ci.high</code>. Give the test <code>new</code> first, so that the gain is above 0."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "a = pd.read_csv(\"app.csv\")",
+      "",
+      "# Cell 2",
+      "new = a[a[\"screen\"] == \"New\"]",
+      "old = a[a[\"screen\"] == \"Old\"]",
+      "",
+      "# Cell 3",
+      "x = new[\"booked\"]",
+      "y = old[\"booked\"]",
+      "r = stats.ttest_ind(",
+      "    x, y, equal_var=False",
+      ")",
+      "ci = r.confidence_interval()",
+      "print(ci.low, ci.high)"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The New App Screen 5 of 7: is it faster? (1 mark)",
+     "html": "<p>Is the new screen faster too?</p><p>Only people who booked have a time. Print the mean <code>seconds</code> of each group, test the gap and show p.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "a = pd.read_csv(\"app.csv\")",
+      "",
+      "# Cell 2",
+      "new = a[a[\"screen\"] == \"New\"]",
+      "old = a[a[\"screen\"] == \"Old\"]",
+      "",
+      "# Cell 3",
+      "# Step 5"
+     ],
+     "hint": "Take out the empty values with dropna() before the test.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows p, about 0.74: not proven (1 mark)",
+       "test": "any(abs(x - (0.7437)) <= 0.006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Use <code>dropna()</code> on the seconds of both groups, then a t-test with <code>equal_var=False</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "a = pd.read_csv(\"app.csv\")",
+      "",
+      "# Cell 2",
+      "new = a[a[\"screen\"] == \"New\"]",
+      "old = a[a[\"screen\"] == \"Old\"]",
+      "",
+      "# Cell 3",
+      "x = new[\"seconds\"].dropna()",
+      "y = old[\"seconds\"].dropna()",
+      "print(x.mean(), y.mean())",
+      "stats.ttest_ind(",
+      "    x, y, equal_var=False",
+      ").pvalue"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The New App Screen 6 of 7: each station (2 marks)",
+     "html": "<p>Do the test for each of the ten stations. Which limit do you need?</p><ul><li>For each station, test a table of <code>screen</code> and <code>booked</code>, and print the name and p.</li><li>On the last line, show the limit for ten tests.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "a = pd.read_csv(\"app.csv\")",
+      "",
+      "# Cell 2",
+      "# Step 6"
+     ],
+     "hint": "for name, d in a.groupby(\"station\"): make the table from d, not from a. Then 0.05 / 10.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Prints p for the stations, such as Lighthouse 0.017 (1 mark)",
+       "test": "any(abs(x - (0.017)) <= 0.0006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (0.831)) <= 0.0006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (0.106)) <= 0.0006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))]) and any(abs(x - (0.788)) <= 0.0006 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Inside the loop, make the table from the rows of one station, <code>d</code>."
+      },
+      {
+       "type": "py",
+       "label": "Shows the limit for ten tests, 0.005 (1 mark)",
+       "test": "any(abs(x - 0.005) < 1e-9 for x in [float(x) for x in __import__(\"re\").findall(r\"-?\\d+(?:\\.\\d+)?(?:e-?\\d+)?\", __import__(\"re\").sub(r\"(?<=\\d),(?=\\d{3}(?!\\d))\", \"\", _out + \" \" + str(_last)))])",
+       "fail": "Divide 0.05 by the number of tests."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "from scipy import stats",
+      "a = pd.read_csv(\"app.csv\")",
+      "",
+      "# Cell 2",
+      "test = stats.chi2_contingency",
+      "g = a.groupby(\"station\")",
+      "for name, d in g:",
+      "    c = pd.crosstab(",
+      "        d[\"screen\"],",
+      "        d[\"booked\"]",
+      "    )",
+      "    p = test(c).pvalue",
+      "    print(name, round(p, 3))",
+      "0.05 / 10"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "The New App Screen, step 7 of 7 (1 mark). Choose the sentence for the manager.",
+     "options": [
+      "Give everybody the new screen. 50% of the people booked with it, and 42% with the old one. This is probably not luck (p = 0.007).",
+      "Give the new screen only to Lighthouse. It is the only station where the new screen works, because only there p is below 0.05.",
+      "Keep the old screen. At nine of the ten stations p is above 0.05, so at these stations the new screen does not change anything.",
+      "Give everybody the new screen. We are now 99.3% sure that it is better, because the p-value of the whole test was only 0.007."
+     ],
+     "answer": 0,
+     "explain": "Each station has only about 120 people, so its test misses most real gains. That is a missed effect, not \"no change\". Lighthouse is the best of ten tests, and one of ten can look good by luck. And p = 0.007 does not mean 99.3 percent sure. It means: if the screens were equally good, a gap this big would come about 7 times in 1,000.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>You tested an idea and gave the manager an answer with its size. Add up your marks: the project has 10.</p><p><strong>What we still do not know:</strong> four weeks are short. Perhaps people try a new screen because it is new, and stop later. The gain can also be small: 2 points are possible.</p><p>The data is made up. <strong>The truth in the file:</strong> we built in 42 and 50 percent, the same at all ten stations, and no change in the seconds. So the right sentence is really right.</p><p>In Section 8, you go one step further: you use data to <strong>predict</strong> a number that you do not know yet.</p>"
+    }
+   ],
+   "db": "app.csv"
+  }
+ ]
+}

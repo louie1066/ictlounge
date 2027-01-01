@@ -35,6 +35,7 @@
      rule      two of "press" work "light" as "is" says: "AND" or "OR"
      each      every "press" lights a "light" of its own
      stays_on  hold "hold" for "seconds" (2), then let go: "of" stays bright for "bright" seconds or more, and is out after "out" seconds
+               "fade": for a light that fades at once: it takes this many seconds or more to go out (use "bright": 0 with it)
      meter     the probes are on "of", the meter is on "mode", and it shows "min" to "max" (leave out "of" for any place)
      asks      every question in "ask" is right
 
@@ -247,6 +248,7 @@
         const full = sim.i(p.id);
         sim.setParts(open).solve();
         while (works(sim, p) && t < (c.out || bright + 1)) { sim.step(DT); t += DT; if (sim.i(p.id) > 0.9 * full) { lasts = t; } }
+        if (c.fade && t < c.fade) { return "The " + b.name[p.id] + " goes out " + num(t) + " seconds after you let go. It should take " + c.fade + " seconds or more. " + c.fail; }
         if (lasts < bright) { return "The " + b.name[p.id] + " stays bright for " + num(lasts) + " seconds after you let go. It should be " + bright + " seconds or more. " + c.fail; }
         return c.out && works(sim, p) ? "The " + b.name[p.id] + " is still on after " + c.out + " seconds." : "";
       });

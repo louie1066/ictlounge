@@ -1,0 +1,2509 @@
+{
+ "lessons": [
+  {
+   "id": "series",
+   "title": "One Path: Series",
+   "summary": "Join resistors on one path, add them and measure the current.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One after another",
+     "html": "<p>Parts can be joined one after another, like beads on a string. This is called <strong>series</strong>.</p><!--term--><p>The current has only one way to go. It goes through the first resistor, then the second.</p>",
+     "image": {
+      "src": "electronics-course/s4-series.svg",
+      "alt": "Series circuit diagram: a 9 volt battery and two 1 kilohm resistors on one path",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Series",
+       "say": "Parts joined one after another on one path.",
+       "eg": "Two 1 kΩ resistors in a row"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Series",
+       "say": "One path"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Two parts are in series. How many paths can the current take?",
+     "options": [
+      "One",
+      "Two",
+      "Three",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "In series there is only one path."
+    },
+    {
+     "type": "learn",
+     "title": "Add the resistors",
+     "html": "<p>In series, the current has to get through every resistor. So you <strong>add</strong> the resistances.</p><ul><li>1 kΩ + 1 kΩ = 2 kΩ, which is 2000 Ω.</li><li>9 V ÷ 2000 Ω = 0.0045 A, which is 4.5 mA.</li></ul>",
+     "image": {
+      "src": "electronics-course/s4-add.svg",
+      "alt": "Two 1 kilohm resistors in series add up to 2 kilohms, so 9 volts drives 4.5 milliamps",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "R1 + R2",
+       "say": "Total in series"
+      }
+     ],
+     "remember": [
+      "A series circuit has only one path for current.",
+      "The current is the same all the way round.",
+      "Add the resistances: 1 kΩ + 1 kΩ = 2 kΩ.",
+      "A gap anywhere stops everything."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Join two resistors in series",
+     "html": "<p>Two 1 kΩ resistors are on the board. Add three wires to make one path.</p>",
+     "hint": "Go from the + line to one resistor, on to the other, then to the − line.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 8,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 8,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:7,14",
+         "b": "h:8,14",
+         "color": "blue"
+        },
+        {
+         "id": "W5",
+         "a": "h:12,14",
+         "b": "h:12,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap hole 3 in the <b>red + line</b>. Then tap hole <b>a3</b>.",
+        "tap": [
+         "h:3,16",
+         "h:3,14"
+        ],
+        "word": [
+         "series",
+         "Parts joined one after another on one path."
+        ]
+       },
+       {
+        "say": "Join the two resistors. Tap hole <b>a7</b>, then <b>a8</b>.",
+        "tap": [
+         "h:7,14",
+         "h:8,14"
+        ]
+       },
+       {
+        "say": "Tap hole <b>a12</b>. Then tap hole 12 in the <b>blue − line</b>.",
+        "tap": [
+         "h:12,14",
+         "h:12,17"
+        ]
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "series",
+       "of": "resistor",
+       "label": "Has both resistors on one path",
+       "fail": "Join them one after the other."
+      },
+      {
+       "type": "amps",
+       "of": "resistor",
+       "min": 4,
+       "max": 5,
+       "label": "Has 4.5 mA going round",
+       "fail": "Check all three wires."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Join the + rail to a3.",
+      "Join a7 to a8.",
+      "Join a12 to the − rail."
+     ],
+     "done": "One path: the current goes through both resistors."
+    },
+    {
+     "type": "code",
+     "title": "Measure the series current",
+     "html": "<p>Put the meter in the loop. Is it 4.5 mA?</p>",
+     "hint": "On mA, the meter takes the place of a wire.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 8,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:7,14",
+         "b": "h:8,14",
+         "color": "blue"
+        },
+        {
+         "id": "W5",
+         "a": "h:12,14",
+         "b": "h:12,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 8,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:7,14",
+         "b": "h:8,14",
+         "color": "blue"
+        }
+       ],
+       "probes": [
+        "h:12,14",
+        "h:12,17"
+       ],
+       "mode": "mA"
+      },
+      "steps": [
+       {
+        "say": "Tap <b>mA</b> under the board.",
+        "tap": [
+         "do:mA"
+        ]
+       },
+       {
+        "say": "Tap the wire from <b>a12</b> to the <b>− line</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W5",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>red probe</b>. Then tap hole <b>a12</b>.",
+        "tap": [
+         "probe0",
+         "h:12,14"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>. Then tap hole 12 in the <b>blue − line</b>.",
+        "tap": [
+         "probe1",
+         "h:12,17"
+        ]
+       },
+       {
+        "say": "Read the meter: 4.50 mA. That matches the sum. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA"
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "mA",
+       "min": 4,
+       "max": 5,
+       "label": "Measures the series current",
+       "fail": "It should show 4.50 mA."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Set the meter to mA.",
+      "Delete the wire from a12 to the − rail.",
+      "Put the red probe in a12 and the black probe in the − rail."
+     ],
+     "done": "9 V through 2 kΩ gives 4.5 mA."
+    },
+    {
+     "type": "fill",
+     "ask": "Tap the words to finish the sentences.",
+     "code": [
+      "A series circuit has [[one]] path.",
+      "The current is the [[same]] all the way round.",
+      "A gap [[stops]] everything."
+     ],
+     "extra": [
+      "two",
+      "different"
+     ],
+     "explain": "One path, one current. Break it anywhere and it stops."
+    }
+   ]
+  },
+  {
+   "id": "sharing-the-voltage",
+   "title": "Sharing the Voltage",
+   "summary": "See how parts in series share the battery voltage.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Each part takes a share",
+     "html": "<p>The battery gives 9 V. In series, the parts share it. Each one has some of the <strong>voltage across</strong> it.</p><!--term--><p>Two equal resistors take half each: 4.5 V and 4.5 V.</p>",
+     "image": {
+      "src": "electronics-course/s4-share.svg",
+      "alt": "A 9 volt bar split into two equal halves: 4.5 volts across each 1 kilohm resistor",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Voltage across a part",
+       "say": "The voltage between its two ends.",
+       "eg": "4.5 V across one resistor"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "4.5 V + 4.5 V",
+       "say": "9 V, the battery"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Measure one share",
+     "html": "<p>Measure the voltage across the first resistor.</p>",
+     "hint": "Put one probe at each end of the resistor.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 8,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:7,14",
+         "b": "h:8,14",
+         "color": "blue"
+        },
+        {
+         "id": "W5",
+         "a": "h:12,14",
+         "b": "h:12,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 8,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:7,14",
+         "b": "h:8,14",
+         "color": "blue"
+        },
+        {
+         "id": "W5",
+         "a": "h:12,14",
+         "b": "h:12,17",
+         "color": "black"
+        }
+       ],
+       "probes": [
+        "h:3,13",
+        "h:7,13"
+       ],
+       "mode": "V"
+      },
+      "steps": [
+       {
+        "say": "Tap the <b>red probe</b>. Then tap hole <b>b3</b>, at the left end of the first resistor.",
+        "tap": [
+         "probe0",
+         "h:3,13"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>. Then tap hole <b>b7</b>, at its right end.",
+        "tap": [
+         "probe1",
+         "h:7,13"
+        ]
+       },
+       {
+        "say": "Read the meter. Answer the question under the board. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "meter": true,
+      "modes": [
+       "V"
+      ],
+      "ask": [
+       {
+        "say": "How many volts are across this resistor?",
+        "unit": "V",
+        "answer": 4.5,
+        "tol": 3,
+        "fail": "that is not right. Read the meter again."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "V",
+       "of": "resistor:1000",
+       "min": 4.4,
+       "max": 4.6,
+       "label": "Measures the first resistor",
+       "fail": "It should show 4.50 V."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer",
+       "fail": ""
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Put the red probe in b3.",
+      "Put the black probe in b7.",
+      "It shows 4.50 V."
+     ],
+     "done": "Each 1 kΩ resistor has half of the 9 V."
+    },
+    {
+     "type": "quiz",
+     "ask": "Two equal resistors are in series on a 9 V battery. What is across each one?",
+     "options": [
+      "4.5 V",
+      "9 V",
+      "18 V",
+      "0 V"
+     ],
+     "answer": 0,
+     "explain": "Equal resistors share equally."
+    },
+    {
+     "type": "learn",
+     "title": "Two LEDs in one path",
+     "html": "<p>Each red LED uses about 2 V. The resistor gets the rest: 9 V − 2 V − 2 V = 5 V.</p><ul><li>5 V ÷ 470 Ω = about 11 mA.</li><li>One LED with the same resistor gets about 15 mA.</li></ul><p>Less current means less light.</p>",
+     "image": {
+      "src": "electronics-course/s4-two-leds.svg",
+      "alt": "A 9 volt bar split between two LEDs of 2 volts each and a resistor with the other 5 volts",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "9 V − 2 V − 2 V",
+       "say": "5 V for the resistor"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Light two LEDs in series",
+     "html": "<p>Add three wires, so that one current goes through both LEDs.</p>",
+     "hint": "The long leg of each LED must face the + side.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        },
+        {
+         "id": "D2",
+         "type": "led",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 7,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        },
+        {
+         "id": "D2",
+         "type": "led",
+         "x": 10,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:8,14",
+         "b": "h:10,14",
+         "color": "blue"
+        },
+        {
+         "id": "W5",
+         "a": "h:11,14",
+         "b": "h:11,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap hole 3 in the <b>red + line</b>. Then tap hole <b>a3</b>.",
+        "tap": [
+         "h:3,16",
+         "h:3,14"
+        ]
+       },
+       {
+        "say": "Join the two LEDs. Tap hole <b>a8</b>, then <b>a10</b>.",
+        "tap": [
+         "h:8,14",
+         "h:10,14"
+        ]
+       },
+       {
+        "say": "Tap hole <b>a11</b>. Then tap hole 11 in the <b>blue − line</b>.",
+        "tap": [
+         "h:11,14",
+         "h:11,17"
+        ]
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Lights both LEDs",
+       "fail": "Both LEDs must light. Check all three wires."
+      },
+      {
+       "type": "series",
+       "of": "led",
+       "label": "Has both LEDs on one path",
+       "fail": "Join one LED to the next."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Join the + rail to a3.",
+      "Join a8 to a10.",
+      "Join a11 to the − rail."
+     ],
+     "done": "Both LEDs light with about 11 mA."
+    },
+    {
+     "type": "quiz",
+     "ask": "You add a second LED in series and keep the same resistor. What happens?",
+     "options": [
+      "Both are dimmer than one alone was",
+      "Both are brighter",
+      "Only one lights",
+      "The current doubles"
+     ],
+     "answer": 0,
+     "explain": "Less voltage is left for the resistor, so there is less current.",
+     "remember": [
+      "Parts in series share the battery voltage.",
+      "The shares add up to the battery voltage.",
+      "Two equal resistors get half each: 4.5 V and 4.5 V.",
+      "Two LEDs in series are dimmer than one with the same resistor."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parallel",
+   "title": "Two Paths: Parallel",
+   "summary": "Give each part its own branch and add up the currents.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Side by side",
+     "html": "<p>Parts can also be joined side by side. This is called <strong>parallel</strong>.</p><!--term--><p>Each path is a <strong>branch</strong>. Each branch goes from + to − by itself.</p><!--term-->",
+     "image": {
+      "src": "electronics-course/s4-parallel.svg",
+      "alt": "Parallel circuit diagram: two branches side by side, each with a 1 kilohm resistor, joined to one 9 volt battery",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Parallel",
+       "say": "Parts joined side by side, each on its own path.",
+       "eg": "Two lamps in different rooms"
+      },
+      {
+       "word": "Branch",
+       "say": "One of the paths in a parallel circuit.",
+       "eg": "One LED and its resistor"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Parallel",
+       "say": "A path each"
+      },
+      {
+       "code": "Branch",
+       "say": "One of the paths"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What voltage does each branch get from a 9 V battery?",
+     "options": [
+      "The full 9 V",
+      "4.5 V",
+      "2 V",
+      "0 V"
+     ],
+     "answer": 0,
+     "explain": "Each branch is joined straight to both rails."
+    },
+    {
+     "type": "code",
+     "title": "Add a second branch",
+     "html": "<p>One LED already works. Give the second resistor and LED their own path.</p>",
+     "hint": "The new branch needs a wire from + and a wire to −.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 1,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 5,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 7,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D2",
+         "type": "led",
+         "x": 11,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:1,16",
+         "b": "h:1,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:6,14",
+         "b": "h:6,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 1,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 5,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 7,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D2",
+         "type": "led",
+         "x": 11,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:1,16",
+         "b": "h:1,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:6,14",
+         "b": "h:6,17",
+         "color": "black"
+        },
+        {
+         "id": "W5",
+         "a": "h:7,16",
+         "b": "h:7,14",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:12,14",
+         "b": "h:12,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap hole 7 in the <b>red + line</b>. Then tap hole <b>a7</b>.",
+        "tap": [
+         "h:7,16",
+         "h:7,14"
+        ],
+        "word": [
+         "branch",
+         "One of the paths in a parallel circuit."
+        ]
+       },
+       {
+        "say": "Tap hole <b>a12</b>. Then tap hole 12 in the <b>blue − line</b>.",
+        "tap": [
+         "h:12,14",
+         "h:12,17"
+        ]
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Lights both LEDs",
+       "fail": "Both LEDs must light. Check the two new wires."
+      },
+      {
+       "type": "parallel",
+       "of": "led",
+       "label": "Gives each LED its own path",
+       "fail": "Each branch needs + and −."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Join the + rail to a7.",
+      "Join a12 to the − rail."
+     ],
+     "done": "Two branches, and both LEDs are bright."
+    },
+    {
+     "type": "code",
+     "title": "Break one branch",
+     "html": "<p>Both LEDs are lit. Make a gap in the first branch. What happens to the second?</p>",
+     "hint": "Delete the wire from a6 to the − line.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 1,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 5,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 7,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D2",
+         "type": "led",
+         "x": 11,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:1,16",
+         "b": "h:1,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:6,14",
+         "b": "h:6,17",
+         "color": "black"
+        },
+        {
+         "id": "W5",
+         "a": "h:7,16",
+         "b": "h:7,14",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:12,14",
+         "b": "h:12,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 1,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 5,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 7,
+         "y": 12,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D2",
+         "type": "led",
+         "x": 11,
+         "y": 13,
+         "turn": 0,
+         "value": "red"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:1,16",
+         "b": "h:1,14",
+         "color": "red"
+        },
+        {
+         "id": "W5",
+         "a": "h:7,16",
+         "b": "h:7,14",
+         "color": "red"
+        },
+        {
+         "id": "W6",
+         "a": "h:12,14",
+         "b": "h:12,17",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the wire from <b>a6</b> to the <b>− line</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W4",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Look at both LEDs. The second one is still lit. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "D2"
+       ],
+       "label": "Keeps the second LED lit",
+       "fail": "The second LED should stay lit. Only delete the wire at a6.",
+       "off": [
+        "D1"
+       ]
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Delete the wire from a6 to the − rail."
+     ],
+     "done": "A gap in one branch does not stop the other."
+    },
+    {
+     "type": "code",
+     "title": "Add up the currents",
+     "html": "<p>Each 1 kΩ branch takes about 9 mA. Measure what the two take together.</p>",
+     "hint": "Put the meter in place of the wire that carries both currents.",
+     "elec": {
+      "board": "breadboard",
+      "cols": 15,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 3,
+         "y": 13,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        },
+        {
+         "id": "W4",
+         "a": "h:7,14",
+         "b": "h:7,17",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 19,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 12,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 3,
+         "y": 13,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "h:2,16",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "h:4,17",
+         "color": "black"
+        },
+        {
+         "id": "W3",
+         "a": "h:3,16",
+         "b": "h:3,14",
+         "color": "red"
+        }
+       ],
+       "probes": [
+        "h:7,14",
+        "h:7,17"
+       ],
+       "mode": "mA"
+      },
+      "steps": [
+       {
+        "say": "Tap <b>mA</b> under the board.",
+        "tap": [
+         "do:mA"
+        ]
+       },
+       {
+        "say": "Both resistors end in column 7. Tap the wire from <b>a7</b> to the <b>− line</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W4",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>red probe</b>. Then tap hole <b>a7</b>.",
+        "tap": [
+         "probe0",
+         "h:7,14"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>. Then tap hole 7 in the <b>blue − line</b>.",
+        "tap": [
+         "probe1",
+         "h:7,17"
+        ]
+       },
+       {
+        "say": "Read the meter: about 18 mA. That is 9 mA + 9 mA. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA"
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "mA",
+       "min": 17,
+       "max": 19,
+       "label": "Measures both currents together",
+       "fail": "It should show about 18 mA."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Set the meter to mA.",
+      "Delete the wire from a7 to the − rail.",
+      "Put the red probe in a7 and the black probe in the − rail."
+     ],
+     "done": "The branch currents add up to about 18 mA."
+    },
+    {
+     "type": "learn",
+     "title": "Your own resistor",
+     "html": "<p>In a parallel circuit, give <strong>each LED its own resistor</strong>. Then each LED gets its own safe current.</p>",
+     "image": {
+      "src": "electronics-course/s4-branch-gap.svg",
+      "alt": "Two LED branches. One branch has a gap and its LED is off. The other LED stays lit",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Each branch gets the full battery voltage.",
+      "The branch currents add up: 9 mA + 9 mA = 18 mA.",
+      "If one branch has a gap, the others still work.",
+      "Give each LED its own resistor."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two-switches",
+   "title": "Two Switches",
+   "summary": "Make AND and OR with two switches.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Both switches",
+     "html": "<p>Put two switches in series. The buzzer sounds only when the first <strong>AND</strong> the second are on.</p><!--term--><p>A washing machine can work like this: it starts only if the door is shut and you press Start.</p>",
+     "image": {
+      "src": "electronics-course/s4-and-or.svg",
+      "alt": "Two switches in series make AND. Two switches side by side in parallel make OR",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "AND",
+       "say": "Both must be on.",
+       "eg": "Two switches in series"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Series switches",
+       "say": "AND"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Build AND",
+     "html": "<p>Make a buzzer that needs both switches. Then try them.</p>",
+     "hint": "One path: battery, switch, switch, buzzer, battery.",
+     "elec": {
+      "board": "loose",
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 9,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 2,
+         "y": 3,
+         "turn": 0
+        },
+        {
+         "id": "S2",
+         "type": "switch",
+         "x": 7,
+         "y": 3,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 12,
+         "y": 3,
+         "turn": 1
+        }
+       ],
+       "wires": []
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 9,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 2,
+         "y": 3,
+         "turn": 0
+        },
+        {
+         "id": "S2",
+         "type": "switch",
+         "x": 7,
+         "y": 3,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 12,
+         "y": 3,
+         "turn": 1
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:S1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:S1:1",
+         "b": "p:S2:0",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:S2:1",
+         "b": "p:Z1:0",
+         "color": "blue"
+        },
+        {
+         "id": "W4",
+         "a": "p:Z1:1",
+         "b": "p:B1:1",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the <b>+ dot</b> on the battery. Then tap the <b>left dot</b> of the first switch.",
+        "tap": [
+         "p:B1:0",
+         "p:S1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>right dot</b> of the first switch. Then tap the <b>left dot</b> of the second switch.",
+        "tap": [
+         "p:S1:1",
+         "p:S2:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>right dot</b> of the second switch. Then tap the <b>+ dot</b> on the buzzer.",
+        "tap": [
+         "p:S2:1",
+         "p:Z1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>− dot</b> on the buzzer. Then tap the <b>− dot</b> on the battery.",
+        "tap": [
+         "p:Z1:1",
+         "p:B1:1"
+        ]
+       },
+       {
+        "say": "Tap the <b>first switch</b> to close it. The buzzer stays silent.",
+        "tap": [
+         "S1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Now tap the <b>second switch</b>. The buzzer sounds.",
+        "tap": [
+         "S2"
+        ],
+        "once": true
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "rule",
+       "press": "switch",
+       "light": "buzzer",
+       "is": "AND",
+       "label": "Works like AND",
+       "fail": "Put the switches one after the other."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Join battery + to the first switch.",
+      "Join the first switch to the second.",
+      "Join the second switch to the buzzer's +.",
+      "Join the buzzer's − to battery −."
+     ],
+     "done": "You need both switches: that is AND."
+    },
+    {
+     "type": "learn",
+     "title": "Either switch",
+     "html": "<p>Now put the switches in parallel. The buzzer sounds when the first <strong>OR</strong> the second is on. It also sounds when both are on.</p><!--term--><p>A car light can work like this: it comes on if one door or another is open.</p>",
+     "terms": [
+      {
+       "word": "OR",
+       "say": "One or the other, or both, must be on.",
+       "eg": "Two switches in parallel"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Parallel switches",
+       "say": "OR"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Build OR",
+     "html": "<p>One switch works the buzzer. Add the second switch side by side with it.</p>",
+     "hint": "Join left to left, and right to right.",
+     "elec": {
+      "board": "loose",
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 9,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 5,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "S2",
+         "type": "switch",
+         "x": 5,
+         "y": 5,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 11,
+         "y": 2,
+         "turn": 1
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:S1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:S1:1",
+         "b": "p:Z1:0",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:Z1:1",
+         "b": "p:B1:1",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 9,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 5,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "S2",
+         "type": "switch",
+         "x": 5,
+         "y": 5,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 11,
+         "y": 2,
+         "turn": 1
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:S1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:S1:1",
+         "b": "p:Z1:0",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:Z1:1",
+         "b": "p:B1:1",
+         "color": "black"
+        },
+        {
+         "id": "W4",
+         "a": "p:S1:0",
+         "b": "p:S2:0",
+         "color": "blue"
+        },
+        {
+         "id": "W5",
+         "a": "p:S1:1",
+         "b": "p:S2:1",
+         "color": "blue"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Tap the <b>left dot</b> of the top switch. Then tap the <b>left dot</b> of the lower switch.",
+        "tap": [
+         "p:S1:0",
+         "p:S2:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>right dot</b> of the top switch. Then tap the <b>right dot</b> of the lower switch.",
+        "tap": [
+         "p:S1:1",
+         "p:S2:1"
+        ]
+       },
+       {
+        "say": "Tap the <b>lower switch</b> to close it. The buzzer sounds.",
+        "tap": [
+         "S2"
+        ],
+        "once": true
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "rule",
+       "press": "switch",
+       "light": "buzzer",
+       "is": "OR",
+       "label": "Works like OR",
+       "fail": "Give each switch its own path."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Join the left dots of the two switches.",
+      "Join the right dots of the two switches."
+     ],
+     "done": "Either switch will do: that is OR."
+    },
+    {
+     "type": "quiz",
+     "ask": "A buzzer has two switches in series. One is on and one is off. Does it sound?",
+     "options": [
+      "No",
+      "Yes",
+      "Only quietly",
+      "Only for a second"
+     ],
+     "answer": 0,
+     "explain": "Series is AND: both must be on."
+    },
+    {
+     "type": "learn",
+     "title": "Logic gates",
+     "html": "<p>Computers use tiny switches to make AND and OR decisions. The parts that do this are called <strong>logic gates</strong>.</p><p>Want to know more? Try our <a href=\"../logic-course/index.html\">Logic Gates Basic</a> course.</p>",
+     "remember": [
+      "Switches in series work like AND.",
+      "Switches in parallel work like OR.",
+      "Logic gates use the same two ideas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "traffic-lights",
+   "title": "Quiz and Project: Traffic Lights",
+   "summary": "Check what you know, then build three lights with a button each.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Quiz time",
+     "html": "<p>Here are 10 questions about this section. After them, you build a set of traffic lights.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "How many paths does a series circuit have?",
+     "options": [
+      "One",
+      "Two",
+      "As many as its parts",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "Series means one path.",
+     "title": "Question 1 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is 470 Ω + 470 Ω in series?",
+     "options": [
+      "940 Ω",
+      "470 Ω",
+      "235 Ω",
+      "0 Ω"
+     ],
+     "answer": 0,
+     "explain": "In series you add the resistances.",
+     "title": "Question 2 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Two equal resistors are in series on 9 V. What is across each?",
+     "options": [
+      "4.5 V",
+      "9 V",
+      "3 V",
+      "18 V"
+     ],
+     "answer": 0,
+     "explain": "They share the voltage equally.",
+     "title": "Question 3 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does each branch of a parallel circuit get?",
+     "options": [
+      "The full battery voltage",
+      "Half the current of one LED",
+      "No voltage",
+      "A share of one resistor"
+     ],
+     "answer": 0,
+     "explain": "Each branch is joined across the battery.",
+     "title": "Question 4 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Two branches take 9 mA each. How much comes from the battery?",
+     "options": [
+      "18 mA",
+      "9 mA",
+      "4.5 mA",
+      "81 mA"
+     ],
+     "answer": 0,
+     "explain": "Branch currents add up.",
+     "title": "Question 5 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "One branch has a gap. What happens to the others?",
+     "options": [
+      "They still work",
+      "They all stop",
+      "They burn out",
+      "They get no voltage"
+     ],
+     "answer": 0,
+     "explain": "Each branch has its own path.",
+     "title": "Question 6 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Two switches in series work like which word?",
+     "options": [
+      "AND",
+      "OR",
+      "NOT",
+      "MAYBE"
+     ],
+     "answer": 0,
+     "explain": "Both must be on.",
+     "title": "Question 7 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Two switches in parallel work like which word?",
+     "options": [
+      "OR",
+      "AND",
+      "NOT",
+      "NEVER"
+     ],
+     "answer": 0,
+     "explain": "Either one, or both.",
+     "title": "Question 8 of 10"
+    },
+    {
+     "type": "fill",
+     "ask": "Fill in the blanks.",
+     "code": [
+      "In series, the [[current]] is the same everywhere.",
+      "In parallel, each branch gets the full [[voltage]]."
+     ],
+     "extra": [
+      "resistance",
+      "colour"
+     ],
+     "explain": "Series shares voltage. Parallel shares nothing but the battery.",
+     "title": "Question 9 of 10: fill in the blanks"
+    },
+    {
+     "type": "fill",
+     "ask": "Fill in the blanks.",
+     "code": [
+      "9 V − 2 V − 2 V = [[5]] V for the resistor.",
+      "9 mA + 9 mA = [[18]] mA."
+     ],
+     "extra": [
+      "7",
+      "9"
+     ],
+     "explain": "Two LEDs take 4 V, and branch currents add up.",
+     "title": "Question 10 of 10: fill in the blanks"
+    },
+    {
+     "type": "learn",
+     "title": "Project: Traffic Lights",
+     "html": "<p>You will build three lights: red, yellow and green. Each one is <strong>independent</strong>.</p><!--term--><p>That means three branches. Each has its own push button, resistor and LED.</p>",
+     "image": {
+      "src": "electronics-course/s4-traffic.svg",
+      "alt": "Traffic lights circuit: three branches, each with a push button, a resistor and an LED, red, yellow and green",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Independent",
+       "say": "Working on its own, without changing the others.",
+       "eg": "Each button lights only its own LED"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Traffic lights",
+       "say": "Three branches"
+      }
+     ],
+     "remember": [
+      "Give each light its own branch.",
+      "Each branch needs a push button, a resistor and an LED.",
+      "More lit LEDs use more current from the battery."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Build the traffic lights",
+     "html": "<p>The red branch is built. Build the yellow and green branches, then run your lights.</p>",
+     "hint": "Copy the red branch. + goes down the left side. − goes down the right side.",
+     "elec": {
+      "board": "loose",
+      "cols": 14,
+      "rows": 13,
+      "parts": [],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 5,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 1,
+         "y": 5,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 5,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 10,
+         "y": 5,
+         "turn": 0,
+         "value": "red"
+        },
+        {
+         "id": "K2",
+         "type": "button",
+         "x": 1,
+         "y": 8,
+         "turn": 0
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 5,
+         "y": 8,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D2",
+         "type": "led",
+         "x": 10,
+         "y": 8,
+         "turn": 0,
+         "value": "yellow"
+        },
+        {
+         "id": "K3",
+         "type": "button",
+         "x": 1,
+         "y": 11,
+         "turn": 0
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 5,
+         "y": 11,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D3",
+         "type": "led",
+         "x": 10,
+         "y": 11,
+         "turn": 0,
+         "value": "green"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1a",
+         "a": "p:K1:1",
+         "b": "p:R1:0",
+         "color": "blue"
+        },
+        {
+         "id": "W1b",
+         "a": "p:R1:1",
+         "b": "p:D1:0",
+         "color": "blue"
+        },
+        {
+         "id": "W1c",
+         "a": "p:B1:0",
+         "b": "p:K1:0",
+         "color": "red"
+        },
+        {
+         "id": "W1d",
+         "a": "p:D1:1",
+         "b": "p:B1:1",
+         "color": "black"
+        }
+       ]
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 5,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "K1",
+         "type": "button",
+         "x": 1,
+         "y": 5,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 5,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D1",
+         "type": "led",
+         "x": 10,
+         "y": 5,
+         "turn": 0,
+         "value": "red"
+        },
+        {
+         "id": "K2",
+         "type": "button",
+         "x": 1,
+         "y": 8,
+         "turn": 0
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 5,
+         "y": 8,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D2",
+         "type": "led",
+         "x": 10,
+         "y": 8,
+         "turn": 0,
+         "value": "yellow"
+        },
+        {
+         "id": "K3",
+         "type": "button",
+         "x": 1,
+         "y": 11,
+         "turn": 0
+        },
+        {
+         "id": "R3",
+         "type": "resistor",
+         "x": 5,
+         "y": 11,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "D3",
+         "type": "led",
+         "x": 10,
+         "y": 11,
+         "turn": 0,
+         "value": "green"
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1a",
+         "a": "p:K1:1",
+         "b": "p:R1:0",
+         "color": "blue"
+        },
+        {
+         "id": "W1b",
+         "a": "p:R1:1",
+         "b": "p:D1:0",
+         "color": "blue"
+        },
+        {
+         "id": "W1c",
+         "a": "p:B1:0",
+         "b": "p:K1:0",
+         "color": "red"
+        },
+        {
+         "id": "W1d",
+         "a": "p:D1:1",
+         "b": "p:B1:1",
+         "color": "black"
+        },
+        {
+         "id": "W2a",
+         "a": "p:K2:1",
+         "b": "p:R2:0",
+         "color": "blue"
+        },
+        {
+         "id": "W2b",
+         "a": "p:R2:1",
+         "b": "p:D2:0",
+         "color": "blue"
+        },
+        {
+         "id": "W2c",
+         "a": "p:K1:0",
+         "b": "p:K2:0",
+         "color": "red"
+        },
+        {
+         "id": "W2d",
+         "a": "p:D2:1",
+         "b": "p:D1:1",
+         "color": "black"
+        },
+        {
+         "id": "W3a",
+         "a": "p:K3:1",
+         "b": "p:R3:0",
+         "color": "blue"
+        },
+        {
+         "id": "W3b",
+         "a": "p:R3:1",
+         "b": "p:D3:0",
+         "color": "blue"
+        },
+        {
+         "id": "W3c",
+         "a": "p:K2:0",
+         "b": "p:K3:0",
+         "color": "red"
+        },
+        {
+         "id": "W3d",
+         "a": "p:D3:1",
+         "b": "p:D2:1",
+         "color": "black"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Yellow: tap the <b>left dot</b> of its button. Then tap the <b>left dot</b> of the button above.",
+        "tap": [
+         "p:K2:0",
+         "p:K1:0"
+        ]
+       },
+       {
+        "say": "Yellow: join the <b>right dot</b> of the button to the <b>left dot</b> of the resistor.",
+        "tap": [
+         "p:K2:1",
+         "p:R2:0"
+        ]
+       },
+       {
+        "say": "Yellow: join the <b>right dot</b> of the resistor to the <b>long leg</b> of the LED.",
+        "tap": [
+         "p:R2:1",
+         "p:D2:0"
+        ]
+       },
+       {
+        "say": "Yellow: join the <b>short leg</b> of the LED to the <b>short leg</b> of the LED above.",
+        "tap": [
+         "p:D2:1",
+         "p:D1:1"
+        ]
+       },
+       {
+        "say": "Green: tap the <b>left dot</b> of its button. Then tap the <b>left dot</b> of the button above.",
+        "tap": [
+         "p:K3:0",
+         "p:K2:0"
+        ]
+       },
+       {
+        "say": "Green: join the <b>right dot</b> of the button to the <b>left dot</b> of the resistor.",
+        "tap": [
+         "p:K3:1",
+         "p:R3:0"
+        ]
+       },
+       {
+        "say": "Green: join the <b>right dot</b> of the resistor to the <b>long leg</b> of the LED.",
+        "tap": [
+         "p:R3:1",
+         "p:D3:0"
+        ]
+       },
+       {
+        "say": "Green: join the <b>short leg</b> of the LED to the <b>short leg</b> of the LED above.",
+        "tap": [
+         "p:D3:1",
+         "p:D2:1"
+        ]
+       },
+       {
+        "say": "Hold the <b>red</b> branch's button. Only the red LED lights.",
+        "tap": [
+         "K1"
+        ],
+        "once": true
+       },
+       {
+        "say": "Hold the <b>yellow</b> branch's button. Only the yellow LED lights.",
+        "tap": [
+         "K2"
+        ],
+        "once": true
+       },
+       {
+        "say": "Hold the <b>green</b> branch's button. Only the green LED lights.",
+        "tap": [
+         "K3"
+        ],
+        "once": true
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "works",
+       "on": [
+        "led"
+       ],
+       "label": "Lights all three LEDs",
+       "fail": "All three must light when their buttons are pressed. Check each branch.",
+       "when": {
+        "button": true
+       }
+      },
+      {
+       "type": "each",
+       "press": "button",
+       "light": "led",
+       "label": "Gives each button its own LED",
+       "fail": "Each light needs its own branch."
+      },
+      {
+       "type": "safe",
+       "label": "Is safe",
+       "fail": ""
+      }
+     ],
+     "solution": [
+      "Copy the red branch for yellow.",
+      "Copy it again for green.",
+      "Each button lights one LED."
+     ],
+     "done": "Your traffic lights work."
+    },
+    {
+     "type": "learn",
+     "title": "Section 4 complete",
+     "html": "<p>You can now join parts in series and in parallel, make AND and OR with switches, and build traffic lights. In Section 5 you meet diodes, capacitors and transistors.</p>",
+     "remember": [
+      "Series: one path, same current, shared voltage.",
+      "Parallel: separate paths, same voltage, currents add up."
+     ]
+    }
+   ]
+  }
+ ]
+}

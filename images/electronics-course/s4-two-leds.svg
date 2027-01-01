@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A 9 volt bar split between two LEDs of 2 volts each and a resistor with the other 5 volts</title>
+  <rect width="640" height="480" rx="16" fill="#ffffff"/>
+  <text x="320" y="90" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700">Battery: 9 V</text>
+  <rect x="40" y="120" width="560" height="70" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="40" y="230" width="124.44444444444444" height="110" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="102.22222222222223" y="275" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">LED</text>
+  <text x="102.22222222222223" y="318" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700">2 V</text>
+  <rect x="164.44444444444446" y="230" width="124.44444444444444" height="110" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="226.66666666666669" y="275" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">LED</text>
+  <text x="226.66666666666669" y="318" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700">2 V</text>
+  <rect x="288.8888888888889" y="230" width="311.1111111111111" height="110" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="444.44444444444446" y="275" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">470 Ω</text>
+  <text x="444.44444444444446" y="318" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700">5 V</text>
+  <text x="320" y="420" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700">2 V + 2 V + 5 V = 9 V</text>
+</svg>
