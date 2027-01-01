@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A loop to check in order: battery, plus rail, resistor, LED, minus rail</title>
+  <rect width="640" height="480" rx="16" fill="#ffffff"/>
+  <path d="M200 90H440L540 250L440 400H200L100 250Z" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="110" y="56" width="180" height="68" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="200" y="100" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">1 Battery</text>
+  <rect x="350" y="56" width="180" height="68" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="440" y="100" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">2 + rail</text>
+  <rect x="440" y="216" width="180" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="530" y="260" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">3 Resistor</text>
+  <rect x="350" y="366" width="180" height="68" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="440" y="410" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">4 LED</text>
+  <rect x="110" y="366" width="180" height="68" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="200" y="410" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">5 − rail</text>
+  <text x="300" y="260" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700">Check in order</text>
+</svg>
