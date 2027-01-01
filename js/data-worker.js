@@ -1,4 +1,4 @@
-/* Data Analysis Advanced (/data-course-3/): runs real Python with NumPy and pandas (Pyodide, js/vendor/pyodide) in this Web Worker,
+/* Data Analysis Advanced (/data-course-3/): runs real Python with NumPy, pandas and Matplotlib (Pyodide, js/vendor/pyodide) in this Web Worker,
    so slow code never freezes the page. The page side is js/data-python.js. It ends this worker with terminate() on Stop or at its time limit.
 
    - Files are downloaded once, with progress, and kept in the browser's cache "computelounge-python" (get below).
@@ -10,15 +10,17 @@
                  { op: "run", id, cell, code }                         cell: its number, for error messages
                  { op: "reset", id }
                  { op: "check", id, cells: [code], tests: [python expression] }   every cell in order with no old variables, then the tests.
-                   A test can also use _out (all printed text) and _last (the value on the last line of the last cell)
+                   A test can also use _out (all printed text), _last (the value on the last line of the last cell) and _charts (the Matplotlib figures, in order)
    Messages out: { type: "progress", loaded, total, net } (net is false while every file came from the cache), { type: "starting" }, { type: "ready", ms }, { type: "failed", message }
                  { type: "out", id, text }                             printed text, while the code runs
+                 { type: "chart", id, png, alt, width }                a chart, drawn by plt.show() or at the end of its cell
                  { type: "done", id, ms, value, error, broken, tests } value: see show() in SETUP. error: { type, message, cell, line, code, name, near } */
 import { loadPyodide } from "./vendor/pyodide/pyodide.mjs";
 
-// Sizes: printed by scripts/make_python_engine.py. V: change it when that script makes new files.
-const V = "314.0.8-1", CACHE = "computelounge-python", BASE = new URL("vendor/pyodide/", self.location.href).href;
-const SIZES = { "pyodide.asm.wasm": 3533632, "python_stdlib.zip": 2545550, numpy: 2960568, pandas: 4929180 };
+// Sizes: printed by scripts/make_python_engine.py (matplotlib: with its helpers). V: change it when that script makes a new Python, not for one more library.
+// LOCK: the list of libraries. A longer list needs a new name, because browsers keep the old one.
+const V = "314.0.8-1", LOCK = "pyodide-lock-2.json", CACHE = "computelounge-python", BASE = new URL("vendor/pyodide/", self.location.href).href;
+const SIZES = { "pyodide.asm.wasm": 3533632, "python_stdlib.zip": 2545550, numpy: 2960568, pandas: 4929180, matplotlib: 4649186 };
 const MAX_OUT = 200000;   // characters printed by one run
 
 const post = self.postMessage.bind(self), realFetch = self.fetch.bind(self), store = self.caches;
@@ -73,8 +75,9 @@ self.fetch = async function (what, options) {
 /* ---------- The Python side ---------- */
 
 const SETUP = `
-import sys, os, re, time, difflib, builtins, warnings
+import sys, os, re, io, gc, time, pickle, difflib, builtins, warnings
 from pyodide.code import CodeRunner
+os.environ["MPLBACKEND"] = "Agg"   # Matplotlib draws pictures, not windows. Set before its first import
 
 class TooMuch(BaseException):
     pass
@@ -100,6 +103,8 @@ def _input(*a): raise RuntimeError("input() does not work here")
 builtins.input = _input
 def _warn(message, category, *a, **k):   # one short line. pandas writes ten
     text = str(message)
+    if text.startswith("No artists with labels"): print("There is nothing to put in the legend. Give each line or group a label first."); return
+    if text.startswith("*c* argument looks like"): return   # the error about c says it better
     print(f"{category.__name__}: " + text.split("\\n")[0] + (' Write it in one step: df.loc[mask, "column"] = value' if "row_indexer" in text else ""))
 warnings.showwarning = _warn
 space = {"__name__": "__main__"}
@@ -174,16 +179,79 @@ def explain(e, codes, ns):
     kind = next(c.__name__ for c in type(e).__mro__ if c.__module__ == "builtins" or not c.__name__.startswith("_") and "numpy" not in c.__module__)   # NumPy has its own hidden error types: say TypeError
     return {"type": kind, "message": str(e)[:600], "cell": cell, "line": line, "code": lines[line - 1].strip() if 0 < line <= len(lines) else "", "name": name, "near": guess}
 
+charts, keep = [], False   # keep: a check wants the figures, not the pictures
+drawn = asked = 0   # in this cell: the charts on the page, and how often plt.show() was used
+
+def describe(fig):
+    """The words for a screen reader, made from the chart itself"""
+    said = []
+    for ax in fig.axes:
+        if ax.get_label() == "<colorbar>": continue
+        bits = [(ax.get_title() or ax.get_title("left") or "no title").replace("\\n", " ")]
+        if ax.get_xlabel(): bits.append("across: " + ax.get_xlabel())
+        if ax.get_ylabel(): bits.append("up: " + ax.get_ylabel())
+        dots = sum(len(c.get_offsets()) for c in ax.collections if type(c).__name__ == "PathCollection")
+        for n, word in ((sum(len(c) for c in ax.containers), "bar"), (len(ax.lines), "line"), (dots, "dot")):
+            if n: bits.append(f"{n} {word}" + "s" * (n > 1))
+        said.append(", ".join(bits))
+    return ("Chart. " if len(said) == 1 else f"{len(said)} charts. ") + ". ".join(said)
+
+def copy(f):   # what a later cell does to a finished chart does not count
+    try: return pickle.loads(pickle.dumps(f))
+    except Exception: return f
+
+def draw():
+    """Shows every open figure and closes it: on plt.show() and at the end of each cell"""
+    global drawn
+    plt = sys.modules.get("matplotlib.pyplot")
+    if not plt: return
+    figs = [f for f in map(plt.figure, plt.get_fignums()) if f.axes]
+    plt.close("all")
+    if keep: charts.extend(map(copy, figs)); return
+    while figs:
+        f = figs.pop(0)
+        w, h = f.get_size_inches()
+        b = io.BytesIO()
+        f.savefig(b, format="png", dpi=min(200, 2400 / max(w, h)), bbox_inches="tight", facecolor="white")   # the limit: figsize=(600, 400) must not fill the memory
+        out.flush()
+        send_chart(b.getvalue(), describe(f), int(w * 100))
+        drawn += 1
+        del f
+        gc.collect()   # without this, old charts fill the memory
+
+def ready_charts():   # once, before any learner code
+    import matplotlib, matplotlib.pyplot as plt
+    plt.rcParams.update({"figure.figsize": (4.8, 3.6), "font.size": 11, "axes.titlesize": 12, "figure.max_open_warning": 0})
+    warnings.filterwarnings("ignore", category=matplotlib.MatplotlibDeprecationWarning)
+    def show_all(*a, **k):
+        global asked
+        asked += 1
+        draw()
+    plt.show = show_all
+
+def artist(v):   # what a drawing tool gives back: nothing to read
+    if isinstance(v, (list, tuple)): return any(map(artist, v))
+    np = sys.modules.get("numpy")
+    if np and isinstance(v, np.ndarray): return v.dtype == object and v.size > 0 and artist(v.flat[0])
+    return type(v).__module__.startswith("matplotlib")
+
 codes = {}
 def run(cell, code, ns, seen):
     seen[cell] = code
     return CodeRunner(code, return_mode="last_expr", filename=f"<cell {cell}>").compile().run(ns)
 
 def one(cell, code):
+    global drawn, asked
+    drawn = asked = 0
     out.start()
-    try: value, error = show(run(cell, code, space, codes)), None
+    try:
+        v, error = run(cell, code, space, codes), None
+        draw()
+        value = None if artist(v) else show(v)
+        if not drawn and (artist(v) or asked and v is None): value = {"kind": "text", "text": "This chart is finished. Change it in the cell that makes it."}
     except TooMuch: value, error = None, {"type": "TooMuch", "message": "", "cell": cell, "line": 0, "code": "", "name": "", "near": ""}
     except BaseException as e: value, error = None, explain(e, codes, space)
+    if error and "matplotlib.pyplot" in sys.modules: sys.modules["matplotlib.pyplot"].close("all")   # half a chart helps nobody
     out.flush()
     return {"value": value, "error": error}
 
@@ -191,15 +259,26 @@ def reset():
     space.clear(); space["__name__"] = "__main__"; codes.clear()
 
 def check(cells, tests):
+    global keep
+    keep = True
+    try: return check_all(cells, tests)
+    finally:
+        keep = False
+        charts.clear()
+
+def check_all(cells, tests):
     ns, seen, last = {"__name__": "__main__"}, {}, None
     out.start()
     try:
-        for k, code in enumerate(cells, 1): last = run(k, code, ns, seen)
-        value, error = show(last), None
+        for k, code in enumerate(cells, 1):
+            last = run(k, code, ns, seen)
+            draw()
+        value, error = None if artist(last) else show(last), None
     except TooMuch: return {"value": None, "error": {"type": "TooMuch", "message": "", "cell": 0, "line": 0, "code": "", "name": "", "near": ""}, "tests": []}
     except BaseException as e: value, error = None, explain(e, seen, ns)
+    if error and "matplotlib.pyplot" in sys.modules: sys.modules["matplotlib.pyplot"].close("all")
     out.flush()
-    ns["_out"], ns["_last"], done = "".join(out.all), last, []
+    ns["_out"], ns["_last"], ns["_charts"], done = "".join(out.all), last, list(charts), []
     for t in tests:
         try: done.append(bool(eval(t, ns)))
         except BaseException: done.append(False)
@@ -225,15 +304,17 @@ function lock() {
 
 async function load(d) {
   const t0 = performance.now(), names = d.packages || [];
-  total = SIZES["pyodide.asm.wasm"] + SIZES["python_stdlib.zip"] + (names.includes("pandas") ? SIZES.numpy + SIZES.pandas : names.includes("numpy") ? SIZES.numpy : 0);
+  total = SIZES["pyodide.asm.wasm"] + SIZES["python_stdlib.zip"] + (names.includes("pandas") ? SIZES.numpy + SIZES.pandas : names.includes("numpy") ? SIZES.numpy : 0) + (names.includes("matplotlib") ? SIZES.matplotlib : 0);
   post({ type: "progress", loaded: 0, total: total, net: false });
   // The packages are fetched at the same time as Python itself
-  py = await loadPyodide({ indexURL: BASE, packages: names, lockFileURL: BASE + "pyodide-lock.json" });
+  py = await loadPyodide({ indexURL: BASE, packages: names, lockFileURL: BASE + LOCK });
   post({ type: "starting" });
   const space = py.toPy({ MAX: MAX_OUT });
   space.set("send", function (text) { post({ type: "out", id: current, text: text }); });
+  space.set("send_chart", function (data, alt, width) { const png = data.toJs(); data.destroy(); post({ type: "chart", id: current, png: png, alt: alt, width: width }); });
   py.runPython(SETUP, { globals: space });
   names.forEach(function (n) { py.runPython("import " + n, { globals: space }); });   // the slow part, done before the learner presses Run
+  if (names.includes("matplotlib")) { py.runPython("ready_charts()", { globals: space }); }
   if (names.includes("pandas")) { py.runPython("warnings.simplefilter('always', pandas.errors.ChainedAssignmentError)", { globals: space }); }   // again on each run, not only on the first
   py.runPython("sys.modules['js'] = sys.modules['pyodide_js'] = None", { globals: space });
   api = {};

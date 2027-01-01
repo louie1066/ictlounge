@@ -45,6 +45,7 @@
     document.querySelectorAll("[data-db]").forEach(function (b) { b.getAttribute("data-db").split(/\s+/).forEach(function (n) { names[n] = 1; }); });
     document.querySelectorAll("[data-task]").forEach(function (b) { (JSON.parse(b.getAttribute("data-task")).db || "").split(/\s+/).forEach(function (n) { if (n) { names[n] = 1; } }); });
     packages = /\bpandas\b/.test(all.join("\n")) ? ["pandas"] : ["numpy"];   // NumPy alone starts sooner
+    if (/\bmatplotlib\b/.test(all.join("\n"))) { packages.push("matplotlib"); }   // only on pages with charts: 4.65 MB more
     Py.load(packages).catch(function () { /* said by tell() */ });
     filesReady = getFiles(Object.keys(names)).catch(function (e) { filesReady = null; last = { name: "nofile", info: { file: e.message } }; tellAll(); throw e; });
     filesReady.catch(function () { /* said above */ });
@@ -217,7 +218,10 @@
         panel.style.setProperty("--dp-lines", Math.max(2, lines));
         pre.scrollLeft = area.scrollLeft;
       };
-      c.clear = function () { c.out.textContent = ""; c.out.hidden = true; c.text = null; c.errorLine = 0; c.paint(); };
+      c.clear = function () {
+        c.out.querySelectorAll(".dp-chart img").forEach(function (i) { URL.revokeObjectURL(i.src); });
+        c.out.textContent = ""; c.out.hidden = true; c.text = null; c.drew = false; c.errorLine = 0; c.paint();
+      };
       function typeText(text) {
         var done = false;
         try { done = document.execCommand("insertText", false, text); } catch (e) { done = false; }
@@ -306,7 +310,8 @@
     function prepare(fresh) {
       var code = text(), quit = new Promise(function (done) { giveUp = function () { done(false); }; });
       start();
-      if (/\bpandas\b/.test(code) && packages.indexOf("pandas") < 0) { packages = ["pandas"]; Py.change(packages).catch(function () { /* said above */ }); }
+      var more = ["pandas", "matplotlib"].filter(function (p) { return new RegExp("\\b" + p + "\\b").test(code) && packages.indexOf(p) < 0; });   // the learner's own code may need more
+      if (more.length) { packages = packages.concat(more); Py.change(packages).catch(function () { /* said above */ }); }
       if (!ready) { say("Your code runs as soon as Python is ready."); }
       var go = (filesReady || Promise.reject(new Error("file"))).then(function () { return Py.load(); }).then(function () {
         return fresh || owner !== ed ? take(ed) : null;
@@ -319,11 +324,23 @@
       c.go.setAttribute("aria-label", (on ? "Stop cell " : "Run cell ") + c.n);
       c.go.disabled = busy && !on;
     }
+    // A chart as a picture, with words for a screen reader and a link that saves it. chart: { png, alt, width } from js/data-worker.js
+    function drawChart(chart) {
+      var fig = el("figure", "dp-chart"), im = el("img"), save = el("a", "", "Save this chart"), size = new DataView(chart.png.buffer, chart.png.byteOffset);
+      im.src = save.href = URL.createObjectURL(new Blob([chart.png], { type: "image/png" }));
+      im.alt = chart.alt;
+      im.width = size.getUint32(16); im.height = size.getUint32(20);   // from the PNG itself: the page keeps the place before the picture shows
+      im.style.width = chart.width + "px";
+      save.download = "chart.png";
+      fig.appendChild(im); fig.appendChild(save);
+      return fig;
+    }
     function runCell(c) {   // resolves the engine's answer
       c.clear();
       c.count.textContent = "Running";
       showRunning(c, true);
       return Py.run(c.n, c.area.value, function (t) {
+        if (t.png) { c.out.appendChild(drawChart(t)); c.out.hidden = false; c.text = null; c.drew = true; return; }   // text after a chart goes below it
         if (!c.text) { c.text = el("pre", "dp-text"); c.out.appendChild(c.text); c.out.hidden = false; }
         c.text.textContent += t;
         c.text.classList.toggle("dp-cols", (c.text.textContent.match(/^.{0,100}\S {2,}\S.{0,100}$/gm) || []).length > 1);   // columns, as info() prints them
@@ -338,7 +355,7 @@
           c.out.appendChild(Py.errorBox(r.error, c.n));
           if (r.error.cell === c.n) { c.errorLine = r.error.line; c.paint(); }
         } else if (r.value) { c.out.appendChild(r.value.kind === "table" ? Py.table(r.value) : el("pre", "dp-text dp-value", r.value.text)); }
-        else if (!c.text) { c.out.appendChild(el("p", "dp-quiet", "Done. This cell has nothing to show.")); }
+        else if (!c.text && !c.drew) { c.out.appendChild(el("p", "dp-quiet", "Done. This cell has nothing to show.")); }
         c.out.hidden = false;
         r.fine = c.ran && !r.error;
         return r;
