@@ -20,7 +20,7 @@ window.ArcheryArt = function (E) {
     D = Math.min(most, window.devicePixelRatio || 1); const now = el.clientWidth + "x" + el.clientHeight + "x" + D; c = el.getContext("2d");
     if (now !== old || el.width !== Math.round(el.clientWidth * D)) {
       old = now; A.W = W = el.clientWidth; A.H = H = el.clientHeight; el.width = Math.round(W * D); el.height = Math.round(H * D); layer = lens = null; butts = [];
-      unit = Math.min(W / 11, Math.max(H / 13.4, Math.min(H / 7, 35))); near = Math.min(H * 0.37, W * 0.335); CX = W * clamp(0.5 + (700 - W) / 1900, 0.5, 0.66); slope = CX - W * 0.5 > W * 0.05 ? 0.6 : 0.42; BACK = FAR / (near / unit - 1);
+      unit = Math.min(W / 12.8, Math.max(H / 15.6, Math.min(H / 8, 30))); near = Math.min(H * 0.37, W * 0.335); CX = W * clamp(0.5 + (700 - W) / 1900, 0.5, 0.66); slope = CX - W * 0.5 > W * 0.05 ? 0.6 : 0.42; BACK = FAR / (near / unit - 1);
       hor = clamp(H * 0.95 - A.EYE * near, H * 0.3, H * 0.44); top = hor + CAM * unit; stand = Math.max(near * 0.4, CX - near * 1.95); if (drawn !== W + "x" + H) { scene = backdrop(); drawn = W + "x" + H; }
     }
     return true;
@@ -29,7 +29,7 @@ window.ArcheryArt = function (E) {
   A.hand = (aim) => { const n = A.tilt(aim), r = REST + ARROW; return { x: (stand + (0.12 + r * Math.cos(n)) * near - CX) / near, y: GROUND + 1.41 + r * Math.sin(n) }; };   // where the tip is when it leaves the string
   A.length = (p, v) => Math.hypot(lerp(ARROW, 0.44, clamp(v * 3, 0, 1)) * P(p.x, p.y, p.z)[2], clamp(v * 3.5, 0, 1) * Math.min(W, H) * 0.16 / scale);   // how long it looks in the scene, v of the way through its flight. It shrinks fast, because it is flying away from us, but never so much that it is hard to see
   A.middle = () => [CX, top];
-  A.close = () => clamp(Math.min(W, H * 0.9) * 0.56 / (unit * 1.2), 1.6, 6.5);   // how far to zoom in on an arrow that hits
+  A.close = () => clamp(Math.min(W, H * 0.9) * 0.56 / (unit * 1.2), 1.6, 7.6);   // how far to zoom in on an arrow that hits
   A.wide = () => clamp(H * 0.5 / (unit * 5), 1.2, 2.4);   // how far to stay zoomed in to show the target and the crowd together
   // zoom: 1 is the whole scene. at: the place on the screen that stays still while everything else grows. shake: pixels.
   A.camera = (zoom, at, shake) => { scale = zoom; at = at || [CX, top]; shake = shake || [0, 0]; c.setTransform(D * zoom, 0, 0, D * zoom, D * (at[0] * (1 - zoom) + shake[0]), D * (at[1] * (1 - zoom) + shake[1])); };
@@ -130,7 +130,7 @@ window.ArcheryArt = function (E) {
     for (let i = 0; i < W / 9; i++) { const q = 0.3 + r() * 0.7, x = r() * W, y = lerp(foot, H, q), s = 0.5 + q * near * 0.008; dot(g, x, y - s, s, r() < 0.6 ? "#fff" : "#ffe14a"); }   // daisies and buttercups
     // The lane: white lines, a line to stand on, and boards that show the distance
     [-1, 1].forEach((s) => { const a = P(s * 1.9, GROUND, FAR + 2), b = P(s * 1.9, GROUND, close), w = 0.05; fill(g, [[a[0] - a[2] * w, a[1]], [a[0] + a[2] * w, a[1]], [b[0] + b[2] * w, b[1]], [b[0] - b[2] * w, b[1]]], "rgba(255,255,255,.72)"); });
-    [80, 70, 60, 50, 40, 30, 20, 10].forEach((z) => {
+    [90, 80, 70, 60, 50, 40, 30, 20, 10].forEach((z) => {
       const p = P(-1.9, GROUND, z), q = P(1.9, GROUND, z); line(g, [p, q], Math.max(0.7, p[2] * 0.014), "rgba(255,255,255,.3)"); if (z % 20) return;
       const a = P(2.1, GROUND, z), u = a[2], h = u * 0.34, w = Math.max(26, u * 0.5), t = w * 0.5, x = a[0] - w / 2, y = a[1] - h - t; if (a[0] + w / 2 > W - 70) return;
       dot(g, a[0] + w * 0.16, a[1], w * 0.45, "rgba(14,50,18,.28)", w * 0.07); line(g, [a, [a[0], a[1] - h]], Math.max(1.5, u * 0.045), "#6b4a2c"); box(g, x, y, w, t, t * 0.18); g.fillStyle = down(g, y, y + t, [[0, "#ffffff"], [1, "#dfe5ee"]]); g.fill(); g.strokeStyle = "#2b3a68"; g.lineWidth = Math.max(1, w * 0.03); g.stroke();
@@ -350,7 +350,7 @@ window.ArcheryArt = function (E) {
   A.cross = (aim, locked) => {
     cross(aim, locked, 12); const r = Math.min(W * 0.19, H * 0.17, 120), x = W < 600 ? W * 0.6 : W * 0.69, y = r + 18, q = r / (unit * 0.86);
     if (!lens) {   // what the scope shows never changes, so it is drawn once
-      const real = c; lens = document.createElement("canvas"); lens.width = lens.height = Math.ceil(r * 2 * D); c = lens.getContext("2d"); c.setTransform(D * q, 0, 0, D * q, D * (r - CX * q), D * (r - top * q)); A.background(); A.crowd(0, "idle", 0); A.target(-1); c = real;
+      const real = c; lens = document.createElement("canvas"); lens.width = lens.height = Math.ceil(r * 2 * D); c = lens.getContext("2d"); c.setTransform(D * q, 0, 0, D * q, D * (r - CX * q), D * (r - top * q)); A.background(); A.crowd(0, "idle", 0); scale = 2; A.target(-1); scale = 1; c = real;   // scale 2: the sharp copy of the target
     }
     c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); c.drawImage(lens, x - r, y - r, r * 2, r * 2); c.translate(x, y); c.scale(q, q); c.translate(-CX, -top); cross(aim, locked, 13 / q); c.restore();
     c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); const f = c.createRadialGradient(x, y, r * 0.72, x, y, r); f.addColorStop(0, "rgba(8,6,30,0)"); f.addColorStop(1, "rgba(8,6,30,.55)"); c.fillStyle = f; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore();

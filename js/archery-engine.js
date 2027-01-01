@@ -19,13 +19,13 @@
       { points: 5, radius: 0.6, name: "Outer ring" }
     ],
     meter: { seconds: 2.4 },       // seconds for the power to go from 0 to 100 and back
-    power: { ideal: 60, good: 3, slowest: 96, fastest: 136 },   // ideal: the arrow flies exactly as high as the aim. good: half the width of the green part of the meter. Arrow speeds at power 0 and 100
+    power: { ideal: 60, good: 3, slowest: 106.7, fastest: 151.1 },   // ideal: the arrow flies exactly as high as the aim. good: half the width of the green part of the meter. Arrow speeds at power 0 and 100
     wind: { strongest: 10, push: 0.05 },  // push: how far one point of wind moves an arrow with the ideal power
     sweep: { wide: 0.66, high: 0.24, seconds: 4.4 }   // the crosshair moves by itself, and a tap stops it. wide and high: how far it goes from the middle. seconds: from left to right and back. Fewer seconds is harder
   };
-  const S = SETTINGS, FAR = 90, G = 9.81, GROUND = -1.3, EDGE = S.rings[S.rings.length - 1].radius;   // FAR: distance to the target. GROUND: the grass, below the middle of the target
+  const S = SETTINGS, FAR = 100, G = 9.81, GROUND = -1.3, EDGE = S.rings[S.rings.length - 1].radius;   // FAR: distance to the target. GROUND: the grass, below the middle of the target
   const START = { x: -1, y: 0.15 }, REACH = { left: -1.15, right: 1.15, low: -0.9, high: 1.05 };   // START: where the arrow leaves the bow. REACH: how far the crosshair can move
-  const BANK = { z: 122, top: 0.9 };   // the grass bank behind the target, which stops most of the arrows that miss
+  const BANK = { z: 134, top: 0.9 };   // the grass bank behind the target, which stops most of the arrows that miss
   const LEAD = 5000;   // time for the "Correct!" message, the wind and a slow connection before a shot on separate devices counts as too late
 
   const inBrowser = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
