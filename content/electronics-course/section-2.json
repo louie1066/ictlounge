@@ -1,0 +1,2251 @@
+{
+ "lessons": [
+  {
+   "id": "voltage-and-the-multimeter",
+   "title": "Voltage and the Multimeter",
+   "summary": "Find out what volts are, then measure a battery and a buzzer with a multimeter.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Voltage is the push",
+     "html": "<p>A battery pushes current round a circuit. The size of the push is called <strong>voltage</strong>.</p><!--term--><p>A small AA battery has 1.5 V. The battery on your bench has 9 V, so it pushes harder.</p>",
+     "image": {
+      "src": "electronics-course/s2-voltage.svg",
+      "alt": "A 1.5 volt battery gives a small push. A 9 volt battery gives a big push",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Voltage",
+       "say": "The push that makes current flow. It is measured in volts (V).",
+       "eg": "A 9 V battery"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "V",
+       "say": "Volts: the size of the push"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which battery gives the biggest push?",
+     "options": [
+      "A 9 V battery",
+      "A 1.5 V battery",
+      "A 3 V battery",
+      "They all push the same"
+     ],
+     "answer": 0,
+     "explain": "More volts means a bigger push. 9 V is the most here."
+    },
+    {
+     "type": "learn",
+     "title": "Meet the multimeter",
+     "html": "<p>You cannot see voltage. A <strong>multimeter</strong> measures it for you and shows a number.</p><!--term--><p>It has two <strong>probes</strong>: one red and one black.</p><!--term--><p>The dial chooses what to measure. On the bench, three buttons do this job: <strong>Volts</strong>, <strong>mA</strong> and <strong>Ohms</strong>. In this lesson you use Volts.</p>",
+     "image": {
+      "src": "electronics-course/s2-multimeter.svg",
+      "alt": "A multimeter with its screen, its dial for V, mA or ohms, a red probe and a black probe",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Multimeter",
+       "say": "A tool that measures voltage, current and resistance.",
+       "eg": "Set it to V for volts"
+      },
+      {
+       "word": "Probe",
+       "say": "A metal tip on a wire from the meter. You touch it on the circuit.",
+       "eg": "Red on +, black on −"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Red probe",
+       "say": "On the + side"
+      },
+      {
+       "code": "Black probe",
+       "say": "On the − side"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Measure the battery",
+     "html": "<p>How big is the push of this battery? Use the meter to find out.</p>",
+     "hint": "Set the meter to Volts. Red goes on +, and black goes on −.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA",
+       "ohm"
+      ],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        }
+       ],
+       "wires": [],
+       "mode": "ohm"
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        }
+       ],
+       "wires": [],
+       "probes": [
+        "p:B1:0",
+        "p:B1:1"
+       ],
+       "mode": "V"
+      },
+      "steps": [
+       {
+        "say": "Tap <b>Volts</b> under the board.",
+        "tap": [
+         "do:V"
+        ],
+        "word": [
+         "volts",
+         "Volts tell you the size of the push."
+        ]
+       },
+       {
+        "say": "Tap the <b>red probe</b>. Then tap the <b>+ dot</b> of the <b>battery</b>.",
+        "tap": [
+         "probe0",
+         "p:B1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>. Then tap the <b>− dot</b> of the <b>battery</b>.",
+        "tap": [
+         "probe1",
+         "p:B1:1"
+        ]
+       },
+       {
+        "say": "Read the number on the meter. Type it in the box under the board. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "How many volts does the meter show?",
+        "unit": "V",
+        "answer": 9,
+        "tol": 2
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "V",
+       "of": "battery",
+       "min": 8.5,
+       "max": 9.2,
+       "label": "Measures the volts of the battery",
+       "fail": "It should show about 9 V."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer to each question",
+       "fail": "Read the number on the meter again."
+      }
+     ],
+     "solution": [
+      "Set the meter to Volts.",
+      "Put the red probe on battery + and the black probe on battery −.",
+      "The meter shows 9.00 V."
+     ],
+     "done": "The battery pushes with 9 volts."
+    },
+    {
+     "type": "learn",
+     "title": "One probe on each side",
+     "html": "<p>You can also measure the push across one part of a circuit.</p><p>Leave the circuit joined up. Touch the red probe on the + side of the part, and the black probe on the − side.</p><p>If you swap the probes, the number has a minus sign in front of it. The size is still right.</p>",
+     "image": {
+      "src": "electronics-course/s2-measure-volts.svg",
+      "alt": "The buzzer stays in its loop. The red probe touches its + side, the black probe touches its − side, and the meter shows 9.0 volts",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Volts",
+       "say": "One probe on each side of the part"
+      },
+      {
+       "code": "−9.00 V",
+       "say": "The probes are the wrong way round"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Measure the buzzer",
+     "html": "<p>Measure the volts across the buzzer. First the switch is off. Then you turn it on.</p>",
+     "hint": "The probes stay on the buzzer the whole time. Only the switch changes.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA",
+       "ohm"
+      ],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 9,
+         "y": 2,
+         "turn": 0,
+         "on": false
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 5,
+         "y": 7,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:Z1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:Z1:1",
+         "b": "p:S1:1",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:S1:0",
+         "b": "p:B1:1",
+         "color": "black"
+        }
+       ],
+       "mode": "ohm"
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "S1",
+         "type": "switch",
+         "x": 9,
+         "y": 2,
+         "turn": 0,
+         "on": true
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 5,
+         "y": 7,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:Z1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:Z1:1",
+         "b": "p:S1:1",
+         "color": "blue"
+        },
+        {
+         "id": "W3",
+         "a": "p:S1:0",
+         "b": "p:B1:1",
+         "color": "black"
+        }
+       ],
+       "probes": [
+        "p:Z1:0",
+        "p:Z1:1"
+       ],
+       "mode": "V"
+      },
+      "steps": [
+       {
+        "say": "Tap <b>Volts</b> under the board.",
+        "tap": [
+         "do:V"
+        ]
+       },
+       {
+        "say": "Tap the <b>red probe</b>. Then tap the <b>+ dot</b> of the <b>buzzer</b>.",
+        "tap": [
+         "probe0",
+         "p:Z1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>. Then tap the <b>− dot</b> of the <b>buzzer</b>.",
+        "tap": [
+         "probe1",
+         "p:Z1:1"
+        ]
+       },
+       {
+        "say": "The switch is off. Read the meter and answer question 1. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Tap the <b>switch</b> to turn it on. The buzzer sounds.",
+        "tap": [
+         "S1"
+        ]
+       },
+       {
+        "say": "Read the meter again and answer question 2. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "Switch off. The meter shows:",
+        "options": [
+         "0 V",
+         "about 5 V",
+         "about 9 V"
+        ],
+        "answer": 0
+       },
+       {
+        "say": "Switch on. The meter shows:",
+        "options": [
+         "0 V",
+         "about 5 V",
+         "about 9 V"
+        ],
+        "answer": 2
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "V",
+       "of": "buzzer",
+       "min": 8.5,
+       "max": 9.2,
+       "label": "Measures the buzzer with the switch on",
+       "fail": "Turn the switch on. The meter should show about 9 V."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer to each question",
+       "fail": "Turn the switch off and on, and read the meter each time."
+      }
+     ],
+     "solution": [
+      "Set the meter to Volts.",
+      "Put red on buzzer + and black on buzzer −.",
+      "Switch off: 0 V. Switch on: about 9 V."
+     ],
+     "done": "With the switch on, the buzzer gets almost the whole push of the battery."
+    },
+    {
+     "type": "quiz",
+     "ask": "A meter on a 9 V battery shows −9.00 V. What happened?",
+     "options": [
+      "The red and black probes are swapped",
+      "The battery is empty",
+      "The meter is broken",
+      "The battery is now a mains socket"
+     ],
+     "answer": 0,
+     "explain": "The minus sign only means that the probes are the wrong way round. Swap them."
+    },
+    {
+     "type": "learn",
+     "title": "Use a real meter (optional)",
+     "html": "<p>A real multimeter works in the same way.</p><ul><li>Push the black lead into the socket marked <strong>COM</strong>.</li><li>Push the red lead into the socket marked <strong>V</strong>.</li><li>Turn the dial to <strong>DC volts</strong>. This is the V with a straight line, and it is the setting for batteries.</li><li>If the dial has numbers, choose the first one above 9 V. It is often 20.</li></ul><p>Measure batteries only. Never put the probes in a wall socket.</p>",
+     "remember": [
+      "Voltage is the push. It is measured in volts (V).",
+      "To measure volts, touch one probe on each side of a part.",
+      "Red probe on the + side, black probe on the − side.",
+      "A minus sign on the screen means the probes are the wrong way round."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "current",
+   "title": "Current",
+   "summary": "Measure current in milliamps, and find out if a buzzer uses it up.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How much current?",
+     "html": "<p>Voltage is the push. Current is the flow. A meter can measure the flow too.</p><p>Current is measured in <strong>amps</strong>.</p><!--term--><p>Small circuits use much less than one amp. So we use <strong>milliamps</strong>. There are 1000 mA in 1 A.</p><!--term-->",
+     "image": {
+      "src": "electronics-course/s2-amps.svg",
+      "alt": "A very short bar for the buzzer, about 20 milliamps, and a long bar for a phone charger, 2 amps or 2000 milliamps",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Amp (A)",
+       "say": "The unit of current.",
+       "eg": "A phone charger can give 2 A"
+      },
+      {
+       "word": "Milliamp (mA)",
+       "say": "A small unit of current. 1000 mA = 1 A.",
+       "eg": "The buzzer uses about 20 mA"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "1 A",
+       "say": "1000 mA"
+      },
+      {
+       "code": "mA to A",
+       "say": "Divide by 1000"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A small motor uses 0.5 A. How many milliamps is that?",
+     "options": [
+      "500 mA",
+      "5 mA",
+      "50 mA",
+      "5000 mA"
+     ],
+     "answer": 0,
+     "explain": "1 A is 1000 mA, so 0.5 A is half of that: 500 mA."
+    },
+    {
+     "type": "learn",
+     "title": "Put the meter in the loop",
+     "html": "<p>To count the flow, all of it must go <strong>through</strong> the meter. So the meter becomes part of the loop.</p><ol><li>Set the meter to <strong>mA</strong>.</li><li>Take out one wire. Now the loop has a gap.</li><li>Put the two probes in the gap.</li></ol><p><strong>Be careful:</strong> on mA, the meter is like a plain wire. Straight across a battery it makes a short circuit, and the fuse in the meter can blow. A fuse is a safety part that breaks when the current is too big.</p>",
+     "image": {
+      "src": "electronics-course/s2-meter-in-loop.svg",
+      "alt": "A loop from battery +, through the meter, through the buzzer and back to battery −. The meter shows 20 milliamps",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "mA",
+       "say": "The meter goes in a gap in the loop"
+      },
+      {
+       "code": "mA on a battery",
+       "say": "Never straight across it"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Measure the current",
+     "html": "<p>How much current does the buzzer use? Put the meter in place of the red wire.</p>",
+     "hint": "Delete the red wire first. Then put the probes on the two dots where it was.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA",
+       "ohm"
+      ],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 5,
+         "y": 6,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:Z1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "p:Z1:1",
+         "color": "black"
+        }
+       ],
+       "mode": "V"
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 5,
+         "y": 6,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "p:Z1:1",
+         "color": "black"
+        }
+       ],
+       "probes": [
+        "p:B1:0",
+        "p:Z1:0"
+       ],
+       "mode": "mA"
+      },
+      "steps": [
+       {
+        "say": "Tap <b>mA</b> under the board.",
+        "tap": [
+         "do:mA"
+        ],
+        "word": [
+         "milliamps",
+         "The short way to write milliamps is mA."
+        ]
+       },
+       {
+        "say": "Tap the <b>red wire</b>. Then tap <b>Delete</b>. The buzzer stops.",
+        "tap": [
+         "W1",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>red probe</b>. Then tap the <b>+ dot</b> of the <b>battery</b>.",
+        "tap": [
+         "probe0",
+         "p:B1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>. Then tap the <b>+ dot</b> of the <b>buzzer</b>. The buzzer sounds again.",
+        "tap": [
+         "probe1",
+         "p:Z1:0"
+        ]
+       },
+       {
+        "say": "Read the meter. Type the number in the box under the board. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "How many milliamps does the meter show?",
+        "unit": "mA",
+        "answer": 19.9,
+        "tol": 4
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "mA",
+       "min": 19,
+       "max": 21,
+       "label": "Measures the current in the loop",
+       "fail": "It should show about 20 mA."
+      },
+      {
+       "type": "works",
+       "on": [
+        "buzzer"
+       ],
+       "label": "Keeps the buzzer working",
+       "fail": "The current must go through the meter and the buzzer."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer to each question",
+       "fail": "Read the number on the meter again."
+      }
+     ],
+     "solution": [
+      "Set the meter to mA.",
+      "Delete the red wire.",
+      "Put red on battery + and black on buzzer +.",
+      "The meter shows 19.9 mA."
+     ],
+     "done": "About 20 mA flows through the meter and the buzzer."
+    },
+    {
+     "type": "learn",
+     "title": "Is the current used up?",
+     "html": "<p>You measured the current before the buzzer. What about after it? Many people think that there is less, because the buzzer used some.</p><p>Now test it. Measure on the other side of the buzzer.</p>",
+     "cheat": [
+      {
+       "code": "One loop",
+       "say": "The same current everywhere"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Measure after the buzzer",
+     "html": "<p>This time, put the meter in place of the black wire. The first meter reading was about 20 mA.</p>",
+     "hint": "The red probe goes on buzzer −. The black probe goes on battery −.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA",
+       "ohm"
+      ],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 5,
+         "y": 6,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:Z1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "p:Z1:1",
+         "color": "black"
+        }
+       ],
+       "mode": "V"
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "Z1",
+         "type": "buzzer",
+         "x": 5,
+         "y": 6,
+         "turn": 0
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:Z1:0",
+         "color": "red"
+        }
+       ],
+       "probes": [
+        "p:Z1:1",
+        "p:B1:1"
+       ],
+       "mode": "mA"
+      },
+      "steps": [
+       {
+        "say": "Tap <b>mA</b> under the board.",
+        "tap": [
+         "do:mA"
+        ]
+       },
+       {
+        "say": "Tap the <b>black wire</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "W2",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Tap the <b>red probe</b>. Then tap the <b>− dot</b> of the <b>buzzer</b>.",
+        "tap": [
+         "probe0",
+         "p:Z1:1"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>. Then tap the <b>− dot</b> of the <b>battery</b>.",
+        "tap": [
+         "probe1",
+         "p:B1:1"
+        ]
+       },
+       {
+        "say": "Read the meter and answer the question. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "After the buzzer, the current is:",
+        "options": [
+         "less than before",
+         "the same as before",
+         "more than before"
+        ],
+        "answer": 1
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "mA",
+       "min": 19,
+       "max": 21,
+       "label": "Measures the current in the loop",
+       "fail": "It should show about 20 mA."
+      },
+      {
+       "type": "works",
+       "on": [
+        "buzzer"
+       ],
+       "label": "Keeps the buzzer working",
+       "fail": "The current must go through the meter and the buzzer."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer to each question",
+       "fail": "Compare the number with 20 mA."
+      }
+     ],
+     "solution": [
+      "Set the meter to mA.",
+      "Delete the black wire.",
+      "Put red on buzzer − and black on battery −.",
+      "The meter shows 19.9 mA again."
+     ],
+     "done": "The current is the same on both sides. The buzzer uses energy, not current."
+    },
+    {
+     "type": "learn",
+     "title": "The same everywhere",
+     "html": "<p>In one loop, there is only one path. All the current that leaves the battery comes back to it.</p><p>So you can put the meter anywhere in the loop. It shows the same number.</p>",
+     "image": {
+      "src": "electronics-course/s2-same-current.svg",
+      "alt": "A battery and a buzzer in a loop. The current is 20 milliamps before the buzzer, after it, and back at the battery",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why must you never put a meter on mA straight across a battery?",
+     "options": [
+      "It makes a short circuit",
+      "It makes the voltage too low to read",
+      "The number has a minus sign",
+      "It makes the battery stronger"
+     ],
+     "answer": 0,
+     "explain": "On mA, the meter is like a plain wire. The current gets very big, and the fuse in the meter can blow."
+    },
+    {
+     "type": "learn",
+     "title": "Use a real meter (optional)",
+     "html": "<p>With a real meter, take the battery out first. Make the gap, put the meter in it, and then put the battery back.</p><ul><li>Choose <strong>DC mA</strong>. If the dial has numbers, start with the biggest mA number.</li><li>Some meters have a special mA socket for the red lead. Look at the words beside the sockets.</li><li>When you finish, put the red lead and the dial back to <strong>V</strong>. Then the next person is safe.</li></ul>",
+     "remember": [
+      "To measure current, make a gap in the loop and put the meter in the gap.",
+      "In one loop, the current is the same everywhere.",
+      "Never put a meter set to mA straight across a battery."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resistance-and-resistors",
+   "title": "Resistance and Resistors",
+   "summary": "See how resistors limit current, read their colour bands and measure them in ohms.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Resistance slows the flow",
+     "html": "<p>Some things are harder for current to flow through than others. This is called <strong>resistance</strong>.</p><!--term--><p>A <strong>resistor</strong> is a small part with a known resistance. You use it to keep the current small, so that other parts are safe.</p><!--term--><p>More ohms means less current.</p>",
+     "image": {
+      "src": "electronics-course/s2-resistance.svg",
+      "alt": "A 470 ohm resistor lets about 19 milliamps through. A 10 kilohm resistor lets less than 1 milliamp through",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Resistance",
+       "say": "How hard it is for current to flow through something. It is measured in ohms (Ω).",
+       "eg": "470 Ω"
+      },
+      {
+       "word": "Resistor",
+       "say": "A part that limits the current.",
+       "eg": "It protects an LED, a small light"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Ω",
+       "say": "Ohms: the unit of resistance"
+      },
+      {
+       "code": "More ohms",
+       "say": "Less current"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Each resistor is joined to the same 9 V battery. Which one lets the least current through?",
+     "options": [
+      "10 000 Ω",
+      "470 Ω",
+      "1000 Ω",
+      "4700 Ω"
+     ],
+     "answer": 0,
+     "explain": "The most ohms gives the least current."
+    },
+    {
+     "type": "learn",
+     "title": "Ohms and kilohms",
+     "html": "<p>Big numbers of ohms are written in <strong>kilohms</strong>. Kilo means 1000.</p><!--term--><p>To change kilohms to ohms, multiply by 1000.</p><ul><li>1 kΩ = 1000 Ω</li><li>4.7 kΩ = 4700 Ω</li><li>10 kΩ = 10 000 Ω</li></ul><p>In a circuit diagram, a resistor is often drawn as a plain box. In some countries it is a zigzag line.</p>",
+     "terms": [
+      {
+       "word": "Kilohm (kΩ)",
+       "say": "1000 ohms.",
+       "eg": "4.7 kΩ = 4700 Ω"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "1 kΩ",
+       "say": "1000 Ω"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Read the colour bands",
+     "html": "<p>A resistor is too small for big writing. So it has <strong>colour bands</strong>.</p><!--term--><p>Hold it with the gold band on the right. Read from the left.</p><ul><li><strong>Bands 1 and 2</strong> are digits.</li><li><strong>Band 3</strong> tells you how many zeros to add.</li><li><strong>The gold band</strong> means that the real value can be up to 5% higher or lower.</li></ul>",
+     "image": {
+      "src": "electronics-course/s2-colour-bands.svg",
+      "alt": "Yellow is 4, violet is 7 and brown adds one zero: 470 ohms. The gold band means 5 percent more or less",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Colour bands",
+       "say": "Coloured stripes that show a resistor's value.",
+       "eg": "Yellow, violet, brown = 470 Ω"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Bands 1 and 2",
+       "say": "Digits"
+      },
+      {
+       "code": "Band 3",
+       "say": "How many zeros"
+      },
+      {
+       "code": "Gold",
+       "say": "Up to 5% higher or lower"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The colour code",
+     "html": "<p>Each colour stands for a digit. You do not have to learn them all. Look them up here.</p><p>Try one: brown, black, red, gold.</p><ul><li>Brown is 1 and black is 0. That makes 10.</li><li>Red is 2, so add two zeros.</li><li>The value is 1000 Ω, or 1 kΩ.</li></ul>",
+     "image": {
+      "src": "electronics-course/s2-colour-code.svg",
+      "alt": "Colour code: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Black 0",
+       "say": "Brown 1, red 2, orange 3, yellow 4"
+      },
+      {
+       "code": "Green 5",
+       "say": "Blue 6, violet 7, grey 8, white 9"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Tap the words to read these bands: yellow, violet, red, gold.",
+     "code": [
+      "Yellow is [[4]] and violet is [[7]].",
+      "Red adds [[two]] zeros.",
+      "The value is [[4700]] ohms."
+     ],
+     "extra": [
+      "one",
+      "470"
+     ],
+     "explain": "4, 7, then two zeros makes 4700 Ω. This is 4.7 kΩ."
+    },
+    {
+     "type": "quiz",
+     "ask": "A resistor has the bands brown, black, orange, gold. What is its value?",
+     "options": [
+      "10 kΩ",
+      "1 kΩ",
+      "100 Ω",
+      "13 kΩ"
+     ],
+     "answer": 0,
+     "explain": "Brown 1, black 0, then three zeros for orange: 10 000 Ω. This is 10 kΩ.",
+     "remember": [
+      "Bands 1 and 2 are digits. Band 3 tells you how many zeros to add. (This is for the four-band resistors in this course.)",
+      "A gold band means the real value can be up to 5% higher or lower."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Measure two resistors",
+     "html": "<p>The meter can measure ohms too. Read the bands first. Then check them with the meter.</p>",
+     "hint": "Set the meter to Ohms. Put one probe on each end of the resistor. Either way round is fine.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA",
+       "ohm"
+      ],
+      "start": {
+       "parts": [
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 3,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 3,
+         "y": 7,
+         "turn": 0,
+         "value": 4700
+        }
+       ],
+       "wires": [],
+       "mode": "V"
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 3,
+         "y": 3,
+         "turn": 0,
+         "value": 470
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 3,
+         "y": 7,
+         "turn": 0,
+         "value": 4700
+        }
+       ],
+       "wires": [],
+       "probes": [
+        "p:R2:0",
+        "p:R2:1"
+       ],
+       "mode": "ohm"
+      },
+      "steps": [
+       {
+        "say": "Tap <b>Ohms</b> under the board.",
+        "tap": [
+         "do:ohm"
+        ]
+       },
+       {
+        "say": "Measure the <b>top resistor</b>. Tap the <b>red probe</b>, then the resistor's <b>left dot</b>.",
+        "tap": [
+         "probe0",
+         "p:R1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>, then the resistor's <b>right dot</b>.",
+        "tap": [
+         "probe1",
+         "p:R1:1"
+        ]
+       },
+       {
+        "say": "Read the meter and answer question 1. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Measure the <b>lower resistor</b>. Tap the <b>red probe</b>, then its <b>left dot</b>.",
+        "tap": [
+         "probe0",
+         "p:R2:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>, then its <b>right dot</b>.",
+        "tap": [
+         "probe1",
+         "p:R2:1"
+        ]
+       },
+       {
+        "say": "The meter shows kΩ now. Answer question 2. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "Top resistor:",
+        "unit": "Ω",
+        "answer": 470,
+        "tol": 5,
+        "fail": "that is not right. Yellow is 4, violet is 7 and brown adds one zero."
+       },
+       {
+        "say": "Lower resistor, in ohms (1 kΩ = 1000 Ω):",
+        "unit": "Ω",
+        "answer": 4700,
+        "tol": 5,
+        "fail": "that is not right. Multiply the kΩ number by 1000."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "asks",
+       "label": "Has the right answer to each question",
+       "fail": "Measure this resistor again."
+      },
+      {
+       "type": "meter",
+       "mode": "ohm",
+       "of": "resistor:4700",
+       "min": 4600,
+       "max": 4800,
+       "label": "Measures the lower resistor",
+       "fail": "It should show about 4.70 kΩ."
+      }
+     ],
+     "solution": [
+      "Set the meter to Ohms.",
+      "The top resistor is 470 Ω.",
+      "The lower resistor is 4.70 kΩ, which is 4700 Ω."
+     ],
+     "done": "The meter agrees with the colour bands."
+    },
+    {
+     "type": "code",
+     "title": "Take the battery out first",
+     "html": "<p>This resistor is joined to a battery. See what happens when you try to measure ohms.</p>",
+     "hint": "The meter sends its own tiny current through the resistor. The battery gets in the way, so take it out.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA",
+       "ohm"
+      ],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 6,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:0",
+         "b": "p:R1:0",
+         "color": "red"
+        },
+        {
+         "id": "W2",
+         "a": "p:B1:1",
+         "b": "p:R1:1",
+         "color": "black"
+        }
+       ],
+       "mode": "V"
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 6,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [],
+       "probes": [
+        "p:R1:0",
+        "p:R1:1"
+       ],
+       "mode": "ohm"
+      },
+      "steps": [
+       {
+        "say": "Tap <b>Ohms</b> under the board.",
+        "tap": [
+         "do:ohm"
+        ]
+       },
+       {
+        "say": "Tap the <b>red probe</b>, then the <b>left dot</b> of the <b>resistor</b>.",
+        "tap": [
+         "probe0",
+         "p:R1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>, then the <b>right dot</b> of the <b>resistor</b>.",
+        "tap": [
+         "probe1",
+         "p:R1:1"
+        ]
+       },
+       {
+        "say": "Look at the warning over the board. The meter shows no number. Tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Tap the <b>battery</b>. Then tap <b>Delete</b>.",
+        "tap": [
+         "B1",
+         "do:delete"
+        ]
+       },
+       {
+        "say": "Now the meter works. Answer the question. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "What is the value, in ohms?",
+        "unit": "Ω",
+        "answer": 1000,
+        "tol": 5,
+        "fail": "that is not right. 1 kΩ is 1000 Ω."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "ohm",
+       "of": "resistor",
+       "min": 980,
+       "max": 1020,
+       "label": "Measures the resistor with no battery",
+       "fail": "It should show about 1000 Ω."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer to each question",
+       "fail": "Read the meter again."
+      }
+     ],
+     "solution": [
+      "Set the meter to Ohms and put the probes on the resistor.",
+      "Take out the battery.",
+      "The meter shows 1000 Ω, which is 1 kΩ."
+     ],
+     "done": "With the battery out, the meter can measure ohms safely."
+    },
+    {
+     "type": "learn",
+     "title": "Nearly right is right",
+     "html": "<p>Real resistors are never perfect. The gold band tells you how close they are.</p><p>5% of 470 is about 23. So a real 470 Ω resistor can measure from about 447 Ω to 493 Ω. That is normal.</p>",
+     "remember": [
+      "More ohms means less current.",
+      "A resistor works either way round.",
+      "Take the battery out before you measure ohms."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ohms-law",
+   "title": "Ohm's Law",
+   "summary": "Use one simple rule to work out current, then check your answer with the meter.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One rule links all three",
+     "html": "<p>Voltage pushes. Resistance holds back. Together they decide the current. The rule is called <strong>Ohm's law</strong>.</p><!--term--><p>In the rule, <strong>V</strong> is voltage, <strong>I</strong> is current and <strong>R</strong> is resistance. Choose the line that starts with the thing you want to find.</p>",
+     "image": {
+      "src": "electronics-course/s2-ohms-law.svg",
+      "alt": "Ohm's law: V = I × R, I = V ÷ R and R = V ÷ I, with volts, amps and ohms",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Ohm's law",
+       "say": "The rule that links voltage, current and resistance.",
+       "eg": "9 V ÷ 1000 Ω = 0.009 A = 9 mA"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "V = I × R",
+       "say": "To find voltage"
+      },
+      {
+       "code": "I = V ÷ R",
+       "say": "To find current"
+      },
+      {
+       "code": "R = V ÷ I",
+       "say": "To find resistance"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Work out a current",
+     "html": "<p>A 9 V battery is joined to a 1000 Ω resistor. How much current flows?</p><ol><li>You want the current, so use I = V ÷ R.</li><li>9 ÷ 1000 = 0.009 A.</li><li>Multiply by 1000 to get milliamps: 9 mA.</li></ol><p>The rule always uses <strong>amps</strong>. Change to milliamps at the end.</p>",
+     "image": {
+      "src": "electronics-course/s2-work-it-out.svg",
+      "alt": "Three steps: 9 volts and 1000 ohms, then 9 ÷ 1000 = 0.009 amps, then 9 milliamps",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "A to mA",
+       "say": "Multiply by 1000"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Tap the numbers to finish. A 9 V battery is joined to a 4500 Ω resistor.",
+     "code": [
+      "Current = [[9]] ÷ [[4500]]",
+      "= [[0.002]] A",
+      "= [[2]] mA"
+     ],
+     "extra": [
+      "500",
+      "20"
+     ],
+     "explain": "9 ÷ 4500 = 0.002 A. Multiply by 1000 to get 2 mA."
+    },
+    {
+     "type": "code",
+     "title": "Predict, then measure",
+     "html": "<p>The resistor has the bands brown, black, red: 1000 Ω. Say what the meter will show <strong>before</strong> you measure.</p>",
+     "hint": "Use I = V ÷ R. 9 ÷ 1000 = 0.009 A. Now change it to mA.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA",
+       "ohm"
+      ],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 6,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:1",
+         "b": "p:R1:1",
+         "color": "black"
+        }
+       ],
+       "mode": "V"
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 6,
+         "turn": 0,
+         "value": 1000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:1",
+         "b": "p:R1:1",
+         "color": "black"
+        }
+       ],
+       "probes": [
+        "p:B1:0",
+        "p:R1:0"
+       ],
+       "mode": "mA"
+      },
+      "steps": [
+       {
+        "say": "Work out the current: 9 V ÷ 1000 Ω. Type it in milliamps in question 1. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Now test it. Tap <b>mA</b> under the board.",
+        "tap": [
+         "do:mA"
+        ]
+       },
+       {
+        "say": "The loop has a gap for the meter. Tap the <b>red probe</b>, then the <b>+ dot</b> of the <b>battery</b>.",
+        "tap": [
+         "probe0",
+         "p:B1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>, then the <b>left dot</b> of the <b>resistor</b>.",
+        "tap": [
+         "probe1",
+         "p:R1:0"
+        ]
+       },
+       {
+        "say": "Read the meter and answer question 2. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "My prediction:",
+        "unit": "mA",
+        "answer": 9,
+        "tol": 2,
+        "fail": "that is not right. 9 ÷ 1000 = 0.009 A. Multiply by 1000 to get mA."
+       },
+       {
+        "say": "Do the meter and the prediction agree?",
+        "options": [
+         "Yes, they are very close",
+         "No, the meter shows about half",
+         "No, the meter shows about double"
+        ],
+        "answer": 0
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "mA",
+       "min": 8.5,
+       "max": 9.5,
+       "label": "Measures the current in the loop",
+       "fail": "It should show about 9 mA."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer to each question",
+       "fail": "Work it out again: volts ÷ ohms, then × 1000."
+      }
+     ],
+     "solution": [
+      "9 ÷ 1000 = 0.009 A = 9 mA.",
+      "Set the meter to mA.",
+      "Put red on battery + and black on the left end of the resistor.",
+      "The meter shows 8.98 mA, so they agree."
+     ],
+     "done": "You predicted a circuit with maths. The tiny difference is normal: the battery and the meter have a little resistance too."
+    },
+    {
+     "type": "code",
+     "title": "Double the ohms",
+     "html": "<p>The top resistor is 1000 Ω. The lower one is 2000 Ω, which is double. What happens to the current?</p>",
+     "hint": "Leave the red probe on battery +. Move only the black probe.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA",
+       "ohm"
+      ],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 5,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 5,
+         "y": 8,
+         "turn": 0,
+         "value": 2000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:1",
+         "b": "p:R1:1",
+         "color": "black"
+        },
+        {
+         "id": "W2",
+         "a": "p:R1:1",
+         "b": "p:R2:1",
+         "color": "blue"
+        }
+       ],
+       "mode": "V"
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 5,
+         "turn": 0,
+         "value": 1000
+        },
+        {
+         "id": "R2",
+         "type": "resistor",
+         "x": 5,
+         "y": 8,
+         "turn": 0,
+         "value": 2000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:1",
+         "b": "p:R1:1",
+         "color": "black"
+        },
+        {
+         "id": "W2",
+         "a": "p:R1:1",
+         "b": "p:R2:1",
+         "color": "blue"
+        }
+       ],
+       "probes": [
+        "p:B1:0",
+        "p:R2:0"
+       ],
+       "mode": "mA"
+      },
+      "steps": [
+       {
+        "say": "Tap <b>mA</b> under the board.",
+        "tap": [
+         "do:mA"
+        ]
+       },
+       {
+        "say": "Tap the <b>red probe</b>, then the <b>+ dot</b> of the <b>battery</b>.",
+        "tap": [
+         "probe0",
+         "p:B1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>, then the <b>left dot</b> of the <b>top resistor</b>.",
+        "tap": [
+         "probe1",
+         "p:R1:0"
+        ]
+       },
+       {
+        "say": "Read the meter and answer question 1. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Tap the <b>black probe</b>, then the <b>left dot</b> of the <b>lower resistor</b>.",
+        "tap": [
+         "probe1",
+         "p:R2:0"
+        ]
+       },
+       {
+        "say": "Read the meter. Answer questions 2 and 3. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "Current with 1000 Ω:",
+        "unit": "mA",
+        "answer": 8.98,
+        "tol": 3
+       },
+       {
+        "say": "Current with 2000 Ω:",
+        "unit": "mA",
+        "answer": 4.49,
+        "tol": 3
+       },
+       {
+        "say": "Double the resistance gives:",
+        "options": [
+         "double the current",
+         "the same current",
+         "half the current"
+        ],
+        "answer": 2
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "mA",
+       "min": 4.2,
+       "max": 4.8,
+       "label": "Measures the 2000 Ω resistor last",
+       "fail": "Move the black probe to the lower resistor. It should show about 4.5 mA."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer to each question",
+       "fail": "Measure this one again."
+      }
+     ],
+     "solution": [
+      "1000 Ω: 8.98 mA.",
+      "2000 Ω: 4.49 mA.",
+      "Double the ohms gives half the current."
+     ],
+     "done": "The push is the same, but the resistance is double. So the current is half."
+    },
+    {
+     "type": "quiz",
+     "ask": "A current of 0.01 A flows through a 500 Ω resistor. How many volts are across it?",
+     "options": [
+      "5 V",
+      "50 V",
+      "0.5 V",
+      "500 V"
+     ],
+     "answer": 0,
+     "explain": "Voltage = current × resistance. 0.01 × 500 = 5 V."
+    },
+    {
+     "type": "learn",
+     "title": "Choose a resistor",
+     "html": "<p>Ohm's law also helps you to choose a part. You have a 9 V battery and you want 3 mA.</p><ol><li>Change mA to A: 3 ÷ 1000 = 0.003 A.</li><li>Use R = V ÷ I.</li><li>9 ÷ 0.003 = 3000 Ω.</li></ol><p>So you need 3000 Ω, or 3 kΩ. In Section 3 you use this to keep an LED safe.</p>",
+     "remember": [
+      "Voltage = current × resistance (V = I × R).",
+      "Current = voltage ÷ resistance. Resistance = voltage ÷ current.",
+      "Use volts, amps and ohms. Change mA to A first: divide by 1000.",
+      "Same voltage, double the resistance: half the current."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mystery-resistors",
+   "title": "Quiz and Project: Mystery Resistors",
+   "summary": "Check what you know, then find the value of three mystery resistors in three ways.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Quiz time",
+     "html": "<p>Here are 10 questions about this section. After them, you solve three mysteries.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does voltage tell you?",
+     "options": [
+      "How big the push is",
+      "How much current flows",
+      "How hot the wire is",
+      "How long the battery lasts"
+     ],
+     "answer": 0,
+     "explain": "Voltage is the push that makes current flow.",
+     "title": "Question 1 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do the probes go to measure the volts of a buzzer?",
+     "options": [
+      "One on each side of the buzzer",
+      "Both on the + side of the buzzer",
+      "In a gap in the loop",
+      "Both on the same wire"
+     ],
+     "answer": 0,
+     "explain": "To measure volts, leave the circuit joined up and touch one probe on each side.",
+     "title": "Question 2 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the meter go to measure current?",
+     "options": [
+      "In a gap in the loop",
+      "Across the battery",
+      "Beside the circuit, not touching it",
+      "One probe on each side of a switch that is on"
+     ],
+     "answer": 0,
+     "explain": "All the current must go through the meter, so it is part of the loop.",
+     "title": "Question 3 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "A loop has a battery and a buzzer. The current before the buzzer is 20 mA. What is it after the buzzer?",
+     "options": [
+      "20 mA",
+      "0 mA",
+      "10 mA",
+      "40 mA"
+     ],
+     "answer": 0,
+     "explain": "In one loop, the current is the same everywhere.",
+     "title": "Question 4 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "How many ohms is 4.7 kΩ?",
+     "options": [
+      "4700 Ω",
+      "47 Ω",
+      "470 Ω",
+      "47 000 Ω"
+     ],
+     "answer": 0,
+     "explain": "Kilo means 1000. 4.7 × 1000 = 4700.",
+     "title": "Question 5 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the value of a resistor with the bands yellow, violet, brown, gold?",
+     "options": [
+      "470 Ω",
+      "47 Ω",
+      "4700 Ω",
+      "741 Ω"
+     ],
+     "answer": 0,
+     "explain": "Yellow 4, violet 7, then one zero for brown.",
+     "title": "Question 6 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "What must you do before you measure ohms in a circuit?",
+     "options": [
+      "Take the battery out",
+      "Turn every switch on",
+      "Add a second battery",
+      "Set the meter to mA"
+     ],
+     "answer": 0,
+     "explain": "The meter uses its own tiny current to measure ohms. A battery gets in the way.",
+     "title": "Question 7 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "A 9 V battery is joined to a 3000 Ω resistor. What is the current?",
+     "options": [
+      "3 mA",
+      "0.3 mA",
+      "27 mA",
+      "30 mA"
+     ],
+     "answer": 0,
+     "explain": "9 ÷ 3000 = 0.003 A. This is 3 mA.",
+     "title": "Question 8 of 10"
+    },
+    {
+     "type": "fill",
+     "ask": "Tap the units to finish.",
+     "code": [
+      "Voltage is measured in [[volts]].",
+      "Current is measured in [[amps]].",
+      "Resistance is measured in [[ohms]]."
+     ],
+     "extra": [
+      "metres",
+      "grams"
+     ],
+     "explain": "V, A and Ω are short for volts, amps and ohms.",
+     "title": "Question 9 of 10: fill in the blanks"
+    },
+    {
+     "type": "fill",
+     "ask": "Tap the words to finish the rules.",
+     "code": [
+      "More ohms means [[less]] current.",
+      "More volts means [[more]] current.",
+      "Voltage = current [[×]] resistance."
+     ],
+     "extra": [
+      "÷",
+      "no"
+     ],
+     "explain": "This is Ohm's law in words.",
+     "title": "Question 10 of 10: fill in the blanks"
+    },
+    {
+     "type": "learn",
+     "title": "Project: three mysteries",
+     "html": "<p>Three resistors have lost their labels. Find the value of each one in a different way.</p><ul><li><strong>Mystery A:</strong> read its colour bands.</li><li><strong>Mystery B:</strong> it has no bands. Measure its ohms.</li><li><strong>Mystery C:</strong> it has no bands, and the meter's Ohms setting is not working. Use Ohm's law.</li></ul>",
+     "image": {
+      "src": "electronics-course/s2-three-ways.svg",
+      "alt": "Three ways to find a resistor's value: read its bands, measure it with a meter, or work it out with R = V ÷ I",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Mystery A: read the bands",
+     "html": "<p>Read the bands from left to right and work out the value. Then check it with the meter.</p>",
+     "hint": "Brown is 1, black is 0 and orange is 3. So write 10 and add three zeros.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA",
+       "ohm"
+      ],
+      "start": {
+       "parts": [
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 4,
+         "turn": 0,
+         "value": 10000
+        }
+       ],
+       "wires": [],
+       "mode": "V"
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "R1",
+         "type": "resistor",
+         "x": 5,
+         "y": 4,
+         "turn": 0,
+         "value": 10000
+        }
+       ],
+       "wires": [],
+       "probes": [
+        "p:R1:0",
+        "p:R1:1"
+       ],
+       "mode": "ohm"
+      },
+      "steps": [
+       {
+        "say": "Look at the bands: brown, black, orange. Type the value in question 1. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Check it. Tap <b>Ohms</b> under the board.",
+        "tap": [
+         "do:ohm"
+        ]
+       },
+       {
+        "say": "Tap the <b>red probe</b>, then the <b>left dot</b> of the <b>resistor</b>.",
+        "tap": [
+         "probe0",
+         "p:R1:0"
+        ]
+       },
+       {
+        "say": "Tap the <b>black probe</b>, then the <b>right dot</b> of the <b>resistor</b>.",
+        "tap": [
+         "probe1",
+         "p:R1:1"
+        ]
+       },
+       {
+        "say": "Does the meter agree with you? Tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "Mystery A, in ohms:",
+        "unit": "Ω",
+        "answer": 10000,
+        "tol": 5,
+        "fail": "that is not right. Write 1 and 0, then add three zeros."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "asks",
+       "label": "Has the right answer to each question",
+       "fail": "Read the bands again."
+      },
+      {
+       "type": "meter",
+       "mode": "ohm",
+       "of": "resistor",
+       "min": 9800,
+       "max": 10200,
+       "label": "Checks the value with the meter",
+       "fail": "It should show about 10 kΩ."
+      }
+     ],
+     "solution": [
+      "Brown 1, black 0, then three zeros: 10 000 Ω.",
+      "The meter shows 10.00 kΩ."
+     ],
+     "done": "Mystery A is 10 kΩ. Two ways gave the same answer."
+    },
+    {
+     "type": "code",
+     "title": "Mystery B: measure it",
+     "html": "<p>Mystery B has no bands. You choose the meter setting this time.</p>",
+     "hint": "You want to know the resistance, and it is measured in ohms.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA",
+       "ohm"
+      ],
+      "start": {
+       "parts": [
+        {
+         "id": "O1",
+         "type": "thing",
+         "x": 5,
+         "y": 4,
+         "turn": 0,
+         "name": "Mystery B",
+         "value": 680
+        }
+       ],
+       "wires": [],
+       "mode": "V"
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "O1",
+         "type": "thing",
+         "x": 5,
+         "y": 4,
+         "turn": 0,
+         "name": "Mystery B",
+         "value": 680
+        }
+       ],
+       "wires": [],
+       "probes": [
+        "p:O1:0",
+        "p:O1:1"
+       ],
+       "mode": "ohm"
+      },
+      "steps": [
+       {
+        "say": "Which setting measures resistance? Tap it.",
+        "tap": [
+         "do:ohm"
+        ]
+       },
+       {
+        "say": "Put the <b>red probe</b> on the <b>left dot</b> of <b>Mystery B</b>.",
+        "tap": [
+         "probe0",
+         "p:O1:0"
+        ]
+       },
+       {
+        "say": "Put the <b>black probe</b> on the <b>right dot</b>.",
+        "tap": [
+         "probe1",
+         "p:O1:1"
+        ]
+       },
+       {
+        "say": "Read the meter and answer the question. Then tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "Mystery B:",
+        "unit": "Ω",
+        "answer": 680,
+        "tol": 3
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "ohm",
+       "of": "thing",
+       "min": 660,
+       "max": 700,
+       "label": "Measures Mystery B in ohms",
+       "fail": "Put one probe on each end."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer to each question",
+       "fail": "Read the meter again."
+      }
+     ],
+     "solution": [
+      "Set the meter to Ohms.",
+      "Put one probe on each end.",
+      "The meter shows 680 Ω."
+     ],
+     "done": "Mystery B is 680 Ω."
+    },
+    {
+     "type": "code",
+     "title": "Mystery C: work it out",
+     "html": "<p>The Ohms setting is not working. But you know that the battery is 9 V, and you can measure the current.</p>",
+     "hint": "Change the mA to A: divide by 1000. Then work out 9 ÷ amps.",
+     "elec": {
+      "board": "loose",
+      "rows": 10,
+      "parts": [],
+      "meter": true,
+      "modes": [
+       "V",
+       "mA"
+      ],
+      "start": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "O1",
+         "type": "thing",
+         "x": 5,
+         "y": 6,
+         "turn": 0,
+         "name": "Mystery C",
+         "value": 3000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:1",
+         "b": "p:O1:1",
+         "color": "black"
+        }
+       ],
+       "mode": "V"
+      },
+      "answer": {
+       "parts": [
+        {
+         "id": "B1",
+         "type": "battery",
+         "x": 2,
+         "y": 2,
+         "turn": 0
+        },
+        {
+         "id": "O1",
+         "type": "thing",
+         "x": 5,
+         "y": 6,
+         "turn": 0,
+         "name": "Mystery C",
+         "value": 3000
+        }
+       ],
+       "wires": [
+        {
+         "id": "W1",
+         "a": "p:B1:1",
+         "b": "p:O1:1",
+         "color": "black"
+        }
+       ],
+       "probes": [
+        "p:B1:0",
+        "p:O1:0"
+       ],
+       "mode": "mA"
+      },
+      "steps": [
+       {
+        "say": "Tap <b>mA</b> under the board.",
+        "tap": [
+         "do:mA"
+        ]
+       },
+       {
+        "say": "Put the <b>red probe</b> on the <b>+ dot</b> of the <b>battery</b>.",
+        "tap": [
+         "probe0",
+         "p:B1:0"
+        ]
+       },
+       {
+        "say": "Put the <b>black probe</b> on the <b>left dot</b> of <b>Mystery C</b>.",
+        "tap": [
+         "probe1",
+         "p:O1:0"
+        ]
+       },
+       {
+        "say": "Read the current and answer question 1. Then tap <b>Next</b>.",
+        "done": "next"
+       },
+       {
+        "say": "Change the current to amps. Then work out 9 ÷ amps, and answer question 2. Tap <b>Next</b>.",
+        "done": "next"
+       }
+      ],
+      "ask": [
+       {
+        "say": "Current:",
+        "unit": "mA",
+        "answer": 3,
+        "tol": 3
+       },
+       {
+        "say": "Mystery C, in ohms:",
+        "unit": "Ω",
+        "answer": 3000,
+        "tol": 5,
+        "fail": "that is not right. 3 mA is 0.003 A. Work out 9 ÷ 0.003."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "meter",
+       "mode": "mA",
+       "min": 2.8,
+       "max": 3.2,
+       "label": "Measures the current through Mystery C",
+       "fail": "It should show about 3 mA."
+      },
+      {
+       "type": "asks",
+       "label": "Has the right answer to each question",
+       "fail": "Use R = V ÷ I, with amps."
+      }
+     ],
+     "solution": [
+      "The meter shows 3.00 mA.",
+      "3 ÷ 1000 = 0.003 A.",
+      "9 ÷ 0.003 = 3000 Ω."
+     ],
+     "done": "Mystery C is 3000 Ω. You found it with maths."
+    },
+    {
+     "type": "learn",
+     "title": "Section 2 complete",
+     "html": "<p>You can now measure volts, milliamps and ohms, read a resistor and use Ohm's law. In Section 3 you build on a breadboard and light your first LED.</p>",
+     "remember": [
+      "You can find a resistor's value in three ways: read its bands, measure its ohms, or use Ohm's law.",
+      "If two ways do not agree, check the meter setting and the band order."
+     ]
+    }
+   ]
+  }
+ ]
+}
