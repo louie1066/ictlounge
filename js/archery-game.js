@@ -4,14 +4,14 @@
 (function () {
   "use strict";
   const BQ = window.BQ, E = window.ArcheryEngine, S = E.SETTINGS, esc = BQ.esc;
-  const EARNED = 1100, GUST = 1500, LOOSE = 0.45, AFTER = 2600, SLOW = 1.7, LAST = 0.8, CRAWL = 0.42;   // EARNED: milliseconds for "Correct!". GUST: how long the wind is shown before the player can aim. LOOSE: seconds to draw the bow before the arrow goes. AFTER: how long the result stays. SLOW: the flight is shown this much slower than it is, so it can be followed
-  // LAST, CRAWL: an arrow that will hit is slowed down again, to this part of its speed, for the last part of its flight
+  const EARNED = 1100, GUST = 1500, LOOSE = 0.45, AFTER = 3600, SLOW = 1.5, LAST = 0.5, CRAWL = 0.32, LOOK = 0.8;   // EARNED: milliseconds for "Correct!". GUST: how long the wind is shown before the player can aim. LOOSE: seconds to draw the bow before the arrow goes. AFTER: how long the result stays. SLOW: the flight is shown this much slower than it is, so it can be followed
+  // LAST, CRAWL: after this part of its flight, an arrow that will hit slows down smoothly to this part of its speed. LOOK: seconds before the camera moves back to show the crowd
   const WHY = { weak: "Too little power. The arrow dropped short.", low: "Too low.", strong: "Too much power. The arrow went over.", high: "Too high.", wide: "Wide of the target.", wind: "The wind blew it wide.", late: "Time ran out. The arrow slipped." };
   const WILD = { weak: "The arrow dropped short.", wide: "The arrow flew wide.", high: "The arrow flew over the target." };
   const points = (n) => BQ.plural(n, "point");
 
   function play(X) {
-    const $ = (s) => X.stage.querySelector(s), art = window.ArcheryArt(E);
+    const $ = (s) => X.stage.querySelector(s), art = window.ArcheryArt(E); art.changed = () => draw();
     let live = null, shot = null, nextTimer = 0, looping = false;   // live: a shot that is being aimed. shot: an arrow that is being shown
     const asking = () => !!X.box.querySelector(".bq-ask");   // "End the game?" is open
 
@@ -75,7 +75,7 @@
       const G = X.view.game, s = G.shot, p = G.players[G.turn], mine = X.mine(), now = performance.now(), gust = GUST;
       const left = X.driver.online ? Math.min(S.timeLimit * 1000, s.until - X.view.now - (now - X.view.got) - gust) : S.timeLimit * 1000;   // less after a reload in the middle of a shot
       live = { seq: X.view.seq, mine: mine, wind: s.wind, aim: { x: 0, y: 0 }, start: Math.random() * 99, t: 0, began: now, opens: now + gust, ends: now + gust + Math.max(2000, left), locked: 0, drawn: null, sent: 0, last: now, open: false };
-      shot = null; $("[data-result]").innerHTML = ""; wind(s.wind, true); BQ.sound.play("gust");
+      shot = null; $("[data-result]").innerHTML = ""; wind(s.wind, true); BQ.sound.play("gust"); BQ.sound.play("murmur", S.timeLimit + 2);
       const act = $("[data-act]"); act.hidden = !mine; act.disabled = true; act.textContent = "Lock aim"; tapper("");
       X.note(mine ? "Look at the wind first." : "Waiting for " + p.name + " to shoot.");
       if (mine && !asking()) $("[data-pitch]").focus({ preventScroll: true });
@@ -111,14 +111,16 @@
     /* ---------- 4. Showing the shot ---------- */
     // s: a shot from js/archery-engine.js. Shows the archer letting go, the flight and the landing. Gives false if the screen has changed meanwhile.
     // How long an arrow is in the air on the screen, and how far through its flight it is after t seconds.
-    const slowed = (s) => s.points && !BQ.calm, airtime = (s) => s.seconds * SLOW * (slowed(s) ? LAST + (1 - LAST) / CRAWL : s.stop);
-    const flown = (s, t) => { const q = t / (s.seconds * SLOW); return clamp(slowed(s) && q > LAST ? LAST + (q - LAST) * CRAWL : q, 0, s.stop); };
+    const slowed = (s) => s.points && !BQ.calm, EASING = 2 * (1 - LAST) / (1 + CRAWL), airtime = (s) => s.seconds * SLOW * (slowed(s) ? LAST + EASING : s.stop);
+    const flown = (s, t) => { const q = t / (s.seconds * SLOW), d = Math.min(EASING, q - LAST); return clamp(slowed(s) && d > 0 ? LAST + d - (1 - CRAWL) * d * d / (2 * EASING) : q, 0, s.stop); };
+    // What the crowd thinks of it
+    const feeling = (s) => (s.points === 40 ? "wild" : s.points === 20 ? "cheer" : s.points ? "clap" : Math.hypot(s.land.x, s.land.y) < 1 && s.why !== "late" ? "ooh" : "aww"), CRY = { wild: ["wow"], cheer: ["cheer"], clap: ["applause", 0.9], ooh: ["ooh"], aww: ["aww"] };
     async function fly(s, who) {
       const was = live; live = null; tapper(""); $("[data-act]").hidden = true; $("[data-pitch]").classList.remove("is-live"); $("[data-ready]").innerHTML = "";
       const own = was && was.mine && was.drawn !== null && was.drawn >= 0;   // this player has just drawn the bow, so the arrow goes at once
       const me = shot = { s: s, who: who, at: performance.now() - (own ? LOOSE * 1000 : 0), colour: X.ring(X.view.game.players[who]).split(":")[1] }, next = async (ms) => { await X.wait(ms); return X.box && shot === me; };
       loop(); if (!own) { BQ.sound.play("pull"); if (!await next(LOOSE * 1000)) return false; }
-      BQ.sound.play("twang"); if (!await next(airtime(s) * 1000)) return false;
+      BQ.sound.play("twang"); BQ.sound.play("hush"); if (!await next(airtime(s) * 1000)) return false;
       if (s.points) { BQ.sound.play("thud"); if (navigator.vibrate) try { navigator.vibrate(s.points === 40 ? [40, 50, 90] : 40); } catch (x) { /* not allowed here */ } } else if (s.stop < 2.19) BQ.sound.play("turf");
       return true;
     }
@@ -133,7 +135,7 @@
       live = null; $("[data-act]").hidden = true; hud(ev.who);
       const big = ev.points === 40 ? "BULLSEYE! +40" : ev.points ? "+" + ev.points : "MISSED! 0", small = ev.points ? (ev.points === 40 ? "" : S.rings[ev.ring].name + ". ") : WHY[ev.why] + " ";
       banner(ev.points ? "is-goal" : "is-missed", big, small + p.name + "'s total: " + ev.total); X.note(p.name + ": " + points(ev.points) + ". Total: " + ev.total + ".");
-      BQ.sound.play(ev.points >= 20 ? "cheer" : ev.points ? "right" : "groan"); if (ev.points === 40) BQ.confetti(X.box, 40);
+      BQ.sound.play(...CRY[feeling(ev)]); if (ev.points === 40) BQ.confetti(X.box, 40);
       await X.wait(AFTER); if (!X.box) return;
       $("[data-result]").innerHTML = ""; shot = null; wind(null); draw();
       if (G.phase === "end") card(false);
@@ -143,7 +145,7 @@
     async function fluffed(ev) {
       const p = X.view.game.players[ev.who]; if (document.hidden || !$("[data-pitch]") || !p) return;
       hud(ev.who); X.note(p.name + ": wrong answer, so the arrow misses."); if (!await fly(ev.wild, ev.who)) return;
-      banner("is-missed", "MISSED! 0", "Wrong answer. " + WILD[ev.wild.why] + " " + p.name + "'s total: " + p.points); BQ.sound.play("groan"); X.note(p.name + ": 0 points. Total: " + p.points + ".");
+      banner("is-missed", "MISSED! 0", "Wrong answer. " + WILD[ev.wild.why] + " " + p.name + "'s total: " + p.points); BQ.sound.play("aww"); X.note(p.name + ": 0 points. Total: " + p.points + ".");
       await X.wait(AFTER); if (!X.box) return;
       $("[data-result]").innerHTML = ""; shot = null; draw();
     }
@@ -167,20 +169,25 @@
       const now = performance.now(), sec = BQ.calm ? 0 : now / 1000, G = X.view.game, s = shot && shot.s, t = shot ? (now - shot.at) / 1000 - LOOSE : 0, colour = shot ? shot.colour : X.ring(G.players[Math.min(G.turn, G.players.length - 1)]).split(":")[1];
       const u = s ? flown(s, t) : 0, landed = s ? t - airtime(s) : -1, breeze = s ? s.wind : live ? live.wind : 2, over = s && s.stop >= 2.19, ease = (v) => v * v * (3 - 2 * v);
       // The bow is not in the same place on every screen, so the path starts at the bow that is drawn and joins the real path by the time it lands.
-      const hand = art.hand(), path = (v) => { const p = E.flightAt(s, v), k = Math.pow(Math.max(0, 1 - v / Math.min(1, s.stop)), 1.5); p.x += (hand.x - E.START.x) * k; p.y += (hand.y - E.START.y) * k; return p; }, tip = s && path(u);
+      // It also leaves in exactly the direction that the bow points.
+      const end = s ? Math.min(1, s.stop) : 1, hand = s && art.hand(s.aim), raw = (v) => { const p = E.flightAt(s, v), k = Math.pow(Math.max(0, 1 - v / end), 1.5); p.x += (hand.x - E.START.x) * k; p.y += (hand.y - E.START.y) * k; return p; };
+      let dip = 0; if (s) { const a = art.P(raw(0)), b = art.P(raw(0.01)); dip = Math.max(0, (a[1] - b[1] - (b[0] - a[0]) * Math.tan(art.tilt(s.aim))) / a[2] / 0.01); }
+      const path = (v) => { const p = raw(v); p.y -= dip * v * Math.pow(Math.max(0, 1 - v / end), 2); return p; }, tip = s && path(u);
       // The camera leaves the archer and moves in on the place where the arrow lands. It jolts when the arrow hits.
       const close = s && !over && !BQ.calm ? ease(clamp((u / s.stop - 0.22) / 0.7, 0, 1)) : 0, hit = landed > 0 && s.points && !BQ.calm, jolt = hit ? Math.exp(-landed * 11) * 7 : 0;
-      if (close) { const to = s.points ? art.middle() : art.P(path(s.stop)), from = art.P(tip), zoom = s.points ? art.close() : 2.8; art.camera(1 + (zoom - 1) * close + (hit ? Math.exp(-landed * 8) * 0.12 : 0), [from[0] + (to[0] - from[0]) * close, from[1] + (to[1] - from[1]) * close], [Math.sin(landed * 95) * jolt, Math.cos(landed * 80) * jolt]); } else art.camera(1);
-      art.background(); art.flag(breeze, sec);
+      if (close) { const to = s.points ? art.middle() : art.P(path(s.stop)), from = art.P(tip), back = ease(clamp((landed - LOOK) / 0.9, 0, 1)), near = s.points ? art.close() : 2.8, zoom = near + (Math.min(near, art.wide()) - near) * back; art.camera(1 + (zoom - 1) * close + (hit ? Math.exp(-landed * 8) * 0.12 : 0), [from[0] + (to[0] - from[0]) * close, from[1] + (to[1] - from[1]) * close], [Math.sin(landed * 95) * jolt, Math.cos(landed * 80) * jolt]); } else art.camera(1);
+      art.background(); art.crowd(sec, landed >= 0 ? feeling(s) : "idle", Math.max(0, landed), s && s.points); art.flag(breeze, sec);
       const arrow = () => {
         if (t <= 0 || landed >= 0 && over) return;
-        const a = path(Math.max(0.02, u)), b = path(Math.max(0, u - 0.02)), quiver = landed > 0 && !BQ.calm ? Math.exp(-landed * 5) * Math.sin(landed * 75) : 0, look = { colour: shot.colour, spin: u * 26, long: 0.8 - 0.4 * close, edge: 1 - close, held: landed < 0 ? ease(clamp(1 - u / 0.4, 0, 1)) : 0 };
-        if (landed < 0) {   // it bends one way and then the other as it leaves the bow, and soon flies straight
-          look.flex = BQ.calm ? 0 : Math.sin(t * 52) * 0.11 * Math.exp(-t * 4.5); if (!BQ.calm) look.trail = [0.13, 0.11, 0.09, 0.07, 0.05, 0.03, 0.01].map((d) => path(Math.max(0, u - d))); art.shade(tip); art.arrow(tip, { x: tip.x - (a.x - b.x), y: tip.y - (a.y - b.y), z: tip.z - (a.z - b.z) }, look); return;
+        // The feathers keep it pointing the way it is moving. It wags from side to side at first, and that dies away.
+        const a = art.P(path(Math.max(0.006, u))), b = art.P(path(Math.max(0, u - 0.006))), way = Math.atan2(a[1] - b[1], a[0] - b[0]), calm = BQ.calm, look = { colour: shot.colour, spin: u * 30 };
+        if (landed < 0) {
+          look.edge = 1 - close; look.flex = calm ? 0 : Math.sin(t * 58) * 0.1 * Math.exp(-t * 5); if (!calm) look.trail = [0.14, 0.12, 0.1, 0.08, 0.06, 0.04, 0.02, 0].map((d) => path(Math.max(0, u - d)));
+          art.shade(tip); art.arrow(tip, way + (calm ? 0 : Math.sin(t * 24) * 0.09 * Math.exp(-t * 3.2)), 0.72 - 0.3 * ease(clamp(u / end, 0, 1)), look); return;
         }
-        look.long = 0; look.hole = s.points > 0; look.flex = quiver * 0.16;   // it has stopped dead, and its tail still shakes
-        const tail = s.points ? { x: tip.x - 0.2 + quiver * 0.035, y: tip.y + 0.17 + quiver * 0.05, z: tip.z } : { x: tip.x - 0.2 + quiver * 0.05, y: tip.y + 0.42, z: tip.z };
-        art.arrow(tip, tail, look); if (!BQ.calm) art.burst(tip, landed, s.points === 40 ? "gold" : s.points ? "straw" : "grass");
+        // It goes in deeper as it stops, and the tail shakes, fast and then slower.
+        const sink = 1 - Math.pow(1 - clamp(landed / 0.09, 0, 1), 3), shake = calm ? 0 : Math.exp(-landed * 4.2) * Math.sin(landed * 92 - landed * landed * 14); look.hole = s.points > 0; look.flex = shake * 0.13; look.spin = s.stop * 30;
+        art.arrow(tip, way + shake * 0.07, 0.42 - (s.points ? 0.13 : 0.08) * sink, look); if (!calm) art.burst(tip, landed, s.points === 40 ? "gold" : s.points ? "straw" : "grass");
       };
       const behind = s && u > 1; if (behind) arrow(); art.rocked(hit ? Math.exp(-landed * 4.5) * Math.sin(landed * 21) * 0.035 : 0, () => { art.target(landed >= 0 && s.points ? s.ring : -1); if (s && !behind && landed >= 0) arrow(); }); if (s && !behind && landed < 0) arrow();
       if (sec && !close) art.breeze(breeze, sec);
