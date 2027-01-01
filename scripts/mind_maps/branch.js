@@ -1,7 +1,7 @@
 // Lays out the tree on both sides of the centre and draws the curved branches.
 const W = 1587, H = 1122, EDGE = 16, TOP = 14, BOTTOM = 14, GUTTER = 120;   // GUTTER: centre line to the topic boxes
 let CX = W / 2;                            // moved left or right to whatever gives the largest text
-const MIN = 10.67, MAXPX = 13;             // 8 pt is the smallest text allowed
+const MIN = 10.67, MAXPX = 14.7;             // 8 pt is the smallest text allowed
 let side = "R";
 const svg = document.getElementById("lines"), nodes = [];
 const PARENT_MAX = [104, 92, 84, 78];        // widest a branch label may be at each level
@@ -71,7 +71,8 @@ function draw() {
   const size = best.size, spare = tryFit(size);
   const cy = (TOP + H - BOTTOM) / 2, s = { R: 1, L: -1 };
   for (const side of ["R", "L"]) {
-    let y = TOP;
+    const alone = TOPICS.filter(t => t.side === side).length === 1;
+    let y = TOP + (alone ? spare[side] / 2 : 0);
     TOPICS.filter(t => t.side === side).forEach(t => { place(t, y); y += t.total + spare[side]; });
   }
   const X = (side, d) => CX + s[side] * d;
