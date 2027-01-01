@@ -99,11 +99,11 @@ lesson("one-column-at-a-time", "One Column at a Time", "Look at the shape of one
   learn("What is in one column?", """A mean hides the shape. Look at the whole column instead.
 @
 @
-Start with a column of words: the station. Which share of the trips start at each one?""", C("Distribution", "normalize=True"),
+Start with a column of words: the station. What share of the trips start at each one?""", C("Distribution", "normalize=True"),
     code=TRIPS + C2 + 's = trips["station"]\ns.value_counts(normalize=True)',
     after=[RUNALL, "Harbour has 0.218 of all trips. That is 22 percent.", "All the shares together add up to 1."],
     cheat=[("value_counts(normalize=True)", "The share of each value.")]),
-  learn("Where do most values lie?", """For a column of numbers, a few values tell you a lot. The value 0.5 gives is the median.
+  learn("Where do most values lie?", """For a column of numbers, a few values tell you a lot. The quantile 0.5 is the median.
 @""", C("quantile"), image="minutes-shape",
     code=TRIPS + C2 + 'm = trips["minutes"]\nm.quantile(\n    [0.05, 0.5, 0.95]\n)',
     after=[RUNALL, "About 90 percent of the trips take from 8 to 61 minutes.", "The middle trip takes 19 minutes."],
@@ -123,7 +123,7 @@ Start with a column of words: the station. Which share of the trips start at eac
   quiz("Predict: which number will this code show? Choose, then run it to check.", "1", "0", "2", "3", why="70 is past the last edge, 60, so it becomes empty. The other three values get a group.",
     code=PD + 'm = pd.Series(\n    [5, 15, 16, 70]\n)\ng = pd.cut(m, [0, 15, 60])\ng.isna().sum()'),
   gaps("Show the share of each station and the value that 95% of the minutes are below.", TRIPS + C2 + 's = trips["station"]\nprint(s.value_counts(\n    [[normalize]]=True\n))\nm = trips["minutes"]\nm.[[quantile]]([[0.95]])', ["95", "share", "mean"], "normalize=True gives shares, and quantile takes a number from 0 to 1."),
-  task("Your turn: members or visitors?", "Which share of the trips are by members and which by visitors? Show both shares on the last line.",
+  task("Your turn: members or visitors?", "What share of the trips are by members, and what share by visitors? Show both shares on the last line.",
     TRIPS + C2 + YOUR, TRIPS + C2 + 'r = trips["rider"]\nr.value_counts(normalize=True)', 'value_counts(normalize=True) on trips["rider"].',
     py("Shows the two shares", SERIES + 'len(_last) == 2 and abs(float(_last["Member"]) - 0.61396) < 0.001 and abs(float(_last["Visitor"]) - 0.38604) < 0.001', 'Use `value_counts(normalize=True)` on the column `rider`.')),
   task("Your turn: the middle half", "The middle half of the trips lies between two values. Show the quantiles 0.25, 0.5 and 0.75 of the minutes.",
@@ -140,7 +140,7 @@ lesson("two-columns-together", "Two Columns Together", "Compare two columns with
     code=TRIPS + C2 + 'pd.crosstab(\n    trips["station"],\n    trips["rider"]\n)',
     after=[RUNALL, "Hospital has 4,302 member trips and only 342 visitor trips.", "Counts are hard to compare, because the stations are not the same size."],
     cheat=[("pd.crosstab(a, b)", "Counts pairs from a and b.")]),
-  learn("A part of what?", """Shares are easier to compare. Which share of each station's trips are by members?
+  learn("A part of what?", """Shares are easier to compare. What share of each station's trips are by members?
 @""", C('normalize="index"'), image="counts-to-shares",
     code=TRIPS + C2 + 'pd.crosstab(\n    trips["station"],\n    trips["rider"],\n    normalize="index"\n)',
     after=[RUNALL, "At Hospital, 93 percent of the trips are by members. At Harbour it is 45 percent.", "Each row adds up to 1. So read it across."],
@@ -166,7 +166,7 @@ corr matches the two columns by their row labels. Here the label is the date."""
   task("Your turn: visitors and temperature", "How strong is r between the number of **visitor** trips on each day and the temperature? The cells above make `temp`. Show r on the last line.",
     TRIPS + C2 + TEMP + C3 + YOUR, TRIPS + C2 + TEMP + C3 + 'r = trips["rider"]\none = trips[r == "Visitor"]\ng = one.groupby("trip_date")\ng.size().corr(temp)', 'Keep the visitor trips, count them per day with groupby and size, then use corr(temp).',
     py("The last line shows r, about 0.88", "abs(float(_last) - 0.885) < 0.006", 'Count the visitor trips for each `trip_date`, then use `.corr(temp)`.')),
-  task("Spot the bug: the wrong way round", "The question is: of the trips at **each station**, which share are by members? This code answers a different question. Fix cell 2.",
+  task("Spot the bug: the wrong way round", "The question is: of the trips at **each station**, what share are by members? This code answers a different question. Fix cell 2.",
     TRIPS + C2 + 'pd.crosstab(\n    trips["station"],\n    trips["rider"],\n    normalize="columns"\n)', TRIPS + C2 + 'pd.crosstab(\n    trips["station"],\n    trips["rider"],\n    normalize="index"\n)', "Which way should the shares add up to 1?",
     py("Each station's row adds up to 1", FRAME + 'abs(float(_last.loc["Hospital", "Member"]) - 0.9264) < 0.001 and abs(float(_last.loc["Harbour", "Member"]) - 0.4468) < 0.001', 'Use `normalize="index"`.')),
   db="trips.csv.gz weather.csv"),
@@ -223,7 +223,7 @@ For the first 6 days there are not 7 days yet, so the result is empty.""", C("ro
   db="trips.csv.gz"),
 
 lesson("outliers-and-odd-days", "Outliers and Odd Days", "Find the odd values, look for the reason and decide what to do with them.",
-  learn("The fence finds too much", """In Data Analysis Intermediate, you met the **fence**. It is Q3 plus 1.5 times the middle half. A value past it is an **outlier**: far from the others.""", image="fence-or-list",
+  learn("The fence finds too much", """In Data Analysis Intermediate, you met the **fence**. First take the middle half of the values: it goes from Q1 (quantile 0.25) to Q3 (quantile 0.75). The fence is Q3 plus 1.5 times the width of this middle half. A value past it is an **outlier**: far from the others.""", image="fence-or-list",
     code=TRIPS + C2 + 'm = trips["minutes"]\nq1 = m.quantile(0.25)\nq3 = m.quantile(0.75)\nfence = q3 + 1.5 * (q3 - q1)\nfence' + C3 + 'out = trips[m > fence]\nprint(len(out))\nout["rider"].value_counts()',
     after=[RUNALL, "The fence is 63 minutes, and 4,184 trips are above it.", "4,174 of them are by visitors, and nearly all are normal long rides.", "So the fence alone does not find the problem."],
     cheat=[("fence = q3 + 1.5 * (q3 - q1)", "The upper fence.")]),
@@ -247,7 +247,7 @@ lesson("outliers-and-odd-days", "Outliers and Odd Days", "Find the odd values, l
     cheat=[("np.where(bad, np.nan, m)", "Empty where bad is True.")]),
   learn("Odd days: what is usual?", """A day can be odd too. To see it, you need to know what is usual.
 @
-Here the usual value is the mean of the last 7 days, today too. A day is odd if it has less than 60 percent of that.""", C("Usual value"),
+Here the usual value is the mean of 7 days: the day itself and the 6 days before it. A day is odd if it has less than 60 percent of that.""", C("Usual value"),
     code=TIME + C2 + WEATHER + C3 + 'day = t.resample("D").size()\nusual = day.rolling(7).mean()\nodd = day < usual * 0.6\nbad = odd.loc["2025"]\nprint(bad.sum())' + C4 + 'dates = bad[bad].index\nrain = w.loc[dates, "rain_mm"]\nprint((rain > 0).sum())\ny = w.loc["2025"]\nwet = y["rain_mm"] > 0\nprint(wet.sum())',
     after=[RUNALL, "In 2025, 12 days had fewer than 60 percent of the usual trips.", "It rained or snowed on all 12. In the whole year, that happened on 112 of 365 days."],
     cheat=[("usual = day.rolling(7).mean()", "The usual value."), ("day < usual * 0.6", "Odd days.")]),
@@ -302,7 +302,7 @@ Before you send it, press **Run all**. Then every number comes from the cells in
   task("Your turn: the weekend share", "Print one sentence with the share of visitors at the weekend, as a percent with no decimals. The cells above make `g`. Let the code write the number.",
     TRIPS + C2 + WEEKEND + "\n" + VIS + '\ng = trips.groupby("weekend")' + C3 + YOUR, TRIPS + C2 + WEEKEND + "\n" + VIS + '\ng = trips.groupby("weekend")' + C3 + 'p = g["visitor"].mean()[True]\nprint(f"Visitors: {p:.0%}.")', 'p = g["visitor"].mean()[True], then print an f-string with {p:.0%}.',
     py("Prints 48%", '"48%" in _out', "Print the share of visitors at the weekend, which is 48%."), has("The code writes the number", r"\{[^{}]*:\.0%\}", "Put the number in an f-string with `:.0%`.")),
-  task("Your turn: a finding about Harbour", "Which share of **all** trips start at Harbour? Print one sentence with the word Harbour and the share as a percent with no decimals.",
+  task("Your turn: a finding about Harbour", "What share of **all** trips start at Harbour? Print one sentence with the word Harbour and the share as a percent with no decimals.",
     TRIPS + C2 + YOUR, TRIPS + C2 + 's = trips["station"]\np = (s == "Harbour").mean()\nprint(f"Harbour: {p:.0%}")', '(trips["station"] == "Harbour").mean() is the share. Print it with {p:.0%}.',
     py("Prints a sentence with Harbour and 22%", '"Harbour" in _out and "22%" in _out', "The sentence needs the word Harbour and the share, 22%."), has("The code writes the number", r"\{[^{}]*:\.0%\}", "Put the number in an f-string with `:.0%`.")),
   task("Spot the bug: the wrong station's number", "The code looks at Market, but the sentence still has the number for Harbour. Fix the print line so that the code writes the number.",
@@ -378,13 +378,13 @@ notes = {"title": "Section 5 notes: Explore the Data",
     ("weekdays and weekends", START + "Then add `\"station\"` to the list of keys and look.", TRIPS + C2 + WEEKEND + C3 + 'keys = ["weekend", "rider"]\ng = trips.groupby(keys)\ng["minutes"].mean()', ["The riders ride as long at the weekend as on weekdays.", "Only the mix of riders changes."]),
     [('day > 5', "This counts only Sunday.", "day > 4"), ('groupby("weekend", "rider")', "Put two keys in a list.", 'groupby(\n    ["weekend", "rider"]\n)'), ('d.dt.dayofweek()', "dayofweek has no brackets.", "d.dt.dayofweek")], REM[1],
     ("Easy", "The first and last date", "What are the first and last dates of the trips?", TRIPS + C2 + YOUR, TRIPS + C2 + 'd = trips["trip_date"]\nprint(d.min())\nprint(d.max())', ["Dates written year first sort in the right order.", "So min and max work on the text."]),
-    ("Medium", "Trips at the weekend", "Which share of the trips are made at the weekend?", TRIPS + C2 + YOUR, TRIPS + C2 + WEEKEND + '\ntrips["weekend"].mean()', ["The mean of True and False is the share of True.", "About a quarter of all trips."]), db="trips.csv.gz"),
+    ("Medium", "Trips at the weekend", "What share of the trips are made at the weekend?", TRIPS + C2 + YOUR, TRIPS + C2 + WEEKEND + '\ntrips["weekend"].mean()', ["The mean of True and False is the share of True.", "About a quarter of all trips."]), db="trips.csv.gz"),
   concept("one-column", "one-column-at-a-time", "One column", "Look at the **distribution** of one column: which values it has, and how often.", C("Distribution", "normalize=True", "quantile", "pd.cut"),
     ["For words, use value_counts with normalize=True.", "For numbers, look at the quantiles.", "Choose edges for groups with pd.cut.", "Check the last edge.", "Count the gaps before and after."], ["minutes-shape", "cut-edges"],
     ("groups of minutes", START + "Then change the edges and watch the counts.", TRIPS + C2 + 'm = trips["minutes"]\nedges = [0, 15, 30, 60, 1500]\nnames = [\n    "short", "medium",\n    "long", "very long"\n]\ng = pd.cut(\n    m, edges, labels=names\n)\ng.value_counts(sort=False)', ["labels gives each group a name.", "Four groups need five edges and four labels."]),
     [("quantile(95)", "quantile needs a share from 0 to 1.", "quantile(0.95)"), ("pd.cut(m, [0, 30, 15])", "Write the edges from small to big.", "pd.cut(m, [0, 15, 30])"), ('labels=["a", "b"]', "Three groups need three labels.", 'labels=["a", "b", "c"]')], REM[2],
     ("Easy", "Longest 1 percent", "Which value do 99 percent of the trips stay below?", TRIPS + C2 + YOUR, TRIPS + C2 + 'm = trips["minutes"]\nm.quantile(0.99)', ["99 percent is 0.99.", "The few trips above it are the longest."]),
-    ("Medium", "Share of bikes", "Which share of the trips did each of the top 5 bikes make?", TRIPS + C2 + YOUR, TRIPS + C2 + 'b = trips["bike_id"]\ns = b.value_counts(\n    normalize=True\n)\ns.head()', ["value_counts sorts from big to small.", "With 245 bikes, each share is small."]), db="trips.csv.gz"),
+    ("Medium", "Share of bikes", "What share of the trips did each of the top 5 bikes make?", TRIPS + C2 + YOUR, TRIPS + C2 + 'b = trips["bike_id"]\ns = b.value_counts(\n    normalize=True\n)\ns.head()', ["value_counts sorts from big to small.", "With 245 bikes, each share is small."]), db="trips.csv.gz"),
   concept("two-columns", "two-columns-together", "Two columns", "Choose the tool by the kind of the two columns: **crosstab**, **groupby** or **corr**.", C("crosstab", 'normalize="index"', "corr"),
     ["Ask what kind each column is.", "Words and words: crosstab.", "Words and numbers: groupby.", "Numbers and numbers: corr.", "Split a strong r and look again."], ["counts-to-shares", "r-within-groups"],
     ("stations and riders", START + "Then take away `normalize` and compare.", TRIPS + C2 + 'pd.crosstab(\n    trips["station"],\n    trips["rider"],\n    normalize="index"\n)', ["Each row adds up to 1.", "Hospital has the biggest share of members."]),

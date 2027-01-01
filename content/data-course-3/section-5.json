@@ -380,7 +380,7 @@
     {
      "type": "learn",
      "title": "What is in one column?",
-     "html": "<p>A mean hides the shape. Look at the whole column instead.</p><!--term--><!--term--><p>Start with a column of words: the station. Which share of the trips start at each one?</p>",
+     "html": "<p>A mean hides the shape. Look at the whole column instead.</p><!--term--><!--term--><p>Start with a column of words: the station. What share of the trips start at each one?</p>",
      "terms": [
       {
        "word": "Distribution",
@@ -416,7 +416,7 @@
     {
      "type": "learn",
      "title": "Where do most values lie?",
-     "html": "<p>For a column of numbers, a few values tell you a lot. The value 0.5 gives is the median.</p><!--term-->",
+     "html": "<p>For a column of numbers, a few values tell you a lot. The quantile 0.5 is the median.</p><!--term-->",
      "terms": [
       {
        "word": "quantile",
@@ -587,7 +587,7 @@
     {
      "type": "code",
      "title": "Your turn: members or visitors?",
-     "html": "<p>Which share of the trips are by members and which by visitors? Show both shares on the last line.</p>",
+     "html": "<p>What share of the trips are by members, and what share by visitors? Show both shares on the last line.</p>",
      "starter": [
       "# Cell 1",
       "import pandas as pd",
@@ -747,7 +747,7 @@
     {
      "type": "learn",
      "title": "A part of what?",
-     "html": "<p>Shares are easier to compare. Which share of each station's trips are by members?</p><!--term-->",
+     "html": "<p>Shares are easier to compare. What share of each station's trips are by members?</p><!--term-->",
      "terms": [
       {
        "word": "normalize=\"index\"",
@@ -1031,7 +1031,7 @@
     {
      "type": "code",
      "title": "Spot the bug: the wrong way round",
-     "html": "<p>The question is: of the trips at <strong>each station</strong>, which share are by members? This code answers a different question. Fix cell 2.</p>",
+     "html": "<p>The question is: of the trips at <strong>each station</strong>, what share are by members? This code answers a different question. Fix cell 2.</p>",
      "starter": [
       "# Cell 1",
       "import pandas as pd",
@@ -1551,7 +1551,7 @@
     {
      "type": "learn",
      "title": "The fence finds too much",
-     "html": "<p>In Data Analysis Intermediate, you met the <strong>fence</strong>. It is Q3 plus 1.5 times the middle half. A value past it is an <strong>outlier</strong>: far from the others.</p>",
+     "html": "<p>In Data Analysis Intermediate, you met the <strong>fence</strong>. First take the middle half of the values: it goes from Q1 (quantile 0.25) to Q3 (quantile 0.75). The fence is Q3 plus 1.5 times the width of this middle half. A value past it is an <strong>outlier</strong>: far from the others.</p>",
      "code": [
       "# Cell 1",
       "import pandas as pd",
@@ -1721,7 +1721,7 @@
     {
      "type": "learn",
      "title": "Odd days: what is usual?",
-     "html": "<p>A day can be odd too. To see it, you need to know what is usual.</p><!--term--><p>Here the usual value is the mean of the last 7 days, today too. A day is odd if it has less than 60 percent of that.</p>",
+     "html": "<p>A day can be odd too. To see it, you need to know what is usual.</p><!--term--><p>Here the usual value is the mean of 7 days: the day itself and the 6 days before it. A day is odd if it has less than 60 percent of that.</p>",
      "terms": [
       {
        "word": "Usual value",
@@ -2324,7 +2324,7 @@
     {
      "type": "code",
      "title": "Your turn: a finding about Harbour",
-     "html": "<p>Which share of <strong>all</strong> trips start at Harbour? Print one sentence with the word Harbour and the share as a percent with no decimals.</p>",
+     "html": "<p>What share of <strong>all</strong> trips start at Harbour? Print one sentence with the word Harbour and the share as a percent with no decimals.</p>",
      "starter": [
       "# Cell 1",
       "import pandas as pd",

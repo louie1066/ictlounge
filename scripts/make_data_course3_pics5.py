@@ -67,7 +67,7 @@ def split_vanishes():
     p += pair(48, (24.6, 28.0), GREY, "")
     p += pair(260, (15.3, 15.3), BLUE, "Members")
     p += pair(460, (41.6, 41.8), AMBER, "Visitors")
-    p += foot("Same in each group: the gap was a mix", y=420, col=GREEN)
+    p += foot("Only the mix of riders changes", y=420, col=GREEN)
     return p
 
 
