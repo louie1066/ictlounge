@@ -1,0 +1,849 @@
+{
+ "title": "Section 5 notes: Explore the Data",
+ "summary": "Step-by-step notes for Section 5: plan an exploration, one and two columns, resample and rolling, outliers and findings in pandas, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "plan",
+   "lesson": "plan-an-exploration",
+   "title": "Plan an exploration",
+   "intro": "<p>Look at data with an open question. Write your guess first, and <strong>split</strong> every difference that you find.</p>",
+   "terms": [
+    {
+     "term": "Exploration",
+     "say": "Looking at data with open questions, before you test or report anything."
+    },
+    {
+     "term": "Guess first",
+     "say": "Writing down what you expect before you run the code."
+    },
+    {
+     "term": "Split",
+     "say": "Working out the same number again for each group."
+    }
+   ],
+   "steps": [
+    "Write the question and your guess.",
+    "Check the rows, the dates and the gaps.",
+    "Work out the numbers for the groups.",
+    "Split them by another column.",
+    "Say what changed, and what stayed."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/guess-then-check.svg",
+     "alt": "A loop with four steps. 1, write a question. 2, write your guess. 3, run the code. 4, compare the result with your guess. Then a new question starts the loop again."
+    },
+    {
+     "src": "data-course-3/split-vanishes.svg",
+     "alt": "Two bar drawings of the mean trip in minutes. For all riders, weekdays have 24.6 and the weekend 28.0. Split by rider, members have 15.3 on weekdays and 15.3 at the weekend, and visitors 41.6 and 41.8. Inside each group the difference is gone."
+    }
+   ],
+   "example": {
+    "title": "weekdays and weekends",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then add <code>\"station\"</code> to the list of keys and look.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"trips.csv\"",
+     "trips = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "d = pd.to_datetime(",
+     "    trips[\"trip_date\"]",
+     ")",
+     "day = d.dt.dayofweek",
+     "trips[\"weekend\"] = day > 4",
+     "",
+     "# Cell 3",
+     "keys = [\"weekend\", \"rider\"]",
+     "g = trips.groupby(keys)",
+     "g[\"minutes\"].mean()"
+    ],
+    "explain": [
+     "The riders ride as long at the weekend as on weekdays.",
+     "Only the mix of riders changes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "day > 5",
+     "why": "This counts only Sunday.",
+     "right": "day > 4"
+    },
+    {
+     "wrong": "groupby(\"weekend\", \"rider\")",
+     "why": "Put two keys in a list.",
+     "right": "groupby(\n    [\"weekend\", \"rider\"]\n)"
+    },
+    {
+     "wrong": "d.dt.dayofweek()",
+     "why": "dayofweek has no brackets.",
+     "right": "d.dt.dayofweek"
+    }
+   ],
+   "remember": [
+    "Write the question and your guess before the code.",
+    "First check the rows, the dates and the gaps.",
+    "When you find a difference, split it by another column. It may disappear."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The first and last date",
+     "task": "<p>What are the first and last dates of the trips?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = trips[\"trip_date\"]",
+      "print(d.min())",
+      "print(d.max())"
+     ],
+     "explain": "<ul><li>Dates written year first sort in the right order.</li><li>So min and max work on the text.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Trips at the weekend",
+     "task": "<p>Which share of the trips are made at the weekend?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "day = d.dt.dayofweek",
+      "trips[\"weekend\"] = day > 4",
+      "trips[\"weekend\"].mean()"
+     ],
+     "explain": "<ul><li>The mean of True and False is the share of True.</li><li>About a quarter of all trips.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz"
+  },
+  {
+   "id": "one-column",
+   "lesson": "one-column-at-a-time",
+   "title": "One column",
+   "intro": "<p>Look at the <strong>distribution</strong> of one column: which values it has, and how often.</p>",
+   "terms": [
+    {
+     "term": "Distribution",
+     "say": "Which values a column has, and how often each one comes up."
+    },
+    {
+     "term": "normalize=True",
+     "say": "Gives each value's share, not its count."
+    },
+    {
+     "term": "quantile",
+     "say": "Gives the value that cuts off this share of the data, counted from the smallest."
+    },
+    {
+     "term": "pd.cut",
+     "say": "Puts numbers into groups. You choose the edges."
+    }
+   ],
+   "steps": [
+    "For words, use value_counts with normalize=True.",
+    "For numbers, look at the quantiles.",
+    "Choose edges for groups with pd.cut.",
+    "Check the last edge.",
+    "Count the gaps before and after."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/minutes-shape.svg",
+     "alt": "How the 99,500 trips with minutes are spread, in steps of 10 minutes: 14,490, then 38,984, 17,605, 11,324, 7,485, 4,536, 2,418, and 2,658 trips longer than 70 minutes. There are many short trips and a few long ones. About 90 percent take from 8 to 61 minutes."
+    },
+    {
+     "src": "data-course-3/cut-edges.svg",
+     "alt": "pd.cut with the edges 0, 15, 30, 60 and 1500 makes four groups. A trip of exactly 15 minutes goes into the left group, over 0 and up to 15. A trip of 16 minutes goes into the next one. A trip longer than the last edge becomes empty, without a warning."
+    }
+   ],
+   "example": {
+    "title": "groups of minutes",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change the edges and watch the counts.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"trips.csv\"",
+     "trips = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "m = trips[\"minutes\"]",
+     "edges = [0, 15, 30, 60, 1500]",
+     "names = [",
+     "    \"short\", \"medium\",",
+     "    \"long\", \"very long\"",
+     "]",
+     "g = pd.cut(",
+     "    m, edges, labels=names",
+     ")",
+     "g.value_counts(sort=False)"
+    ],
+    "explain": [
+     "labels gives each group a name.",
+     "Four groups need five edges and four labels."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "quantile(95)",
+     "why": "quantile needs a share from 0 to 1.",
+     "right": "quantile(0.95)"
+    },
+    {
+     "wrong": "pd.cut(m, [0, 30, 15])",
+     "why": "Write the edges from small to big.",
+     "right": "pd.cut(m, [0, 15, 30])"
+    },
+    {
+     "wrong": "labels=[\"a\", \"b\"]",
+     "why": "Three groups need three labels.",
+     "right": "labels=[\"a\", \"b\", \"c\"]"
+    }
+   ],
+   "remember": [
+    "For words, count the shares. For numbers, look at the quantiles and the groups.",
+    "In pd.cut, the right edge belongs to the group: 15 is in the group 0 to 15.",
+    "A number outside your edges becomes empty, without a warning. Count the gaps before and after."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Longest 1 percent",
+     "task": "<p>Which value do 99 percent of the trips stay below?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "m = trips[\"minutes\"]",
+      "m.quantile(0.99)"
+     ],
+     "explain": "<ul><li>99 percent is 0.99.</li><li>The few trips above it are the longest.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Share of bikes",
+     "task": "<p>Which share of the trips did each of the top 5 bikes make?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "b = trips[\"bike_id\"]",
+      "s = b.value_counts(",
+      "    normalize=True",
+      ")",
+      "s.head()"
+     ],
+     "explain": "<ul><li>value_counts sorts from big to small.</li><li>With 245 bikes, each share is small.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz"
+  },
+  {
+   "id": "two-columns",
+   "lesson": "two-columns-together",
+   "title": "Two columns",
+   "intro": "<p>Choose the tool by the kind of the two columns: <strong>crosstab</strong>, <strong>groupby</strong> or <strong>corr</strong>.</p>",
+   "terms": [
+    {
+     "term": "crosstab",
+     "say": "Counts the rows for each pair of values from two columns."
+    },
+    {
+     "term": "normalize=\"index\"",
+     "say": "Turns each row of a crosstab into shares that add up to 1."
+    },
+    {
+     "term": "corr",
+     "say": "Works out r, the correlation of two columns of numbers."
+    }
+   ],
+   "steps": [
+    "Ask what kind each column is.",
+    "Words and words: crosstab.",
+    "Words and numbers: groupby.",
+    "Numbers and numbers: corr.",
+    "Split a strong r and look again."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/counts-to-shares.svg",
+     "alt": "A crosstab of stations and riders, then the same table with shares. Counts: Harbour has 9,758 member and 12,084 visitor trips, Hospital 4,302 and 342. With normalize=\"index\", each row adds up to 1: Harbour 0.45 and 0.55, Hospital 0.93 and 0.07."
+    },
+    {
+     "src": "data-course-3/r-within-groups.svg",
+     "alt": "Two drawings of the typical trip length of a day against the temperature, for some of the days. With all riders together, the typical trip is longer on warm days, and r is 0.77. With members and visitors apart, both rows of dots stay flat: r is -0.09 for members and -0.07 for visitors."
+    }
+   ],
+   "example": {
+    "title": "stations and riders",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then take away <code>normalize</code> and compare.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"trips.csv\"",
+     "trips = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "pd.crosstab(",
+     "    trips[\"station\"],",
+     "    trips[\"rider\"],",
+     "    normalize=\"index\"",
+     ")"
+    ],
+    "explain": [
+     "Each row adds up to 1.",
+     "Hospital has the biggest share of members."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "crosstab(a, b)",
+     "why": "crosstab belongs to pandas: write pd.",
+     "right": "pd.crosstab(a, b)"
+    },
+    {
+     "wrong": "t.corr()",
+     "why": "corr needs numbers. Choose number columns.",
+     "right": "t.corr(\n    numeric_only=True\n)"
+    },
+    {
+     "wrong": "normalize=\"rows\"",
+     "why": "The word for rows is index.",
+     "right": "normalize=\"index\""
+    }
+   ],
+   "remember": [
+    "Two columns of words: crosstab. Words and numbers: groupby. Two columns of numbers: corr.",
+    "Before you read a share, ask: a part of what?",
+    "A strong r does not say why. Split the data and look again."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Repairs and cost",
+     "task": "<p>Each repair has a <code>problem</code> and a <code>cost</code>. Which tool shows the mean cost for each problem?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "# Cell 2",
+      "g = r.groupby(\"problem\")",
+      "g[\"cost\"].mean()"
+     ],
+     "explain": "<ul><li>Words and numbers: groupby.</li><li>One mean for each problem.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Rain and visitors",
+     "task": "<p>Find r between the number of <strong>visitor</strong> trips per day and the rain.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "w = pd.read_csv(\"weather.csv\")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "temp = w[\"max_temp\"]",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "w = pd.read_csv(\"weather.csv\")",
+      "w = w.drop_duplicates()",
+      "w = w.set_index(\"date\")",
+      "temp = w[\"max_temp\"]",
+      "",
+      "# Cell 3",
+      "r = trips[\"rider\"]",
+      "one = trips[r == \"Visitor\"]",
+      "g = one.groupby(\"trip_date\")",
+      "g.size().corr(w[\"rain_mm\"])"
+     ],
+     "explain": "<ul><li>corr matches the days by date.</li><li>r is below zero: rain goes with fewer visitors.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz weather.csv repairs.csv"
+  },
+  {
+   "id": "time",
+   "lesson": "time-resample-and-rolling",
+   "title": "Follow time",
+   "intro": "<p>With real dates as row labels, <strong>resample</strong> groups by time and <strong>rolling</strong> makes a moving window.</p>",
+   "terms": [
+    {
+     "term": "parse_dates",
+     "say": "Tells read_csv which columns hold dates."
+    },
+    {
+     "term": "Date index",
+     "say": "Dates as row labels. Then you can ask for a whole month or year."
+    },
+    {
+     "term": "resample",
+     "say": "Groups the rows by day, week or month. Empty days are there too, with 0."
+    },
+    {
+     "term": "rolling",
+     "say": "Works with a window of rows that moves down the table."
+    }
+   ],
+   "steps": [
+    "Open the file with parse_dates.",
+    "Make the dates the row labels.",
+    "Choose the step: D, W or MS.",
+    "Check whether the first and last step are full.",
+    "Sort by date before rolling."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/empty-days.svg",
+     "alt": "Lighthouse in April 2026, counted in two ways. groupby goes from 12 April, with 11 trips, straight to 25 May, with 16 trips: the closed days are left out. resample also lists 13 April and 14 April, with 0 trips."
+    },
+    {
+     "src": "data-course-3/rolling-window.svg",
+     "alt": "A window of three rows moves down the numbers 4, 8, 6, 10, 2 and 12. The first two results are empty. Then come the means 6, 8, 6 and 8."
+    }
+   ],
+   "example": {
+    "title": "trips each month",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change <code>MS</code> into <code>W</code> and look at the ends.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "t = pd.read_csv(",
+     "    \"trips.csv\",",
+     "    parse_dates=[\"trip_date\"]",
+     ")",
+     "t = t.set_index(\"trip_date\")",
+     "",
+     "# Cell 2",
+     "t.resample(\"MS\").size()"
+    ],
+    "explain": [
+     "One row for each month.",
+     "The label is the first day of the month."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "resample(\"M\")",
+     "why": "pandas does not know this word. Use MS.",
+     "right": "resample(\"MS\")"
+    },
+    {
+     "wrong": "resample(\"D\")",
+     "why": "Without real dates as labels, this stops.",
+     "right": "t.set_index(\"trip_date\")"
+    },
+    {
+     "wrong": "rolling(7)",
+     "why": "A window needs a tool.",
+     "right": "rolling(7).mean()"
+    }
+   ],
+   "remember": [
+    "groupby leaves out a day with no trips. resample shows it with 0.",
+    "The first and the last week or month can be too short. Count the days before you compare.",
+    "rolling follows the order of the rows, so sort by date first."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Trips in one month",
+     "task": "<p>How many trips were made in March 2025?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "len(t.loc[\"2025-03\"])"
+     ],
+     "explain": "<ul><li>loc takes a whole month.</li><li>Write the year and the month.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Weekly at Park",
+     "task": "<p>Count the trips of Park for each week of 2025. Show the first five weeks.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "t = pd.read_csv(",
+      "    \"trips.csv\",",
+      "    parse_dates=[\"trip_date\"]",
+      ")",
+      "t = t.set_index(\"trip_date\")",
+      "",
+      "# Cell 2",
+      "one = t[",
+      "    t[\"station\"] == \"Park\"",
+      "]",
+      "w = one.resample(\"W\").size()",
+      "w.loc[\"2025\"].head()"
+     ],
+     "explain": "<ul><li>Each label is a Sunday.</li><li>The first week has only 5 days, because the year starts on a Wednesday.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz"
+  },
+  {
+   "id": "outliers",
+   "lesson": "outliers-and-odd-days",
+   "title": "Odd values",
+   "intro": "<p>An odd value can be a mistake or a real event. Ask <strong>where, when and who</strong>, then look for the reason.</p>",
+   "terms": [
+    {
+     "term": "Usual value",
+     "say": "What you expect on a normal day, so that you can see what is odd."
+    },
+    {
+     "term": "Log",
+     "say": "A list of what happened, and when."
+    },
+    {
+     "term": "np.nan",
+     "say": "An empty value that you write yourself."
+    }
+   ],
+   "steps": [
+    "Sort and look at the top.",
+    "Ask where, when and who.",
+    "Read the log, or ask a person.",
+    "Wrong value: make it empty. Real: keep it.",
+    "Say how many you changed."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/fence-or-list.svg",
+     "alt": "Two ways to look for odd trips. The fence at 63 minutes marks 4,184 trips, mostly normal long rides. The sorted list shows 14 trips from 1,215 to 1,433 minutes, then a big gap, and the next trip takes 274 minutes."
+    }
+   ],
+   "example": {
+    "title": "the longest trips",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change 1200 into 63 and look at the number.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"trips.csv\"",
+     "trips = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "odd = trips[",
+     "    trips[\"minutes\"] > 1200",
+     "]",
+     "odd[\"station\"].value_counts()"
+    ],
+    "explain": [
+     "All odd trips start at Market.",
+     "This tells you where to look."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "trips[m <= 1200]",
+     "why": "This takes rows out, also the empty ones.",
+     "right": "np.where(bad, np.nan, m)"
+    },
+    {
+     "wrong": "m[bad] = 0",
+     "why": "Zero is not the same as empty.",
+     "right": "np.where(\n    bad, np.nan, m\n)"
+    },
+    {
+     "wrong": "np.nan()",
+     "why": "nan is not a function.",
+     "right": "np.nan"
+    }
+   ],
+   "remember": [
+    "Ask where, when and who. Then look for a reason outside the data.",
+    "If the value is wrong, make it empty and keep the row. If it is real, keep it and report it.",
+    "Keep the old column, and say how many values you changed."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Read the log",
+     "task": "<p>Show all the notes about Lighthouse.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "log = pd.read_csv(\"log.csv\")",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "log = pd.read_csv(\"log.csv\")",
+      "# Cell 2",
+      "s = log[\"station\"]",
+      "log[s == \"Lighthouse\"]"
+     ],
+     "explain": "<ul><li>Two notes: closed and open again.</li><li>The dates match the gap in the data.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The middle trip",
+     "task": "<p>Make the odd minutes empty. Then show the median and the mean of all trips.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "trips = pd.read_csv(",
+      "    \"trips.csv\"",
+      ")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "trips = pd.read_csv(",
+      "    \"trips.csv\"",
+      ")",
+      "",
+      "# Cell 2",
+      "m = trips[\"minutes\"]",
+      "bad = m > 1200",
+      "trips[\"clean\"] = np.where(",
+      "    bad, np.nan, m",
+      ")",
+      "c = trips[\"clean\"]",
+      "print(c.median())",
+      "print(c.mean())"
+     ],
+     "explain": "<ul><li>The median does not move: it stays at 19.</li><li>The mean moves a little, to 25.3.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz log.csv"
+  },
+  {
+   "id": "findings",
+   "lesson": "write-down-what-you-found",
+   "title": "Write findings",
+   "intro": "<p>A <strong>finding</strong> says what you saw, how big it is, and what you compared it with.</p>",
+   "terms": [
+    {
+     "term": "Finding",
+     "say": "One sentence that says what you saw, how big it is, and what you compared it with."
+    },
+    {
+     "term": "Number format",
+     "say": "The part after the colon in an f-string. It says how a number looks."
+    },
+    {
+     "term": "Typed number",
+     "say": "A number that you type into your text by hand. It stays the same when the data changes."
+    }
+   ],
+   "steps": [
+    "Write what you saw.",
+    "Add how big it is.",
+    "Add what you compared it with.",
+    "Let the code write the numbers.",
+    "Say what you do not know."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/finding-parts.svg",
+     "alt": "A finding sentence with its parts marked. What you saw: visitors take a bigger part of the trips at the weekend. How big it is: 48 percent. What you compare it with: 35 percent on weekdays. Then one thing that you do not know: why."
+    }
+   ],
+   "example": {
+    "title": "a finding from code",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change <code>Market</code> into <code>Park</code>.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"trips.csv\"",
+     "trips = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "s = trips[\"station\"]",
+     "mk = s == \"Market\"",
+     "p = mk.mean()",
+     "n = mk.sum()",
+     "print(",
+     "    f\"Market: {n:,} trips, \"",
+     "    f\"{p:.0%} of all.\"",
+     ")"
+    ],
+    "explain": [
+     "The code writes both numbers.",
+     "The sentence changes with the station."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "\"{n:,} trips\"",
+     "why": "Without the f, the braces stay as text.",
+     "right": "f\"{n:,} trips\""
+    },
+    {
+     "wrong": "f\"{p:.0}%\"",
+     "why": "The percent sign goes inside the braces.",
+     "right": "f\"{p:.0%}\""
+    },
+    {
+     "wrong": "print(\"48%\")",
+     "why": "A typed number does not move.",
+     "right": "print(f\"{p:.0%}\")"
+    }
+   ],
+   "remember": [
+    "Let the code write the numbers in your sentence.",
+    "Say what you do not know too.",
+    "Press Run all before you share. The result must come from the cells in order."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A number with commas",
+     "task": "<p>Print the number of all trips with a comma.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "print(f\"{len(trips):,} trips\")"
+     ],
+     "explain": "<ul><li>The format goes after the colon.</li><li>It shows 100,000.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A finding about repairs",
+     "task": "<p>Print the share of repairs that are about <code>Chain</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "r = pd.read_csv(\"repairs.csv\")",
+      "# Cell 2",
+      "x = r[\"problem\"] == \"Chain\"",
+      "p = x.mean()",
+      "print(f\"Chain: {p:.0%}\")"
+     ],
+     "explain": "<ul><li>The mean of a mask is a share.</li><li>The code writes the number.</li></ul>"
+    }
+   ],
+   "db": "trips.csv.gz repairs.csv"
+  }
+ ]
+}

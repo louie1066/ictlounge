@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A window of three rows moves down the numbers 4, 8, 6, 10, 2 and 12. The first two results are empty. Then come the means 6, 8, 6 and 8.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A window that moves down</text>
+  <text x="126" y="82" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">values</text>
+  <text x="520" y="82" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">mean of 3</text>
+  <rect x="86" y="96" width="80" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="126.0" y="124.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <rect x="480" y="96" width="80" height="42" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="520.0" y="124.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NaN</text>
+  <rect x="86" y="146" width="80" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="126.0" y="174.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">8</text>
+  <rect x="480" y="146" width="80" height="42" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="520.0" y="174.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NaN</text>
+  <rect x="86" y="196" width="80" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="126.0" y="224.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <rect x="480" y="196" width="80" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="520.0" y="224.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6.0</text>
+  <rect x="86" y="246" width="80" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="126.0" y="274.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10</text>
+  <rect x="480" y="246" width="80" height="42" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="520.0" y="274.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">8.0</text>
+  <rect x="86" y="296" width="80" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="126.0" y="324.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="480" y="296" width="80" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="520.0" y="324.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6.0</text>
+  <rect x="86" y="346" width="80" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="126.0" y="374.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">12</text>
+  <rect x="480" y="346" width="80" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="520.0" y="374.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">8.0</text>
+  <rect x="76" y="142" width="100" height="150" rx="10" fill="none" stroke="#b45309" stroke-width="5"/>
+  <path d="M188 267H468" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="328" y="252" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">(8 + 6 + 10) / 3 = 8</text>
+  <text x="328" y="118" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">the first two have</text>
+  <text x="328" y="142" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">not enough rows</text>
+  <text x="328" y="320" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">then the window</text>
+  <text x="328" y="344" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">moves down one row</text>
+  <rect x="16" y="412" width="608" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">day.rolling(3).mean()</text>
+</svg>

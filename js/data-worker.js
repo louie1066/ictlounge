@@ -127,6 +127,10 @@ def show(v):
     pd = sys.modules.get("pandas")
     if type(v).__name__ in ("DataFrameGroupBy", "SeriesGroupBy"):   # groups, and no tool after groupby
         return {"kind": "text", "text": "The groups are ready, but a tool is missing. Add one after groupby, such as .size() or .sum()."}
+    if type(v).__name__.endswith("Resampler"):   # resample, and no tool after it
+        return {"kind": "text", "text": "The groups are ready, but a tool is missing. Add one after resample, such as .size() or .mean()."}
+    if type(v).__name__ == "Rolling":
+        return {"kind": "text", "text": "The window is ready, but a tool is missing. Add one after rolling, such as .mean() or .sum()."}
     if pd and isinstance(v, (pd.DataFrame, pd.Series)):
         series = isinstance(v, pd.Series)
         t = v.to_frame() if series else v
