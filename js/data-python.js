@@ -11,7 +11,7 @@
   /* ---------- 1. The engine ---------- */
 
   var LIMIT = 30000;   // ms for one job, not counting the start of Python
-  var SRC = new URL("data-worker.js?v=7", document.currentScript.src).href;
+  var SRC = new URL("data-worker.js?v=8", document.currentScript.src).href;
   var worker = null, ready = null, settle = null, jobs = {}, nextId = 1, wanted = ["pandas"], folder = {};
   var api = { onstate: null, startMs: 0 };
 
@@ -87,6 +87,8 @@
     var did = e.near ? " Did you mean " + e.near + "?" : "", m = e.message || "";
     switch (e.type) {
     case "NameError":
+      if (e.name === "stats") { return "Python does not know stats yet. First run a cell with: from scipy import stats"; }
+      if (e.name === "rng") { return "Python does not know rng yet. First make it: rng = np.random.default_rng(1)"; }
       if (LIBS[e.name]) { return "Python does not know " + e.name + " yet. First run a cell with: import " + LIBS[e.name] + " as " + e.name; }
       return "Python does not know the name " + e.name + "." + (did || " If you make it in another cell, run that cell first. If not, check the spelling.");
     case "KeyError":
@@ -97,7 +99,12 @@
       return "There is no column or label called " + e.name + "." + (did || " Check the spelling and the capital letters.");
     case "FileNotFoundError": return "There is no file called " + e.name + "." + (did || " Check the file name.");
     case "ModuleNotFoundError": return "There is no library called " + e.name + " here." + did;
+    case "ImportError": return /from 'scipy'/.test(m) ? "Write: from scipy import stats" : "There is no tool with this name in that library. Check the spelling.";
+    case "NotImplementedError": return /small SciPy/.test(m) ? "This page has a small SciPy with the common tests. This tool is not in it." : "Read the last line of the message. It says what went wrong.";
     case "AttributeError":
+      if (/^'(function|method)' object/.test(m)) { return "Round brackets are missing. Write them after the name of the tool, such as r.confidence_interval()."; }
+      if (/^module 'scipy/.test(m) && !e.near) { return "stats has no tool called " + e.name + " here. Check the spelling. This page has a small SciPy with the common tests."; }
+      if (/^module 'numpy'/.test(m) && e.name === "default_rng") { return "Write np.random.default_rng(1)."; }
       var tool = /GroupBy' object has no attribute '(\w+)'|^'(\w+)' is not a valid function/.exec(m);
       if (/^'numpy\.ndarray'/.test(m) && /^(plot|bar|barh|hist|scatter|legend|set_\w+)$/.test(e.name)) { return "axs holds several charts. Choose one with axs[0, 0], or use axs.flat in a loop."; }
       if (/got an unexpected keyword argument 'colour'/.test(m)) { return "Write color. Python uses the American spelling here."; }
@@ -119,6 +126,13 @@
     case "ZeroDivisionError": return "You cannot divide by zero.";
     case "IndexError": return "There is no value at this position. Positions start at 0.";
     case "TypeError":
+      var key = /unexpected keyword argument '(\w+)'\. Did you mean '(\w+)'/.exec(m);
+      if (key) { return "This tool has no setting called " + key[1] + ". Did you mean " + key[2] + "?"; }
+      if (/^'numpy\.\w+' object is not callable/.test(m)) { return "This is a number, not a tool. Leave out the round brackets after it."; }
+      if (/^ttest_ind\(\) missing/.test(m)) { return "ttest_ind needs two groups: stats.ttest_ind(a, b)"; }
+      if (/^crosstab\(\) missing/.test(m)) { return "crosstab needs two columns, with a comma between them."; }
+      if (/between instances of '\w+Result'/.test(m)) { return "r holds several numbers. Compare the p-value: r.pvalue < 0.05"; }
+      if (/chi2_contingency/.test(e.code) && /between instances of/.test(m)) { return "chi2_contingency needs one table of counts. Make it with pd.crosstab first."; }
       if (/^'Text' object is not callable/.test(m) && /\.title\s*\(/.test(e.code)) { return "To write a title, use ax.set_title(\"...\")."; }
       if (/Only valid with DatetimeIndex/.test(m)) { return "resample needs real dates as row labels. Use parse_dates, then set_index."; }
       var op = /does not support operation '(\w+)'|reduction '(\w+)' with string/.exec(m);
@@ -134,6 +148,7 @@
       return "These two tables cannot be joined like this. Check the keys.";
     case "IntCastingNaNError": return "Whole numbers cannot hold missing values. Leave out those rows with dropna first, or keep the decimals.";
     case "ValueError":
+      if (/expected frequencies has a zero/.test(m)) { return "One row or column of this table has only zeros. Take it out first."; }
       if (/^x and y must (have same first dimension|be the same size)|^shape mismatch: objects cannot be broadcast/.test(m)) { return "The two lists do not have the same length."; }
       if (/^'c' argument has \d+ elements/.test(m)) { return "c needs one number for each dot."; }
       if (/^'c' argument must be a color.*, not [^']/.test(m)) { return "c needs one number for each dot. For one colour, write color=\"navy\"."; }
