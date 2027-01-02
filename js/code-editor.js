@@ -590,6 +590,7 @@
       "window.onerror=function(m,u,l){s({type:\"error\",message:String(m),line:l});return false;};" +
       "document.addEventListener(\"error\",function(e){var t=e.target;if(t&&t.tagName===\"IMG\"){" +
       "var v=t.getAttribute(\"src\")||\"\";s({type:\"img\",src:v.indexOf(\"" + MISSING + "\")===0?decodeURIComponent(v.slice(" + MISSING.length + ")):v.indexOf(\"data:\")===0?\"\":v});}},true);" +
+      "window.addEventListener(\"submit\",function(e){e.preventDefault();});" +   // after the page's own listeners: the preview stays on the page
       "document.addEventListener(\"click\",function(e){var a=e.target&&e.target.closest?e.target.closest(\"a[href]\"):null;if(!a){return;}" +
       "var h=a.getAttribute(\"href\")||\"\";" +
       "if(/^(?:https?:)?\\/\\//i.test(h)){var u=h.indexOf(\"//\")===0?\"https:\"+h:h;if(a.getAttribute(\"target\")!==\"_blank\"){e.preventDefault();window.open(u,\"_blank\");}s({type:\"ext\",href:u});return;}" +
@@ -623,8 +624,9 @@
       .replace(/<link\b[^>]*\bhref\s*=\s*(["'])(?:\.\/)?style\.css\1[^>]*>/gi, "")
       .replace(/<script\b[^>]*\bsrc\s*=\s*(["'])(?:\.\/)?script\.js\1[^>]*>\s*<\/script>/gi, "");
     // <base>: without it, a jump link (href="#visit") would load this whole website inside the preview. The same line is in js/html-course.js.
+    // form-action: the preview allows forms, so a "submit" listener works, but no form can send anything.
     var page = assemble(swapNames(html),
-      "<base href=\"about:srcdoc\">" + reporterScript(id) + "\n<style>\n" + swapNames(css) + "\n</style>\n", scriptTag);
+      "<base href=\"about:srcdoc\"><meta http-equiv=\"Content-Security-Policy\" content=\"form-action 'none'\">" + reporterScript(id) + "\n<style>\n" + swapNames(css) + "\n</style>\n", scriptTag);
     var at = page.lastIndexOf(scriptTag);
     jsStartLine = at === -1 ? 0 : page.slice(0, at + "<script>\n".length).split("\n").length - 1;
     return page;

@@ -1,0 +1,67 @@
+<h2>You will add</h2>
+<ul><li>A better check in the form</li><li>A clear outline for people who use a keyboard</li></ul>
+<p>Course lessons that match: <a href="../js-course/and-or-not.html">And, Or, Not</a>, <a href="../js-course/checking-input.html">Checking Input</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photos are missing, press <strong>Open ZIP</strong> and choose your last ZIP.</p></aside>
+<h2>Read an error message</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>In the <strong>JavaScript</strong> tab, find the line that starts with <code>moreButton.addEventListener</code>. Change the capital <code>B</code> to a small <code>b</code>.</p><p class="sg-note">You are making a mistake on purpose, to see what happens.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="5">const moreButton = document.querySelector("#more-button");
+</span><span class="ln" data-n="6">const moreText = document.querySelector("#more-text");
+</span><mark class="ln" data-n="7">morebutton.addEventListener("click", function () {
+</mark><span class="ln" data-n="8">  moreText.hidden = !moreText.hidden;
+</span><span class="ln" data-n="9">  if (moreText.hidden) {
+</span></code></pre></figure></li>
+<li data-n="2"><div class="sg-words"><p>Press <strong>Run</strong>.</p><p class="sg-note">The message gives the line number and the name that the computer does not know. Now click <strong>Menu</strong>. It does not work either. JavaScript stops at the first mistake, so the code below it never runs.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/test-and-fix-02-code.webp" alt="The JavaScript code box. Line 7 is framed: morebutton.addEventListener(&quot;click&quot;, function () {" width="440" height="290" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/test-and-fix-02-page.webp" alt="The end of the preview. A red message under the preview says: JavaScript error on line 7, Uncaught ReferenceError: morebutton is not defined." width="434" height="292" loading="lazy" decoding="async"></div></li>
+<li data-n="3"><div class="sg-words"><p>Change the small <code>b</code> back to a capital <code>B</code>.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="5">const moreButton = document.querySelector("#more-button");
+</span><span class="ln" data-n="6">const moreText = document.querySelector("#more-text");
+</span><mark class="ln" data-n="7">moreButton.addEventListener("click", function () {
+</mark><span class="ln" data-n="8">  moreText.hidden = !moreText.hidden;
+</span><span class="ln" data-n="9">  if (moreText.hidden) {
+</span></code></pre></figure></li>
+<li data-n="4"><div class="sg-words"><p>Press <strong>Run</strong>. The red message is gone.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/test-and-fix-04-code.webp" alt="The JavaScript code box. Line 7 is framed: moreButton.addEventListener(&quot;click&quot;, function () {" width="440" height="290" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/test-and-fix-04-page.webp" alt="The preview. The page works again and there is no red message." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Try strange answers</h2>
+<ol class="sg-steps sg-steps--code" start="5">
+<li data-n="5"><div class="sg-words"><p>In the form, type the name <code>Sam</code> and the number <code>2.5</code>. Press the button.</p><p class="sg-note">The form says thank you. Half a person cannot visit a garden, so this is a mistake in your code. There is no red message, because the computer does not know what you want.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/test-and-fix-05.webp" alt="The preview. The message says: Thank you, Sam! Number of visitors: 2.5. This is a practice form, so nothing was sent." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="6"><div class="sg-words"><p>In the line with <code>else if</code>, add a third test.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="113">    formMessage.textContent = "Please type your name.";
+</span><span class="ln" data-n="114">    visitorBox.focus();
+</span><mark class="ln" data-n="115">  } else if (people &lt; 1 || people &gt; 10 || !Number.isInteger(people)) {
+</mark><span class="ln" data-n="116">    formMessage.textContent = "Please type a number from 1 to 10.";
+</span><span class="ln" data-n="117">    peopleBox.focus();
+</span></code></pre></figure></li>
+<li data-n="7"><div class="sg-words"><p>In the line under it, change the message.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="114">    visitorBox.focus();
+</span><span class="ln" data-n="115">  } else if (people &lt; 1 || people &gt; 10 || !Number.isInteger(people)) {
+</span><mark class="ln" data-n="116">    formMessage.textContent = "Please type a whole number from 1 to 10.";
+</mark><span class="ln" data-n="117">    peopleBox.focus();
+</span><span class="ln" data-n="118">  } else {
+</span></code></pre></figure></li>
+<li data-n="8"><div class="sg-words"><p>Press <strong>Run</strong> and type the same answers again.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/test-and-fix-08-code.webp" alt="The JavaScript code box. Lines 115 to 116 are framed: } else if (people &lt; 1 || people &gt; 10 || !Number.isInteger(people)) { formMessage.textContent = &quot;Please type a whole number from 1 to 10.&quot;;" width="440" height="338" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/test-and-fix-08-page.webp" alt="The preview. The number is 2.5 and the message says: Please type a whole number from 1 to 10." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Use it on a small screen</h2>
+<ol class="sg-steps sg-steps--code" start="9">
+<li data-n="9"><div class="sg-words"><p>Drag the bar to the right until the preview is as narrow as a phone. Open the menu and use every part of the page.</p><p class="sg-note">Can you read everything? Can you press each button with a finger? Double-click the bar when you finish.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/test-and-fix-09.webp" alt="The preview. The preview is as narrow as a phone. The Menu button is as wide as the page and the menu is open with five links." width="382" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Use it without a mouse</h2>
+<ol class="sg-steps sg-steps--code" start="10">
+<li data-n="10"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type a rule for the keyboard.</p><p class="sg-note">Some people cannot use a mouse. They press <code>Tab</code> to move through the page, and they must see where they are.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="115">  font-weight: bold;
+</span><span class="ln" data-n="116">}
+</span><mark class="ln" data-n="117">a:focus-visible, button:focus-visible, input:focus-visible {
+</mark><mark class="ln" data-n="118">  outline: 4px solid #d84315;
+</mark><mark class="ln" data-n="119">  outline-offset: 3px;
+</mark><mark class="ln" data-n="120">}
+</mark></code></pre></figure></li>
+<li data-n="11"><div class="sg-words"><p>Press <strong>Run</strong>. Click the heading at the top of the page. Then press <code>Tab</code>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/test-and-fix-11-code.webp" alt="The CSS code box. Lines 117 to 120 are framed: a:focus-visible, button:focus-visible, input:focus-visible { outline: 4px solid #d84315; outline-offset: 3px; }" width="440" height="203" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/test-and-fix-11-page.webp" alt="The preview. The Menu button has a thick dark orange outline." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="12"><div class="sg-words"><p>Press <code>Enter</code> to open the menu. Go through the whole page with <code>Tab</code> and <code>Enter</code>.</p><p class="sg-note"><code>Shift</code> and <code>Tab</code> together go back. Can you reach every link, button and box?</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/test-and-fix-12.webp" alt="The preview. The menu is open. The first link, What we do, has a thick dark orange outline." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>ReferenceError</code> means that the computer does not know a name. The cause is usually a spelling mistake or a wrong capital letter.</li><li><code>TypeError</code> often means that an element was not found. Check the <code>id</code>.</li><li><code>SyntaxError</code> means that a bracket, a quotation mark or a comma is missing or in the wrong place.</li><li>Start with the line in the message. If that line is correct, look at the line above it.</li><li><code>Number.isInteger(people)</code> is <code>true</code> for a whole number. The <code>!</code> turns it round.</li><li><code>:focus-visible</code> is for the element that the keyboard is on.</li><li>Good testers try empty boxes, very big numbers, strange letters and quick double clicks.</li></ul>
+<h2>The JavaScript of this section</h2>
+<p>Compare it with yours. The complete HTML, CSS and JavaScript are in <a href="make-your-website-interactive-finish-and-challenges.html">Section 10</a>.</p>
+<figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="113">    formMessage.textContent = "Please type your name.";
+</span><span class="ln" data-n="114">    visitorBox.focus();
+</span><mark class="ln" data-n="115">  } else if (people &lt; 1 || people &gt; 10 || !Number.isInteger(people)) {
+</mark><mark class="ln" data-n="116">    formMessage.textContent = "Please type a whole number from 1 to 10.";
+</mark><span class="ln" data-n="117">    peopleBox.focus();
+</span><span class="ln" data-n="118">  } else {
+</span></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td><code>Tab</code> adds spaces to your code</td><td>The cursor is in the code box. Click the heading in the preview first.</td></tr><tr><td><code>Tab</code> skips the links on a Mac</td><td>Safari skips links at first. In its settings, open <strong>Advanced</strong> and turn on <strong>Press Tab to highlight each item on a webpage</strong>.</td></tr><tr><td>You cannot find the mistake</td><td>Press <code>Ctrl</code> and <code>Z</code> to go back step by step, or compare your code with the code in this guide.</td></tr></tbody></table></div>

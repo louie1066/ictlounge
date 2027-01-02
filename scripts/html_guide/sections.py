@@ -23,7 +23,7 @@ GUIDE = {
     "for": "For absolute beginners of any age", "page_title": "Free HTML Guide for Beginners", "category": "web-design", "menu_blurb": "HTML for beginners, step by step",
     "intro": "Build a small website for a community garden in our free HTML editor. You start with one line and finish with a page that fits phones, tablets and computers. No experience needed, at any age.",
     "summary": "Build a small website from start to finish with HTML and a little CSS. Every step has the code and a real screenshot. Read it online or download the PDF.",
-    "related": "Want to practise more? Our free courses [HTML Basic](../html-course/index.html) and [CSS Basic](../css-course/index.html) go deeper. Ready to build? Open the [HTML, CSS and JavaScript Editor](../tools/html-css-js-editor.html).",
+    "related": "Want to practise more? Our free courses [HTML Basic](../html-course/index.html) and [CSS Basic](../css-course/index.html) go deeper. Ready to build? Open the [HTML, CSS and JavaScript Editor](../tools/html-css-js-editor.html). Finished it? Carry on with the next guide, [Make Your Website Interactive](make-your-website-interactive.html).",
     "contents_note": "You build one website all the way through, so work in order. Each section adds to the page from the section before.",
     "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
     "edition": "First edition, January 2027",
@@ -330,11 +330,11 @@ def changed(before, after):
     return [j + 1 for tag, _, _, j1, j2 in diff if tag in ("replace", "insert") for j in range(j1, j2)]
 
 
-def states():
+def states(sections=None, blank=None):
     """Plays every step on the code. Adds to each step: n (its number), lang (the open box), new (its new lines), since (the lines that are new since the
     last Run) and code (both boxes after it); and to each section its final code (after) and its new lines. Stops if a change does not fit."""
-    code, lang, ran = dict(BLANK), "html", dict(BLANK)
-    for s in SECTIONS:
+    code, lang, ran = dict(blank or BLANK), "html", dict(blank or BLANK)
+    for s in sections or SECTIONS:
         n, first = 0, dict(code)
         for st in s["steps"]:
             if isinstance(st, tuple):
@@ -344,7 +344,9 @@ def states():
             st.update(n=n, lang=lang, before=code[lang])
             if "sub" in st:
                 old, new = st["sub"]
-                if old in ("*", ""):          # "*": select all and delete. "": type in the empty box
+                if old == "$":                # add at the end
+                    code[lang] += new
+                elif old in ("*", ""):        # "*": select all and delete. "": type in the empty box
                     assert old or not code[lang], (s["slug"], n)
                     code[lang] = new
                 else:

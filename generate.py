@@ -3212,7 +3212,7 @@ GUIDE_CATEGORIES = {
     "coding": ("Coding", "images/guides/five-silly-programs/tocks-giant-sneeze-finished.webp", "A cartoon floppy disk character mid-sneeze under a night sky",
                "Make games, music and animations. Start by snapping blocks together, then type real Python."),
     "web-design": ("Web Design", "images/guides/build-your-first-website/margins-finished.webp", "A web page with a dark green heading above a photo of raised garden beds",
-                   "Build your own website with HTML and CSS, one small step at a time."),
+                   "Build your own website with HTML and CSS, then make it interactive with JavaScript, one small step at a time."),
     "3d-design": ("3D Design", "images/guides/five-3d-models/racing-car-finished.webp", "A red racing car model with a blue cabin and a yellow rear wing",
                   "Build models from simple shapes in your browser. Start with the basic guide, then go on to the intermediate and advanced ones."),
     "artificial-intelligence": ("Artificial Intelligence", "images/guides/make-it-with-ai/cover-800.webp", "The cover of the guide Make It with AI",

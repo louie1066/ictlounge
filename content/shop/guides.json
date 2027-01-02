@@ -184,7 +184,7 @@
       "page_title": "Free HTML Guide for Beginners",
       "css": "guide-website.css",
       "intro": "Build a small website for a community garden in our free HTML editor. You start with one line and finish with a page that fits phones, tablets and computers. No experience needed, at any age.",
-      "related": "Want to practise more? Our free courses [HTML Basic](../html-course/index.html) and [CSS Basic](../css-course/index.html) go deeper. Ready to build? Open the [HTML, CSS and JavaScript Editor](../tools/html-css-js-editor.html).",
+      "related": "Want to practise more? Our free courses [HTML Basic](../html-course/index.html) and [CSS Basic](../css-course/index.html) go deeper. Ready to build? Open the [HTML, CSS and JavaScript Editor](../tools/html-css-js-editor.html). Finished it? Carry on with the next guide, [Make Your Website Interactive](make-your-website-interactive.html).",
       "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
       "contents_note": "You build one website all the way through, so work in order. Each section adds to the page from the section before.",
       "pages": [
@@ -291,6 +291,120 @@
           "kind": "Check it and keep it · about 15 minutes",
           "summary": "Compare your code with the complete website, test it at three screen sizes and save it.",
           "description": "Free HTML guide for beginners, section 12: the complete HTML and CSS code of a responsive website, checked at phone, tablet and desktop widths."
+        }
+      ]
+    }
+  },
+  {
+    "id": "make-your-website-interactive",
+    "menu_blurb": "JavaScript for real web pages",
+    "category": "web-design",
+    "level": "Intermediate",
+    "image": "images/guides/make-your-website-interactive/photo-gallery-finished.webp",
+    "image_alt": "A web page with the heading Photos above a photo of a harvest basket, with Previous and Next buttons.",
+    "title": "Make Your Website Interactive",
+    "tag": "Web guide and PDF",
+    "kind": "free",
+    "summary": "Use JavaScript to add a phone menu, a photo gallery, a search box, a countdown and a form to a website. The code is explained in plain words, with real screenshots. Read it online or download the PDF.",
+    "web": {
+      "pdf": "files/guides/Make_Your_Website_Interactive.pdf",
+      "pdf_note": "80 pages, 15.0 MB",
+      "unit": "section",
+      "contents_heading": "The sections",
+      "page_title": "Free JavaScript Guide: Interactive Website",
+      "css": "guide-website.css",
+      "intro": "Take a finished web page and bring it to life with JavaScript. You add a button, a phone menu, a photo gallery, a search box, a countdown and a form, one small step at a time.",
+      "related": "New to HTML? Start with the beginner guide, [Build Your First Website](build-your-first-website.html). Want to practise more? Our free course [JavaScript Basic](../js-course/index.html) explains each idea slowly. Ready to build? Open the [HTML, CSS and JavaScript Editor](../tools/html-css-js-editor.html).",
+      "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
+      "contents_note": "You build one website all the way through, so work in order. Each section adds to the page from the section before.",
+      "pages": [
+        {
+          "title": "Before you start",
+          "slug": "",
+          "label": "Start",
+          "kind": "",
+          "summary": "",
+          "description": ""
+        },
+        {
+          "title": "Your first JavaScript",
+          "slug": "first-javascript",
+          "label": "Section 1",
+          "kind": "One line of code · about 15 minutes",
+          "summary": "Open the garden website, change its heading with one line of JavaScript, and add a year that is always right.",
+          "description": "Free JavaScript guide, section 1: open a finished web page, write your first line of JavaScript and change the page with querySelector and textContent."
+        },
+        {
+          "title": "Show and hide",
+          "slug": "show-and-hide",
+          "label": "Section 2",
+          "kind": "A Read more button · about 15 minutes",
+          "summary": "Hide some text behind a button, and let visitors open and close it.",
+          "description": "Free JavaScript guide, section 2: make a Read more button that shows and hides text with addEventListener, the hidden attribute and if and else."
+        },
+        {
+          "title": "A phone menu",
+          "slug": "phone-menu",
+          "label": "Section 3",
+          "kind": "A menu that opens and closes · about 20 minutes",
+          "summary": "Add a menu that jumps to each part of the page, and fold it behind a button on small screens.",
+          "description": "Free JavaScript guide, section 3: build a responsive phone menu that opens and closes with a button, using classList.toggle and aria-expanded."
+        },
+        {
+          "title": "A photo gallery",
+          "slug": "photo-gallery",
+          "label": "Section 4",
+          "kind": "Next and previous buttons · about 25 minutes",
+          "summary": "Show one photo at a time, with buttons that go forwards, backwards and round again.",
+          "description": "Free JavaScript guide, section 4: build an image gallery with next and previous buttons, a photo counter and a loop back to the first picture."
+        },
+        {
+          "title": "A plant finder",
+          "slug": "plant-finder",
+          "label": "Section 5",
+          "kind": "Search while you type · about 25 minutes",
+          "summary": "Add a list of plants and a search box that makes the list shorter with every letter.",
+          "description": "Free JavaScript guide, section 5: build a live search box that filters a list while you type, ignores capital letters and counts the results."
+        },
+        {
+          "title": "Are we open today?",
+          "slug": "open-today",
+          "label": "Section 6",
+          "kind": "The day of the week · about 15 minutes",
+          "summary": "Check which day it is, and tell visitors if the garden is open.",
+          "description": "Free JavaScript guide, section 6: use new Date and getDay with if and else to show visitors whether you are open today, and test every answer."
+        },
+        {
+          "title": "A countdown",
+          "slug": "countdown",
+          "label": "Section 7",
+          "kind": "A timer that ticks · about 20 minutes",
+          "summary": "Count the days, hours, minutes and seconds until the next garden day.",
+          "description": "Free JavaScript guide, section 7: build a countdown timer with dates, Math.floor, the remainder operator and setInterval. Works every week of the year."
+        },
+        {
+          "title": "A visit form",
+          "slug": "visit-form",
+          "label": "Section 8",
+          "kind": "Check what people type · about 25 minutes",
+          "summary": "Make a form that checks each answer and shows a clear, helpful message.",
+          "description": "Free JavaScript guide, section 8: check a form with JavaScript, stop it with preventDefault, show clear messages and move the cursor to the mistake."
+        },
+        {
+          "title": "Test and fix",
+          "slug": "test-and-fix",
+          "label": "Section 9",
+          "kind": "Find mistakes before visitors do · about 25 minutes",
+          "summary": "Read an error message, test strange answers, and use the page on a small screen and without a mouse.",
+          "description": "Free JavaScript guide, section 9: read JavaScript error messages, test a form with strange values, check a phone screen and use a website with only a keyboard."
+        },
+        {
+          "title": "Finish and challenges",
+          "slug": "finish-and-challenges",
+          "label": "Section 10",
+          "kind": "Check it, keep it, change it · about 30 minutes",
+          "summary": "Compare your code with ours, test the page at three sizes, save it and try five challenges.",
+          "description": "Free JavaScript guide, section 10: the complete HTML, CSS and JavaScript of an interactive website, checked at three screen sizes, plus five challenges."
         }
       ]
     }
