@@ -5506,6 +5506,13 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
   .py.cpp .cpp-files { order: 10; flex-shrink: 0; }
 }
 
+/* C++ lessons (js/cpp-course.js): the Python lesson editor (.pc-*) with the C++ parts above. */
+.pc-editor.cpp > .cpp-load { min-height: 0; margin: 0 0 8px; }
+.pc-editor.cpp > .pc-reset-row { flex-wrap: wrap; gap: 0 16px; }
+.cpp-toollink { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; }
+.pc-editor.cpp .pc-vfile > .pc-files-head .pc-file-label { min-width: 0; overflow-wrap: anywhere; }
+.pc-editor.cpp .cpp-files-note { margin: 4px 0 0; }
+
 /* Full screen: the editor covers the whole window. The page behind it does not scroll. */
 html.py-full-open, html.py-full-open body { overflow: hidden; }
 html.py-full-open, html.ce-full-open { scrollbar-gutter: auto; }   /* the page behind is hidden, so no dark strip is left where its scroll bar was */
@@ -6920,6 +6927,7 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
   .py.pc-editor > .pc-toolbar-spacer { order: 3; }   /* holds the bar's place while it floats above the keyboard */
   .py.pc-editor > .pc-reset-row { order: 4; }
   .py.pc-editor > .pc-status { order: 5; }
+  .py.pc-editor > .cpp-load { order: 5; }   /* C++ lessons: the download bar, under the status line */
   .py.pc-editor > .pc-outputs { order: 6; }
   .py.pc-editor > .pc-files { order: 6; }   /* virtual files: after the output */
   .py.pc-editor > .pc-result { order: 7; }

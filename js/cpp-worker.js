@@ -7,9 +7,10 @@
    When the learner has typed it, js/cpp-run.js runs the program again with all the lines so far, and the text that is already on the
    screen is not sent again ("skip"). Time and random numbers are the same each time, so the program does exactly the same.
 
-   Message in:   { module, inputs: ["Ana", ...], files: { "scores.txt": "..." or bytes }, seed, start, skip, waits }
-                 waits: true in the editor (ask for a line). false for Submit: no more lines means the end of the input
-   Messages out: { type: "out", parts: [[1 or 2, "text"], ...] }   1 = cout, 2 = cerr
+   Message in:   { module, inputs: ["Ana", ...], files: { "scores.txt": "..." or bytes }, seed, start, skip, waits, echo }
+                 waits: true in the editor and for Submit (say when a line is needed). false: no more lines means the end of the input
+                 echo: true for Submit: the lines from "inputs" are sent back as they are read
+   Messages out: { type: "out", parts: [[1 or 2, "text"], ...] }   1 = cout, 2 = cerr, 0 = a typed line (echo)
                  { type: "need", sent }, { type: "end", code, crash, files, ms, sent }
                  crash: null, or { kind, line, text }. files: what is in the program's folder at the end */
 "use strict";
@@ -49,11 +50,12 @@ self.onmessage = function (event) {
   }
 
   /* ---------- Text in ---------- */
-  var typed = encoder.encode(job.inputs.map(function (s) { return s + "\n"; }).join("")), pos = 0;
+  var typed = encoder.encode(job.inputs.map(function (s) { return s + "\n"; }).join("")), pos = 0, echoed = new TextDecoder();
   function readTyped(max) {
     if (pos >= typed.length) { if (job.waits) { leave({ stop: "need" }); } return typed.subarray(0, 0); }
     var end = typed.indexOf(10, pos) + 1, part = typed.subarray(pos, Math.min(end, pos + max));   // one line at a time, like a real console
     pos += part.length;
+    if (job.echo) { out.push([0, echoed.decode(part, { stream: true })]); }   // Submit: show what was typed, without counting it as the program's own text
     return part;
   }
 

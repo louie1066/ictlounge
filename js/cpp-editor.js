@@ -384,7 +384,6 @@
   panel.appendChild(wrap);
 
   var errorLine = 0;        // line number marked in red in the gutter (0 = none)
-  var escapeArmed = false;  // true after Esc, so the next Tab leaves the box
   var wrapOn = true;        // Wrap: on/off (set at start-up)
   var rowStart = [];        // rowStart[i] = how many rows of text come before line i + 1 (the same as i when Wrap is off)
   var rowCount = [];        // rowCount[i] = how many rows line i + 1 takes (1 unless Wrap is on and the line is long)
@@ -435,85 +434,6 @@
     gutter.scrollTop = area.scrollTop;
   }
 
-  // Types text at the cursor. insertText keeps Undo working; setRangeText is the fallback.
-  function typeText(text) {
-    var done = false;
-    try { done = document.execCommand("insertText", false, text); } catch (e) { done = false; }
-    if (!done) {
-      area.setRangeText(text, area.selectionStart, area.selectionEnd, "end");
-      area.dispatchEvent(new Event("input", { bubbles: true }));
-    }
-  }
-
-  function currentLineStart() { return area.value.lastIndexOf("\n", area.selectionStart - 1) + 1; }
-
-  // The line without a // comment (one that is not inside quotes).
-  function stripComment(line) {
-    var q = null;
-    for (var i = 0; i < line.length; i++) {
-      var ch = line.charAt(i);
-      if (q) { if (ch === "\\") { i++; } else if (ch === q) { q = null; } }
-      else if (ch === "\"" || ch === "'") { q = ch; }
-      else if (ch === "/" && line.charAt(i + 1) === "/") { return line.slice(0, i); }
-    }
-    return line;
-  }
-
-  function onKey(event) {
-    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") { event.preventDefault(); run(); return; }
-    if (event.key === "Escape") { escapeArmed = true; return; }
-    if (event.key === "Tab" && !event.ctrlKey && !event.altKey && !event.metaKey) {
-      if (escapeArmed) { escapeArmed = false; return; }
-      event.preventDefault();
-      if (event.shiftKey) {
-        // Shift+Tab takes up to two spaces off the start of the line
-        var start = currentLineStart();
-        var spaces = /^ {0,2}/.exec(area.value.slice(start))[0].length;
-        if (spaces) {
-          var keep = area.selectionStart;
-          area.setSelectionRange(start, start + spaces);
-          typeText("");
-          area.setSelectionRange(Math.max(start, keep - spaces), Math.max(start, keep - spaces));
-        }
-      } else {
-        typeText("  ");
-      }
-      return;
-    }
-    if (event.key === "Enter" && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey && !event.isComposing) {
-      // Enter keeps the indent of the line, and adds two spaces after a line that ends with {
-      var before = area.value.slice(currentLineStart(), area.selectionStart);
-      var indent = /^[ \t]*/.exec(before)[0];
-      var opens = /\{\s*$/.test(stripComment(before));
-      var inner = opens ? indent + "  " : indent;
-      event.preventDefault();
-      if (area.value.charAt(area.selectionEnd) === "}" && before.trim()) {
-        // The } goes on its own line, and the cursor on a new line above it
-        var outer = opens ? indent : indent.slice(0, -2);
-        typeText("\n" + inner + "\n" + outer);
-        var at = area.selectionStart - outer.length - 1;
-        area.setSelectionRange(at, at);
-      } else {
-        typeText("\n" + inner);
-      }
-      return;
-    }
-    escapeArmed = false;
-  }
-
-  // Typing } on a line that has only spaces takes one level of indent off first. "beforeinput" also works with phone keyboards.
-  var outdenting = false;
-  area.addEventListener("beforeinput", function (event) {
-    if (outdenting || event.inputType !== "insertText" || event.data !== "}" || area.selectionStart !== area.selectionEnd) { return; }
-    var end = area.selectionStart, before = area.value.slice(currentLineStart(), end);
-    if (!/^ +$/.test(before)) { return; }
-    event.preventDefault();
-    outdenting = true;
-    area.setSelectionRange(end - Math.min(2, before.length), end);
-    typeText("}");
-    outdenting = false;
-  });
-
   area.addEventListener("input", function () {
     if (errorLine) { errorLine = 0; }
     markRunNext(true);
@@ -521,8 +441,7 @@
     saveSoon();
   });
   area.addEventListener("scroll", syncScroll);
-  area.addEventListener("keydown", onKey);
-  area.addEventListener("blur", function () { escapeArmed = false; });
+  window.CppHelp.typing(area, function () { run(); });   // Tab, Enter, } and Ctrl+Enter
 
   function setCode(code) {
     area.value = code;

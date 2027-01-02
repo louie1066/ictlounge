@@ -65,6 +65,8 @@ HIDDEN_COURSES = {"igcse-cs",
                   "data-course-3",
                   # Command Prompt (27 Dec 2026)
                   "cmd-course", "cmd-course-2", "cmd-course-3",
+                  # C++ (2 Jan 2027): the lessons are still to be written
+                  "cpp-course", "cpp-course-2", "cpp-course-3",
                   # Linux Intermediate and Advanced, hidden until Mark has checked them (Linux Basic is public since 2 Jan 2027)
                   "linux-course-2", "linux-course-3",
                   # Windows 11 (27 Dec 2026)
@@ -8668,8 +8670,20 @@ DATACOURSE2 = {}
 DATACOURSE3 = {}
 DATA_CHECK_TYPES = {"runs": None, "py": "test", "code_has": "pattern", "code_lacks": "pattern"}
 DATA_SCRIPTS = ("excel-pivot.js", "excel-charts.js", "excel-goalseek.js", "excel-pivot-plus.js", "excel-pivot-dash.js", "excel-expert-charts.js", "data-sheet.js", "excel-advanced.js")
-PYCOURSES = [CLACKCOURSE2, CLACKCOURSE3, LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, CHATCOURSE, CHATCOURSE2, CHATCOURSE3, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, WORDCOURSE3, WORDCOURSE4, PPTCOURSE, PPTCOURSE2, PPTCOURSE3, PPTCOURSE4, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, ACCESSCOURSE4, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE, CADCOURSE, CADCOURSE2, CADCOURSE3, ELECCOURSE, CLACKCOURSE, DATACOURSE, DATACOURSE2, DATACOURSE3, CMDCOURSE, CMDCOURSE2, CMDCOURSE3, LINUXCOURSE, LINUXCOURSE2, LINUXCOURSE3, WINCOURSE, PCBCOURSE, PCBCOURSE2, PCBCOURSE3, AICOURSE]
+# C++ Basic, Intermediate and Advanced (/cpp-course/, -2 and -3): "lang" "cpp". js/cpp-course.js is the editor and Submit, js/cpp-run.js the compiler (the same
+# as in tools/cpp-editor.html) and js/cpp-help.js the error help. Tasks are written as in the Python courses, with the CPP_CHECK_TYPES below.
+# Plan: claude/cpp-course-plan.md in the project. Test lesson: scripts/cpp_engine/sample-course (scripts/test_cpp_course.py), not part of the site.
+CPPCOURSE = {}
+CPPCOURSE2 = {}
+CPPCOURSE3 = {}
+PYCOURSES = [CPPCOURSE, CPPCOURSE2, CPPCOURSE3, CLACKCOURSE2, CLACKCOURSE3, LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, CHATCOURSE, CHATCOURSE2, CHATCOURSE3, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, WORDCOURSE3, WORDCOURSE4, PPTCOURSE, PPTCOURSE2, PPTCOURSE3, PPTCOURSE4, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, ACCESSCOURSE4, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE, CADCOURSE, CADCOURSE2, CADCOURSE3, ELECCOURSE, CLACKCOURSE, DATACOURSE, DATACOURSE2, DATACOURSE3, CMDCOURSE, CMDCOURSE2, CMDCOURSE3, LINUXCOURSE, LINUXCOURSE2, LINUXCOURSE3, WINCOURSE, PCBCOURSE, PCBCOURSE2, PCBCOURSE3, AICOURSE]
 PC_COURSE_SETUP = {
+    "cpp-course": {"nav": "cpp-course", "crumb": "C++ Basic", "store": "computelounge-cppcourse-v1",
+                   "app": "computelounge-cpp-course", "script_course": "cpp-course", "lang": "cpp"},
+    "cpp-course-2": {"nav": "cpp-course-2", "crumb": "C++ Intermediate", "store": "computelounge-cppcourse2-v1",
+                     "app": "computelounge-cpp-course-2", "script_course": "cpp-course-2", "lang": "cpp"},
+    "cpp-course-3": {"nav": "cpp-course-3", "crumb": "C++ Advanced", "store": "computelounge-cppcourse3-v1",
+                     "app": "computelounge-cpp-course-3", "script_course": "cpp-course-3", "lang": "cpp"},
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
     "python-course-2": {"nav": "python-course-2", "crumb": "Python Intermediate", "store": "computelounge-pycourse2-v1",
@@ -9055,9 +9069,11 @@ BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "mo
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
 BASIC_CHECK_TYPES = {"valid", "output_has", "output_lacks", "order", "output_lines", "line", "no_line", "typed", "code_has", "code_lacks", "again",
                      "at", "colour", "notes", "lasts", "picture", "drawn", "endless"}   # listed at the top of js/basic-course.js
-PC_CHECK_TYPES_BY_LANG = {"data": set(DATA_CHECK_TYPES), "ai": set(AI_CHECK_TYPES), "cmd": CMD_CHECK_TYPES, "linux": set(LINUX_CHECK_TYPES), "win": set(WIN_CHECK_TYPES), "cad": CAD_CHECK_TYPES, "elec": set(ELEC_CHECK_TYPES), "clack": set(CLACK_CHECK_TYPES), "basic": BASIC_CHECK_TYPES, "database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "flow": FLOW_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "php": PHP_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES | WORD_MORE_CHECKS | WORD_MERGE_CHECKS | WORD_EXPERT_CHECKS, "slides": SLIDE_CHECK_TYPES}
+# C++ tasks (js/cpp-course.js): as in Python, without the turtle checks and "call" (a function is tested through what the program prints)
+CPP_CHECK_TYPES = {"output_lines", "output_has", "output_lacks", "code_has", "code_lacks", "file_has"}
+PC_CHECK_TYPES_BY_LANG = {"cpp": CPP_CHECK_TYPES, "data": set(DATA_CHECK_TYPES), "ai": set(AI_CHECK_TYPES), "cmd": CMD_CHECK_TYPES, "linux": set(LINUX_CHECK_TYPES), "win": set(WIN_CHECK_TYPES), "cad": CAD_CHECK_TYPES, "elec": set(ELEC_CHECK_TYPES), "clack": set(CLACK_CHECK_TYPES), "basic": BASIC_CHECK_TYPES, "database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "flow": FLOW_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "php": PHP_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES | WORD_MORE_CHECKS | WORD_MERGE_CHECKS | WORD_EXPERT_CHECKS, "slides": SLIDE_CHECK_TYPES}
 PC_TASK_NOUN = {"data": "code", "clack": "project", "ai": "work", "cmd": "work", "linux": "work", "win": "work", "cad": "design", "elec": "circuit", "html": "page", "md": "page", "php": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page", "slides": "slides", "database": "database", "logic": "circuit", "flow": "flowchart"}
-PC_LANG_LABEL = {"html": "HTML", "md": "Markdown", "logo": "Logo", "js": "JavaScript", "php": "PHP", "sql": "SQL", "basic": "BASIC", "cmd": "Command Prompt", "linux": "Terminal", "ai": "Prompt"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
+PC_LANG_LABEL = {"cpp": "C++", "html": "HTML", "md": "Markdown", "logo": "Logo", "js": "JavaScript", "php": "PHP", "sql": "SQL", "basic": "BASIC", "cmd": "Command Prompt", "linux": "Terminal", "ai": "Prompt"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
 PC_TEST_KINDS = ("normal", "abnormal", "extreme", "boundary")   # the four kinds of test data in the IGCSE syllabus
 PC_CODE_ONLY_CHECKS = {"code_has", "code_lacks"}                 # the only checks allowed beside "tests": they look at the code, not at a run
 
@@ -9221,10 +9237,10 @@ def ppt_file_html(f):
     return (f'<div class="ppt-file"><p class="ppt-file-name">{esc(f["name"])}</p><ul>' + "".join(f"<li>{mark}<span>{esc(words) if words else empty}</span></li>" for mark, words in rows) + "</ul></div>\n")
 
 
-def load_pycourse(slug):
+def load_pycourse(slug, folder=None):
     """The outline of one course (slug is its folder under content/) from course.json, with each written section's lessons
-    from its own JSON file. Stops the build with a clear message if a step or check is not one the course script understands."""
-    folder = ROOT / "content" / slug
+    from its own JSON file (folder: read it from somewhere else, for tests). Stops the build with a clear message if a step or check is not one the course script understands."""
+    folder = folder or ROOT / "content" / slug
     listing = folder / "course.json"
     if not listing.exists():
         return {}
@@ -9269,7 +9285,7 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: unknown check type {check.get('type')!r}")
                     if course["lang"] == "elec":   # its checks have their own rules (ELEC_CHECK_TYPES, below): "on" and "part" mean something else here
                         continue
-                    if course["lang"] in ("html", "md", "logo", "js", "php", "sheet", "sql", "word", "slides", "database", "basic", "cmd", "linux", "win", "ai", "data") and not (check.get("label") and check.get("fail")):
+                    if course["lang"] in ("html", "md", "logo", "js", "php", "sheet", "sql", "word", "slides", "database", "basic", "cmd", "linux", "win", "ai", "data", "cpp") and not (check.get("label") and check.get("fail")):
                         sys.exit(f"{where}: each check needs a label and a fail message")
                     if check["type"] in ("shape", "shapes", "row", "group") and course["lang"] == "slides" and not (check.get("slide") and check.get("of") is not None and set(check) - {"type", "label", "fail", "slide", "of", "is", "min", "max", "how", "gaps", "order"} <= PPT_SHAPE_KEYS):
                         sys.exit(f"{where}: a {check['type']} check needs \"slide\", \"of\" and some of {', '.join(sorted(PPT_SHAPE_KEYS))}")
@@ -9522,7 +9538,7 @@ def load_pycourse(slug):
                         if not test.get("name") or not test.get("checks"):
                             sys.exit(f"{here}: a test needs a name and at least one check")
                         for check in test["checks"]:
-                            if check.get("type") not in PC_CHECK_TYPES - PC_CODE_ONLY_CHECKS or not check.get("label") or not check.get("fail"):
+                            if check.get("type") not in (CPP_CHECK_TYPES if course["lang"] == "cpp" else PC_CHECK_TYPES) - PC_CODE_ONLY_CHECKS or not check.get("label") or not check.get("fail"):
                                 sys.exit(f"{here}: each check needs a type that looks at a run, a label and a fail message")
                             if check["type"] == "call" and not (check.get("fn") and "args" in check and "expect" in check):
                                 sys.exit(f"{here}: a call check needs fn, args and expect")
@@ -9815,11 +9831,11 @@ def pc_cmd_example(body, cmd, lang="cmd"):
     return body[:start] + label + body[start:].replace('<div class="ce pc-example', f'<div data-{lang}="{esc(json.dumps(cmd or {}))}" class="ce pc-example', 1)
 
 
-def pc_fill_code(lines):
-    """Code with gaps. [[word]] becomes an empty gap; the answers are kept in order for the script."""
+def pc_fill_code(lines, lang=""):
+    """Code with gaps. In C++ the gap in scores[[[0]]] is the 0, so square brackets can sit right outside a gap. [[word]] becomes an empty gap; the answers are kept in order for the script."""
     answers, out = [], []
     for line in lines:
-        parts = re.split(r"\[\[(.+?)\]\]", line)
+        parts = re.split(r"\[\[(?!\[)(.+?)\]\]" if lang == "cpp" else r"\[\[(.+?)\]\]", line)
         html_line = ""
         for i, part in enumerate(parts):
             if i % 2:
@@ -11151,7 +11167,7 @@ def pc_step_html(lesson, number, step):
                  f'<ul class="quiz-options">{opts}</ul></fieldset>\n'
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
     elif kind == "fill":
-        code, answers = pc_fill_code(step["code"])
+        code, answers = pc_fill_code(step["code"], lesson.get("lang"))
         tiles = sorted(answers + step.get("extra", []), key=lambda w: hashlib.md5((sid + w).encode()).hexdigest())
         tile_html = "".join(f'<li><button type="button" class="pc-tile" data-pc-tile>{esc(w)}</button></li>' for w in tiles)
         body += (f'<p class="pc-ask">{esc(step["ask"])}</p>\n{pc_figure(step)}{pc_flowart(step)}'
@@ -11586,10 +11602,10 @@ def pycourse_index_content(course):
     )
 
 
-def pc_editor_link(lines, name):
-    """A link that opens code in the site's Python Editor (tools/python-editor.html reads #code=p<base64url of the UTF-8 text>)."""
+def pc_editor_link(lines, name, tool="python-editor"):
+    """A link that opens code in the site's Python Editor or C++ Editor (tools/python-editor.html reads #code=p<base64url of the UTF-8 text>)."""
     packed = base64.urlsafe_b64encode("\n".join(lines).encode("utf-8")).decode("ascii").rstrip("=")
-    return f'../tools/python-editor.html#code=p{packed}&amp;name={quote(name)}'
+    return f'../tools/{tool}.html#code=p{packed}&amp;name={quote(name)}'
 
 
 PC_LEVELS = {"Easy": "easy", "Medium": "medium", "Challenge": "challenge"}
@@ -11750,23 +11766,24 @@ def pc_notes_concept(section, concept, number):
                    f'<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to open its starter code in an editor {"that shows the turtle\'s drawing" if section["course"]["lang"] == "logo" else "with a live preview and a console" if section["course"]["lang"] == "js" and any(t.get("files") for t in concept["practice"]) else "with a console" if section["course"]["lang"] == "js" else "that shows the result under each cell" if section["course"]["lang"] == "data" else "that shows the result table" if section["course"]["lang"] == "sql" else "with its own screen" if section["course"]["lang"] == "basic" else "with a live preview"}. '
                    'Try it yourself before you look at the solution.</p>' + "".join(tasks))
     elif concept.get("practice"):
-        tasks = []
+        tasks, cpp = [], section["course"]["lang"] == "cpp"
+        tool, tool_name = ("cpp-editor", "C++ Editor") if cpp else ("python-editor", "Python Editor")
         for k, task in enumerate(concept["practice"], 1):
             level = task["level"]
-            name = f'section{section["number"]}_{cid}_{PC_LEVELS[level]}.py'.replace("-", "_")
+            name = f'section{section["number"]}_{cid}_{PC_LEVELS[level]}'.replace("-", "_") + (".cpp" if cpp else ".py")
             tasks.append(
                 f'<div class="pc-practice pc-practice--{PC_LEVELS[level]}">'
                 f'<h4 class="pc-practice-title"><span class="pc-level">{esc(level)}</span> {esc(task["title"])}</h4>{task["task"]}'
                 + (pc_pseudo(task["pseudo"]) if task.get("pseudo") else "")   # the pseudocode to turn into Python (Python Course 2)
                 + (f'<p class="pc-tiles-label">Starter code and files:</p>{pc_code(task["starter"], tryit=True, vfiles=task["vfiles"] or None)}' if task.get("vfiles") is not None else   # file tasks start right here: the site's Python Editor cannot open files
-                   f'<p class="pc-practice-actions"><a class="quiz-button pc-open-editor" href="{pc_editor_link(task["starter"], name)}" '
-                   f'target="_blank" rel="noopener">Open in Python Editor<span class="visually-hidden"> (opens in a new tab)</span></a></p>') +
+                   f'<p class="pc-practice-actions"><a class="quiz-button pc-open-editor" href="{pc_editor_link(task["starter"], name, tool)}" '
+                   f'target="_blank" rel="noopener">Open in {tool_name}<span class="visually-hidden"> (opens in a new tab)</span></a></p>') +
                 f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
                 f'{pc_pair(task["solution"], task.get("solution_pseudo"), tryit=True, vfiles=task.get("vfiles") or None)}{task.get("explain", "")}</details></div>')
         out.append('<h3 class="section-divider">Practice tasks</h3>'
                    + ('<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to start it with its files. '
                       if any(t.get("vfiles") is not None for t in concept["practice"]) else
-                      '<p class="pc-practice-intro">Click <strong>Open in Python Editor</strong> to start a task with its starter code. ')
+                      f'<p class="pc-practice-intro">Click <strong>Open in {tool_name}</strong> to start a task with its starter code. ')
                    + 'Try it yourself before you look at the solution.</p>' + "".join(tasks))
     if concept.get("remember"):   # a Remember box at the end of the card, as at the end of a lesson
         out.append(pc_remember(concept["remember"]))
@@ -11822,7 +11839,7 @@ def pycourse_notes_content(section):
            'Press Play to watch an example. You can draw each practice task here on the page, '
            'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "flow" else
            'Click <strong>Try it</strong> to run an example here. Each practice task opens in the '
-           '<a href="../tools/python-editor.html">Python Editor</a>, and its solution is hidden until you click to show it.') + '</p>\n'
+           + ('<a href="../tools/cpp-editor.html">C++ Editor</a>' if section["course"]["lang"] == "cpp" else '<a href="../tools/python-editor.html">Python Editor</a>') + ', and its solution is hidden until you click to show it.') + '</p>\n'
         '<p class="quiz-buttons pc-notes-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-print>Print notes</button>'
         + (f'<a class="quiz-button pdf-secondary" href="{first}.html">Go to the lessons</a>' if first else "") + '</p>\n'
         + pc_practice_files(section) +
@@ -11890,8 +11907,9 @@ def linux_tasks():
 def pc_scripts(course, start=False):
     """The two scripts of a course page (start: the start page, which can have a "Check what you know" quiz). py-course.js reads data-course (the course folder) to pick the course's own progress key."""
     mark = f' data-course="{course["script_course"]}"' if course["script_course"] else ""
-    helper = {"html": "html-course.js", "md": "html-course.js", "js": "html-course.js", "php": "html-course.js", "sql": "html-course.js", "logo": "logo-course.js", "sheet": "excel-course.js", "word": "word-course.js", "slides": "powerpoint-course.js", "database": "access-course.js", "logic": "logic-course.js", "flow": "flowchart-course.js", "basic": "basic-course.js", "cad": "cad-course.js", "elec": "electronics-course.js", "clack": "clackety-course.js", "cmd": "cmd-course.js", "linux": "linux-course.js", "win": "win-course.js", "ai": "ai-course.js", "data": "data-cells.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
-    runner = ('<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else   # JavaScript Basic: runs the code safely
+    helper = {"html": "html-course.js", "md": "html-course.js", "js": "html-course.js", "php": "html-course.js", "sql": "html-course.js", "logo": "logo-course.js", "sheet": "excel-course.js", "word": "word-course.js", "slides": "powerpoint-course.js", "database": "access-course.js", "logic": "logic-course.js", "flow": "flowchart-course.js", "basic": "basic-course.js", "cad": "cad-course.js", "elec": "electronics-course.js", "clack": "clackety-course.js", "cmd": "cmd-course.js", "linux": "linux-course.js", "win": "win-course.js", "ai": "ai-course.js", "data": "data-cells.js", "cpp": "cpp-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
+    runner = ('<script src="../js/cpp-run.js" defer></script>\n  <script src="../js/cpp-help.js" defer></script>\n  ' if course["lang"] == "cpp" else   # C++: the compiler and the error help
+              '<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else   # JavaScript Basic: runs the code safely
               '<script src="../js/sql-run.js" defer></script>\n  ' + ('<link rel="stylesheet" href="../css/data-stats.css">\n  <script src="../js/data-stats.js" defer></script>\n  ' if course["slug"] == "data-course-2" else "") if course["lang"] == "sql" else
               ('<script src="../js/sql-run.js" defer></script>\n  ' if course["slug"] == "php-course-2" else "") + '<script src="../js/php-run.js" defer></script>\n  ' if course["lang"] == "php" else   # PHP Basic: PHP in a worker
               '<link rel="stylesheet" href="../css/basic-course.css">\n  <script src="../js/basic-run.js" defer></script>\n  <script src="../js/basic-screen.js" defer></script>\n  ' if course["lang"] == "basic" else
@@ -12061,6 +12079,9 @@ def main():
     CMDCOURSE.update(load_pycourse("cmd-course"))
     CMDCOURSE2.update(load_pycourse("cmd-course-2"))
     CMDCOURSE3.update(load_pycourse("cmd-course-3"))
+    CPPCOURSE.update(load_pycourse("cpp-course"))
+    CPPCOURSE2.update(load_pycourse("cpp-course-2"))
+    CPPCOURSE3.update(load_pycourse("cpp-course-3"))
     LINUXCOURSE.update(load_pycourse("linux-course"))
     LINUXCOURSE2.update(load_pycourse("linux-course-2"))
     LINUXCOURSE3.update(load_pycourse("linux-course-3"))

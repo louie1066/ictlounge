@@ -1,0 +1,58 @@
+{
+ "title": "Test Section: Notes",
+ "summary": "Notes for testing. They check Try it, and the button that opens a task in the C++ Editor.",
+ "concepts": [
+  {
+   "id": "show-text",
+   "title": "Show text",
+   "intro": "<p><code>std::cout</code> shows text.</p>",
+   "steps": [
+    "Start with <code>std::cout</code>.",
+    "Add <code>&lt;&lt;</code> and the text."
+   ],
+   "example": {
+    "title": "Say hello",
+    "intro": "<p>This program says hello.</p>",
+    "code": [
+     "#include <iostream>",
+     "",
+     "int main() {",
+     "  std::cout << \"Hello!\\n\";",
+     "}"
+    ],
+    "explain": [
+     "It shows Hello!"
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "cout << \"Hi\";",
+     "right": "std::cout << \"Hi\";",
+     "why": "The name needs std:: in front."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Say your name",
+     "task": "<p>Show your name.</p>",
+     "starter": [
+      "#include <iostream>",
+      "",
+      "int main() {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "#include <iostream>",
+      "",
+      "int main() {",
+      "  std::cout << \"Ana\\n\";",
+      "}"
+     ]
+    }
+   ],
+   "lesson": "sample-lesson"
+  }
+ ]
+}
