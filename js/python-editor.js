@@ -579,6 +579,44 @@
     turtleTarget.textContent = "";
   }
 
+  // Skulpt thinks that the drawing is always full size (400 x 400). When it is shown smaller or larger (phones, small windows, full screen),
+  // this gives Skulpt the place of the mouse as it would be at full size, before Skulpt reads it.
+  ["mousedown", "mouseup", "mousemove"].forEach(function (type) {
+    turtleBox.addEventListener(type, function (event) {
+      var box = turtleTarget.getBoundingClientRect(), left = box.left + turtleTarget.clientLeft, top = box.top + turtleTarget.clientTop;   // without the border
+      var canvas = turtleTarget.querySelector("canvas") || { width: 400, height: 400 };   // no canvas yet: nothing has been drawn
+      if (!turtleTarget.clientWidth || !turtleTarget.clientHeight) { return; }
+      var x = left + (event.clientX - left) * canvas.width / turtleTarget.clientWidth;
+      var y = top + (event.clientY - top) * canvas.height / turtleTarget.clientHeight;
+      Object.defineProperty(event, "clientX", { value: x });
+      Object.defineProperty(event, "clientY", { value: y });
+    }, true);
+  });
+
+  // Skulpt stops the page from scrolling when a game key is pressed, but not while the key is held down. This does the same for a held key.
+  var gameKeys = {};   // gameKeys[key] = true if the program uses this key
+  turtleBox.addEventListener("keydown", function (event) {
+    if (!event.repeat) { gameKeys[event.key] = event.defaultPrevented; }
+    else if (gameKeys[event.key]) { event.preventDefault(); }
+  });
+
+  var eventError = null;   // a mistake in a function that a click, a key or a timer started, while the main program was still running
+
+  // A mistake in a function that a click, a key or a timer started: shown like any other error. Only the first one of each run is shown.
+  function watchEvents(code) {
+    var current = true;
+    stopWatching();
+    stopWatching = function () { current = false; };
+    window.Sk.uncaughtException = function (err) {
+      if (!current || area.value !== code) { return; }   // from an earlier run, or the code has changed since
+      current = false;
+      if (!running) { showError(err, code); return; }
+      eventError = err;                                  // end the main program first: startProgram() then shows this error
+      stop();
+    };
+  }
+  var stopWatching = function () {};
+
   // Run is orange (the next button to press) until the code has been run, and again after every change, as in js/code-editor.js.
   function markRunNext(on) {
     if (on) { runBtn.setAttribute("data-runfirst", ""); } else { runBtn.removeAttribute("data-runfirst"); }
@@ -639,6 +677,8 @@
       breakpoints: function (file) { return file === "<stdin>.py"; }
     });
     Sk.TurtleGraphics = { target: turtleTarget, width: 400, height: 400 };
+    eventError = null;
+    watchEvents(code);
     runStarted = Date.now();
     waitedMs = 0;
     say(tracing ? "Tracing. Click Step to run the first line." : "Running…");
@@ -662,6 +702,7 @@
           turtle ? "Program finished. Your drawing is under the output." : "Program finished.");
       }, function (err) {
         if (err === TRACE_FULL) { traceFinal(); finish("The trace stopped after " + TRACE_MAX_ROWS + " rows, to keep the table readable. Click Run to run the whole program."); return; }
+        if (eventError) { traceFinal(); showError(eventError, code); return; }
         if (err === STOP || stopRequested) { traceFinal(); finish("Program stopped."); return; }
         traceFinal();
         showError(err, code);
@@ -683,7 +724,10 @@
     if (traceWait) { traceWait.reject(STOP); }
     if (!window.Sk || !window.Sk.builtinFiles) { return; }
     // A program waiting on a turtle animation ends at its next step; this makes sure the buttons come back.
-    setTimeout(function () { if (running && stopRequested) { finish("Program stopped."); } }, 400);
+    setTimeout(function () {
+      if (!running || !stopRequested) { return; }
+      if (eventError) { showError(eventError, area.value); } else { finish("Program stopped."); }
+    }, 400);
   }
 
   function errorInfo(err) {

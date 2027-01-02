@@ -1,0 +1,251 @@
+"""Makes the guide "Five Python Games" from sections.py and the pictures of shots.py: the web pages (content/guides/five-python-games/ and
+images/guides/five-python-games/) and the PDF (files/guides/Five_Python_Games.pdf). Both come from the same blocks, so they always match.
+    python3 scripts/python_guide/shots.py SHOTS && python3 scripts/python_guide/build.py SHOTS && python3 generate.py
+This script also writes the guide's entry in content/shop/guides.json. The PDF uses the page styles of scripts/cad_guide/ and scripts/html_guide/."""
+import base64
+import html
+import json
+import pathlib
+import re
+import sys
+
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import sections as S
+
+ROOT = HERE.parent.parent
+SHOTS = pathlib.Path(sys.argv[1]).resolve()
+G, ID, SITE = S.GUIDE, S.GUIDE["id"], "https://computelounge.com/"
+WEB, PICS, PDF = ROOT / "content/guides" / ID, ROOT / "images/guides" / ID, ROOT / "files/guides" / G["pdf"]
+SHOT = json.loads((SHOTS / "shots.json").read_text())
+
+
+def rich(t):
+    """**bold**, `code` and [link](address) to html. Code is put aside first, so that its brackets and stars stay as they are."""
+    kept = []
+    t = re.sub(r"`(.+?)`", lambda m: kept.append(m.group(1)) or f"\0{len(kept) - 1}\0", t)
+    t = html.escape(t, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"\[([^\]]+?)\]\((.+?)\)", r'<a href="\2">\1</a>', t)
+    return re.sub("\0(\\d+)\0", lambda m: f"<code>{html.escape(kept[int(m.group(1))], quote=False)}</code>", t)
+
+
+def editor_link(s):
+    """Opens the finished game in the Python Editor (the same address as pc_editor_link() in generate.py)."""
+    packed = base64.urlsafe_b64encode(s["code"].encode("utf-8")).decode("ascii").rstrip("=")
+    return f'{S.TOOL}#code=p{packed}&name={s["file"]}'
+
+
+def code_html(text, new, label, ranges=None):
+    """The lines in ranges (all lines if None), with their numbers. The new lines are in <mark>. Lines left out between two ranges are shown as dots."""
+    lines, rows = text.split("\n"), ""
+    for i, (lo, hi) in enumerate(ranges or [(1, len(lines))]):
+        rows += '<span class="ln" data-n="">⋮\n</span>' if i else ""
+        for n in range(lo, hi + 1):
+            tag = "mark" if n in new else "span"
+            rows += f'<{tag} class="ln" data-n="{n}">{html.escape(lines[n - 1], quote=False) or " "}\n</{tag}>'
+    return f'<figure class="sg-code"><figcaption>{label}</figcaption><pre tabindex="0"><code>{rows}</code></pre></figure>'
+
+
+def windows(text, new):
+    """The new lines with up to two lines on each side, as one or more ranges."""
+    last, out = text.count("\n") + 1, []
+    for n in new:
+        lo, hi = max(1, n - 2), min(last, n + 2)
+        if out and lo <= out[-1][1] + 2:
+            out[-1][1] = max(out[-1][1], hi)
+        else:
+            out.append([lo, hi])
+    return out
+
+
+def blocks_of(s):
+    out = [("wide", s["slug"] + "-finished", s["finished"]), ("h2", "You will learn to"), ("ul", s["learn"]),
+           ("p", "Course lessons that match: " + ", ".join(f"[{t}]({S.COURSE}{a}.html)" for t, a in s["lessons"]) + ".")]
+    if s.get("before"):
+        out.append(("tip", s["before"]))
+    for st in s["steps"]:
+        if isinstance(st, tuple):
+            out.append(st)
+            continue
+        base = f'{s["slug"]}-{st["n"]:02d}'
+        code = code_html(st["code"], st["new"], "Python code", windows(st["code"], st["new"])) if st["new"] else ""
+        pics = [x for x in (base, base + "a", base + "b") if x in SHOT]
+        assert bool(pics) == bool(st.get("run")), base
+        out.append(("step", st["n"], st["text"], st["note"], code, [pics] if pics else []))
+    return out + [("h2", "How it works"), ("ul", s["explain"]), ("h2", "If something goes wrong"), ("table", ["What goes wrong", "How to fix it"], s["wrong"]),
+                  ("h2", "Make it yours"), ("ul", s["try"]), ("h2", "The complete code"),
+                  ("p", f"Is your game still not working? Compare your code with this, or [open the finished {s['title']} in the editor]({editor_link(s)}). Download your own game first, because the link replaces the code in the box."),
+                  ("code", code_html(s["code"], [], s["file"]))] + s.get("after", [])
+
+
+# ---------- Pictures ----------
+def save_pictures():
+    for name in SHOT:
+        if name == "tool":
+            continue
+        im = Image.open(SHOTS / f"{name}.png").convert("RGB")
+        if name.endswith("-finished"):
+            im = im.resize((800, 500), Image.LANCZOS)
+        im.save(PICS / f"{name}.webp", "WEBP", quality=88, method=6)
+
+
+def web_img(name, alt="", lazy=True):
+    i = SHOT[name]
+    return f'<img src="../images/guides/{ID}/{name}.webp" alt="{html.escape(alt or i["alt"])}" width="{i["w"]}" height="{i["h"]}"' + (' loading="lazy" decoding="async">' if lazy else ">")
+
+
+# ---------- Web ----------
+def web_page(blocks):
+    out, open_steps = [], False
+    for b in blocks:
+        k = b[0]
+        if open_steps and k != "step":
+            out.append("</ol>")
+            open_steps = False
+        if k == "step":
+            if not open_steps:
+                out.append(f'<ol class="sg-steps sg-steps--code" start="{b[1]}">')
+                open_steps = True
+            note = f'<p class="sg-note">{rich(b[3])}</p>' if b[3] else ""
+            pics = "".join(f'<div class="sg-pic{" sg-pair" if len(row) > 1 else ""}">{"".join(web_img(x) for x in row)}</div>' for row in b[5])
+            out.append(f'<li data-n="{b[1]}"><div class="sg-words"><p>{rich(b[2])}</p>{note}</div>{b[4]}{pics}</li>')
+        elif k == "h2":
+            out.append(f"<h2>{rich(b[1])}</h2>")
+        elif k == "p":
+            out.append(f"<p>{rich(b[1])}</p>")
+        elif k == "code":
+            out.append(b[1])
+        elif k == "wide":
+            out.append(f'<figure class="sg-hero">{web_img(b[1], b[2], False)}</figure>')
+        elif k == "labels":
+            out.append('<ol class="sg-labels">' + "".join(f"<li>{rich(t)}</li>" for t in b[1]) + "</ol>")
+        elif k == "ul":
+            out.append("<ul>" + "".join(f"<li>{rich(t)}</li>" for t in b[1]) + "</ul>")
+        elif k == "tip":
+            out.append(f'<aside class="callout callout-blue"><p>{rich(b[1])}</p></aside>')
+        elif k == "table":
+            out.append('<div class="table-wrap"><table class="lesson-table"><thead><tr>' + "".join(f'<th scope="col">{c}</th>' for c in b[1]) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{rich(c)}</td>" for c in r) + "</tr>" for r in b[2]) + "</tbody></table></div>")
+    if open_steps:
+        out.append("</ol>")
+    return "\n".join(out) + "\n"
+
+
+# ---------- PDF ----------
+def split_code(block, first=46, most=49):
+    """Long code is cut into pieces that fit on a page. The first piece is shorter, because a heading is above it."""
+    rows = re.findall(r'<(?:mark|span) class="ln".*?</(?:mark|span)>', block, re.S)
+    label = re.search(r"<figcaption>(.*?)</figcaption>", block).group(1)
+    return [f'<div class="b"><figure class="sg-code"><figcaption>{label}{" (continued)" if i else ""}</figcaption><pre><code>{"".join(rows[i:i + (most if i else first)])}</code></pre></figure></div>' for i in [0, *range(first, len(rows), most)]]
+
+
+def pdf_html(book):
+    logo = (ROOT / "images/brand/computelounge-logo-header-v6.svg").read_text(encoding="utf-8")
+    logo = logo[logo.index("<svg"):]
+    dark = logo.replace("#ffffff", "#22384c").replace("#e0f2fe", "#22384c")
+    link = lambda t: t.replace('href="../', f'href="{SITE}')
+
+    def tag(name, alt="", mm=None):
+        jpg = SHOTS / "print" / f"{name}.jpg"
+        jpg.parent.mkdir(exist_ok=True)
+        im = Image.open(SHOTS / f"{name}.png").convert("RGB")
+        im.thumbnail((1400, 1800), Image.LANCZOS)
+        im.save(jpg, quality=86, subsampling=0)
+        style = f' style="width:{mm:.1f}mm"' if mm else ""
+        return f'<img src="{jpg.as_uri()}" alt="{html.escape(alt or SHOT[name]["alt"])}"{style}>'
+
+    def row(names):
+        scale = 0.18 if len(names) > 1 else 0.2
+        return '<div class="pics">' + "".join(tag(n, "", SHOT[n]["w"] * scale) for n in names) + "</div>"
+
+    def flow(blocks):
+        out = []
+        for b in blocks:
+            k = b[0]
+            if k == "step":
+                note = f'<p class="note">{rich(b[3])}</p>' if b[3] else ""
+                out.append(f'<section class="b cstep"><span class="n">{b[1]}</span><div><p>{rich(b[2])}</p>{note}{b[4]}{"".join(row(r) for r in b[5])}</div></section>')
+            elif k == "h2":
+                out.append(f'<h3 class="b">{rich(b[1])}</h3>')
+            elif k == "p":
+                out.append(f'<p class="b">{rich(b[1])}</p>')
+            elif k == "code":
+                out += split_code(b[1])
+            elif k == "wide":
+                out.append(f'<figure class="b big">{tag(b[1], b[2], 104 if b[1] == "tool-parts" else 140)}</figure>')
+            elif k == "labels":
+                out.append('<ol class="b labels">' + "".join(f"<li><span>{n}</span><div>{rich(t)}</div></li>" for n, t in enumerate(b[1], 1)) + "</ol>")
+            elif k == "ul":
+                out.append('<ul class="b">' + "".join(f"<li>{rich(t)}</li>" for t in b[1]) + "</ul>")
+            elif k == "tip":
+                out.append(f'<aside class="b tip"><p>{rich(b[1])}</p></aside>')
+            elif k == "table":
+                out.append('<table class="b"><thead><tr>' + "".join(f'<th scope="col">{c}</th>' for c in b[1]) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{rich(c)}</td>" for c in r) + "</tr>" for r in b[2]) + "</tbody></table>")
+        return link("\n".join(out))
+
+    parts = []
+    for name, s, blocks in book:
+        number = S.SECTIONS.index(s) + 1 if s else ""
+        top = (f'<p class="b kicker">Game {number} · {s["kind"]} · about {s["minutes"]} minutes</p><h2 class="b">{name}</h2><p class="b lead">{s["summary"]}</p>' if s else f'<h2 class="b">{name}</h2>')
+        parts.append(f'<div class="part" data-name="{name}" data-tab="{number}" style="--c:{s["colour"] if s else "#2c5777"}">{top}{flow(blocks)}</div>')
+    rows = '<a class="row" href="#s0"><b>Before you start</b><i></i><b class="pg" data-for="0"></b></a>' + "".join(
+        f'<a class="row" href="#s{n}"><span class="num" style="background:{s["colour"]}">{n}</span><span><b>{s["title"]}</b><small>{s["kind"]} · {s["minutes"]} minutes</small></span><i></i><b class="pg" data-for="{n}"></b></a>' for n, s in enumerate(S.SECTIONS, 1))
+    css = "".join((HERE.parent / f).read_text(encoding="utf-8") for f in ("cad_guide/guide.css", "html_guide/guide.css", "python_guide/guide.css")).replace("FONT", (ROOT / "css/fonts/lounge-display.woff2").as_uri())
+    js = (HERE.parent / "cad_guide/guide.js").read_text(encoding="utf-8")
+    cover = "".join(tag(s["slug"] + "-finished", s["finished"]) for s in S.SECTIONS[1:])
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{G["doc_title"]}</title><style>{css}</style></head><body>
+<div class="page cover"><div class="mark" aria-hidden="true">{logo}</div><span class="level">{G["level"]}</span><h1>{G["title"]}</h1><p class="sub">{G["cover"]}</p><div class="four">{cover}</div>
+<div class="foot"><b>{G["for"]}</b><p>{G["edition"]} · <a href="{SITE}">computelounge.com</a></p></div></div>
+<div class="page" id="contents"><div class="head">{G["title"]}</div><div class="mark" aria-hidden="true">{dark}</div><div class="body"><h2>Contents</h2>{rows}<p>{G["contents_note"]}</p><p><strong>This guide is free.</strong> {G["terms"]}</p><p>{link(rich(re.sub(r"[(](?!http|[.][.])", "(../guides/", G["related"])))}</p></div><div class="end-line"><span>Contents</span><b>2</b></div></div>
+<div id="flow">{"".join(parts)}</div><template id="mark">{dark}</template><script>const TITLE = {json.dumps(G["title"])};{js}</script></body></html>'''
+
+
+def entry(pages):
+    return {
+        "id": ID, "menu_blurb": G["menu_blurb"], "category": G["category"], "level": G["level"],
+        "image": f"images/guides/{ID}/brick-breaker-finished.webp", "image_alt": S.SECTIONS[-1]["finished"],
+        "title": G["title"], "tag": "Web guide and PDF", "kind": "free", "summary": G["summary"],
+        "web": {"pdf": f"files/guides/{PDF.name}", "pdf_note": f"{pages} pages, {PDF.stat().st_size / 1e6:.1f} MB", "unit": "game", "contents_heading": "The five games", "page_title": G["page_title"],
+                "css": "guide-website.css", "intro": G["intro"], "related": G["related"], "terms": G["terms"], "contents_note": G["contents_note"],
+                "pages": [{"title": "Before you start", "slug": "", "label": "Start", "kind": "", "summary": "", "description": ""}]
+                + [{"title": s["title"], "slug": s["slug"], "label": f"Game {n}", "kind": f"{s['kind']} · about {s['minutes']} minutes", "summary": s["summary"], "description": s["description"]} for n, s in enumerate(S.SECTIONS, 1)]},
+    }
+
+
+def main():
+    S.states()
+    for d in (WEB, PICS):
+        d.mkdir(parents=True, exist_ok=True)
+        for old in d.iterdir():
+            old.unlink()
+    save_pictures()
+    book = [("Before you start", None, S.START)] + [(s["title"], s, blocks_of(s)) for s in S.SECTIONS]
+    for name, s, blocks in book:
+        (WEB / f'{s["slug"] if s else "start"}.html').write_text(web_page(blocks), encoding="utf-8")
+    page_file = SHOTS / "guide.html"
+    page_file.write_text(pdf_html(book), encoding="utf-8")
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path="/usr/bin/google-chrome")
+        page = browser.new_page()
+        page.goto(page_file.as_uri())
+        page.wait_for_function("window.done === true", timeout=120000)
+        problems, pages = page.evaluate("[window.problems, document.querySelectorAll('.page').length]")
+        page.pdf(path=str(PDF), prefer_css_page_size=True, print_background=True, tagged=True, outline=True)
+        browser.close()
+    print(pages, "pages.", problems or "Everything fits.", PDF.stat().st_size // 1024, "KB")
+    f = ROOT / "content/shop/guides.json"
+    guides = json.loads(f.read_text(encoding="utf-8"))
+    at = next((i for i, g in enumerate(guides) if g["id"] == ID), None)
+    if at is None:
+        guides.insert(1, entry(pages))
+    else:
+        guides[at] = entry(pages)
+    f.write_text(json.dumps(guides, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

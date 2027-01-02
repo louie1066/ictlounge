@@ -55,6 +55,21 @@
 </div>
 </div>
 <div class="i3-side">
+<p class="i3-label" id="i3-form">Shape</p>
+<div class="i3-forms" role="group" aria-labelledby="i3-form">
+<button type="button" class="c3-btn" data-form="flat" aria-pressed="true"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10l9-4 9 4-9 4zM3 10v4l9 4 9-4v-4"/></svg>Flat</button>
+<button type="button" class="c3-btn" data-form="round" aria-pressed="false"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M3 12c2 3.500 16 3.500 18 0"/></svg>Round</button>
+<button type="button" class="c3-btn" data-form="spin" aria-pressed="false"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v5c-5 3-5 9-2 13h8c3-4 3-10-2-13V3M6.500 14c2 2 9 2 11 0"/></svg>Spin</button>
+</div>
+<p class="c3-note" data-formhint>Gives the outline a thickness, like a biscuit. Best for logos, key rings and tags.</p>
+<div data-roundset hidden><label class="c3-check"><input type="checkbox" data-half> Flat back (prints without supports)</label></div>
+<div class="i3-spin" data-spinset hidden>
+<label class="i3-slider"><span>Straighten: <span data-tiltout>0°</span></span><input type="range" data-tilt min="-90" max="90" step="1" value="0"></label>
+<label class="c3-inline">Use <select data-side><option value="both">both sides</option><option value="left">the left side</option><option value="right">the right side</option></select></label>
+<label class="i3-slider" data-shiftwrap hidden><span>Move the centre line</span><input type="range" data-shift min="-40" max="40" step="1" value="0"></label>
+<div class="c3-bar"><label class="c3-check"><input type="checkbox" data-hollow> Hollow</label>
+<label class="c3-inline" data-wallwrap hidden>Wall (mm) <input type="number" class="c3-short" data-wall min="0.4" max="50" step="0.5" value="2" inputmode="decimal"></label></div>
+</div>
 <div class="c3-row">
 <label class="c3-field"><span>Width (mm)</span><input type="number" data-w min="1" max="400" step="1" inputmode="decimal"></label>
 <label class="c3-field"><span>Height (mm)</span><input type="number" data-h min="1" max="400" step="1" inputmode="decimal"></label>
@@ -73,7 +88,7 @@
 </section>
 </div>
 
-<aside class="callout callout-blue"><p>One picture cannot show the back or the sides of an object. This tool gives the outline a depth, so the front and the back are flat. A photo of a mug becomes a flat mug shape with a hole in the handle, not a mug that holds a drink.</p></aside>
+<aside class="callout callout-blue"><p>One picture cannot show the back or the sides of an object, so those parts are estimated. This tool uses only the outline: <strong>Flat</strong> makes the front and back flat, and <strong>Round</strong> and <strong>Spin</strong> guess smooth sides. Details inside the outline, such as the panels on a football, are not copied.</p></aside>
 
 <h2>How to turn a picture into a 3D model</h2>
 <ol>
@@ -81,10 +96,22 @@
 <li>Look at the result. The object is in colour with a bright edge. Everything that is dark will be left out.</li>
 <li>If something is wrong, paint with the <strong>Keep brush</strong> or the <strong>Erase brush</strong>. Press <strong>Remove a part</strong> and tap an area to take it away in one go.</li>
 <li>Press <strong>Make the 3D model</strong>.</li>
-<li>Type the size you want in millimetres. Width and height change together, and depth is how thick the model is.</li>
+<li>Choose <strong>Flat</strong>, <strong>Round</strong> or <strong>Spin</strong>.</li>
+<li>Type the size you want in millimetres. With <strong>Keep the proportions</strong> on, the other sizes follow. In Flat, depth is how thick the model is, and you set it yourself.</li>
 <li>Move the <strong>Edges</strong> slider for smoother edges or more detail.</li>
 <li>Press <strong>Download STL</strong> to print the model, or <strong>Open in 3D CAD Designer</strong> to change it.</li>
 </ol>
+
+<h2>Which shape to choose</h2>
+<div class="table-wrap"><table class="lesson-table">
+<thead><tr><th scope="col">Shape</th><th scope="col">What it does</th><th scope="col">Good for</th></tr></thead>
+<tbody>
+<tr><td>Flat</td><td>Gives the outline a thickness</td><td>Logos, key rings, tags, badges</td></tr>
+<tr><td>Round</td><td>Puffs the outline up, thickest in the middle</td><td>Balls, fruit, simple animals and toys</td></tr>
+<tr><td>Spin</td><td>Turns half of the outline round a centre line</td><td>Bottles, bowls, vases, cups, chess pieces</td></tr>
+</tbody>
+</table></div>
+<p>For <strong>Spin</strong>, take the photo from the side, level with the object. If the object leans in the photo, move the <strong>Straighten</strong> slider until the model looks right. If a cup has a handle, choose the side without the handle. Tick <strong>Hollow</strong> to make a cup or bowl that is empty inside.</p>
 
 <h2>How to take a good photo</h2>
 <ul>
@@ -97,13 +124,13 @@
 <h2>What works well</h2>
 <ul>
 <li><strong>Good choices:</strong> key rings, name tags, badges, logos, leaves, tools, biscuit cutter shapes and simple drawings.</li>
-<li><strong>Poor choices:</strong> faces, trees, glass objects, and things with many thin wires or hairs.</li>
+<li><strong>Poor choices:</strong> faces, trees, glass objects, things with many thin wires or hairs, and things with parts that twist or point towards you, such as a propeller.</li>
 <li><strong>Line drawings:</strong> only the lines become solid. Tick <strong>Fill in the holes</strong> to make the whole shape solid.</li>
 </ul>
 
 <h2>How to print your model</h2>
-<p>An STL file holds a 3D shape as triangles. Open it in the slicer program for your 3D printer, which cuts the shape into thin layers. If the slicer asks for a unit, choose millimetres. The model lies flat, so it needs no supports.</p>
-<p>You can add text, cut more holes or join other shapes in the <a href="3d-designer.html">3D CAD Designer</a>. There, the height of your picture is called Depth, because the model is lying down. Our free course, <a href="../cad-course/index.html">3D Design Basic</a>, shows you how to use it.</p>
+<p>An STL file holds a 3D shape as triangles. Open it in the slicer program for your 3D printer, which cuts the shape into thin layers. If the slicer asks for a unit, choose millimetres. Flat models need no supports. Round models and some Spin models do, because parts of them hang over the plate. The page tells you when.</p>
+<p>You can add text, cut more holes or join other shapes in the <a href="3d-designer.html">3D CAD Designer</a>. There, the height of a Flat or Round model is called Depth, because the model is lying down. Our free course, <a href="../cad-course/index.html">3D Design Basic</a>, shows you how to use it.</p>
 
 <h2>Good to know</h2>
 <ul>

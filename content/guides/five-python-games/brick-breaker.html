@@ -1,0 +1,424 @@
+<figure class="sg-hero"><img src="../images/guides/five-python-games/brick-breaker-finished.webp" alt="The code of Brick Breaker beside the game: rows of coloured bricks, a yellow ball and a white bat on a dark blue background." width="800" height="500"></figure>
+<h2>You will learn to</h2>
+<ul><li>Bounce a ball off walls, a bat and bricks</li><li>Use one function for many jobs</li><li>Add lives and levels</li></ul>
+<p>Course lessons that match: <a href="../python-course/build-it-in-stages.html">Building a program in stages</a>, <a href="../python-course/planning-a-bigger-program.html">Planning a bigger program</a>, <a href="../python-course/testing-and-debugging.html">Testing and debugging</a>.</p>
+<aside class="callout callout-blue"><p>This is the longest game. It uses everything from the first four games, so take a break when you need one. Every <strong>Run</strong> is a good place to stop.</p></aside>
+<h2>Make the bat</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Click in the code box, press <code>Ctrl</code> and <code>A</code> together, then press <code>Delete</code>.</p><p class="sg-note">Do you want to keep your last game? Press <strong>Download .py</strong> first.</p></div></li>
+<li data-n="2"><div class="sg-words"><p>Type the screen and two pens.</p><p class="sg-note"><code>brick_pen</code> draws the bricks. <code>pen</code> draws the things that move. The bricks are drawn again only when one breaks, which keeps the game fast.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">import turtle
+</mark><mark class="ln" data-n="2"> 
+</mark><mark class="ln" data-n="3">screen = turtle.Screen()
+</mark><mark class="ln" data-n="4">screen.bgcolor("midnightblue")
+</mark><mark class="ln" data-n="5">screen.tracer(0)
+</mark><mark class="ln" data-n="6"> 
+</mark><mark class="ln" data-n="7">brick_pen = turtle.Turtle()
+</mark><mark class="ln" data-n="8">brick_pen.hideturtle()
+</mark><mark class="ln" data-n="9">brick_pen.penup()
+</mark><mark class="ln" data-n="10">pen = turtle.Turtle()
+</mark><mark class="ln" data-n="11">pen.hideturtle()
+</mark><mark class="ln" data-n="12">pen.penup()
+</mark></code></pre></figure></li>
+<li data-n="3"><div class="sg-words"><p>Leave an empty line. Type the place of the bat.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="11">pen.hideturtle()
+</span><span class="ln" data-n="12">pen.penup()
+</span><mark class="ln" data-n="13"> 
+</mark><mark class="ln" data-n="14">bat_x = 0
+</mark></code></pre></figure></li>
+<li data-n="4"><div class="sg-words"><p>Type a function that draws a thick bar. You will use it for the bat <strong>and</strong> the bricks.</p><p class="sg-note">A bar is just a very thick line with round ends. The ends add 8 on each side.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="13"> 
+</span><span class="ln" data-n="14">bat_x = 0
+</span><mark class="ln" data-n="15"> 
+</mark><mark class="ln" data-n="16">def bar(t, x, y, size, colour):
+</mark><mark class="ln" data-n="17">    t.pensize(16)
+</mark><mark class="ln" data-n="18">    t.color(colour)
+</mark><mark class="ln" data-n="19">    t.goto(x - size / 2, y)
+</mark><mark class="ln" data-n="20">    t.pendown()
+</mark><mark class="ln" data-n="21">    t.goto(x + size / 2, y)
+</mark><mark class="ln" data-n="22">    t.penup()
+</mark></code></pre></figure></li>
+<li data-n="5"><div class="sg-words"><p>Type a function that draws the bat.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="21">    t.goto(x + size / 2, y)
+</span><span class="ln" data-n="22">    t.penup()
+</span><mark class="ln" data-n="23"> 
+</mark><mark class="ln" data-n="24">def draw():
+</mark><mark class="ln" data-n="25">    pen.clear()
+</mark><mark class="ln" data-n="26">    bar(pen, bat_x, -170, 64, "white")
+</mark></code></pre></figure></li>
+<li data-n="6"><div class="sg-words"><p>Type the functions for the left and right keys.</p><p class="sg-note"><code>max</code> and <code>min</code> stop the bat at the edges.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="25">    pen.clear()
+</span><span class="ln" data-n="26">    bar(pen, bat_x, -170, 64, "white")
+</span><mark class="ln" data-n="27"> 
+</mark><mark class="ln" data-n="28">def left():
+</mark><mark class="ln" data-n="29">    global bat_x
+</mark><mark class="ln" data-n="30">    bat_x = max(-160, bat_x - 30)
+</mark><mark class="ln" data-n="31"> 
+</mark><mark class="ln" data-n="32">def right():
+</mark><mark class="ln" data-n="33">    global bat_x
+</mark><mark class="ln" data-n="34">    bat_x = min(160, bat_x + 30)
+</mark></code></pre></figure></li>
+<li data-n="7"><div class="sg-words"><p>Type the function that plays the game. Then connect the keys and start it.</p><p class="sg-note"><code>play</code> runs again every 20 milliseconds. Each time, it draws the next picture, like a cartoon.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="33">    global bat_x
+</span><span class="ln" data-n="34">    bat_x = min(160, bat_x + 30)
+</span><mark class="ln" data-n="35"> 
+</mark><mark class="ln" data-n="36">def play():
+</mark><mark class="ln" data-n="37">    draw()
+</mark><mark class="ln" data-n="38">    screen.update()
+</mark><mark class="ln" data-n="39">    screen.ontimer(play, 20)
+</mark><mark class="ln" data-n="40"> 
+</mark><mark class="ln" data-n="41">screen.onkey(left, "Left")
+</mark><mark class="ln" data-n="42">screen.onkey(right, "Right")
+</mark><mark class="ln" data-n="43">screen.listen()
+</mark><mark class="ln" data-n="44">play()
+</mark></code></pre></figure></li>
+<li data-n="8"><div class="sg-words"><p>Press <strong>Run</strong>. Click the drawing, then move the bat with the left and right arrow keys.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/brick-breaker-08.webp" alt="A white bat near the bottom of a dark blue screen, a little to the right of the middle." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Launch the ball</h2>
+<ol class="sg-steps sg-steps--code" start="9">
+<li data-n="9"><div class="sg-words"><p>Under <code>bat_x = 0</code>, type the place of the ball and how it moves.</p><p class="sg-note">Each time, the ball moves 2 to the right and 5 up.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="13"> 
+</span><span class="ln" data-n="14">bat_x = 0
+</span><mark class="ln" data-n="15">ball_x = 0
+</mark><mark class="ln" data-n="16">ball_y = -150
+</mark><mark class="ln" data-n="17">move_x = 2
+</mark><mark class="ln" data-n="18">move_y = 5
+</mark><mark class="ln" data-n="19">flying = False
+</mark><span class="ln" data-n="20"> 
+</span><span class="ln" data-n="21">def bar(t, x, y, size, colour):
+</span></code></pre></figure></li>
+<li data-n="10"><div class="sg-words"><p>In <code>draw</code>, draw the ball.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="30">    pen.clear()
+</span><span class="ln" data-n="31">    bar(pen, bat_x, -170, 64, "white")
+</span><mark class="ln" data-n="32">    pen.goto(ball_x, ball_y)
+</mark><mark class="ln" data-n="33">    pen.dot(14, "yellow")
+</mark><span class="ln" data-n="34"> 
+</span><span class="ln" data-n="35">def left():
+</span></code></pre></figure></li>
+<li data-n="11"><div class="sg-words"><p>Above <code>def play</code>, type a function that launches the ball.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="41">    bat_x = min(160, bat_x + 30)
+</span><span class="ln" data-n="42"> 
+</span><mark class="ln" data-n="43">def launch():
+</mark><mark class="ln" data-n="44">    global flying
+</mark><mark class="ln" data-n="45">    flying = True
+</mark><mark class="ln" data-n="46"> 
+</mark><span class="ln" data-n="47">def play():
+</span><span class="ln" data-n="48">    draw()
+</span></code></pre></figure></li>
+<li data-n="12"><div class="sg-words"><p>Under it, type a function that moves the ball and bounces it off the walls.</p><p class="sg-note"><code>-abs(move_x)</code> is always a minus number, so the ball turns left at the right wall. <code>abs(move_x)</code> is never a minus number, so it turns right at the left wall.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="45">    flying = True
+</span><span class="ln" data-n="46"> 
+</span><mark class="ln" data-n="47">def move_ball():
+</mark><mark class="ln" data-n="48">    global ball_x, ball_y, move_x, move_y
+</mark><mark class="ln" data-n="49">    ball_x = ball_x + move_x
+</mark><mark class="ln" data-n="50">    ball_y = ball_y + move_y
+</mark><mark class="ln" data-n="51">    if ball_x &gt; 190:
+</mark><mark class="ln" data-n="52">        move_x = -abs(move_x)
+</mark><mark class="ln" data-n="53">    if ball_x &lt; -190:
+</mark><mark class="ln" data-n="54">        move_x = abs(move_x)
+</mark><mark class="ln" data-n="55">    if ball_y &gt; 190:
+</mark><mark class="ln" data-n="56">        move_y = -abs(move_y)
+</mark><mark class="ln" data-n="57"> 
+</mark><span class="ln" data-n="58">def play():
+</span><span class="ln" data-n="59">    draw()
+</span></code></pre></figure></li>
+<li data-n="13"><div class="sg-words"><p>Change the start of <code>play</code>.</p><p class="sg-note">Before you launch it, the ball sits on the bat and moves with it.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="57"> 
+</span><span class="ln" data-n="58">def play():
+</span><mark class="ln" data-n="59">    global ball_x
+</mark><mark class="ln" data-n="60">    if flying:
+</mark><mark class="ln" data-n="61">        move_ball()
+</mark><mark class="ln" data-n="62">    else:
+</mark><mark class="ln" data-n="63">        ball_x = bat_x
+</mark><span class="ln" data-n="64">    draw()
+</span><span class="ln" data-n="65">    screen.update()
+</span></code></pre></figure></li>
+<li data-n="14"><div class="sg-words"><p>Near the end, under the line for the right key, connect the space bar.</p><p class="sg-note">The word <code>space</code> has a small <code>s</code>.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="68">screen.onkey(left, "Left")
+</span><span class="ln" data-n="69">screen.onkey(right, "Right")
+</span><mark class="ln" data-n="70">screen.onkey(launch, "space")
+</mark><span class="ln" data-n="71">screen.listen()
+</span><span class="ln" data-n="72">play()
+</span></code></pre></figure></li>
+<li data-n="15"><div class="sg-words"><p>Press <strong>Run</strong>, click the drawing and press the space bar.</p><p class="sg-note">The ball bounces off the top and the sides. Then it falls past the bat and is gone. You will fix that next.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/brick-breaker-15.webp" alt="The yellow ball is flying above the bat." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Bounce off the bat</h2>
+<ol class="sg-steps sg-steps--code" start="16">
+<li data-n="16"><div class="sg-words"><p>At the end of <code>move_ball</code>, type three lines.</p><p class="sg-note"><code>ball_x - bat_x</code> says where the ball hits the bat. Hit it with the right end of the bat and the ball goes right. Hit it with the left end and it goes left. Now you can aim!</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="55">    if ball_y &gt; 190:
+</span><span class="ln" data-n="56">        move_y = -abs(move_y)
+</span><mark class="ln" data-n="57">    if ball_y &lt; -155 and abs(ball_x - bat_x) &lt; 48:
+</mark><mark class="ln" data-n="58">        move_y = abs(move_y)
+</mark><mark class="ln" data-n="59">        move_x = (ball_x - bat_x) / 8
+</mark><span class="ln" data-n="60"> 
+</span><span class="ln" data-n="61">def play():
+</span></code></pre></figure></li>
+<li data-n="17"><div class="sg-words"><p>Press <strong>Run</strong> and keep the ball in the air.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/brick-breaker-17.webp" alt="The ball has bounced off the bat and is flying again." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Build the wall</h2>
+<ol class="sg-steps sg-steps--code" start="18">
+<li data-n="18"><div class="sg-words"><p>Under the last <code>pen.penup()</code> near the top, leave an empty line. Type a list of colours, an empty list for the bricks and the level.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="12">pen.penup()
+</span><span class="ln" data-n="13"> 
+</span><mark class="ln" data-n="14">colours = ["tomato", "orange", "gold", "limegreen", "deepskyblue"]
+</mark><mark class="ln" data-n="15">bricks = []
+</mark><mark class="ln" data-n="16">level = 1
+</mark><mark class="ln" data-n="17"> 
+</mark><span class="ln" data-n="18">bat_x = 0
+</span><span class="ln" data-n="19">ball_x = 0
+</span></code></pre></figure></li>
+<li data-n="19"><div class="sg-words"><p>Above <code>def draw()</code>, type two functions. One draws the bricks and the other makes them.</p><p class="sg-note">Each brick is a small list: its <code>x</code>, its <code>y</code> and its colour. Level 1 has 3 rows, because <code>level + 2</code> is 3.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="31">    t.penup()
+</span><span class="ln" data-n="32"> 
+</span><mark class="ln" data-n="33">def draw_bricks():
+</mark><mark class="ln" data-n="34">    brick_pen.clear()
+</mark><mark class="ln" data-n="35">    for brick in bricks:
+</mark><mark class="ln" data-n="36">        bar(brick_pen, brick[0], brick[1], 32, brick[2])
+</mark><mark class="ln" data-n="37"> 
+</mark><mark class="ln" data-n="38">def build_wall():
+</mark><mark class="ln" data-n="39">    for r in range(level + 2):
+</mark><mark class="ln" data-n="40">        for c in range(7):
+</mark><mark class="ln" data-n="41">            bricks.append([c * 54 - 162, 150 - r * 22, colours[r]])
+</mark><mark class="ln" data-n="42">    draw_bricks()
+</mark><mark class="ln" data-n="43"> 
+</mark><span class="ln" data-n="44">def draw():
+</span><span class="ln" data-n="45">    pen.clear()
+</span></code></pre></figure></li>
+<li data-n="20"><div class="sg-words"><p>At the end, build the wall before the game starts.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="88">screen.onkey(launch, "space")
+</span><span class="ln" data-n="89">screen.listen()
+</span><mark class="ln" data-n="90">build_wall()
+</mark><span class="ln" data-n="91">play()
+</span></code></pre></figure></li>
+<li data-n="21"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/brick-breaker-21.webp" alt="Three rows of seven bricks at the top: red, orange and yellow. The bat and the ball are at the bottom." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Break the bricks</h2>
+<ol class="sg-steps sg-steps--code" start="22">
+<li data-n="22"><div class="sg-words"><p>Above <code>def play</code>, type a function that looks for a hit.</p><p class="sg-note">If the ball is close to a brick, the brick goes and the ball turns round. <code>break</code> ends the loop, so the ball breaks only one brick at a time.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="74">        move_x = (ball_x - bat_x) / 8
+</span><span class="ln" data-n="75"> 
+</span><mark class="ln" data-n="76">def hit_bricks():
+</mark><mark class="ln" data-n="77">    global move_y
+</mark><mark class="ln" data-n="78">    for brick in bricks:
+</mark><mark class="ln" data-n="79">        if abs(ball_x - brick[0]) &lt; 30 and abs(ball_y - brick[1]) &lt; 15:
+</mark><mark class="ln" data-n="80">            bricks.remove(brick)
+</mark><mark class="ln" data-n="81">            move_y = -move_y
+</mark><mark class="ln" data-n="82">            draw_bricks()
+</mark><mark class="ln" data-n="83">            break
+</mark><mark class="ln" data-n="84"> 
+</mark><span class="ln" data-n="85">def play():
+</span><span class="ln" data-n="86">    global ball_x
+</span></code></pre></figure></li>
+<li data-n="23"><div class="sg-words"><p>In <code>play</code>, use it under <code>move_ball()</code>.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="87">    if flying:
+</span><span class="ln" data-n="88">        move_ball()
+</span><mark class="ln" data-n="89">        hit_bricks()
+</mark><span class="ln" data-n="90">    else:
+</span><span class="ln" data-n="91">        ball_x = bat_x
+</span></code></pre></figure></li>
+<li data-n="24"><div class="sg-words"><p>Press <strong>Run</strong> and break some bricks.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/brick-breaker-24.webp" alt="Some bricks are gone and the ball is flying." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Lives</h2>
+<ol class="sg-steps sg-steps--code" start="25">
+<li data-n="25"><div class="sg-words"><p>Under <code>level = 1</code>, type the number of lives.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="15">bricks = []
+</span><span class="ln" data-n="16">level = 1
+</span><mark class="ln" data-n="17">lives = 3
+</mark><span class="ln" data-n="18"> 
+</span><span class="ln" data-n="19">bat_x = 0
+</span></code></pre></figure></li>
+<li data-n="26"><div class="sg-words"><p>In <code>draw</code>, show the level and the lives.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="48">    pen.goto(ball_x, ball_y)
+</span><span class="ln" data-n="49">    pen.dot(14, "yellow")
+</span><mark class="ln" data-n="50">    pen.goto(-190, 175)
+</mark><mark class="ln" data-n="51">    pen.write("Level " + str(level) + "   Lives " + str(lives), font=("Arial", 14, "bold"))
+</mark><span class="ln" data-n="52"> 
+</span><span class="ln" data-n="53">def left():
+</span></code></pre></figure></li>
+<li data-n="27"><div class="sg-words"><p>Above <code>def left</code>, type a function for messages.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="51">    pen.write("Level " + str(level) + "   Lives " + str(lives), font=("Arial", 14, "bold"))
+</span><span class="ln" data-n="52"> 
+</span><mark class="ln" data-n="53">def show(message):
+</mark><mark class="ln" data-n="54">    pen.goto(0, -60)
+</mark><mark class="ln" data-n="55">    pen.write(message, align="center", font=("Arial", 16, "bold"))
+</mark><mark class="ln" data-n="56">    screen.update()
+</mark><mark class="ln" data-n="57"> 
+</mark><span class="ln" data-n="58">def left():
+</span><span class="ln" data-n="59">    global bat_x
+</span></code></pre></figure></li>
+<li data-n="28"><div class="sg-words"><p>Above <code>def play</code>, type a function that puts the ball back on the bat.</p><p class="sg-note"><code>4 + level</code> makes the ball faster on each level.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="91">            break
+</span><span class="ln" data-n="92"> 
+</span><mark class="ln" data-n="93">def new_ball():
+</mark><mark class="ln" data-n="94">    global ball_y, move_x, move_y, flying
+</mark><mark class="ln" data-n="95">    flying = False
+</mark><mark class="ln" data-n="96">    ball_y = -150
+</mark><mark class="ln" data-n="97">    move_x = 2
+</mark><mark class="ln" data-n="98">    move_y = 4 + level
+</mark><mark class="ln" data-n="99"> 
+</mark><span class="ln" data-n="100">def play():
+</span><span class="ln" data-n="101">    global ball_x
+</span></code></pre></figure></li>
+<li data-n="29"><div class="sg-words"><p>In <code>play</code>, change the <code>global</code> line.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="99"> 
+</span><span class="ln" data-n="100">def play():
+</span><mark class="ln" data-n="101">    global ball_x, level, lives
+</mark><span class="ln" data-n="102">    if flying:
+</span><span class="ln" data-n="103">        move_ball()
+</span></code></pre></figure></li>
+<li data-n="30"><div class="sg-words"><p>In <code>play</code>, type three lines under <code>ball_x = bat_x</code>.</p><p class="sg-note">The <code>if</code> has only four spaces. It is not part of the <code>else</code>.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="105">    else:
+</span><span class="ln" data-n="106">        ball_x = bat_x
+</span><mark class="ln" data-n="107">    if ball_y &lt; -200:
+</mark><mark class="ln" data-n="108">        lives = lives - 1
+</mark><mark class="ln" data-n="109">        new_ball()
+</mark><span class="ln" data-n="110">    draw()
+</span><span class="ln" data-n="111">    screen.update()
+</span></code></pre></figure></li>
+<li data-n="31"><div class="sg-words"><p>Replace the last two lines of <code>play</code> with these five.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="109">        new_ball()
+</span><span class="ln" data-n="110">    draw()
+</span><mark class="ln" data-n="111">    if lives == 0:
+</mark><mark class="ln" data-n="112">        show("Game over! Press Run to play again.")
+</mark><mark class="ln" data-n="113">    else:
+</mark><mark class="ln" data-n="114">        screen.update()
+</mark><mark class="ln" data-n="115">        screen.ontimer(play, 20)
+</mark><span class="ln" data-n="116"> 
+</span><span class="ln" data-n="117">screen.onkey(left, "Left")
+</span></code></pre></figure></li>
+<li data-n="32"><div class="sg-words"><p>Press <strong>Run</strong>. Lose all three lives to test the end of the game.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/brick-breaker-32.webp" alt="The screen says Level 1, Lives 0, and the message: Game over! Press Run to play again." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Levels</h2>
+<ol class="sg-steps sg-steps--code" start="33">
+<li data-n="33"><div class="sg-words"><p>In <code>play</code>, build a new wall when all the bricks are gone. Type these lines above <code>draw()</code>.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="108">        lives = lives - 1
+</span><span class="ln" data-n="109">        new_ball()
+</span><mark class="ln" data-n="110">    if len(bricks) == 0 and level &lt; 3:
+</mark><mark class="ln" data-n="111">        level = level + 1
+</mark><mark class="ln" data-n="112">        build_wall()
+</mark><mark class="ln" data-n="113">        new_ball()
+</mark><span class="ln" data-n="114">    draw()
+</span><span class="ln" data-n="115">    if lives == 0:
+</span></code></pre></figure></li>
+<li data-n="34"><div class="sg-words"><p>Under the game over message, type the message for a win.</p><p class="sg-note"><code>elif</code> is short for “else if”. Python tests it only when the first <code>if</code> is not true.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="115">    if lives == 0:
+</span><span class="ln" data-n="116">        show("Game over! Press Run to play again.")
+</span><mark class="ln" data-n="117">    elif len(bricks) == 0:
+</mark><mark class="ln" data-n="118">        show("You win! Every brick is gone.")
+</mark><span class="ln" data-n="119">    else:
+</span><span class="ln" data-n="120">        screen.update()
+</span></code></pre></figure></li>
+<li data-n="35"><div class="sg-words"><p>Press <strong>Run</strong> and play the whole game.</p><p class="sg-note">Aim with the ends of the bat to reach the last bricks.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/five-python-games/brick-breaker-35a.webp" alt="Level 2. There are four rows of bricks, and some are gone." width="400" height="400" loading="lazy" decoding="async"><img src="../images/guides/five-python-games/brick-breaker-35b.webp" alt="All the bricks of Level 3 are gone. The message says: You win! Every brick is gone." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>How it works</h2>
+<ul><li><code>play</code> is the <strong>game loop</strong>. It does four jobs again and again: move, test, draw, wait.</li><li><code>move_x</code> and <code>move_y</code> are the speed of the ball. Changing plus to minus makes it bounce.</li><li>One function can do many jobs. <code>bar</code> draws the bat and every brick. Only the numbers and the colour change.</li><li>To find a hit, the code tests two distances: one across and one up and down. Both must be small.</li><li><code>bricks</code> starts as an empty list. <code>build_wall</code> fills it, and <code>hit_bricks</code> empties it again.</li></ul>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The ball never leaves the bat</td><td>Click the drawing first, then press the space bar. Check the spelling of <code>"space"</code>.</td></tr><tr><td>The game stops with a red message when the ball hits a brick</td><td>There is a mistake in <code>hit_bricks</code>. Press <strong>Show me line</strong> and compare that line with the guide.</td></tr><tr><td>The ball falls through the bat</td><td>Check <code>-155</code> and <code>48</code> in <code>move_ball</code>, and the minus sign.</td></tr><tr><td>You lose all three lives at once</td><td><code>new_ball()</code> must come after <code>lives = lives - 1</code>, with the same spaces. It must set <code>ball_y</code> to <code>-150</code>.</td></tr><tr><td><strong>IndexError</strong> on a new level</td><td><code>colours</code> needs at least five colours, because Level 3 has five rows.</td></tr></tbody></table></div>
+<h2>Make it yours</h2>
+<ul><li>Make the bat wider: change <code>64</code> in <code>draw</code> to <code>100</code>, and <code>48</code> in <code>move_ball</code> to <code>66</code>. In <code>left</code> and <code>right</code>, change <code>160</code> to <code>140</code>, so that the bat stays on the screen.</li><li>Add a score: 10 points for every brick. You need a new variable, a <code>global</code> line and a place to show it.</li><li>Add Level 4. It has six rows, so put one more colour in the list. Then change <code>level &lt; 3</code> to <code>level &lt; 4</code>.</li></ul>
+<h2>The complete code</h2>
+<p>Is your game still not working? Compare your code with this, or <a href="../tools/python-editor.html#code=paW1wb3J0IHR1cnRsZQoKc2NyZWVuID0gdHVydGxlLlNjcmVlbigpCnNjcmVlbi5iZ2NvbG9yKCJtaWRuaWdodGJsdWUiKQpzY3JlZW4udHJhY2VyKDApCgpicmlja19wZW4gPSB0dXJ0bGUuVHVydGxlKCkKYnJpY2tfcGVuLmhpZGV0dXJ0bGUoKQpicmlja19wZW4ucGVudXAoKQpwZW4gPSB0dXJ0bGUuVHVydGxlKCkKcGVuLmhpZGV0dXJ0bGUoKQpwZW4ucGVudXAoKQoKY29sb3VycyA9IFsidG9tYXRvIiwgIm9yYW5nZSIsICJnb2xkIiwgImxpbWVncmVlbiIsICJkZWVwc2t5Ymx1ZSJdCmJyaWNrcyA9IFtdCmxldmVsID0gMQpsaXZlcyA9IDMKCmJhdF94ID0gMApiYWxsX3ggPSAwCmJhbGxfeSA9IC0xNTAKbW92ZV94ID0gMgptb3ZlX3kgPSA1CmZseWluZyA9IEZhbHNlCgpkZWYgYmFyKHQsIHgsIHksIHNpemUsIGNvbG91cik6CiAgICB0LnBlbnNpemUoMTYpCiAgICB0LmNvbG9yKGNvbG91cikKICAgIHQuZ290byh4IC0gc2l6ZSAvIDIsIHkpCiAgICB0LnBlbmRvd24oKQogICAgdC5nb3RvKHggKyBzaXplIC8gMiwgeSkKICAgIHQucGVudXAoKQoKZGVmIGRyYXdfYnJpY2tzKCk6CiAgICBicmlja19wZW4uY2xlYXIoKQogICAgZm9yIGJyaWNrIGluIGJyaWNrczoKICAgICAgICBiYXIoYnJpY2tfcGVuLCBicmlja1swXSwgYnJpY2tbMV0sIDMyLCBicmlja1syXSkKCmRlZiBidWlsZF93YWxsKCk6CiAgICBmb3IgciBpbiByYW5nZShsZXZlbCArIDIpOgogICAgICAgIGZvciBjIGluIHJhbmdlKDcpOgogICAgICAgICAgICBicmlja3MuYXBwZW5kKFtjICogNTQgLSAxNjIsIDE1MCAtIHIgKiAyMiwgY29sb3Vyc1tyXV0pCiAgICBkcmF3X2JyaWNrcygpCgpkZWYgZHJhdygpOgogICAgcGVuLmNsZWFyKCkKICAgIGJhcihwZW4sIGJhdF94LCAtMTcwLCA2NCwgIndoaXRlIikKICAgIHBlbi5nb3RvKGJhbGxfeCwgYmFsbF95KQogICAgcGVuLmRvdCgxNCwgInllbGxvdyIpCiAgICBwZW4uZ290bygtMTkwLCAxNzUpCiAgICBwZW4ud3JpdGUoIkxldmVsICIgKyBzdHIobGV2ZWwpICsgIiAgIExpdmVzICIgKyBzdHIobGl2ZXMpLCBmb250PSgiQXJpYWwiLCAxNCwgImJvbGQiKSkKCmRlZiBzaG93KG1lc3NhZ2UpOgogICAgcGVuLmdvdG8oMCwgLTYwKQogICAgcGVuLndyaXRlKG1lc3NhZ2UsIGFsaWduPSJjZW50ZXIiLCBmb250PSgiQXJpYWwiLCAxNiwgImJvbGQiKSkKICAgIHNjcmVlbi51cGRhdGUoKQoKZGVmIGxlZnQoKToKICAgIGdsb2JhbCBiYXRfeAogICAgYmF0X3ggPSBtYXgoLTE2MCwgYmF0X3ggLSAzMCkKCmRlZiByaWdodCgpOgogICAgZ2xvYmFsIGJhdF94CiAgICBiYXRfeCA9IG1pbigxNjAsIGJhdF94ICsgMzApCgpkZWYgbGF1bmNoKCk6CiAgICBnbG9iYWwgZmx5aW5nCiAgICBmbHlpbmcgPSBUcnVlCgpkZWYgbW92ZV9iYWxsKCk6CiAgICBnbG9iYWwgYmFsbF94LCBiYWxsX3ksIG1vdmVfeCwgbW92ZV95CiAgICBiYWxsX3ggPSBiYWxsX3ggKyBtb3ZlX3gKICAgIGJhbGxfeSA9IGJhbGxfeSArIG1vdmVfeQogICAgaWYgYmFsbF94ID4gMTkwOgogICAgICAgIG1vdmVfeCA9IC1hYnMobW92ZV94KQogICAgaWYgYmFsbF94IDwgLTE5MDoKICAgICAgICBtb3ZlX3ggPSBhYnMobW92ZV94KQogICAgaWYgYmFsbF95ID4gMTkwOgogICAgICAgIG1vdmVfeSA9IC1hYnMobW92ZV95KQogICAgaWYgYmFsbF95IDwgLTE1NSBhbmQgYWJzKGJhbGxfeCAtIGJhdF94KSA8IDQ4OgogICAgICAgIG1vdmVfeSA9IGFicyhtb3ZlX3kpCiAgICAgICAgbW92ZV94ID0gKGJhbGxfeCAtIGJhdF94KSAvIDgKCmRlZiBoaXRfYnJpY2tzKCk6CiAgICBnbG9iYWwgbW92ZV95CiAgICBmb3IgYnJpY2sgaW4gYnJpY2tzOgogICAgICAgIGlmIGFicyhiYWxsX3ggLSBicmlja1swXSkgPCAzMCBhbmQgYWJzKGJhbGxfeSAtIGJyaWNrWzFdKSA8IDE1OgogICAgICAgICAgICBicmlja3MucmVtb3ZlKGJyaWNrKQogICAgICAgICAgICBtb3ZlX3kgPSAtbW92ZV95CiAgICAgICAgICAgIGRyYXdfYnJpY2tzKCkKICAgICAgICAgICAgYnJlYWsKCmRlZiBuZXdfYmFsbCgpOgogICAgZ2xvYmFsIGJhbGxfeSwgbW92ZV94LCBtb3ZlX3ksIGZseWluZwogICAgZmx5aW5nID0gRmFsc2UKICAgIGJhbGxfeSA9IC0xNTAKICAgIG1vdmVfeCA9IDIKICAgIG1vdmVfeSA9IDQgKyBsZXZlbAoKZGVmIHBsYXkoKToKICAgIGdsb2JhbCBiYWxsX3gsIGxldmVsLCBsaXZlcwogICAgaWYgZmx5aW5nOgogICAgICAgIG1vdmVfYmFsbCgpCiAgICAgICAgaGl0X2JyaWNrcygpCiAgICBlbHNlOgogICAgICAgIGJhbGxfeCA9IGJhdF94CiAgICBpZiBiYWxsX3kgPCAtMjAwOgogICAgICAgIGxpdmVzID0gbGl2ZXMgLSAxCiAgICAgICAgbmV3X2JhbGwoKQogICAgaWYgbGVuKGJyaWNrcykgPT0gMCBhbmQgbGV2ZWwgPCAzOgogICAgICAgIGxldmVsID0gbGV2ZWwgKyAxCiAgICAgICAgYnVpbGRfd2FsbCgpCiAgICAgICAgbmV3X2JhbGwoKQogICAgZHJhdygpCiAgICBpZiBsaXZlcyA9PSAwOgogICAgICAgIHNob3coIkdhbWUgb3ZlciEgUHJlc3MgUnVuIHRvIHBsYXkgYWdhaW4uIikKICAgIGVsaWYgbGVuKGJyaWNrcykgPT0gMDoKICAgICAgICBzaG93KCJZb3Ugd2luISBFdmVyeSBicmljayBpcyBnb25lLiIpCiAgICBlbHNlOgogICAgICAgIHNjcmVlbi51cGRhdGUoKQogICAgICAgIHNjcmVlbi5vbnRpbWVyKHBsYXksIDIwKQoKc2NyZWVuLm9ua2V5KGxlZnQsICJMZWZ0IikKc2NyZWVuLm9ua2V5KHJpZ2h0LCAiUmlnaHQiKQpzY3JlZW4ub25rZXkobGF1bmNoLCAic3BhY2UiKQpzY3JlZW4ubGlzdGVuKCkKYnVpbGRfd2FsbCgpCnBsYXkoKQ&amp;name=brick_breaker.py">open the finished Brick Breaker in the editor</a>. Download your own game first, because the link replaces the code in the box.</p>
+<figure class="sg-code"><figcaption>brick_breaker.py</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">import turtle
+</span><span class="ln" data-n="2"> 
+</span><span class="ln" data-n="3">screen = turtle.Screen()
+</span><span class="ln" data-n="4">screen.bgcolor("midnightblue")
+</span><span class="ln" data-n="5">screen.tracer(0)
+</span><span class="ln" data-n="6"> 
+</span><span class="ln" data-n="7">brick_pen = turtle.Turtle()
+</span><span class="ln" data-n="8">brick_pen.hideturtle()
+</span><span class="ln" data-n="9">brick_pen.penup()
+</span><span class="ln" data-n="10">pen = turtle.Turtle()
+</span><span class="ln" data-n="11">pen.hideturtle()
+</span><span class="ln" data-n="12">pen.penup()
+</span><span class="ln" data-n="13"> 
+</span><span class="ln" data-n="14">colours = ["tomato", "orange", "gold", "limegreen", "deepskyblue"]
+</span><span class="ln" data-n="15">bricks = []
+</span><span class="ln" data-n="16">level = 1
+</span><span class="ln" data-n="17">lives = 3
+</span><span class="ln" data-n="18"> 
+</span><span class="ln" data-n="19">bat_x = 0
+</span><span class="ln" data-n="20">ball_x = 0
+</span><span class="ln" data-n="21">ball_y = -150
+</span><span class="ln" data-n="22">move_x = 2
+</span><span class="ln" data-n="23">move_y = 5
+</span><span class="ln" data-n="24">flying = False
+</span><span class="ln" data-n="25"> 
+</span><span class="ln" data-n="26">def bar(t, x, y, size, colour):
+</span><span class="ln" data-n="27">    t.pensize(16)
+</span><span class="ln" data-n="28">    t.color(colour)
+</span><span class="ln" data-n="29">    t.goto(x - size / 2, y)
+</span><span class="ln" data-n="30">    t.pendown()
+</span><span class="ln" data-n="31">    t.goto(x + size / 2, y)
+</span><span class="ln" data-n="32">    t.penup()
+</span><span class="ln" data-n="33"> 
+</span><span class="ln" data-n="34">def draw_bricks():
+</span><span class="ln" data-n="35">    brick_pen.clear()
+</span><span class="ln" data-n="36">    for brick in bricks:
+</span><span class="ln" data-n="37">        bar(brick_pen, brick[0], brick[1], 32, brick[2])
+</span><span class="ln" data-n="38"> 
+</span><span class="ln" data-n="39">def build_wall():
+</span><span class="ln" data-n="40">    for r in range(level + 2):
+</span><span class="ln" data-n="41">        for c in range(7):
+</span><span class="ln" data-n="42">            bricks.append([c * 54 - 162, 150 - r * 22, colours[r]])
+</span><span class="ln" data-n="43">    draw_bricks()
+</span><span class="ln" data-n="44"> 
+</span><span class="ln" data-n="45">def draw():
+</span><span class="ln" data-n="46">    pen.clear()
+</span><span class="ln" data-n="47">    bar(pen, bat_x, -170, 64, "white")
+</span><span class="ln" data-n="48">    pen.goto(ball_x, ball_y)
+</span><span class="ln" data-n="49">    pen.dot(14, "yellow")
+</span><span class="ln" data-n="50">    pen.goto(-190, 175)
+</span><span class="ln" data-n="51">    pen.write("Level " + str(level) + "   Lives " + str(lives), font=("Arial", 14, "bold"))
+</span><span class="ln" data-n="52"> 
+</span><span class="ln" data-n="53">def show(message):
+</span><span class="ln" data-n="54">    pen.goto(0, -60)
+</span><span class="ln" data-n="55">    pen.write(message, align="center", font=("Arial", 16, "bold"))
+</span><span class="ln" data-n="56">    screen.update()
+</span><span class="ln" data-n="57"> 
+</span><span class="ln" data-n="58">def left():
+</span><span class="ln" data-n="59">    global bat_x
+</span><span class="ln" data-n="60">    bat_x = max(-160, bat_x - 30)
+</span><span class="ln" data-n="61"> 
+</span><span class="ln" data-n="62">def right():
+</span><span class="ln" data-n="63">    global bat_x
+</span><span class="ln" data-n="64">    bat_x = min(160, bat_x + 30)
+</span><span class="ln" data-n="65"> 
+</span><span class="ln" data-n="66">def launch():
+</span><span class="ln" data-n="67">    global flying
+</span><span class="ln" data-n="68">    flying = True
+</span><span class="ln" data-n="69"> 
+</span><span class="ln" data-n="70">def move_ball():
+</span><span class="ln" data-n="71">    global ball_x, ball_y, move_x, move_y
+</span><span class="ln" data-n="72">    ball_x = ball_x + move_x
+</span><span class="ln" data-n="73">    ball_y = ball_y + move_y
+</span><span class="ln" data-n="74">    if ball_x &gt; 190:
+</span><span class="ln" data-n="75">        move_x = -abs(move_x)
+</span><span class="ln" data-n="76">    if ball_x &lt; -190:
+</span><span class="ln" data-n="77">        move_x = abs(move_x)
+</span><span class="ln" data-n="78">    if ball_y &gt; 190:
+</span><span class="ln" data-n="79">        move_y = -abs(move_y)
+</span><span class="ln" data-n="80">    if ball_y &lt; -155 and abs(ball_x - bat_x) &lt; 48:
+</span><span class="ln" data-n="81">        move_y = abs(move_y)
+</span><span class="ln" data-n="82">        move_x = (ball_x - bat_x) / 8
+</span><span class="ln" data-n="83"> 
+</span><span class="ln" data-n="84">def hit_bricks():
+</span><span class="ln" data-n="85">    global move_y
+</span><span class="ln" data-n="86">    for brick in bricks:
+</span><span class="ln" data-n="87">        if abs(ball_x - brick[0]) &lt; 30 and abs(ball_y - brick[1]) &lt; 15:
+</span><span class="ln" data-n="88">            bricks.remove(brick)
+</span><span class="ln" data-n="89">            move_y = -move_y
+</span><span class="ln" data-n="90">            draw_bricks()
+</span><span class="ln" data-n="91">            break
+</span><span class="ln" data-n="92"> 
+</span><span class="ln" data-n="93">def new_ball():
+</span><span class="ln" data-n="94">    global ball_y, move_x, move_y, flying
+</span><span class="ln" data-n="95">    flying = False
+</span><span class="ln" data-n="96">    ball_y = -150
+</span><span class="ln" data-n="97">    move_x = 2
+</span><span class="ln" data-n="98">    move_y = 4 + level
+</span><span class="ln" data-n="99"> 
+</span><span class="ln" data-n="100">def play():
+</span><span class="ln" data-n="101">    global ball_x, level, lives
+</span><span class="ln" data-n="102">    if flying:
+</span><span class="ln" data-n="103">        move_ball()
+</span><span class="ln" data-n="104">        hit_bricks()
+</span><span class="ln" data-n="105">    else:
+</span><span class="ln" data-n="106">        ball_x = bat_x
+</span><span class="ln" data-n="107">    if ball_y &lt; -200:
+</span><span class="ln" data-n="108">        lives = lives - 1
+</span><span class="ln" data-n="109">        new_ball()
+</span><span class="ln" data-n="110">    if len(bricks) == 0 and level &lt; 3:
+</span><span class="ln" data-n="111">        level = level + 1
+</span><span class="ln" data-n="112">        build_wall()
+</span><span class="ln" data-n="113">        new_ball()
+</span><span class="ln" data-n="114">    draw()
+</span><span class="ln" data-n="115">    if lives == 0:
+</span><span class="ln" data-n="116">        show("Game over! Press Run to play again.")
+</span><span class="ln" data-n="117">    elif len(bricks) == 0:
+</span><span class="ln" data-n="118">        show("You win! Every brick is gone.")
+</span><span class="ln" data-n="119">    else:
+</span><span class="ln" data-n="120">        screen.update()
+</span><span class="ln" data-n="121">        screen.ontimer(play, 20)
+</span><span class="ln" data-n="122"> 
+</span><span class="ln" data-n="123">screen.onkey(left, "Left")
+</span><span class="ln" data-n="124">screen.onkey(right, "Right")
+</span><span class="ln" data-n="125">screen.onkey(launch, "space")
+</span><span class="ln" data-n="126">screen.listen()
+</span><span class="ln" data-n="127">build_wall()
+</span><span class="ln" data-n="128">play()
+</span></code></pre></figure>
+<h2>Where to go next</h2>
+<ul><li>Learn every idea in this guide step by step in our free course, <a href="../python-course/index.html">Python Basic</a>.</li><li>Mix your games. Could the snail crawl through the maze? Could the balloons fall, like the ball?</li><li>Run your games in Python on your own computer. Turtle games need one more line at the very end: <code>turtle.done()</code>. It keeps the window open.</li></ul>
