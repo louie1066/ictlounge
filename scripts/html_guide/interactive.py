@@ -130,8 +130,8 @@ SECTIONS = [
      "view": (0, 0), "finish": [("tap", "#menu-button")],
      "steps": [
          ("h2", "Make the menu"),
-         step("Press the **HTML** tab. Give the heading **What we do** an id.", "The heading **Visit us** already has one. It is `visit`.", tab="html", sub=("<h2>What we do</h2>", '<h2 id="what">What we do</h2>')),
-         step("Under the `<h1>` line, type a menu with two links.", "You will add more links in the next sections.", sub=("Green Corner Garden</h1>\n", 'Green Corner Garden</h1>\n<nav id="menu">\n  <a href="#what">What we do</a>\n  <a href="#visit">Visit us</a>\n</nav>\n')),
+         step("Press the **HTML** tab. Give the heading **What we do** an id.", "A link can jump to a heading that has an id. **Visit us** already has one, `id=\"visit\"`. The link **Plan your visit** uses it.", tab="html", sub=("<h2>What we do</h2>", '<h2 id="what">What we do</h2>')),
+         step("Under the `<h1>` line, type a menu with two jump links.", "You will add more links in the next sections.", sub=("Green Corner Garden</h1>\n", 'Green Corner Garden</h1>\n<nav id="menu">\n  <a href="#what">What we do</a>\n  <a href="#visit">Visit us</a>\n</nav>\n')),
          step("Press the **CSS** tab. At the end, type a rule for the menu.", tab="css", sub=("$", "\n#menu {\n  display: flex;\n  justify-content: center;\n  gap: 20px;\n  padding: 15px;\n  background-color: #c8e6c9;\n}")),
          run("A pale green menu under the heading bar with two links, What we do and Visit us.", "#menu"),
          step("In the preview, click **Visit us**.", "The page jumps to that heading.", act=[("tap", "#menu a[href='#visit']")], pics=["page"], look="#visit", still=True, see="The page has moved down to the heading Visit us."),
@@ -146,12 +146,12 @@ SECTIONS = [
          step("At the end, type code that closes the menu when someone clicks a link.", sub=("$", '\nmenu.addEventListener("click", function () {\n  menu.classList.remove("open");\n  menuButton.setAttribute("aria-expanded", false);\n});')),
          run("The page is at the heading Visit us.", "#visit", text="Press **Run**. Click **Menu**, then **Visit us**. Scroll back up: the menu is closed.", still=True, then=[("tap", "#menu-button"), ("tap", "#menu a[href='#visit']")]),
          step("Drag the bar to the left to make the preview wide.", "The button goes away and the links are in a row. To put the bar back in the middle, double-click it.", act=[("drag", 640)], pics=["preview"], frame="#menu", after=[("middle",)], see="The preview is wide. The links What we do and Visit us are side by side in the menu, and there is no Menu button.")],
-     "explain": ["`href=\"#visit\"` is a link to the element with `id=\"visit\"` on the same page.",
+     "explain": ["`href=\"#visit\"` is a **jump link**. It goes to the element with `id=\"visit\"` on the same page. The menu and **Plan your visit** both use this id. An id belongs to one element, but many links can go to it.",
                  "`#menu.open` in the CSS means: the menu, when it also has the class `open`. Your JavaScript adds and removes that class. The CSS does the rest.",
                  "`classList.toggle(\"open\")` adds the class if it is not there, and removes it if it is. It also answers `true` or `false`, so your code knows if the menu is open.",
                  "`aria-expanded` tells screen readers if the menu is open. People who cannot see the page hear “Menu, collapsed” or “Menu, expanded”."],
      "wrong": [["The menu never opens", "Check the word `open`. It must be the same in the CSS and the JavaScript. In the CSS there is no space in `#menu.open`."],
-               ["The Menu button is always there", "The `#menu-button` rule with `display: none;` must be above the media query."], ["A link does not jump", "The word after `#` must match the `id` of a heading."]]},
+               ["The Menu button is always there", "The `#menu-button` rule with `display: none;` must be above the media query."], ["A link does not jump", "The word after `#` must match the `id` of a heading. Check that the headings have `id=\"what\"` and `id=\"visit\"`."]]},
 
     {"slug": "photo-gallery", "title": "A photo gallery", "kind": "Next and previous buttons", "minutes": 25, "colour": "#3b6b2a",
      "summary": "Show one photo at a time, with buttons that go forwards, backwards and round again.",
@@ -357,9 +357,9 @@ SECTIONS = [
      "lessons": None, "final": True, "view": (3, 0),
      "steps": [
          step("Press **Full screen**.", "On a phone or tablet, skip to step 6.", act=[("full", 1440, 900)], pics=["fullbar"], see="The editor fills the screen. The Full screen button now says Exit full screen."),
-         step("Press **Run**. Then drag the bar to the right for the **phone** size.", "The menu is behind a button. Scroll down and try every part.", act=[("run",), ("size", 375, 1440, 1700)], pics=["phone"], see="The finished site in a preview 375 pixels wide, like a phone, with the Menu button under the heading."),
-         step("Drag the bar to the left for the **tablet** size.", "The menu is in a row. On a small screen, hold `Ctrl` and press `-` (`Cmd` and `-` on a Mac) to zoom out and get more room. Press `Ctrl` and `0` to go back.", act=[("size", 768, 1440, 1160)], pics=["device"], see="The finished site in a preview 768 pixels wide, like a tablet. The five links of the menu are in a row."),
-         step("Drag the bar as far to the left as it goes for the **desktop** size.", "The page stops at 800 pixels and stays in the centre.", act=[("size", 926, 1920, 1400)], pics=["device"], see="The finished site in a wide preview, like a desktop screen. The page is in the centre, with pale green space on both sides."),
+         step("Press **Run**. Then drag the bar to the right for the **phone** size.", "The menu is behind a button. Scroll down and try every part.", act=[("run",), ("size", 375, 1440, 1735)], pics=["phone"], see="The finished site in a preview 375 pixels wide, like a phone, with the Menu button under the heading."),
+         step("Drag the bar to the left for the **tablet** size.", "The menu is in a row. On a small screen, hold `Ctrl` and press `-` (`Cmd` and `-` on a Mac) to zoom out and get more room. Press `Ctrl` and `0` to go back.", act=[("size", 768, 1440, 1270)], pics=["device"], see="The finished site in a preview 768 pixels wide, like a tablet. The five links of the menu are in a row."),
+         step("Drag the bar as far to the left as it goes for the **desktop** size.", "The page stops at 800 pixels and stays in the centre.", act=[("size", 926, 1920, 1435)], pics=["device"], see="The finished site in a wide preview, like a desktop screen. The page is in the centre, with pale green space on both sides."),
          step("Press **Exit full screen**.", act=[("exit",)], pics=["exit"], see="The buttons above the code box. The Full screen button has its first name again."),
          step("Press **Download ZIP** to save the finished website.", "Unzip the file on your computer and double-click `index.html`. Your website works there too, without the editor.", act=[("zip",)], pics=["saved"], see="The buttons above the code box with Download ZIP framed. The message says: Your ZIP file is ready: my-web-page.zip.")],
      "end": [
