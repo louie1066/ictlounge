@@ -23,6 +23,7 @@
 <button type="button" class="c3-btn" data-tool="keep" aria-pressed="false">Keep brush</button>
 <button type="button" class="c3-btn" data-tool="erase" aria-pressed="false">Erase brush</button>
 <button type="button" class="c3-btn" data-tool="part" aria-pressed="false">Remove a part</button>
+<button type="button" class="c3-btn" data-do="whole">Whole picture</button>
 </div>
 <div class="c3-group" role="group" aria-label="Undo and start again">
 <button type="button" class="c3-btn" data-do="undo" disabled>Undo</button>
@@ -58,10 +59,15 @@
 <p class="i3-label" id="i3-form">Shape</p>
 <div class="i3-forms" role="group" aria-labelledby="i3-form">
 <button type="button" class="c3-btn" data-form="flat" aria-pressed="true"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10l9-4 9 4-9 4zM3 10v4l9 4 9-4v-4"/></svg>Flat</button>
+<button type="button" class="c3-btn" data-form="relief" aria-pressed="false"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19h18v-5c-2 0-2-3-4-3s-2 2-4 2-2-7-5-7-3 6-5 6z"/></svg>Relief</button>
 <button type="button" class="c3-btn" data-form="round" aria-pressed="false"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M3 12c2 3.500 16 3.500 18 0"/></svg>Round</button>
 <button type="button" class="c3-btn" data-form="spin" aria-pressed="false"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v5c-5 3-5 9-2 13h8c3-4 3-10-2-13V3M6.500 14c2 2 9 2 11 0"/></svg>Spin</button>
 </div>
 <p class="c3-note" data-formhint>Gives the outline a thickness, like a biscuit. Best for logos, key rings and tags.</p>
+<div class="i3-spin" data-reliefset hidden>
+<label class="c3-inline">Raise <select data-raise><option value="light">the light areas</option><option value="dark">the dark areas</option></select></label>
+<label class="c3-inline">Raised detail (mm) <input type="number" class="c3-short" data-rise min="0.2" max="50" step="0.5" value="2" inputmode="decimal"></label>
+</div>
 <div data-roundset hidden><label class="c3-check"><input type="checkbox" data-half> Flat back (prints without supports)</label></div>
 <div class="i3-spin" data-spinset hidden>
 <label class="i3-slider"><span>Straighten: <span data-tiltout>0°</span></span><input type="range" data-tilt min="-90" max="90" step="1" value="0"></label>
@@ -76,6 +82,14 @@
 <label class="c3-field"><span>Depth (mm)</span><input type="number" data-d min="0.4" max="400" step="0.5" value="5" inputmode="decimal"></label>
 <label class="c3-check"><input type="checkbox" data-lock checked> Keep the proportions</label>
 </div>
+<div class="i3-spin" data-plateset>
+<label class="c3-check"><input type="checkbox" data-plate> Add a base plate</label>
+<div class="i3-spin i3-plate" data-platewrap hidden>
+<label class="c3-inline">Plate shape <select data-plateform><option value="outline">follows the model</option><option value="rectangle">rectangle</option><option value="circle">circle</option></select></label>
+<label class="c3-inline">Plate thickness (mm) <input type="number" class="c3-short" data-platethick min="0.4" max="50" step="0.5" value="2" inputmode="decimal"></label>
+<label class="c3-inline">Extra edge (mm) <input type="number" class="c3-short" data-plateedge min="1" max="50" step="1" value="3" inputmode="decimal"></label>
+</div>
+</div>
 <label class="i3-slider"><span>Edges</span><input type="range" data-detail min="1" max="10" step="1" value="5" aria-describedby="i3-ends"><span class="i3-ends" id="i3-ends"><span>Smoother</span><span>More detail</span></span></label>
 <p class="c3-status" data-status3 role="status" aria-live="polite"></p>
 <ul class="i3-checks" data-checks aria-label="Printing checks"></ul>
@@ -88,16 +102,17 @@
 </section>
 </div>
 
-<aside class="callout callout-blue"><p>One picture cannot show the back or the sides of an object, so those parts are estimated. This tool uses only the outline: <strong>Flat</strong> makes the front and back flat, and <strong>Round</strong> and <strong>Spin</strong> guess smooth sides. Details inside the outline, such as the panels on a football, are not copied.</p></aside>
+<aside class="callout callout-blue"><p>One picture cannot show the back or the sides of an object, so those parts are estimated. <strong>Flat</strong>, <strong>Round</strong> and <strong>Spin</strong> use only the outline. <strong>Relief</strong> also uses the light and dark areas inside it, but brightness is not real depth: a dark spot on a flat object becomes a dip, and a shadow does too.</p></aside>
 
 <h2>How to turn a picture into a 3D model</h2>
 <ol>
 <li>Press <strong>Choose a picture</strong>, drag one onto the box, or take a photo with your phone or tablet.</li>
 <li>Look at the result. The object is in colour with a bright edge. Everything that is dark will be left out.</li>
-<li>If something is wrong, paint with the <strong>Keep brush</strong> or the <strong>Erase brush</strong>. Press <strong>Remove a part</strong> and tap an area to take it away in one go.</li>
+<li>If something is wrong, paint with the <strong>Keep brush</strong> or the <strong>Erase brush</strong>. Press <strong>Remove a part</strong> and tap an area to take it away in one go. Press <strong>Whole picture</strong> to keep the background as well.</li>
 <li>Press <strong>Make the 3D model</strong>.</li>
-<li>Choose <strong>Flat</strong>, <strong>Round</strong> or <strong>Spin</strong>.</li>
-<li>Type the size you want in millimetres. With <strong>Keep the proportions</strong> on, the other sizes follow. In Flat, depth is how thick the model is, and you set it yourself.</li>
+<li>Choose <strong>Flat</strong>, <strong>Relief</strong>, <strong>Round</strong> or <strong>Spin</strong>.</li>
+<li>Type the size you want in millimetres. With <strong>Keep the proportions</strong> on, the other sizes follow. In Flat and Relief, depth is how thick the model is, and you set it yourself.</li>
+<li>If the model is in separate pieces, tick <strong>Add a base plate</strong> to join them.</li>
 <li>Move the <strong>Edges</strong> slider for smoother edges or more detail.</li>
 <li>Press <strong>Download STL</strong> to print the model, or <strong>Open in 3D CAD Designer</strong> to change it.</li>
 </ol>
@@ -107,10 +122,13 @@
 <thead><tr><th scope="col">Shape</th><th scope="col">What it does</th><th scope="col">Good for</th></tr></thead>
 <tbody>
 <tr><td>Flat</td><td>Gives the outline a thickness</td><td>Logos, key rings, tags, badges</td></tr>
+<tr><td>Relief</td><td>Gives the outline a thickness and raises the light or dark areas</td><td>Photos, badges, coins, line drawings</td></tr>
 <tr><td>Round</td><td>Puffs the outline up, thickest in the middle</td><td>Balls, fruit, simple animals and toys</td></tr>
 <tr><td>Spin</td><td>Turns half of the outline round a centre line</td><td>Bottles, bowls, vases, cups, chess pieces</td></tr>
 </tbody>
 </table></div>
+<p>For <strong>Relief</strong>, choose whether the light or the dark areas are raised. <strong>Raised detail</strong> is how far they stand up, and it is part of the depth. For a line drawing, press <strong>Whole picture</strong> in step 2 and raise the dark areas, so the lines stand up from a plate. Photos with strong light and dark areas work best.</p>
+<p>A <strong>base plate</strong> goes under the model and sticks out a little round it, so it adds to the width, height and depth that you typed. Use it for a name or a logo made of separate letters. It is not needed for Spin.</p>
 <p>For <strong>Spin</strong>, take the photo from the side, level with the object. If the object leans in the photo, move the <strong>Straighten</strong> slider until the model looks right. If a cup has a handle, choose the side without the handle. Tick <strong>Hollow</strong> to make a cup or bowl that is empty inside.</p>
 
 <h2>How to take a good photo</h2>
@@ -129,8 +147,8 @@
 </ul>
 
 <h2>How to print your model</h2>
-<p>An STL file holds a 3D shape as triangles. Open it in the slicer program for your 3D printer, which cuts the shape into thin layers. If the slicer asks for a unit, choose millimetres. Flat models need no supports. Round models and some Spin models do, because parts of them hang over the plate. The page tells you when.</p>
-<p>You can add text, cut more holes or join other shapes in the <a href="3d-designer.html">3D CAD Designer</a>. There, the height of a Flat or Round model is called Depth, because the model is lying down. Our free course, <a href="../cad-course/index.html">3D Design Basic</a>, shows you how to use it.</p>
+<p>An STL file holds a 3D shape as triangles. Open it in the slicer program for your 3D printer, which cuts the shape into thin layers. If the slicer asks for a unit, choose millimetres. Flat and Relief models need no supports. Round models and some Spin models do, because parts of them hang over the plate. The page tells you when.</p>
+<p>You can add text, cut more holes or join other shapes in the <a href="3d-designer.html">3D CAD Designer</a>. There, the height of a Flat, Relief or Round model is called Depth, because the model is lying down. Our free course, <a href="../cad-course/index.html">3D Design Basic</a>, shows you how to use it.</p>
 
 <h2>Good to know</h2>
 <ul>
