@@ -1,0 +1,95 @@
+<h2>You will add</h2>
+<ul><li>A page width that can shrink</li><li>A photo that fits every screen</li><li>Cards that stack on a phone</li></ul>
+<p>Course lessons that match: <a href="../css-course/width-and-height.html">Width and Height</a>, <a href="../css-course/a-row-of-boxes.html">A Row of Boxes</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photo is missing, press <strong>Choose files</strong> and add <code>garden.jpg</code> again.</p></aside>
+<p>People will visit your website on many kinds of screen. A <strong>responsive</strong> page changes to fit each one.</p>
+<h2>Find the problem</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Drag the bar to the right until the preview is as narrow as a phone.</p><p class="sg-note">The page does not fit. You have to scroll sideways to see the rest. Phone users do not like that.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/responsive-design-01.webp" alt="The preview. The preview is as narrow as a phone. The heading and the photo are cut off on the right." width="382" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Make the width flexible</h2>
+<ol class="sg-steps sg-steps--code" start="2">
+<li data-n="2"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. In the <code>.page</code> rule, change <code>width: 500px;</code> to <code>max-width: 800px;</code></p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="24">}
+</span><span class="ln" data-n="25">.page {
+</span><mark class="ln" data-n="26">  max-width: 800px;
+</mark><span class="ln" data-n="27">  margin: 0 auto;
+</span><span class="ln" data-n="28">}
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/responsive-design-02.webp" alt="The CSS code box. Line 26 is framed: max-width: 800px;" width="492" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="3"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/responsive-design-03-code.webp" alt="The CSS code box. Line 26 is framed: max-width: 800px;" width="492" height="170" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/responsive-design-03-page.webp" alt="The preview. The heading bar now fits the narrow preview. The photo is still too wide and sticks out on the right." width="382" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Make the photo flexible</h2>
+<ol class="sg-steps sg-steps--code" start="4">
+<li data-n="4"><div class="sg-words"><p>In the <code>img</code> rule, add two lines.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="19">  display: block;
+</span><span class="ln" data-n="20">  margin: 20px auto;
+</span><mark class="ln" data-n="21">  width: 100%;
+</mark><mark class="ln" data-n="22">  height: auto;
+</mark><span class="ln" data-n="23">}
+</span><span class="ln" data-n="24">h2 {
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/responsive-design-04.webp" alt="The CSS code box. Lines 21 to 22 are framed: width: 100%; height: auto;" width="492" height="194" loading="lazy" decoding="async"></div></li>
+<li data-n="5"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/responsive-design-05-code.webp" alt="The CSS code box. Lines 21 to 22 are framed: width: 100%; height: auto;" width="492" height="194" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/responsive-design-05-page.webp" alt="The preview. The whole photo fits inside the narrow page." width="382" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Stack the cards on small screens</h2>
+<ol class="sg-steps sg-steps--code" start="6">
+<li data-n="6"><div class="sg-words"><p>Scroll down in the preview and look at the cards.</p><p class="sg-note">Three cards in a row are too narrow on a phone.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/responsive-design-06-page.webp" alt="The preview. The three cards are squeezed into narrow columns." width="382" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="7"><div class="sg-words"><p>At the end of your CSS, type this media query.</p><p class="sg-note">It has two <code>{</code> and two <code>}</code>. Check that you close both.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="38">  gap: 20px;
+</span><span class="ln" data-n="39">}
+</span><mark class="ln" data-n="40">@media (max-width: 600px) {
+</mark><mark class="ln" data-n="41">  .cards {
+</mark><mark class="ln" data-n="42">    flex-direction: column;
+</mark><mark class="ln" data-n="43">  }
+</mark><mark class="ln" data-n="44">}
+</mark></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/responsive-design-07.webp" alt="The CSS code box. Lines 40 to 44 are framed: @media (max-width: 600px) { .cards { flex-direction: column; } }" width="492" height="203" loading="lazy" decoding="async"></div></li>
+<li data-n="8"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/responsive-design-08-code.webp" alt="The CSS code box. Lines 40 to 44 are framed: @media (max-width: 600px) { .cards { flex-direction: column; } }" width="492" height="203" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/responsive-design-08-page.webp" alt="The preview. The three cards are now one under the other, and each one is as wide as the page." width="382" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="9"><div class="sg-words"><p>Drag the bar to the left to make the preview wide again.</p><p class="sg-note">The cards go back into a row as soon as the page is wider than 600 pixels. On a small screen, hold <code>Ctrl</code> and press <code>-</code> (<code>Cmd</code> and <code>-</code> on a Mac) to zoom out and get more room. Press <code>Ctrl</code> and <code>0</code> to go back.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/responsive-design-09.webp" alt="The preview. The preview is wide again and the three cards are side by side." width="646" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>max-width: 800px</code> means “never wider than 800 pixels”. On a smaller screen the page shrinks to fit. A plain <code>width</code> cannot do that.</li><li><code>width: 100%</code> makes the photo as wide as the box that it is in. <code>height: auto</code> keeps its shape. This CSS is used instead of the <code>width="400"</code> in your HTML.</li><li><code>@media (max-width: 600px)</code> is a <strong>media query</strong>. It is a test. The rules inside it work only when the page is 600 pixels wide or less.</li><li><code>flex-direction: column</code> puts the cards one under the other instead of in a row.</li></ul>
+<h2>Your code so far</h2>
+<p>The highlighted lines are new in this section.</p>
+<figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">h1, h2 {
+</span><span class="ln" data-n="2">  text-align: center;
+</span><span class="ln" data-n="3">}
+</span><span class="ln" data-n="4">body {
+</span><span class="ln" data-n="5">  background-color: #f1f8e9;
+</span><span class="ln" data-n="6">  color: #263238;
+</span><span class="ln" data-n="7">  margin: 0 20px;
+</span><span class="ln" data-n="8">}
+</span><span class="ln" data-n="9">h1 {
+</span><span class="ln" data-n="10">  background-color: #2e7d32;
+</span><span class="ln" data-n="11">  color: white;
+</span><span class="ln" data-n="12">  margin: 0;
+</span><span class="ln" data-n="13">  padding: 20px;
+</span><span class="ln" data-n="14">}
+</span><span class="ln" data-n="15">a {
+</span><span class="ln" data-n="16">  color: #1b5e20;
+</span><span class="ln" data-n="17">}
+</span><span class="ln" data-n="18">img {
+</span><span class="ln" data-n="19">  display: block;
+</span><span class="ln" data-n="20">  margin: 20px auto;
+</span><mark class="ln" data-n="21">  width: 100%;
+</mark><mark class="ln" data-n="22">  height: auto;
+</mark><span class="ln" data-n="23">}
+</span><span class="ln" data-n="24">h2 {
+</span><span class="ln" data-n="25">  margin: 30px 0 10px;
+</span><span class="ln" data-n="26">}
+</span><span class="ln" data-n="27">.page {
+</span><mark class="ln" data-n="28">  max-width: 800px;
+</mark><span class="ln" data-n="29">  margin: 0 auto;
+</span><span class="ln" data-n="30">}
+</span><span class="ln" data-n="31">.card {
+</span><span class="ln" data-n="32">  background-color: white;
+</span><span class="ln" data-n="33">  padding: 15px;
+</span><span class="ln" data-n="34">  flex: 1;
+</span><span class="ln" data-n="35">}
+</span><span class="ln" data-n="36">.cards {
+</span><span class="ln" data-n="37">  display: flex;
+</span><span class="ln" data-n="38">  gap: 20px;
+</span><span class="ln" data-n="39">}
+</span><mark class="ln" data-n="40">@media (max-width: 600px) {
+</mark><mark class="ln" data-n="41">  .cards {
+</mark><mark class="ln" data-n="42">    flex-direction: column;
+</mark><mark class="ln" data-n="43">  }
+</mark><mark class="ln" data-n="44">}
+</mark></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The cards never stack</td><td>The media query must be at the very end of the CSS. Check that it closes with two <code>}</code>.</td></tr><tr><td>The cards are always stacked</td><td>Your preview is 600 pixels wide or less. Drag the bar further to the left, press <strong>Full screen</strong>, or zoom out with <code>Ctrl</code> and <code>-</code>.</td></tr><tr><td>The page is still cut off</td><td>Check that <code>.page</code> has <code>max-width</code>, and that you deleted <code>width: 500px;</code>.</td></tr></tbody></table></div>

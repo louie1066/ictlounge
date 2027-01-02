@@ -710,6 +710,7 @@ HEADER_TIPS = {
     "All Blog Posts": "Every blog article, grouped by category",
     "All Guides": "Every free guide, grouped by category",
     "Coding": "Guides for making programs with blocks",
+    "Web Design": "Build a website with HTML and CSS, step by step",
     "3D Design": "Build 3D models in your browser, step by step",
     "Artificial Intelligence": "Guides to using free AI chat tools",
     "Computer and Gaming History": "Stories of the computers, companies and games that made history",
@@ -3210,6 +3211,8 @@ def web_guide_page(guide, number):
 GUIDE_CATEGORIES = {
     "coding": ("Coding", "images/guides/five-silly-programs/tocks-giant-sneeze-finished.webp", "A cartoon floppy disk character mid-sneeze under a night sky",
                "Make games, music and animations by snapping blocks together."),
+    "web-design": ("Web Design", "images/guides/build-your-first-website/margins-finished.webp", "A web page with a dark green heading above a photo of raised garden beds",
+                   "Build your own website with HTML and CSS, one small step at a time."),
     "3d-design": ("3D Design", "images/guides/five-3d-models/racing-car-finished.webp", "A red racing car model with a blue cabin and a yellow rear wing",
                   "Build models from simple shapes in your browser. Start with the basic guide, then go on to the intermediate and advanced ones."),
     "artificial-intelligence": ("Artificial Intelligence", "images/guides/make-it-with-ai/cover-800.webp", "The cover of the guide Make It with AI",
@@ -3221,6 +3224,7 @@ GUIDE_CATEGORIES = {
 GUIDE_ICONS = {
     "all": "M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7",
     "coding": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
+    "web-design": "M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01M7 12.5h4v3.5H7zM14 12.5h3.5M14 16h3.5",
     "3d-design": "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9",
     "artificial-intelligence": "M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 16v5M15.5 18.5h5",
 }
@@ -7068,7 +7072,7 @@ SHELF_CLASS = {"Computing History": "cat--computing", "Computing History Timelin
                "Gaming History": "cat--gaming", "Gaming History Timeline": "cat--gaming-tl",
                "Video Game Articles": "cat--top10",
                # Guides page categories: their own colours, not the blog ones.
-               "Coding": "cat--guide-code", "3D Design": "cat--guide-3d", "Artificial Intelligence": "cat--guide-ai"}
+               "Coding": "cat--guide-code", "Web Design": "cat--guide-web", "3D Design": "cat--guide-3d", "Artificial Intelligence": "cat--guide-ai"}
 SHELF_TEXT = {
     "computing-history": "How computers, networks and software developed, with sources for each story.",
     "gaming-history": "The companies, consoles and games that shaped video gaming, then and now.",

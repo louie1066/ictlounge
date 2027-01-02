@@ -1,0 +1,15 @@
+/* The guide Build Your First Website (guides/build-your-first-website*.html), on top of css/guides.css: each step has its code and its pictures under the words. */
+.lesson .sg-guide .sg-steps--code > li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.sg-steps--code .sg-words p:last-child { margin-bottom: 0; }
+.sg-pair { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+.sg-pair img { flex: 0 1 auto; }
+@media (min-width: 768px) { .sg-pair { flex-wrap: nowrap; } .sg-pair img { min-width: 0; max-width: calc(50% - 6px); } }
+/* Code to type: line numbers, and the new lines in yellow with an orange edge */
+.sg-guide .sg-code { margin: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #f8fafc; }
+.sg-guide > .sg-code { margin: 16px 0; }
+.sg-guide .sg-code figcaption { margin: 0; padding: 4px 12px; background: #e2e8f0; color: #22384c; font-size: 0.85rem; font-weight: 700; }
+.sg-guide .sg-code pre { margin: 0; padding: 6px 0; border: 0; background: none; overflow: auto; }
+.sg-guide .sg-code code { display: block; padding: 0; border: 0; background: none; color: #1e293b; font: 400 0.95rem/1.6 ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+.sg-code .ln { display: block; position: relative; padding: 0 10px 0 48px; white-space: pre-wrap; overflow-wrap: anywhere; color: inherit; background: none; }
+.sg-code .ln::before { content: attr(data-n); position: absolute; left: 0; width: 34px; text-align: right; color: #64748b; font-weight: 400; }
+.sg-code mark.ln { background: #fff0c2; color: #1e293b; font-weight: 700; box-shadow: inset 5px 0 0 #e8590c; }

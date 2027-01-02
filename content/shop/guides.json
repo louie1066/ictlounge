@@ -91,6 +91,136 @@
     }
   },
   {
+    "id": "build-your-first-website",
+    "menu_blurb": "HTML for beginners, step by step",
+    "category": "web-design",
+    "level": "Beginner",
+    "image": "images/guides/build-your-first-website/final-website-finished.webp",
+    "image_alt": "A web page with a dark green heading, Green Corner Garden, above a wide photo of raised garden beds.",
+    "title": "Build Your First Website",
+    "tag": "Web guide and PDF",
+    "kind": "free",
+    "summary": "Build a small website from start to finish with HTML and a little CSS. Every step has the code and a real screenshot. Read it online or download the PDF.",
+    "web": {
+      "pdf": "files/guides/Build_Your_First_Website.pdf",
+      "pdf_note": "78 pages, 15.9 MB",
+      "unit": "section",
+      "contents_heading": "The sections",
+      "page_title": "Free HTML Guide for Beginners",
+      "css": "guide-website.css",
+      "intro": "Build a small website for a community garden in our free HTML editor. You start with one line and finish with a page that fits phones, tablets and computers. No experience needed, at any age.",
+      "related": "Want to practise more? Our free courses [HTML Basic](../html-course/index.html) and [CSS Basic](../css-course/index.html) go deeper. Ready to build? Open the [HTML, CSS and JavaScript Editor](../tools/html-css-js-editor.html).",
+      "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
+      "contents_note": "You build one website all the way through, so work in order. Each section adds to the page from the section before.",
+      "pages": [
+        {
+          "title": "Before you start",
+          "slug": "",
+          "label": "Start",
+          "kind": "",
+          "summary": "",
+          "description": ""
+        },
+        {
+          "title": "Getting started",
+          "slug": "getting-started",
+          "label": "Section 1",
+          "kind": "Your first tag · about 10 minutes",
+          "summary": "Open the editor, type your first line of HTML and see it turn into a web page.",
+          "description": "Free HTML guide for beginners, section 1: open the online editor, learn what a tag is and make your first web page. With real screenshots."
+        },
+        {
+          "title": "Page structure",
+          "slug": "page-structure",
+          "label": "Section 2",
+          "kind": "The skeleton of a page · about 10 minutes",
+          "summary": "Type the lines that every web page needs, and find out what each one is for.",
+          "description": "Free HTML guide for beginners, section 2: type the doctype, html, head and body tags that every web page needs, and learn what they do."
+        },
+        {
+          "title": "Title, headings and text",
+          "slug": "title-headings-and-text",
+          "label": "Section 3",
+          "kind": "Words on the page · about 10 minutes",
+          "summary": "Give your page a title, a main heading, two smaller headings and some text.",
+          "description": "Free HTML guide for beginners, section 3: add a page title, headings and paragraphs to your first website. Code and real screenshots at every step."
+        },
+        {
+          "title": "Images",
+          "slug": "images",
+          "label": "Section 4",
+          "kind": "A picture with alt text · about 15 minutes",
+          "summary": "Add a photo to the page, describe it for people who cannot see it, and save your work.",
+          "description": "Free HTML guide for beginners, section 4: add a picture to your web page, write good alt text, set its width and save your website as a ZIP file."
+        },
+        {
+          "title": "Hyperlinks",
+          "slug": "hyperlinks",
+          "label": "Section 5",
+          "kind": "Links that work · about 10 minutes",
+          "summary": "Link your page to two other websites, with words that say where each link goes.",
+          "description": "Free HTML guide for beginners, section 5: add links to other websites, write clear link text and test your links. With real screenshots."
+        },
+        {
+          "title": "Alignment",
+          "slug": "alignment",
+          "label": "Section 6",
+          "kind": "Your first CSS · about 10 minutes",
+          "summary": "Meet CSS, the code that changes how a page looks, and put your headings in the centre.",
+          "description": "Free HTML guide for beginners, section 6: write your first CSS rule and align headings to the centre, left or right. Explained in plain words."
+        },
+        {
+          "title": "Colour",
+          "slug": "colour",
+          "label": "Section 7",
+          "kind": "Text and background colours · about 10 minutes",
+          "summary": "Choose colours for the page, the text, the main heading and the links.",
+          "description": "Free HTML guide for beginners, section 7: change text and background colours with CSS, and learn how colour codes work. With real screenshots."
+        },
+        {
+          "title": "Margins",
+          "slug": "margins",
+          "label": "Section 8",
+          "kind": "Space around things · about 15 minutes",
+          "summary": "Add and remove space, so that the page looks tidy and the photo sits in the centre.",
+          "description": "Free HTML guide for beginners, section 8: control the space on your web page with CSS margins and padding, and centre a picture."
+        },
+        {
+          "title": "Divs",
+          "slug": "divs",
+          "label": "Section 9",
+          "kind": "Groups and layout · about 20 minutes",
+          "summary": "Put parts of the page into boxes, then line up three boxes side by side.",
+          "description": "Free HTML guide for beginners, section 9: group parts of a web page with divs and classes, then make three cards side by side with CSS flexbox."
+        },
+        {
+          "title": "Metadata",
+          "slug": "metadata",
+          "label": "Section 10",
+          "kind": "Information for browsers · about 10 minutes",
+          "summary": "Add three lines that visitors never see, but that browsers, phones and search engines use.",
+          "description": "Free HTML guide for beginners, section 10: add charset, description and viewport meta tags to the head of your web page, and learn what they do."
+        },
+        {
+          "title": "Responsive design",
+          "slug": "responsive-design",
+          "label": "Section 11",
+          "kind": "One page for every screen · about 15 minutes",
+          "summary": "Make the page change its shape, so that it is easy to use on a phone, a tablet and a computer.",
+          "description": "Free HTML guide for beginners, section 11: make your website responsive with flexible widths, scalable images and a simple media query."
+        },
+        {
+          "title": "Your final website",
+          "slug": "final-website",
+          "label": "Section 12",
+          "kind": "Check it and keep it · about 15 minutes",
+          "summary": "Compare your code with the complete website, test it at three screen sizes and save it.",
+          "description": "Free HTML guide for beginners, section 12: the complete HTML and CSS code of a responsive website, checked at phone, tablet and desktop widths."
+        }
+      ]
+    }
+  },
+  {
     "id": "five-3d-models",
     "menu_blurb": "Basic: five models to build, for ages 10+",
     "category": "3d-design",

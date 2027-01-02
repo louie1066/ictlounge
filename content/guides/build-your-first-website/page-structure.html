@@ -1,0 +1,48 @@
+<h2>You will add</h2>
+<ul><li>The doctype</li><li>The <code>html</code>, <code>head</code> and <code>body</code> elements</li></ul>
+<p>Course lessons that match: <a href="../html-course/page-structure.html">The Structure of a Web Page</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor.</p></aside>
+<h2>Build it</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Click in the code box. Press <code>Ctrl</code> and <code>A</code> together to select all the code, then press <code>Delete</code>.</p><p class="sg-note">On a Mac, press <code>Cmd</code> and <code>A</code>. You are going to type the whole page yourself.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/page-structure-01.webp" alt="The HTML code box is empty. Only line number 1 is left." width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="2"><div class="sg-words"><p>Type the doctype.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">&lt;!DOCTYPE html&gt;
+</mark></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/page-structure-02.webp" alt="The HTML code box. Line 1 is framed: &lt;!DOCTYPE html&gt;" width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="3"><div class="sg-words"><p>Click at the end of line 1 and press <code>Enter</code>. Type the <code>html</code> start tag and end tag on two new lines.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">&lt;!DOCTYPE html&gt;
+</span><mark class="ln" data-n="2">&lt;html lang="en"&gt;
+</mark><mark class="ln" data-n="3">&lt;/html&gt;
+</mark></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/page-structure-03.webp" alt="The HTML code box. Lines 2 to 3 are framed: &lt;html lang=&quot;en&quot;&gt; &lt;/html&gt;" width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="4"><div class="sg-words"><p>Click at the end of <code>&lt;html lang="en"&gt;</code> and press <code>Enter</code>. Type the <code>head</code> tags.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">&lt;!DOCTYPE html&gt;
+</span><span class="ln" data-n="2">&lt;html lang="en"&gt;
+</span><mark class="ln" data-n="3">&lt;head&gt;
+</mark><mark class="ln" data-n="4">&lt;/head&gt;
+</mark><span class="ln" data-n="5">&lt;/html&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/page-structure-04.webp" alt="The HTML code box. Lines 3 to 4 are framed: &lt;head&gt; &lt;/head&gt;" width="440" height="192" loading="lazy" decoding="async"></div></li>
+<li data-n="5"><div class="sg-words"><p>Click at the end of <code>&lt;/head&gt;</code> and press <code>Enter</code>. Type the <code>body</code> tags.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="3">&lt;head&gt;
+</span><span class="ln" data-n="4">&lt;/head&gt;
+</span><mark class="ln" data-n="5">&lt;body&gt;
+</mark><mark class="ln" data-n="6">&lt;/body&gt;
+</mark><span class="ln" data-n="7">&lt;/html&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/page-structure-05.webp" alt="The HTML code box. Lines 5 to 6 are framed: &lt;body&gt; &lt;/body&gt;" width="440" height="240" loading="lazy" decoding="async"></div></li>
+<li data-n="6"><div class="sg-words"><p>Click at the end of <code>&lt;body&gt;</code> and press <code>Enter</code>. Type a paragraph.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="4">&lt;/head&gt;
+</span><span class="ln" data-n="5">&lt;body&gt;
+</span><mark class="ln" data-n="6">&lt;p&gt;Welcome to our garden.&lt;/p&gt;
+</mark><span class="ln" data-n="7">&lt;/body&gt;
+</span><span class="ln" data-n="8">&lt;/html&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/page-structure-06.webp" alt="The HTML code box. Line 6 is framed: &lt;p&gt;Welcome to our garden.&lt;/p&gt;" width="440" height="264" loading="lazy" decoding="async"></div></li>
+<li data-n="7"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/page-structure-07-code.webp" alt="The HTML code box. Lines 2 to 4 and 6 are framed: &lt;html lang=&quot;en&quot;&gt; &lt;head&gt; &lt;/head&gt; &lt;p&gt;Welcome to our garden.&lt;/p&gt;" width="440" height="264" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/page-structure-07-page.webp" alt="The preview. The sentence Welcome to our garden. on a white page." width="434" height="158" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>&lt;!DOCTYPE html&gt;</code> is always the first line. It tells the browser to use the modern rules for web pages.</li><li><code>&lt;html&gt;</code> holds the whole page. <code>lang="en"</code> says that the page is in English, so screen readers pronounce it correctly.</li><li><code>&lt;head&gt;</code> holds information <strong>about</strong> the page. Visitors do not see it on the page itself.</li><li><code>&lt;body&gt;</code> holds everything that visitors <strong>do</strong> see.</li><li><code>lang="en"</code> is an <strong>attribute</strong>: extra information inside a start tag. It has a name, an <code>=</code> and a value in quotation marks.</li></ul>
+<h2>Your code so far</h2>
+<p>The highlighted lines are new in this section.</p>
+<figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">&lt;!DOCTYPE html&gt;
+</span><mark class="ln" data-n="2">&lt;html lang="en"&gt;
+</mark><mark class="ln" data-n="3">&lt;head&gt;
+</mark><mark class="ln" data-n="4">&lt;/head&gt;
+</mark><span class="ln" data-n="5">&lt;body&gt;
+</span><mark class="ln" data-n="6">&lt;p&gt;Welcome to our garden.&lt;/p&gt;
+</mark><span class="ln" data-n="7">&lt;/body&gt;
+</span><span class="ln" data-n="8">&lt;/html&gt;
+</span></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The page is empty</td><td>Make sure that the paragraph is between <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code>.</td></tr><tr><td>You are not sure about the order</td><td>Close tags in the opposite order: <code>&lt;/body&gt;</code> comes before <code>&lt;/html&gt;</code>.</td></tr></tbody></table></div>

@@ -1,0 +1,55 @@
+<h2>You will add</h2>
+<ul><li>A pale green background</li><li>A dark green bar behind the main heading</li><li>Dark green links</li></ul>
+<p>Course lessons that match: <a href="../css-course/hex-codes.html">Hex Codes</a>, <a href="../css-course/easy-to-read.html">Easy to Read</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photo is missing, press <strong>Choose files</strong> and add <code>garden.jpg</code> again.</p></aside>
+<h2>Build it</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>In the <strong>CSS</strong> tab, type a rule for the whole page under your first rule.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="2">  text-align: center;
+</span><span class="ln" data-n="3">}
+</span><mark class="ln" data-n="4">body {
+</mark><mark class="ln" data-n="5">  background-color: #f1f8e9;
+</mark><mark class="ln" data-n="6">}
+</mark></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/colour-01.webp" alt="The CSS code box. Lines 4 to 6 are framed: body { background-color: #f1f8e9; }" width="440" height="216" loading="lazy" decoding="async"></div></li>
+<li data-n="2"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/colour-02-code.webp" alt="The CSS code box. Lines 4 to 6 are framed: body { background-color: #f1f8e9; }" width="440" height="216" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/colour-02-page.webp" alt="The preview. The whole page has a pale green background." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="3"><div class="sg-words"><p>In the same rule, add a text colour.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="4">body {
+</span><span class="ln" data-n="5">  background-color: #f1f8e9;
+</span><mark class="ln" data-n="6">  color: #263238;
+</mark><span class="ln" data-n="7">}
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/colour-03.webp" alt="The CSS code box. Line 6 is framed: color: #263238;" width="440" height="240" loading="lazy" decoding="async"></div></li>
+<li data-n="4"><div class="sg-words"><p>Type a rule for the main heading under the last <code>}</code>.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="6">  color: #263238;
+</span><span class="ln" data-n="7">}
+</span><mark class="ln" data-n="8">h1 {
+</mark><mark class="ln" data-n="9">  background-color: #2e7d32;
+</mark><mark class="ln" data-n="10">  color: white;
+</mark><mark class="ln" data-n="11">}
+</mark></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/colour-04.webp" alt="The CSS code box. Lines 8 to 11 are framed: h1 { background-color: #2e7d32; color: white; }" width="440" height="179" loading="lazy" decoding="async"></div></li>
+<li data-n="5"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/colour-05-code.webp" alt="The CSS code box. Lines 6 and 8 to 11 are framed: color: #263238; h1 { background-color: #2e7d32; color: white; }" width="440" height="336" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/colour-05-page.webp" alt="The preview. The main heading has white text on a dark green bar. The rest of the text is dark grey." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="6"><div class="sg-words"><p>At the end of the CSS, type a rule for the links.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="10">  color: white;
+</span><span class="ln" data-n="11">}
+</span><mark class="ln" data-n="12">a {
+</mark><mark class="ln" data-n="13">  color: #1b5e20;
+</mark><mark class="ln" data-n="14">}
+</mark></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/colour-06.webp" alt="The CSS code box. Lines 12 to 14 are framed: a { color: #1b5e20; }" width="440" height="155" loading="lazy" decoding="async"></div></li>
+<li data-n="7"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/colour-07-code.webp" alt="The CSS code box. Lines 12 to 14 are framed: a { color: #1b5e20; }" width="440" height="155" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/colour-07-page.webp" alt="The preview. The links are dark green instead of blue." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>color</code> is the colour of the text. <code>background-color</code> is the colour behind it. CSS uses the American spelling, without a <code>u</code>.</li><li>Some colours have names, such as <code>white</code>, <code>green</code> and <code>orange</code>.</li><li><code>#2e7d32</code> is a <strong>hex code</strong>. It starts with <code>#</code>. The six characters after it say how much red, green and blue to mix, two for each colour.</li><li>An element can have more than one rule. Your <code>h1</code> is in two: one puts it in the centre and one colours it.</li><li>Text must be easy to read. Use dark text on a light background, or light text on a dark one. The <a href="../tools/accessible-colour-finder.html">Accessible Colour Finder</a> can check your colours.</li></ul>
+<h2>Your code so far</h2>
+<p>The highlighted lines are new in this section.</p>
+<figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">h1, h2 {
+</span><span class="ln" data-n="2">  text-align: center;
+</span><span class="ln" data-n="3">}
+</span><mark class="ln" data-n="4">body {
+</mark><mark class="ln" data-n="5">  background-color: #f1f8e9;
+</mark><mark class="ln" data-n="6">  color: #263238;
+</mark><mark class="ln" data-n="7">}
+</mark><mark class="ln" data-n="8">h1 {
+</mark><mark class="ln" data-n="9">  background-color: #2e7d32;
+</mark><mark class="ln" data-n="10">  color: white;
+</mark><mark class="ln" data-n="11">}
+</mark><mark class="ln" data-n="12">a {
+</mark><mark class="ln" data-n="13">  color: #1b5e20;
+</mark><mark class="ln" data-n="14">}
+</mark></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>A colour does not change</td><td>Check that the code starts with <code>#</code> and has six characters after it.</td></tr><tr><td>Every rule after one point stops working</td><td>A <code>}</code> is missing. Each <code>{</code> needs its own <code>}</code>.</td></tr></tbody></table></div>

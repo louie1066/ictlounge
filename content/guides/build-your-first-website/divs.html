@@ -1,0 +1,170 @@
+<h2>You will add</h2>
+<ul><li>A box around the whole page</li><li>Three cards: <strong>Grow</strong>, <strong>Share</strong> and <strong>Learn</strong></li><li>A layout with the cards in a row</li></ul>
+<p>Course lessons that match: <a href="../css-course/classes.html">Classes</a>, <a href="../css-course/a-row-of-boxes.html">A Row of Boxes</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photo is missing, press <strong>Choose files</strong> and add <code>garden.jpg</code> again.</p></aside>
+<p>A <strong>div</strong> is a plain box. You cannot see it, but you can put other elements inside it and style them together.</p>
+<h2>Put the page in a box</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Under <code>&lt;body&gt;</code>, type the start tag of a div.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="5">&lt;/head&gt;
+</span><span class="ln" data-n="6">&lt;body&gt;
+</span><mark class="ln" data-n="7">&lt;div class="page"&gt;
+</mark><span class="ln" data-n="8">&lt;h1&gt;Green Corner Garden&lt;/h1&gt;
+</span><span class="ln" data-n="9">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/divs-01.webp" alt="The HTML code box. Line 7 is framed: &lt;div class=&quot;page&quot;&gt;" width="322" height="362" loading="lazy" decoding="async"></div></li>
+<li data-n="2"><div class="sg-words"><p>Above <code>&lt;/body&gt;</code>, type its end tag.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="15">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><span class="ln" data-n="16">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</span><mark class="ln" data-n="17">&lt;/div&gt;
+</mark><span class="ln" data-n="18">&lt;/body&gt;
+</span><span class="ln" data-n="19">&lt;/html&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/divs-02.webp" alt="The HTML code box. Line 17 is framed: &lt;/div&gt;" width="322" height="275" loading="lazy" decoding="async"></div></li>
+<li data-n="3"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type a rule for the box.</p><p class="sg-note">Do not forget the dot before <code>page</code>.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="23">  margin: 30px 0 10px;
+</span><span class="ln" data-n="24">}
+</span><mark class="ln" data-n="25">.page {
+</mark><mark class="ln" data-n="26">  width: 500px;
+</mark><mark class="ln" data-n="27">  margin: 0 auto;
+</mark><mark class="ln" data-n="28">}
+</mark></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/divs-03.webp" alt="The CSS code box. Lines 25 to 28 are framed: .page { width: 500px; margin: 0 auto; }" width="322" height="179" loading="lazy" decoding="async"></div></li>
+<li data-n="4"><div class="sg-words"><p>Press <strong>Run</strong>.</p><p class="sg-note">If the page does not fit in your preview, drag the bar a little further to the left.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/divs-04-code.webp" alt="The CSS code box. Lines 25 to 28 are framed: .page { width: 500px; margin: 0 auto; }" width="322" height="179" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/divs-04-page.webp" alt="The preview. The heading bar, the photo and the text are all inside one box, 500 pixels wide." width="552" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Add three cards</h2>
+<ol class="sg-steps sg-steps--code" start="5">
+<li data-n="5"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Above the paragraph with the link to community gardens, type a div for the row of cards.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="11">&lt;h2&gt;What we do&lt;/h2&gt;
+</span><span class="ln" data-n="12">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span><mark class="ln" data-n="13">&lt;div class="cards"&gt;
+</mark><mark class="ln" data-n="14">&lt;/div&gt;
+</mark><span class="ln" data-n="15">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</span><span class="ln" data-n="16">&lt;h2&gt;Visit us&lt;/h2&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/divs-05.webp" alt="The HTML code box. Lines 13 to 14 are framed: &lt;div class=&quot;cards&quot;&gt; &lt;/div&gt;" width="322" height="434" loading="lazy" decoding="async"></div></li>
+<li data-n="6"><div class="sg-words"><p>Inside it, type the first card.</p><p class="sg-note">The spaces at the start of a line are only there to make the code easier to read.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="12">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span><span class="ln" data-n="13">&lt;div class="cards"&gt;
+</span><mark class="ln" data-n="14">  &lt;div class="card"&gt;
+</mark><mark class="ln" data-n="15">    &lt;h3&gt;Grow&lt;/h3&gt;
+</mark><mark class="ln" data-n="16">    &lt;p&gt;Plant seeds and watch them grow.&lt;/p&gt;
+</mark><mark class="ln" data-n="17">  &lt;/div&gt;
+</mark><span class="ln" data-n="18">&lt;/div&gt;
+</span><span class="ln" data-n="19">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/divs-06.webp" alt="The HTML code box. Lines 14 to 17 are framed: &lt;div class=&quot;card&quot;&gt; &lt;h3&gt;Grow&lt;/h3&gt; &lt;p&gt;Plant seeds and watch them grow.&lt;/p&gt; &lt;/div&gt;" width="322" height="386" loading="lazy" decoding="async"></div></li>
+<li data-n="7"><div class="sg-words"><p>Under the first card, type the second one.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="16">    &lt;p&gt;Plant seeds and watch them grow.&lt;/p&gt;
+</span><span class="ln" data-n="17">  &lt;/div&gt;
+</span><mark class="ln" data-n="18">  &lt;div class="card"&gt;
+</mark><mark class="ln" data-n="19">    &lt;h3&gt;Share&lt;/h3&gt;
+</mark><mark class="ln" data-n="20">    &lt;p&gt;Take home fresh vegetables.&lt;/p&gt;
+</mark><mark class="ln" data-n="21">  &lt;/div&gt;
+</mark><span class="ln" data-n="22">&lt;/div&gt;
+</span><span class="ln" data-n="23">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/divs-07.webp" alt="The HTML code box. Lines 18 to 21 are framed: &lt;div class=&quot;card&quot;&gt; &lt;h3&gt;Share&lt;/h3&gt; &lt;p&gt;Take home fresh vegetables.&lt;/p&gt; &lt;/div&gt;" width="322" height="386" loading="lazy" decoding="async"></div></li>
+<li data-n="8"><div class="sg-words"><p>Under the second card, type the third one.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="20">    &lt;p&gt;Take home fresh vegetables.&lt;/p&gt;
+</span><span class="ln" data-n="21">  &lt;/div&gt;
+</span><mark class="ln" data-n="22">  &lt;div class="card"&gt;
+</mark><mark class="ln" data-n="23">    &lt;h3&gt;Learn&lt;/h3&gt;
+</mark><mark class="ln" data-n="24">    &lt;p&gt;Get tips from our gardeners.&lt;/p&gt;
+</mark><mark class="ln" data-n="25">  &lt;/div&gt;
+</mark><span class="ln" data-n="26">&lt;/div&gt;
+</span><span class="ln" data-n="27">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/divs-08.webp" alt="The HTML code box. Lines 22 to 25 are framed: &lt;div class=&quot;card&quot;&gt; &lt;h3&gt;Learn&lt;/h3&gt; &lt;p&gt;Get tips from our gardeners.&lt;/p&gt; &lt;/div&gt;" width="322" height="386" loading="lazy" decoding="async"></div></li>
+<li data-n="9"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/divs-09-code.webp" alt="The HTML code box. Lines 13 to 22 are framed: &lt;div class=&quot;cards&quot;&gt; &lt;div class=&quot;card&quot;&gt; &lt;h3&gt;Grow&lt;/h3&gt; &lt;p&gt;Plant seeds and watch them grow.&lt;/p&gt; &lt;/div&gt; &lt;div class=&quot;card&quot;&gt; &lt;h3&gt;Share&lt;/h3&gt; &lt;p&gt;Take home fresh vegetables.&lt;/p&gt; &lt;/div&gt; &lt;div class=&quot;card&quot;&gt; More new lines are below." width="322" height="462" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/divs-09-page.webp" alt="The preview. Three headings, Grow, Share and Learn, one under the other, each with a short text." width="552" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Make the cards look like cards</h2>
+<ol class="sg-steps sg-steps--code" start="10">
+<li data-n="10"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type a rule for the cards.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="27">  margin: 0 auto;
+</span><span class="ln" data-n="28">}
+</span><mark class="ln" data-n="29">.card {
+</mark><mark class="ln" data-n="30">  background-color: white;
+</mark><mark class="ln" data-n="31">  padding: 15px;
+</mark><mark class="ln" data-n="32">}
+</mark></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/divs-10.webp" alt="The CSS code box. Lines 29 to 32 are framed: .card { background-color: white; padding: 15px; }" width="322" height="179" loading="lazy" decoding="async"></div></li>
+<li data-n="11"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/divs-11-code.webp" alt="The CSS code box. Lines 29 to 32 are framed: .card { background-color: white; padding: 15px; }" width="322" height="179" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/divs-11-page.webp" alt="The preview. The three cards now have a white background." width="552" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="12"><div class="sg-words"><p>At the end of the CSS, type a rule for the row.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="31">  padding: 15px;
+</span><span class="ln" data-n="32">}
+</span><mark class="ln" data-n="33">.cards {
+</mark><mark class="ln" data-n="34">  display: flex;
+</mark><mark class="ln" data-n="35">  gap: 20px;
+</mark><mark class="ln" data-n="36">}
+</mark></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/divs-12.webp" alt="The CSS code box. Lines 33 to 36 are framed: .cards { display: flex; gap: 20px; }" width="322" height="179" loading="lazy" decoding="async"></div></li>
+<li data-n="13"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/divs-13-code.webp" alt="The CSS code box. Lines 33 to 36 are framed: .cards { display: flex; gap: 20px; }" width="322" height="179" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/divs-13-page.webp" alt="The preview. The three cards are side by side, with a space between them." width="552" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="14"><div class="sg-words"><p>In the <code>.card</code> rule, add a line to make the cards equal.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="30">  background-color: white;
+</span><span class="ln" data-n="31">  padding: 15px;
+</span><mark class="ln" data-n="32">  flex: 1;
+</mark><span class="ln" data-n="33">}
+</span><span class="ln" data-n="34">.cards {
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/divs-14.webp" alt="The CSS code box. Line 32 is framed: flex: 1;" width="322" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="15"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/divs-15-code.webp" alt="The CSS code box. Line 32 is framed: flex: 1;" width="322" height="170" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/divs-15-page.webp" alt="The preview. The three cards have the same width and fill the row." width="552" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>&lt;div&gt;</code> groups elements. Everything between <code>&lt;div&gt;</code> and <code>&lt;/div&gt;</code> is in the same box.</li><li><code>class</code> gives elements a name for CSS. You can use the same class many times. All three cards have <code>class="card"</code>.</li><li>In CSS, a class starts with a <strong>dot</strong>: <code>.card</code>.</li><li><code>width: 500px</code> sets how wide the box is. <code>margin: 0 auto</code> puts it in the centre.</li><li><code>display: flex</code> puts the boxes inside an element in a row. <code>gap</code> is the space between them.</li><li><code>flex: 1</code> gives each card an equal share of the row.</li></ul>
+<h2>Your code so far</h2>
+<p>The highlighted lines are new in this section.</p>
+<figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">&lt;!DOCTYPE html&gt;
+</span><span class="ln" data-n="2">&lt;html lang="en"&gt;
+</span><span class="ln" data-n="3">&lt;head&gt;
+</span><span class="ln" data-n="4">&lt;title&gt;Green Corner Garden&lt;/title&gt;
+</span><span class="ln" data-n="5">&lt;/head&gt;
+</span><span class="ln" data-n="6">&lt;body&gt;
+</span><mark class="ln" data-n="7">&lt;div class="page"&gt;
+</mark><span class="ln" data-n="8">&lt;h1&gt;Green Corner Garden&lt;/h1&gt;
+</span><span class="ln" data-n="9">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
+</span><span class="ln" data-n="10">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
+</span><span class="ln" data-n="11">&lt;h2&gt;What we do&lt;/h2&gt;
+</span><span class="ln" data-n="12">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span><mark class="ln" data-n="13">&lt;div class="cards"&gt;
+</mark><mark class="ln" data-n="14">  &lt;div class="card"&gt;
+</mark><mark class="ln" data-n="15">    &lt;h3&gt;Grow&lt;/h3&gt;
+</mark><mark class="ln" data-n="16">    &lt;p&gt;Plant seeds and watch them grow.&lt;/p&gt;
+</mark><mark class="ln" data-n="17">  &lt;/div&gt;
+</mark><mark class="ln" data-n="18">  &lt;div class="card"&gt;
+</mark><mark class="ln" data-n="19">    &lt;h3&gt;Share&lt;/h3&gt;
+</mark><mark class="ln" data-n="20">    &lt;p&gt;Take home fresh vegetables.&lt;/p&gt;
+</mark><mark class="ln" data-n="21">  &lt;/div&gt;
+</mark><mark class="ln" data-n="22">  &lt;div class="card"&gt;
+</mark><mark class="ln" data-n="23">    &lt;h3&gt;Learn&lt;/h3&gt;
+</mark><mark class="ln" data-n="24">    &lt;p&gt;Get tips from our gardeners.&lt;/p&gt;
+</mark><mark class="ln" data-n="25">  &lt;/div&gt;
+</mark><mark class="ln" data-n="26">&lt;/div&gt;
+</mark><span class="ln" data-n="27">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</span><span class="ln" data-n="28">&lt;h2&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="29">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><span class="ln" data-n="30">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</span><mark class="ln" data-n="31">&lt;/div&gt;
+</mark><span class="ln" data-n="32">&lt;/body&gt;
+</span><span class="ln" data-n="33">&lt;/html&gt;
+</span></code></pre></figure>
+<figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">h1, h2 {
+</span><span class="ln" data-n="2">  text-align: center;
+</span><span class="ln" data-n="3">}
+</span><span class="ln" data-n="4">body {
+</span><span class="ln" data-n="5">  background-color: #f1f8e9;
+</span><span class="ln" data-n="6">  color: #263238;
+</span><span class="ln" data-n="7">  margin: 0 20px;
+</span><span class="ln" data-n="8">}
+</span><span class="ln" data-n="9">h1 {
+</span><span class="ln" data-n="10">  background-color: #2e7d32;
+</span><span class="ln" data-n="11">  color: white;
+</span><span class="ln" data-n="12">  margin: 0;
+</span><span class="ln" data-n="13">  padding: 20px;
+</span><span class="ln" data-n="14">}
+</span><span class="ln" data-n="15">a {
+</span><span class="ln" data-n="16">  color: #1b5e20;
+</span><span class="ln" data-n="17">}
+</span><span class="ln" data-n="18">img {
+</span><span class="ln" data-n="19">  display: block;
+</span><span class="ln" data-n="20">  margin: 20px auto;
+</span><span class="ln" data-n="21">}
+</span><span class="ln" data-n="22">h2 {
+</span><span class="ln" data-n="23">  margin: 30px 0 10px;
+</span><span class="ln" data-n="24">}
+</span><mark class="ln" data-n="25">.page {
+</mark><mark class="ln" data-n="26">  width: 500px;
+</mark><mark class="ln" data-n="27">  margin: 0 auto;
+</mark><mark class="ln" data-n="28">}
+</mark><mark class="ln" data-n="29">.card {
+</mark><mark class="ln" data-n="30">  background-color: white;
+</mark><mark class="ln" data-n="31">  padding: 15px;
+</mark><mark class="ln" data-n="32">  flex: 1;
+</mark><mark class="ln" data-n="33">}
+</mark><mark class="ln" data-n="34">.cards {
+</mark><mark class="ln" data-n="35">  display: flex;
+</mark><mark class="ln" data-n="36">  gap: 20px;
+</mark><mark class="ln" data-n="37">}
+</mark></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The cards do not change</td><td>Check the dots. The CSS needs <code>.card</code> and the HTML needs <code>class="card"</code> without a dot.</td></tr><tr><td><code>.card</code> and <code>.cards</code> are mixed up</td><td><code>.cards</code> is the row. <code>.card</code> is one box inside it.</td></tr><tr><td>The cards are not in a row</td><td>Count your <code>&lt;/div&gt;</code> tags. Each <code>&lt;div&gt;</code> needs one.</td></tr></tbody></table></div>

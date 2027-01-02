@@ -1,0 +1,69 @@
+<h2>You will add</h2>
+<ul><li>The character set</li><li>A description for search engines</li><li>A setting for phone screens</li></ul>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photo is missing, press <strong>Choose files</strong> and add <code>garden.jpg</code> again.</p></aside>
+<p><strong>Metadata</strong> is information about the page. It goes in the <code>&lt;head&gt;</code>.</p>
+<h2>Build it</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Under <code>&lt;head&gt;</code>, type the character set.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="2">&lt;html lang="en"&gt;
+</span><span class="ln" data-n="3">&lt;head&gt;
+</span><mark class="ln" data-n="4">&lt;meta charset="utf-8"&gt;
+</mark><span class="ln" data-n="5">&lt;title&gt;Green Corner Garden&lt;/title&gt;
+</span><span class="ln" data-n="6">&lt;/head&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/metadata-01.webp" alt="The HTML code box. Line 4 is framed: &lt;meta charset=&quot;utf-8&quot;&gt;" width="322" height="255" loading="lazy" decoding="async"></div></li>
+<li data-n="2"><div class="sg-words"><p>Under it, type a description of the page.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="3">&lt;head&gt;
+</span><span class="ln" data-n="4">&lt;meta charset="utf-8"&gt;
+</span><mark class="ln" data-n="5">&lt;meta name="description" content="A friendly community garden, open to everyone on Saturdays."&gt;
+</mark><span class="ln" data-n="6">&lt;title&gt;Green Corner Garden&lt;/title&gt;
+</span><span class="ln" data-n="7">&lt;/head&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/metadata-02.webp" alt="The HTML code box. Line 5 is framed: &lt;meta name=&quot;description&quot; content=&quot;A friendly community garden, open to everyone on Saturdays.&quot;&gt;" width="322" height="351" loading="lazy" decoding="async"></div></li>
+<li data-n="3"><div class="sg-words"><p>Under that, type the viewport line.</p><p class="sg-note">Type this one with care. It makes your page work on phones.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="4">&lt;meta charset="utf-8"&gt;
+</span><span class="ln" data-n="5">&lt;meta name="description" content="A friendly community garden, open to everyone on Saturdays."&gt;
+</span><mark class="ln" data-n="6">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+</mark><span class="ln" data-n="7">&lt;title&gt;Green Corner Garden&lt;/title&gt;
+</span><span class="ln" data-n="8">&lt;/head&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/metadata-03.webp" alt="The HTML code box. Line 6 is framed: &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;" width="322" height="423" loading="lazy" decoding="async"></div></li>
+<li data-n="4"><div class="sg-words"><p>Press <strong>Run</strong>.</p><p class="sg-note">Nothing looks different, and that is correct. Metadata works behind the scenes.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/metadata-04-code.webp" alt="The HTML code box. Lines 4 to 6 are framed: &lt;meta charset=&quot;utf-8&quot;&gt; &lt;meta name=&quot;description&quot; content=&quot;A friendly community garden, open to everyone on Saturdays.&quot;&gt; &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;" width="322" height="423" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/metadata-04-page.webp" alt="The preview. The page looks the same as before, with the heading bar and the photo." width="552" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>&lt;meta&gt;</code> holds one piece of information. Like <code>&lt;img&gt;</code>, it has no end tag.</li><li><code>charset="utf-8"</code> tells the browser which set of characters to use. UTF-8 has the letters of nearly every language, and emoji too. Put it first.</li><li><code>description</code> is a short summary. Search engines often show it under the title of your page.</li><li><code>viewport</code> tells a phone to use its real screen width. Without this line, a phone pretends to be a wide screen and makes everything tiny.</li></ul>
+<h2>Your code so far</h2>
+<p>The highlighted lines are new in this section.</p>
+<figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">&lt;!DOCTYPE html&gt;
+</span><span class="ln" data-n="2">&lt;html lang="en"&gt;
+</span><span class="ln" data-n="3">&lt;head&gt;
+</span><mark class="ln" data-n="4">&lt;meta charset="utf-8"&gt;
+</mark><mark class="ln" data-n="5">&lt;meta name="description" content="A friendly community garden, open to everyone on Saturdays."&gt;
+</mark><mark class="ln" data-n="6">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+</mark><span class="ln" data-n="7">&lt;title&gt;Green Corner Garden&lt;/title&gt;
+</span><span class="ln" data-n="8">&lt;/head&gt;
+</span><span class="ln" data-n="9">&lt;body&gt;
+</span><span class="ln" data-n="10">&lt;div class="page"&gt;
+</span><span class="ln" data-n="11">&lt;h1&gt;Green Corner Garden&lt;/h1&gt;
+</span><span class="ln" data-n="12">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
+</span><span class="ln" data-n="13">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
+</span><span class="ln" data-n="14">&lt;h2&gt;What we do&lt;/h2&gt;
+</span><span class="ln" data-n="15">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span><span class="ln" data-n="16">&lt;div class="cards"&gt;
+</span><span class="ln" data-n="17">  &lt;div class="card"&gt;
+</span><span class="ln" data-n="18">    &lt;h3&gt;Grow&lt;/h3&gt;
+</span><span class="ln" data-n="19">    &lt;p&gt;Plant seeds and watch them grow.&lt;/p&gt;
+</span><span class="ln" data-n="20">  &lt;/div&gt;
+</span><span class="ln" data-n="21">  &lt;div class="card"&gt;
+</span><span class="ln" data-n="22">    &lt;h3&gt;Share&lt;/h3&gt;
+</span><span class="ln" data-n="23">    &lt;p&gt;Take home fresh vegetables.&lt;/p&gt;
+</span><span class="ln" data-n="24">  &lt;/div&gt;
+</span><span class="ln" data-n="25">  &lt;div class="card"&gt;
+</span><span class="ln" data-n="26">    &lt;h3&gt;Learn&lt;/h3&gt;
+</span><span class="ln" data-n="27">    &lt;p&gt;Get tips from our gardeners.&lt;/p&gt;
+</span><span class="ln" data-n="28">  &lt;/div&gt;
+</span><span class="ln" data-n="29">&lt;/div&gt;
+</span><span class="ln" data-n="30">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</span><span class="ln" data-n="31">&lt;h2&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="32">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><span class="ln" data-n="33">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</span><span class="ln" data-n="34">&lt;/div&gt;
+</span><span class="ln" data-n="35">&lt;/body&gt;
+</span><span class="ln" data-n="36">&lt;/html&gt;
+</span></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>You see some of the text at the top of the page</td><td>A <code>&gt;</code> or a quotation mark is missing. Each line needs a <code>"</code> before and after each value.</td></tr><tr><td>You are not sure about the place</td><td>All three lines go between <code>&lt;head&gt;</code> and <code>&lt;/head&gt;</code>, above the title.</td></tr></tbody></table></div>
