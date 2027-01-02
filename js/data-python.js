@@ -116,6 +116,7 @@
     case "AttributeError":
       if (/^'(function|method)' object/.test(m)) { return "Round brackets are missing. Write them after the name of the tool, such as r.confidence_interval()."; }
       if (/^module 'scipy/.test(m) && !e.near) { return "stats has no tool called " + e.name + " here. Check the spelling. This page has a small SciPy with the common tests."; }
+      if (/^'str' object/.test(m) && e.name === "get_text") { return "A title is not written with an equals sign. Use ax.set_title(\"...\"). Then run this cell again."; }
       if (/^'NoneType'/.test(m) && e.name === "append") { return "append changes the list and gives nothing back. Write only parts.append(d), without parts = ."; }
       if (/^'str' object/.test(m) && /^(glob|name|stem|write_text|read_text)$/.test(e.name)) { return "This is only text. Turn it into a path first: Path(\"months\")."; }
       if (/^'(generator|map)' object/.test(m)) { return "glob gives the files one by one. Put sorted( ) around it to get a list."; }
@@ -148,6 +149,10 @@
     case "ZeroDivisionError": return "You cannot divide by zero.";
     case "IndexError": return "There is no value at this position. Positions start at 0.";
     case "TypeError":
+      if (/^object of type 'NoneType' has no len|^'NoneType' object is not subscriptable/.test(m)) { return "This is empty (None). If it comes from your function, the function needs a return line at the end."; }
+      if (/^Invalid comparison between dtype=(int|float)/.test(m)) { return "You compare a column of numbers with text. Write the number without quotes."; }
+      if (/barh?\(\) missing 1 required/.test(m)) { return "A bar chart needs the names and the numbers: ax.barh(s.index, s)."; }
+      if (/'Timestamp' and 'Timestamp'/.test(m)) { return "You gave a whole table, with dates in it. Give one column, such as a[\"share\"]."; }
       var key = /unexpected keyword argument '(\w+)'\. Did you mean '(\w+)'/.exec(m);
       if (key) { return "This tool has no setting called " + key[1] + ". Did you mean " + key[2] + "?"; }
       if (/^'numpy\.\w+' object is not callable/.test(m)) { return "This is a number, not a tool. Leave out the round brackets after it."; }
@@ -199,6 +204,7 @@
       if (/^'c' argument must be a color.*, not [^']/.test(m)) { return "c needs one number for each dot. For one colour, write color=\"navy\"."; }
       if (/is not a valid value for cmap/.test(m)) { return "Python does not know this colour scale. Try cmap=\"viridis\"."; }
       if (/is not a valid (value for )?\w*color|^'.+' (argument|kwarg) must be a (valid )?color|Invalid RGBA argument/.test(m)) { return "Python does not know this colour. Check the spelling, such as \"navy\" or \"grey\"."; }
+      if (/trying to merge on.*datetime/.test(m)) { return "The key is text in one table and a date in the other. Turn the text into dates with pd.to_datetime."; }
       if (/trying to merge on/.test(m)) { return "The key is text in one table and a number in the other. Change one of them with astype, so that both have the same type."; }
       if (/could not convert string to float: '[^£$€]*'$/.test(m) && /\.corr\s*\(/.test(e.code)) { return "corr needs numbers. Choose number columns, or write numeric_only=True."; }   // the same message as for £ text: the code line tells them apart
       if (/Invalid frequency/.test(m)) { return "Use \"D\" for days, \"W\" for weeks or \"MS\" for months."; }

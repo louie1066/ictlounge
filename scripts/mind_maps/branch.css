@@ -1,0 +1,14 @@
+@page { margin: 0 }
+* { box-sizing: border-box }
+body { margin: 0; width: 1587px; height: 1122px; position: relative; overflow: hidden; background: #fff; color: #1a1a1a; font-family: "Fira Sans", sans-serif }
+#lines { position: absolute; inset: 0; width: 1587px; height: 1122px }
+.n { position: absolute; width: max-content; line-height: 1.15; padding: 0 3px 1px }
+.n.parent { font-weight: 700; color: var(--c); text-align: center }
+.n.topic { font-weight: 700; color: var(--c); border: 2.5px solid var(--c); border-radius: 6px; background: #fff; text-align: center; padding: 5px 6px; font-size: 1.18em }
+.icon { display: block; margin: 0 auto 1px; width: auto; height: 20px }
+.plus { color: #b3261e; font-weight: 700 }
+#centre { position: absolute; width: 176px; padding: 16px 12px; border: 5px solid #1b2f4d; border-radius: 60px; background: #fff; text-align: center; transform: translate(-50%, -50%); color: #1b2f4d; line-height: 1.2 }
+#centre b { display: block; font-size: 25px }
+#centre span { font-size: 15px; font-weight: 600 }
+#logo { position: absolute; left: 828.5px; top: 16px; width: 150px; transform: translateX(-50%); opacity: .6 }
+#foot { position: absolute; left: 828.5px; bottom: 12px; transform: translateX(-50%); margin: 0; font-size: 10px; color: #444; text-align: center; line-height: 1.4 }

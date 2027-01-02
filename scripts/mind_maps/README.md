@@ -1,8 +1,7 @@
 # IGCSE ICT mind maps: how to edit them
 
-`python3 scripts/mind_maps/build.py OUT_FOLDER [units]` builds the PDFs from `unit-NN.txt`, and checks them:
+`python3 scripts/mind_maps/build.py OUT_FOLDER [units]` builds the old table-style PDFs from `unit-NN.txt`, and checks them:
 no overlaps, nothing cut off, and every lesson item in `unit-NN.items.txt` is really on the map.
-`python3 scripts/mind_maps/install.py OUT_FOLDER` then adds the logo, makes the combined PDF and the thumbnails.
 
 ## unit-NN.txt
 
@@ -24,3 +23,12 @@ one below it, right column. `=== page 1 / 1 ^ 1 / 2` fixes that (left / above ^ 
 ## unit-NN.items.txt
 
     lesson item :: words on the map + more words on the map
+
+## Standard branching maps (all units, published)
+
+These are the maps on the site. `build.py` and `unit-NN.txt` are the old table style, no longer published.
+
+`python3 scripts/mind_maps/branch.py OUT [units]` builds `branch-NN.txt` on A3: centre, curved branches, no tables.
+`# heading | colour | R or L` starts a main branch on the right or left; `-`, `--` go deeper; `{name}` = icon; `=== page` starts another page.
+The text is made as large as fits (8 pt at least); `problems` must be 0. Lesson items it lists as missing need a check by eye.
+`python3 scripts/mind_maps/install.py OUT` then puts all 10 on the site (run `generate.py` and `check.py` after).

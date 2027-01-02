@@ -1,0 +1,180 @@
+unit: 7
+title: The systems life cycle
+
+=== page
+# The cycle | slate | R
+- Life cycle
+-- **Six stages (ADDIDE)** in order; also called **systems analysis and design**
+-- Never ends • **Well-designed**: few faults, usable, productive
+-- **Plan first**: late faults cost more (house, no architect)
+- Stages
+-- **Analysis**: find improvements • **Design**: plan new system
+-- **Development and testing**: create, test • **Implementation**: install
+-- **Documentation**: guides • **Evaluation**: how well it works
+
+# 7.1 Analysis | blue | R
+- Study the current system
+-- Find what must change (or requirements of a proposed one)
+-- Usually **paper-based** or **computer no longer good enough** (slow internet)
+-- Record **inputs, processing, outputs**; what works well, limitations, bugs
+-- Define problem (e.g. calculate pay, invoices)
+-- **Cost-benefit analysis**: worth the money?
+-- [+] **User** and **information requirements**
+-- Tasks to handle; data needed, produced
+- Questionnaires
+-- Fact finding: simple; tick, circle, shade; [+] many users
+-- **Advantages**: quick, cheap; anonymous: honest; **OMR** reads answers
+-- **Disadvantages**: often not returned; poor for detail
+-- Can't explain: wrong data
+- Interviews
+-- Face to face; managers (new needs), employees (problems); [+] key people
+-- **Advantages**: can adapt questions; detailed, fuller data
+-- **Disadvantages**: slow; costly, staff leave work
+-- Not anonymous: less honest
+- Observation
+-- Note inputs, outputs, errors; [+] how tasks are really done
+-- **Advantages**: shows what works well, badly; cheap, work continues
+-- **Disadvantages**: users act differently; takes weeks; misses rare problems
+- Existing documents
+-- Paperwork, data stored, pay scales
+-- Technical documentation (keep good features)
+-- [+] Use: inputs, processing, outputs
+-- **Advantages**: reuses earlier analysis; shows tasks, system size
+-- **Disadvantages**: slow, costly; may be irrelevant
+- System specification
+-- **Justify** each **hardware and software** choice (tasks, users, budget)
+-- Shop stock: **barcode scanner** (fast, accurate, no typing)
+-- **Receipt printer** (sale record) • **external hard drive** (backup)
+-- **Database software** (stock: search, sort, reports)
+-- Existing **operating system**: no new computers
+
+# 7.2 Design | green | L
+- Plans (blueprints)
+-- How new system looks and works, e.g. e-commerce, database, payroll
+-- Cuts faults (failure could bankrupt a company)
+-- **Designs**: data flow diagrams, entry screens, user interface
+-- Outputs (payslips), data structures, validation, verification
+- Data structure
+-- **Field names** short, meaningful; **coding**: less storage, fewer errors
+-- **Surname**: text, 20; Patel • **Gender**: text, 1; M = male
+-- **Date of birth**: date, 10; 25/12/2009 • **Age**: number, 2; 17
+- Designs
+-- **Data capture form** (paper): title, instructions (BLOCK capitals)
+-- One box per character; tick boxes; enough space; same order as screen
+-- **Screen layouts**: clear heading; same place; readable; good contrast
+-- Easy-to-find menus, buttons; not crowded
+-- **Report layouts**: title, column headings, rows, totals, date
+-- Page numbers, company name and logo
+- Validation
+-- Data is **sensible** (maybe not correct); **rules** reject bad data
+-- **Presence**: not left out, e.g. required field
+-- **Length**: right number of characters, e.g. date: 10
+-- **Range**: between two limits, e.g. age 17 to 90
+-- **Limit**: one limit only, e.g. age >=17
+-- **Format**: set pattern, e.g. dd/mm/yyyy
+-- **Type**: number, text or date, e.g. no letters
+-- **Consistency**: two fields agree, e.g. male is not Mrs
+-- **Character**: allowed characters, e.g. phone: digits
+-- **Check digit**: end digit matches a calculation, e.g. barcode, ISBN
+- Verification
+-- Data **exactly matches source** (e.g. staff forms)
+-- **Double entry**: typed twice, computer compares (new password)
+-- **Visual check**: user compares screen with original
+
+# 7.3 Development and testing | purple | R
+- Development
+-- Build from designs (calculations, screens, data entry)
+-- With code or software, as a builder does
+- File structure
+-- **Build**: tables, fields, field properties, records
+-- **Key fields** link tables (relationship): less data redundancy
+-- **Test**: names, data types, length, format; test data in each field
+- Build and test
+-- **Validation rules**: e.g. only F or M; good data accepted, bad blocked
+-- **Input** (data entry form): all fields, clear instructions, easy to use
+-- Every control captures data; format, e.g. dd/mm/yyyy, currency
+-- **Output**: reports, payslips, invoices; on-screen or printed (print button)
+-- Correct, clear, complete; company name, logo, contacts
+- Form controls
+-- **Text box** (any answer, e.g. name) • **option button** (one)
+-- **Check box** (several) • **command button** (save)
+-- **Combo box** (drop-down; limited choices, e.g. gender)
+- Why test
+-- Find errors before real data is at risk, cheaper to fix
+-- Shows requirements met; more productive workplace
+-- **Test strategy**: what is tested, in what order
+- Levels
+-- **Module** (unit testing): each part alone; programmer fixes, retests
+-- **Function**: each task, e.g. calculation, search, sort
+-- **Whole system** (integration testing): all parts together on **live data**
+-- E.g. date unclear on report
+- Test data
+-- **Test plan**: number, data, type, expected and actual outcome
+-- Remedial action
+-- **Normal**: valid: accept, e.g. 1, 2, 3, 4, 5
+-- **Extreme**: on the limits: accept, e.g. 1 and 5
+-- **Abnormal**: invalid: reject, e.g. 0, 6, Two, Hello
+-- **Live**: real data, known results; tests whole system (current records)
+-- Age 17 to 70: accept 20, 45, 59 (normal), 17, 70 (extreme)
+-- Reject Thirty, 16, 71, -10 (abnormal)
+
+# 7.4 Implementation | orange | L
+- Install the system
+-- Ready for use: **train staff**: ready at once; costly, slow
+-- **Transfer files**: scan, type or import • White = old, black = new
+- {direct-change}Direct changeover
+-- Old stops, new starts; **use**: small or failing system
+-- **Advantages**: fastest; used at once; cheap, one set of staff
+-- **Disadvantages**: high risk: data lost, no fallback
+-- Long shutdown; load all first
+- {parallel}Parallel running
+-- Data input to both until new proven; **use**: banks, hospitals
+-- **Advantages**: low risk: old is back-up, no data lost; gradual training
+-- Compare results to find errors
+-- **Disadvantages**: costly: two systems, more staff, electricity
+- {pilot}Pilot running
+-- One department first; **use**: several branches
+-- **Advantages**: failure affects one part; easier than direct
+-- Gradual training, pilot staff help; cheaper than parallel
+-- **Disadvantages**: slow to reach all; department can lose data
+- {phased}Phased
+-- New parts replace old one by one; **use**: systems with separate parts
+-- **Advantages**: medium risk; gradual training; errors easier to find
+-- Old parts still usable
+-- **Disadvantages**: lengthy; test each phase; costs more than direct
+-- Must split
+
+# 7.5 Documentation | crimson | L
+- Both types
+-- How it was made and how to use it
+-- Purpose (problem solved), limitations, input/output formats, sample runs
+-- **System requirements specification** (in both)
+-- CPU, RAM, graphics, storage, devices, OS
+-- **Minimum**: bare essentials; **recommended**: runs smoothly
+- Technical
+-- For developers: maintain, improve
+-- Processor, disk, **Random Access Memory (RAM)**, software
+-- **System flowcharts** (data flow); **program flowcharts/algorithms**
+-- Screen designs, form controls; **file structures**, data links
+-- Program language (hiring programmers); annotated program listing
+-- Variables (name, type, purpose); validation
+-- Error messages, remedies; test plans, results; known bugs
+- User
+-- Training manual
+-- Operating system (e.g. Windows); install, run; log in, out
+-- Search, input, amend, delete, sort data; save, print files
+-- Error messages, solutions; troubleshooting guide
+-- Frequently asked questions (FAQs)
+-- Tutorials, help guides; helpline; glossary
+
+# 7.6 Evaluation | teal | R
+- Evaluate
+-- Does its job with few errors? Staff use it properly?
+-- **Efficiency**: fast; saves time, money, paper
+-- **Ease of use**: friendly interface, anyone can use, little training
+-- **Appropriateness**: fit for purpose, nothing missing; clients happy
+-- Meets **original task requirements**?
+-- [+] Test results as users expect?
+-- Ask users: easy? helps job? glitches? They find what testing missed
+-- List **limitations**; **improve**: fix and test, add functions, upgrade
+-- **Cycle begins again** with re-analysis

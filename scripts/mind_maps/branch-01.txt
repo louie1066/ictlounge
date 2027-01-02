@@ -1,0 +1,192 @@
+unit: 1
+title: Types and components of computer systems
+
+# 1.1a Hardware and software | blue | R
+- Computer system
+-- Hardware and software working together: each is useless without the other
+-- **E.g.** desktop, laptop, tablet, mobile phone
+-- **Performance varies**: storage, speed, screen; older systems seem slow
+- Hardware
+-- **Physical components**: can see, touch, pick up
+-- **Jobs**: show images, produce sound, move the pointer
+-- **System case**: keeps the system cool; protects delicate parts
+-- **Camera**: photos, video • **Cables**: connect external hardware
+-- **External storage**: memory stick, SD card
+- Software
+-- **Programs**: coded instructions for the hardware; cannot be touched
+-- **Uses**: image editing, documents, system maintenance
+-- **Exam tip**: generic names, e.g. word processor, not brand names
+-- Application software
+--- [+] Services for the **user**: produce something useful, solve a task
+--- **Word processing**: creates, formats typed documents
+--- **Spreadsheet**: data in cells; sorts, calculates with formulas
+--- **Database management system**: organised, searchable data
+--- **Presentation software**: makes slides
+--- **Control**: runs devices, e.g. washing machines
+--- **Measurement**: sensors, e.g. temperature, pressure
+--- **Apps**: phone, tablet programs from an app store
+--- **Applets**: one or two small tasks, e.g. weather, web animation
+--- **Video editing**: trims, cuts, arranges clips; special effects
+--- **Photo editing**: crops, resizes, recolours
+--- **Graphics editing**: digital images, e.g. logos, adverts
+--- **Audio editing**: records, mixes sound; adds effects
+--- **CAD** (computer aided design): accurate plans, parts; easy to change
+-- System software
+--- Services for the **computer**: keeps it running smoothly
+--- **Operating system**: lets people control the computer
+--- **Compiler**: program code, e.g. Python, into binary
+--- **Linker**: joins sections of code into one program
+--- **Device driver**: tells hardware, e.g. a printer, how to work
+--- Utilities
+---- Often pre-loaded with the operating system
+---- **Antivirus**: prevents, removes viruses
+---- **Firewall**: stops hackers, malicious software
+---- **Defragmenter**: joins up data; files open faster
+---- **Disk cleaner**: removes unneeded files; frees storage
+---- **File compression**: makes files smaller
+
+# 1.1b Analogue and digital data | blue | R
+- Analogue
+-- **Changes smoothly**; stored on paper, film, tape, vinyl, not computers
+-- **E.g.** voice, temperature, car speed, light, ink on paper, clock hands
+-- **Devices**: microphone, headphones, cassette player
+- Digital
+-- **Bits**: 1 and 0; the only data computers can store
+-- **E.g.** MP3 music, digital video, photos, typed words, digital clock
+-- **Devices**: laptop, smartphone, MP3 player
+- Converters
+-- **ADC** analogue to digital: to store sound, sensor readings
+-- **DAC** digital to analogue: for speakers, headphones, heaters
+
+# 1.2 Main components of computer systems | green | R
+- Working together
+-- **Input** (data in) → **processing** (data into useful information) → **output**
+-- **Memory and storage**: hold data, programs
+- Internal hardware
+-- **Delicate**: protected by the system case
+-- **Motherboard**: main circuit board; all parts connect; essential to work
+-- **System bus**: wires that link the CPU and other hardware
+-- **Graphics card**: images to the monitor; sets quality, size; **GPU** frees the CPU
+-- **Sound card**: microphone in (ADC), speakers out (DAC)
+-- **Network Interface Card (NIC)**: cable or Wi-Fi; sends, receives data
+- CPU (processor)
+-- **Brain of the computer**: executes program instructions, calculates; needs a fan
+-- **Controls** inputs, outputs and data to and from memory
+-- **Clock rate**: cycles per second; MHz millions, GHz billions
+-- **Cores**: single-core 1 instruction per cycle; multi-core several
+-- **Instructions per second** = clock rate × cores, e.g. 4 GHz × 4 = 16 billion
+- Internal memory
+-- RAM
+--- Programs, data **in use now**; read and write
+--- **Volatile**: lost when power is off, with unsaved work; very fast
+--- **More RAM**: more programs without slowing, e.g. video editing
+-- ROM
+--- **Start-up (boot)** instructions; loads the OS
+--- **Read only**: user can't change or delete it
+--- **Non-volatile**: kept when power is off; slower than RAM
+--- **Also**: printer fonts, CD/DVD, Blu-ray films, games
+- Backing storage
+-- Files, programs kept **permanently**; backs up data; non-volatile
+-- **v internal memory**: slower, larger capacity, cheaper per GB
+-- **Internal**: fixed in the case • **External**: removable, by USB; protective case
+- Input and output
+-- **Input**: data in, e.g. keyboard, mouse, scanner
+-- **Output**: results out, e.g. monitor, printer, speakers
+-- **Peripherals**: connect through ports; non-essential
+
+# 1.3a Operating systems | purple | L
+- **Operating system (OS)**: system software that manages the computer; almost all need one
+- Jobs
+-- **Inputs, outputs**: accepts mouse clicks; manages the printer
+-- **Peripherals**: recognises them; checks their software is installed
+-- **Software**: loads it into RAM, runs it; links it to hardware
+-- **Memory**: shared between programs (multitasking)
+-- **Files, folders**: name, create, move, find, delete; backing storage
+-- **Security**: passwords • **Problems**: warnings, e.g. printer jam
+
+# 1.3b Types of interface | purple | L
+- **Interface**: the part of the OS that lets people and computers communicate
+- {cli}CLI
+-- **Command Line Interface**: type exact commands at a prompt; white text on black; no mouse
+-- **Uses**: older computers, Linux terminal; built into many GUIs
+-- **Advantages**: wide range of commands; direct control; needs little computer power
+-- **Disadvantages**: commands to remember; much typing; one mistake and it fails
+-- **Commands**: **md** new folder • **cd** open folder • **cd..** back a level • **rename** • **del** delete • **format** wipe a drive
+- {gui}GUI
+-- **Graphical (WIMP)**: windows (areas), icons (pictures), menus (lists), pointers (arrows)
+-- **Uses**: Windows, macOS; first made by Xerox (1970s), made popular by Apple
+-- **Advantages**: quick, easy; nothing to remember; fewer errors
+-- **Disadvantages**: fewer commands; needs more computer power
+- {mic}Dialogue based
+-- **Spoken commands** through a microphone
+-- **Uses**: virtual assistants (Alexa, Siri), driving, starting cars, smart homes
+-- **Advantages**: hands-free; helps physically disabled people
+-- **Disadvantages**: limited commands; noise or a cold causes errors
+- Gesture based
+-- {touch}Touch
+--- Tap, **swipe** (scroll), **pinch** (zoom), **rotate**: phones, tablets
+--- On-screen keyboard; the screen is both input and output
+--- **Advantages**: little training; fast; no mouse, so portable
+--- **Disadvantages**: complex tasks slower; dirty screen, germs
+-- {kinetic}Kinetic
+--- **Cameras, depth sensors** read body movement; any flat surface as a touchscreen
+--- **Uses**: controlling video, games (Kinect), robots
+--- **Advantages**: touch-free; natural; works from a distance
+--- **Disadvantages**: costly; misreads in poor light; needs space, tiring
+
+# 1.4 Types of computer | orange | L
+- **Computer**: processes data to produce a result • **Portability**: easy to carry • **Expandability**: easy to add parts
+- {desktop}Desktop
+-- **Features**: mains power; ergonomic; easy to expand; not portable
+-- **Standalone**: one user • **Networked**: shares printers, programs, data
+-- **Uses**: office, education, gaming, email, online shopping, networks
+-- **Advantages**: cheaper for same power; upgrades; cooler; big keyboard
+-- **Disadvantages**: bulky; mains only; copy files to work elsewhere
+- {laptop}Laptop
+-- **Features**: screen, keyboard, touchpad in one; battery; low-power LCD; same uses and nearly same power as desktop
+-- **Advantages**: smaller, lighter; works on battery; built-in Wi-Fi; portable
+-- **Disadvantages**: limited battery; small keyboard; overheats; easy to steal
+- Mobile devices
+-- **All**: touchscreen, Wi-Fi, Bluetooth; very limited expansion
+-- **Sensors**: camera, microphone, GPS, compass, light • **Biometrics**: fingerprint, face, iris; a thief can't use it
+-- {tablet}Tablet
+--- **Over 7 inches**; about 10 hours; e-books, films, stylus drawing, satnav, TV remote, calls with a SIM
+--- **Advantages**: lighter, longer battery than laptop; draw on screen; built-in cameras
+--- **Disadvantages**: less storage, power; typing harder
+-- {phone}Smartphone
+--- **Under 6.5 inches**; about 11 hours; the most portable
+--- **Uses**: calls, messages, calendar, photos, video, satnav, games, music, smart home
+--- **Advantages**: fits in a pocket; usually cheaper than a tablet
+--- **Disadvantages**: small screen; easily lost or stolen; less power
+-- {phablet}Phablet
+--- **6.5 to 7 inches**; about 16 hours; phone and tablet hybrid
+--- **Advantages**: larger screen than a smartphone; faster; two apps side by side; longer battery life
+--- **Disadvantages**: bulkier; less practical for calls
+-- **Mobile internet**: SIM card and phone masts where there is no Wi-Fi
+-- **Mbit per second**: **3G** 1.5–8, being switched off • **4G** 20–100 • **5G** 200–300, short delay, more devices
+
+# 1.5a Artificial Intelligence (AI) | crimson | L
+- **Emerging technologies**: new in 5 to 10 years; change business, society • **Impact**: effect of one thing on another
+- {ai}AI
+-- **Simulates human intelligence**; term first used in 1955
+-- **Areas**: games (Deep Blue), expert systems (diagnosis), languages, robotics
+- Positive Impacts
+-- **Better forecasts**: storm warnings • **Leisure time**: robot vacuums
+-- **Safer**: driverless cars; alarms alert police • **Precise surgery**: small cuts, less pain, shorter stay
+-- **Easier learning**: notes, quizzes, feedback
+- Negative Impacts
+-- **Job losses**: robots • **Wrong, unfair results**: biased data
+-- **Less privacy**: cameras, voice assistants • **Reliance**: lost skills
+
+# 1.5b Extended reality (VR and AR) | crimson | L
+- {vr}Virtual reality
+-- **Artificial world** that feels real: 3D, real sizes, sound changes as you move
+-- **Equipment**: goggles, gloves or controllers, headphones, powerful computer
+-- **Uses**: architecture, military training, medicine, gaming
+-- **Positive Impacts**: safe surgery practice, phobias treated, fire training, earthquake tests, solar system lessons
+-- **Negative Impacts**: dizziness, sickness, eye strain, high cost, isolation, trips and bumps
+- {ar}Augmented reality
+-- **Computer images on the real world**: phone, AR glasses, Head Up Display (HUD)
+-- **Uses**: try on clothes, furniture, Pokémon Go, windscreen directions, measuring, photo filters, smart glasses, army
+-- **Positive Impacts**: fewer returns, people go outside, faster routes, new jobs, meeting friends, live statistics
+-- **Negative Impacts**: distraction causes accidents, filming without permission, high cost, screen time
