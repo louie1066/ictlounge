@@ -19,26 +19,25 @@ title: The systems life cycle
 -- Record **inputs, processing, outputs**; what works well, limitations, bugs
 -- Define problem (e.g. calculate pay, invoices)
 -- **Cost-benefit analysis**: worth the money?
--- [+] **User** and **information requirements**
--- Tasks to handle; data needed, produced
+-- **User requirements**: what users need it to do; tasks to handle
+-- **Information requirements**: what it must produce
 - Questionnaires
--- Fact finding: simple; tick, circle, shade; [+] many users
+-- Fact finding: simple; tick, circle, shade; many users
 -- **Advantages**: quick, cheap; anonymous: honest; **OMR** reads answers
 -- **Disadvantages**: often not returned; poor for detail
 -- Can't explain: wrong data
 - Interviews
--- Face to face; managers (new needs), employees (problems); [+] key people
+-- Face to face; managers (new needs), employees (problems); few people, more detail
 -- **Advantages**: can adapt questions; detailed, fuller data
 -- **Disadvantages**: slow; costly, staff leave work
 -- Not anonymous: less honest
 - Observation
--- Note inputs, outputs, errors; [+] how tasks are really done
+-- Note inputs, outputs, errors; how it works in practice
 -- **Advantages**: shows what works well, badly; cheap, work continues
 -- **Disadvantages**: users act differently; takes weeks; misses rare problems
 - Existing documents
--- Paperwork, data stored, pay scales
+-- Paperwork, data stored, pay scales; use if forms, manuals exist
 -- Technical documentation (keep good features)
--- [+] Use: inputs, processing, outputs
 -- **Advantages**: reuses earlier analysis; shows tasks, system size
 -- **Disadvantages**: slow, costly; may be irrelevant
 - System specification
@@ -103,6 +102,8 @@ title: The systems life cycle
 -- Find errors before real data is at risk, cheaper to fix
 -- Shows requirements met; more productive workplace
 -- **Test strategy**: what is tested, in what order
+-- **Test designs**: how to test data and file structures
+-- Also input and output formats, validation routines
 - Levels
 -- **Module** (unit testing): each part alone; programmer fixes, retests
 -- **Function**: each task, e.g. calculation, search, sort
