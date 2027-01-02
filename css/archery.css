@@ -53,6 +53,7 @@
 .sl-game .bq-sea { display: none; }
 .sl-game:has(.sl-choose, .ar-end) .bq-sea { display: block; }
 .sl-game:has(.sl-choose, .ar-end, .ar-scene) > .bq-stars { display: none; }
+.sl-game:has(.sl-choose) .sl-join { background: #2b1670; }   /* solid, so that the shark never swims behind the code */
 .sl-game:has(.ar-scene) { background: linear-gradient(#0b7f9f, #07557f 35%, #063464 70%, #041d45); }   /* still water round the shooting screen, so that a phone has nothing extra to move */
 .sl-game:has(.ar-end) :is(.ar-hud, .ar-foot, .pk-pitch, .ar-wind, .ar-tap, [data-result]) { visibility: hidden; }
 .sl-game:has(.ar-end) :is(.ar-scene, .sl-over) { background: none; }
