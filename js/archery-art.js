@@ -36,20 +36,23 @@ window.ArcheryArt = function (E) {
       old = now; A.W = W = el.clientWidth; A.H = H = el.clientHeight; el.width = Math.round(W * D); el.height = Math.round(H * D); layer = lens = flat = held = null; butts = [];
       unit = Math.min(W / 12.8, Math.max(H / 15.6, Math.min(H / 8, 30))) * 100 / FAR; near = Math.min(H * 0.37, W * 0.335); CX = W * clamp(0.5 + (700 - W) / 1900, 0.5, 0.66); slope = CX - W * 0.5 > W * 0.05 ? 0.6 : 0.42; BACK = FAR / (near / unit - 1);
       hor = clamp(H * 0.95 - A.EYE * near, H * 0.3, H * 0.44); top = hor + CAM * unit; stand = Math.max(near * 0.4, CX - near * 1.95); if (drawn !== W + "x" + H) { scene = backdrop(); drawn = W + "x" + H; }
-      flat = copy(); flat.getContext("2d").drawImage(scene, 0, 0, flat.width, flat.height);
+      looked = performance.now() - 7000; flat = copy(); flat.getContext("2d").drawImage(scene, 0, 0, flat.width, flat.height);
     }
     return true;
   };
   // A phone that runs short of graphics memory can empty the pictures that are kept here. whole() looks at one solid dot in each of them, and
   // A.check() draws them all again if one is empty. Without this the old frames would show through and smear.
-  let probe = null, looked = 0;
+  let looked = 0;   // looks a second after the pictures are drawn, when the player comes back to the page, and then every 8 seconds, because each look costs memory
+  document.addEventListener("visibilitychange", () => { looked = -1e9; });
   const whole = () => {
-    if (!probe) { const e = document.createElement("canvas"); e.width = 5; e.height = 1; probe = e.getContext("2d", { willReadFrequently: true }); }
-    const all = [[scene, 0.5, 0.9], [flat, 0.5, 0.9], [sheet, 0.5 / PEOPLE, 0.21], [butts[0], 0.5, 0.3], [butts[1], 0.5, 0.3]].filter((k) => k[0]); probe.clearRect(0, 0, 5, 1);
+    // The dots are copied to a new little picture each time, big enough for the browser to keep it in graphics memory too. Only these five dots are
+    // then read back. Copying straight to a picture in ordinary memory would bring every stored picture back in full, which is too much for a phone.
+    const e = document.createElement("canvas"); e.width = e.height = 256; const probe = e.getContext("2d");
+    const all = [[scene, 0.5, 0.9], [flat, 0.5, 0.9], [sheet, 0.5 / PEOPLE, 0.21], [butts[0], 0.5, 0.3], [butts[1], 0.5, 0.3]].filter((k) => k[0]);
     all.forEach((k, i) => probe.drawImage(k[0], Math.floor(k[0].width * k[1]), Math.floor(k[0].height * k[2]), 1, 1, i, 0, 1, 1));
     const d = probe.getImageData(0, 0, 5, 1).data; return all.every((k, i) => d[i * 4 + 3] > 200);
   };
-  A.check = (now) => { if (!flat || now - looked < 1000 && now >= looked) return; looked = now; if (!whole()) { sheet = null; if (mark) stamp(); A.reset(); } };
+  A.check = (now) => { if (!flat || now - looked < 8000 && now >= looked) return; looked = now; if (!whole()) { sheet = null; if (mark) stamp(); A.reset(); } };
   const copy = () => { const e = document.createElement("canvas"); e.width = Math.round(W * D); e.height = Math.round(H * D); return e; };
   const ARROW = 0.74, REST = 0.33; A.PUSH = 0.38;   // ARROW: its length. REST: how far along the bow arm its tail is when the string is straight. PUSH: how far the string pushes it
   A.hand = (aim) => { const n = A.tilt(aim), r = REST + ARROW; return { x: (stand + (0.12 + r * Math.cos(n)) * near - CX) / near, y: GROUND + 1.41 + r * Math.sin(n) }; };   // where the tip is when it leaves the string
@@ -61,6 +64,7 @@ window.ArcheryArt = function (E) {
   A.camera = (zoom, at, shake) => { A.home(); scale = zoom; at = at || [CX, top]; shake = shake || [0, 0]; c.setTransform(D * zoom, 0, 0, D * zoom, D * (at[0] * (1 - zoom) + shake[0]), D * (at[1] * (1 - zoom) + shake[1])); };
 
   // On a slow device the picture is drawn with fewer pixels. Gives false when there is nothing left to save.
+  if (innerWidth < 1000 && navigator.deviceMemory <= 4) most = 1.5;   // a phone with little memory starts with fewer pixels
   A.lighter = () => { if (most <= 1) return false; most = most > 1.5 ? 1.5 : 1; old = ""; return true; };
 
   /* ---------- 2. Simple shapes and shading ---------- */
@@ -102,7 +106,7 @@ window.ArcheryArt = function (E) {
   // Sky, mountains, woods, a bank with bunting, and the mown field. Drawn once for each size, sharper than the screen, because the camera moves in on it.
   const STAND = { half: 7, rows: 3, rise: 0.52, base: 1.05, top: 3.35 };   // half: half its width. rise: from one row to the next. Metres
   function backdrop() {
-    let seed = 11; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647, S = Math.min(W < 600 ? 3 : Math.max(3, D * 2), 4096 / W);   // less sharp on a phone, to save memory
+    let seed = 11; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647, S = Math.min(W < 600 ? (most < 2 ? 2.25 : 2.6) : Math.max(3, D * 2), 4096 / W);   // less sharp on a phone, to save memory
     const el = document.createElement("canvas"); el.width = Math.ceil(W * S); el.height = Math.ceil(H * S); const g = el.getContext("2d"); g.setTransform(S, 0, 0, S, 0, 0);
     const bank = P(0, E.BANK.top, E.BANK.z)[1], foot = P(0, GROUND, E.BANK.z)[1], m = Math.max(unit, H * 0.1);   // m: the size of far away things
     g.fillStyle = down(g, 0, bank, [[0, "#2f7fd0"], [0.45, "#7fbdec"], [0.8, "#cfe8f6"], [1, "#fbeed3"]]); g.fillRect(0, 0, W, bank + 2);
