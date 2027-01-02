@@ -12,9 +12,10 @@
   const pickBox = find("[data-file]"), camBox = find("[data-camera]"), drop = find("[data-drop]"), status = find("[data-status]"), status2 = find("[data-status2]"), status3 = find("[data-status3]");
   const step2 = find("[data-step2]"), step3 = find("[data-step3]"), canvas = find("[data-canvas]"), pen = canvas.getContext("2d"), wrap = find("[data-picture]"), ring = find("[data-ring]");
   const kindBox = find("[data-kind]"), sizeBox = find("[data-brush]"), fillBox = find("[data-fill]"), detailBox = find("[data-detail]"), lockBox = find("[data-lock]");
-  const wBox = find("[data-w]"), hBox = find("[data-h]"), dBox = find("[data-d]"), checks = find("[data-checks]"), frame = find("[data-frame]"), loading = find("[data-loading]");
+  const wBox = find("[data-w]"), hBox = find("[data-h]"), dBox = find("[data-d]"), checks = find("[data-checks]"), halfBox = find("[data-half]"), hollowBox = find("[data-hollow]"), wallBox = find("[data-wall]"), sideBox = find("[data-side]"), shiftBox = find("[data-shift]"), tiltBox = find("[data-tilt]"), frame = find("[data-frame]"), loading = find("[data-loading]");
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let job = 0, name = "model", w = 0, h = 0, rgba = null, map = null, mask = null, past = [], tool = "look", outlines = null, result = null, shape = null, made = false;
+  let job = 0, name = "model", w = 0, h = 0, rgba = null, map = null, mask = null, past = [], tool = "look", traced = null, outlines = null, result = null, shape = null, made = false;
+  let form = "flat", flatDepth = "5";       // form: "flat", "round" or "spin"
   root.hidden = false;
   find("[data-cam]").hidden = !window.matchMedia("(pointer: coarse)").matches;
 
@@ -73,7 +74,7 @@
       const c = document.createElement("canvas"), x = c.getContext("2d");
       c.width = w; c.height = h; x.imageSmoothingQuality = "high"; x.drawImage(image, 0, 0, w, h);
       rgba = x.getImageData(0, 0, w, h).data;
-      map = mask = outlines = null; past = []; made = false; step3.hidden = true; step2.hidden = false; kindBox.value = "auto"; fillBox.checked = false; root.classList.remove("i3-ready");
+      map = mask = outlines = null; past = []; made = false; step3.hidden = true; step2.hidden = false; kindBox.value = "auto"; fillBox.checked = false; shiftBox.value = tiltBox.value = 0; find("[data-tiltout]").textContent = "0°"; root.classList.remove("i3-ready");
       clearTimeout(modelTimer); clearTimeout(traceTimer);
       find('[data-do="make"]').disabled = find('[data-do="undo"]').disabled = true;
       useTool("look"); paint();
@@ -211,17 +212,25 @@
   }
   function number(box, low) { const v = Number(box.value); return isFinite(v) && box.value !== "" ? Math.min(MOST, Math.max(low, v)) : null; }
   function neat(v) { return String(Math.round(v * 10) / 10); }
-  function fitSize(from) {                    // with the lock on, the other side follows
-    const s = S.size(outlines), ratio = s.w / s.h;
-    let a = number(wBox, 1), b = number(hBox, 1);
-    if (from === "new") { a = ratio >= 1 ? 60 : 60 * ratio; b = a / ratio; }
-    else if (lockBox.checked) {
-      if (from === "h") { if (b === null) { return; } a = b * ratio; } else { if (a === null) { return; } b = a / ratio; }
-    }
-    if (a === null || b === null) { return; }
-    if (lockBox.checked && Math.max(a, b) > MOST) { const k = MOST / Math.max(a, b); a *= k; b *= k; }
-    if (from !== "w" || Math.abs(a - Number(wBox.value)) > 0.05) { wBox.value = neat(Math.max(1, a)); }
-    if (from !== "h" || Math.abs(b - Number(hBox.value)) > 0.05) { hBox.value = neat(Math.max(1, b)); }
+  function options() {
+    const wall = form === "spin" && hollowBox.checked ? number(wallBox, 0.4) || 2 : 0;
+    return { shape: form, half: halfBox.checked, side: sideBox.value, shift: sideBox.value === "both" ? 0 : Number(shiftBox.value) / 100, wall: wall };
+  }
+  function fitSize(from) {                    // with the lock on, the other sizes follow the one that was typed (from: "w", "h", "d" or "new")
+    const n = S.natural(outlines, options()), flat = form === "flat";
+    if (!n) { return; }
+    let a = number(wBox, 1), b = number(hBox, 1), d = number(dBox, 0.4);
+    if (from === "new" || lockBox.checked) {
+      if (from === "d" && flat) { return; }
+      const v = { w: a, h: b, d: d, new: 1 }[from];
+      if (v === null) { return; }
+      let k = from === "new" ? 60 / Math.max(n.w, n.h) : v / n[from];
+      k = Math.min(k, MOST / Math.max(n.w, n.h, n.d || 0));
+      a = n.w * k; b = n.h * k; if (!flat) { d = n.d * k; }
+    } else if (form === "spin") { d = a; }
+    [[wBox, a, "w", 1], [hBox, b, "h", 1], [dBox, d, "d", 0.4]].forEach(function (x) {       // the box that is being typed in is left alone
+      if (x[1] !== null && (from !== x[2] || Math.abs(x[1] - Number(x[0].value)) > 0.05) && !(flat && x[2] === "d")) { x[0].value = neat(Math.max(x[3], x[1])); }
+    });
   }
   function row(text, kind) { const li = document.createElement("li"); li.className = "i3-" + kind; li.textContent = text; checks.append(li); }
   function enable(on) { ["download", "cad"].forEach(function (n) { find('[data-do="' + n + '"]').disabled = !on; }); }
@@ -229,30 +238,36 @@
     const a = number(wBox, 1), b = number(hBox, 1), d = number(dBox, 0.4);
     if (!core || !view || !outlines) { return; }
     if (a === null || b === null || d === null) { enable(false); tell(status3, "Type a size in every box.", true); return; }
-    result = S.build(lib, outlines, a, b, d);
+    result = S.build(lib, outlines, Object.assign(options(), { width: a, height: b, depth: d }));
     checks.textContent = "";
     shape = null;
-    if (!result) { enable(false); view.sync(); tell(status3, "A model could not be made from this outline. Try more smoothing, or correct the object in step 2.", true); return; }
+    if (!result) { enable(false); view.sync(); tell(status3, "A model could not be made from this outline. Try other settings, more smoothing, or correct the object in step 2.", true); return; }
     shape = core.openStl(result.buffer, name).shape;       // opened the same way as in the 3D CAD Designer
     view.sync();
     if (fresh) { home(); }
     enable(true);
-    const size = result.check.size.map(neat);
-    tell(status3, "Model ready: " + size[0] + " mm wide, " + size[1] + " mm high and " + size[2] + " mm deep.");
+    const size = result.check.size.map(neat), up = form === "spin";
+    tell(status3, "Model ready: " + size[0] + " mm wide, " + size[up ? 2 : 1] + " mm high and " + size[up ? 1 : 2] + " mm deep.");
     row("Closed on all sides (watertight), with every face pointing outwards.", "good");
-    row("Flat base, resting on the plate.", "good");
-    if (result.holes) { row(result.holes === 1 ? "1 hole kept." : result.holes + " holes kept.", "good"); }
+    row(result.foot ? "A small flat base was cut, so the model can stand on the plate." : "Flat base, resting on the plate.", "good");
+    if (result.holes) { row((result.holes === 1 ? "1 hole kept." : result.holes + " holes kept.") + (form === "round" ? " To close them, tick Fill in the holes in step 2." : ""), "good"); }
+    if (result.rim) { row("The top was opened at its widest place.", "good"); }
     if (result.dropped) { row("Tiny loose crumbs were removed.", "good"); }
     if (result.thin) { row((result.thin === 1 ? "1 place is" : result.thin + " places are") + " thinner than " + S.WALL + " mm and may not print or may snap. Make the model bigger, or paint the thin parts thicker with the Keep brush.", "warn"); }
+    if (result.steep > 0.03) { row("Some parts hang over the plate. Turn on supports in your slicer" + (form === "round" && !halfBox.checked ? ", or choose Flat back." : "."), "warn"); }
+    if (result.closed) { row("Part of the inside is sealed, with no opening to the outside.", "warn"); }
+    if (result.packed) { row("The wall is too thick to leave a space inside, so the model is solid.", "warn"); }
+    if (form === "spin" && hollowBox.checked && Number(wallBox.value) < S.WALL) { row("The wall is thinner than " + S.WALL + " mm and may not print or may snap.", "warn"); }
     if (d < 1) { row("The model is less than 1 mm deep, so it may bend or snap.", "warn"); }
     if (result.pieces > 1) { row("The model is in " + result.pieces + " separate pieces. Erase the ones you do not want, join them with the Keep brush, or add a base in the 3D CAD Designer.", "warn"); }
-    if (Math.max(a, b) > PLATE) { row("The model is bigger than " + PLATE + " mm, so it may not fit on a small printer.", "warn"); }
+    if (Math.max(a, b, d) > PLATE) { row("The model is bigger than " + PLATE + " mm, so it may not fit on a small printer.", "warn"); }
   }
   let modelTimer = 0, traceTimer = 0;       // a short wait, so the model is not built for every key press or slider step
-  function soonModel() { clearTimeout(modelTimer); modelTimer = setTimeout(function () { remodel(false); if (shape) { view.reveal(shape); } }, 140); }
+  function soonModel() { clearTimeout(modelTimer); modelTimer = setTimeout(function () { remodel(false); if (shape) { view.reveal(shape); } }, form === "round" ? 300 : 140); }
   function retrace() {
     const o = S.trace(final(), w, h, Number(detailBox.value));
-    outlines = S.size(o) ? o : null;
+    traced = S.size(o) ? o : null;
+    outlines = traced && form === "spin" ? S.turned(traced, Number(tiltBox.value)) : traced;
     if (!outlines) { shape = result = null; checks.textContent = ""; enable(false); if (view) { view.sync(); } tell(status3, "Nothing is left of the object. Correct it in step 2.", true); }
     return !!outlines;
   }
@@ -278,7 +293,36 @@
     });
   }
   [[wBox, "w"], [hBox, "h"]].forEach(function (x) { x[0].addEventListener("input", function () { if (outlines) { fitSize(x[1]); soonModel(); } }); });
-  dBox.addEventListener("input", function () { soonModel(); });
+  dBox.addEventListener("input", function () { if (form === "flat") { flatDepth = dBox.value; } if (outlines) { fitSize("d"); soonModel(); } });
+  // ---------- Flat, Round or Spin ----------
+  const HINTS = {
+    flat: "Gives the outline a thickness, like a biscuit. Best for logos, key rings and tags.",
+    round: "Puffs the outline up. A circle becomes a ball. Best for balls, fruit and simple animals.",
+    spin: "Turns half of the outline round a centre line, like clay on a potter's wheel. Best for bottles, bowls, vases and chess pieces."
+  };
+  function setForm(next) {
+    const old = form;
+    form = next;
+    root.querySelectorAll("[data-form]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.form === form)); });
+    find("[data-formhint]").textContent = HINTS[form];
+    find("[data-roundset]").hidden = form !== "round"; find("[data-spinset]").hidden = form !== "spin";
+    dBox.disabled = form === "spin";
+    spinParts();
+    if (old === form || !made) { return; }
+    if (form === "flat") { dBox.value = flatDepth; }
+    again(true);
+  }
+  function spinParts() { find("[data-wallwrap]").hidden = !hollowBox.checked; find("[data-shiftwrap]").hidden = sideBox.value === "both"; }
+  function again(fresh) {                     // a shape setting changed: the sizes are worked out again from the width
+    if (!retrace()) { return; }
+    const lock = lockBox.checked;
+    lockBox.checked = lock || fresh; fitSize("w"); lockBox.checked = lock;
+    remodel(fresh);
+    if (!fresh && shape) { view.reveal(shape); }
+  }
+  root.querySelectorAll("[data-form]").forEach(function (b) { b.addEventListener("click", function () { setForm(b.dataset.form); }); });
+  [halfBox, hollowBox, sideBox].forEach(function (b) { b.addEventListener("change", function () { spinParts(); if (made) { again(true); } }); });
+  [shiftBox, tiltBox, wallBox].forEach(function (b) { b.addEventListener("input", function () { find("[data-tiltout]").textContent = tiltBox.value + "°"; if (made) { clearTimeout(traceTimer); traceTimer = setTimeout(function () { again(false); }, 160); } }); });
   [[wBox, 1], [hBox, 1], [dBox, 0.4]].forEach(function (x) { x[0].addEventListener("change", function () { const v = number(x[0], x[1]); if (v !== null && v !== Number(x[0].value)) { x[0].value = neat(v); } }); });
   lockBox.addEventListener("change", function () { if (outlines && lockBox.checked) { fitSize("w"); remodel(false); } });
   detailBox.addEventListener("input", function () { if (made) { remake(); } });

@@ -1,7 +1,9 @@
 /* Image to STL, part 1: from a picture to a solid (tools/image-to-stl.html). No page code here; js/image-to-stl.js uses it.
    A "mask" is a Uint8Array with one value for each pixel: 1 = object, 0 = background.
    ImageSolid.detect(rgba, w, h, map) finds the object, ImageSolid.trace(mask, w, h, detail) makes smooth outlines, and
-   ImageSolid.build(lib, outlines, width, height, depth) gives the finished STL file with the results of the printing checks.
+   ImageSolid.build(lib, outlines, options) gives the finished STL file with the results of the printing checks.
+   Three shapes: "flat" gives the outline a thickness, "round" puffs it up like a cushion (a circle becomes a ball), and "spin" turns
+   half of the outline round an upright line, like clay on a potter's wheel.
    lib is the Manifold library (js/vendor/manifold), which always makes closed shapes. Sizes are in mm, z goes up. */
 window.ImageSolid = (function () {
   "use strict";
@@ -238,7 +240,7 @@ window.ImageSolid = (function () {
       ring.forEach(function (p, i) { const q = ring[(i + 1) % ring.length]; area += p[0] * q[1] - q[0] * p[1]; });
       if (Math.abs(area) / 2 > 14 * big * big) { rings.push(ring); }
     }
-    return { rings: rings, slack: (0.12 + (10 - detail) * 0.035) * big };
+    return { rings: rings, slack: (0.12 + (10 - detail) * 0.035) * big, field: { f: f, W: W, H: H, pad: pad, h: h } };
   }
   function size(outlines) {                   // { w, h } of the outlines in pixels, or null
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -275,40 +277,211 @@ window.ImageSolid = (function () {
     return { closed: n > 0 && !bad && !flat, outward: volume > 0, volume: volume, triangles: n, size: hi.map(function (v, i) { return v - lo[i]; }), base: lo[2] };
   }
 
-  // ---------- The solid ----------
-  // Gives { buffer, check, pieces, dropped, thin, holes } or null when nothing is left. width, height and depth are in mm.
-  function build(lib, outlines, width, height, depth) {
-    const box = size(outlines), bin = [], T = function (m) { bin.push(m); return m; };
+  // ---------- Round: how high the surface is above each point of the picture ----------
+  // Solves a membrane equation (like a soap film blown up from below) inside the outline. For a circle the answer is exactly a ball.
+  // Gives { at(x, y): above 0 inside and below 0 outside, top: its biggest value, thick: twice the biggest inside radius, x0, y0, w, h } in pixels.
+  function puff(outlines) {
+    if (outlines.puffed) { return outlines.puffed; }
+    const F = outlines.field, box = bounds(outlines), cell = Math.max(box.w, box.h) / 150, nx = Math.ceil(box.w / cell) + 5, ny = Math.ceil(box.h / cell) + 5, n = nx * ny;
+    const gx = box.x0 - 2 * cell, gy = box.y0 - 2 * cell, v = new Float32Array(n), u = new Float32Array(n), inside = [];
+    for (let y = 0; y < ny; y++) {
+      for (let x = 0; x < nx; x++) {            // the blurred picture, read between its pixels
+        const px = Math.min(F.W - 1.001, Math.max(0, gx + x * cell + F.pad - 0.5)), py = Math.min(F.H - 1.001, Math.max(0, F.h - (gy + y * cell) + F.pad - 0.5)), ix = Math.floor(px), iy = Math.floor(py), a = px - ix, b = py - iy, i = iy * F.W + ix;
+        v[y * nx + x] = (F.f[i] * (1 - a) + F.f[i + 1] * a) * (1 - b) + (F.f[i + F.W] * (1 - a) + F.f[i + F.W + 1] * a) * b - 0.5;
+      }
+    }
+    const step = [-1, 1, -nx, nx], gap = new Float32Array(n * 4).fill(1);
+    for (let i = nx; i < n - nx; i++) {
+      if (v[i] <= 0) { continue; }
+      inside.push(i);
+      for (let k = 0; k < 4; k++) { const q = v[i + step[k]]; if (q <= 0) { gap[i * 4 + k] = Math.min(1, Math.max(0.06, v[i] / (v[i] - q))); } }   // how far away the edge is, in cells
+    }
+    if (!inside.length) { return null; }
+    const turns = 260, speed = 2 / (1 + Math.PI / Math.min(nx, ny));
+    for (let t = 0; t < turns; t++) {
+      let most = 0, high = 0;
+      for (let m = 0; m < inside.length; m++) {
+        const i = inside[m], a = gap[i * 4], b = gap[i * 4 + 1], c = gap[i * 4 + 2], d = gap[i * 4 + 3];
+        const ul = v[i - 1] > 0 ? u[i - 1] : 0, ur = v[i + 1] > 0 ? u[i + 1] : 0, ud = v[i - nx] > 0 ? u[i - nx] : 0, uu = v[i + nx] > 0 ? u[i + nx] : 0;
+        const next = (4 + 2 / (a + b) * (ul / a + ur / b) + 2 / (c + d) * (ud / c + uu / d)) / (2 / (a * b) + 2 / (c * d)), change = (next - u[i]) * speed;
+        u[i] += change; most = Math.max(most, Math.abs(change)); high = Math.max(high, u[i]);
+      }
+      if (most < high * 1e-5) { break; }
+    }
+    let top = 0;
+    inside.forEach(function (i) { top = Math.max(top, u[i]); });
+    const sum = new Float32Array(n), count = new Uint8Array(n);
+    inside.forEach(function (i) { for (let k = 0; k < 4; k++) { const q = i + step[k]; if (v[q] <= 0) { const g = gap[i * 4 + k]; sum[q] -= u[i] * Math.min(6, (1 - g) / g); count[q]++; } } });
+    for (let i = 0; i < n; i++) { if (v[i] <= 0) { u[i] = count[i] ? Math.min(sum[i] / count[i], -top * 1e-4) : -top * 0.06; } }
+    // The thickest place: the biggest circle that fits inside. Found from the distance of every inside point to the outline.
+    let radius = 0;
+    const edge = [];
+    outlines.rings.forEach(function (r) { const skip = Math.max(1, Math.floor(r.length / 500)); for (let i = 0; i < r.length; i += skip) { edge.push(r[i]); } });
+    inside.forEach(function (i) {
+      if (u[i] < top * 0.25) { return; }
+      const x = gx + (i % nx) * cell, y = gy + Math.floor(i / nx) * cell;
+      let near = Infinity;
+      for (let k = 0; k < edge.length; k++) { const d = (edge[k][0] - x) * (edge[k][0] - x) + (edge[k][1] - y) * (edge[k][1] - y); if (d < near) { near = d; if (d < radius) { return; } } }
+      if (near > radius) { radius = near; }
+    });
+    outlines.puffed = { top: top, thick: 2 * Math.sqrt(radius), cell: cell, box: box, at: function (x, y) {
+      const px = (x - gx) / cell, py = (y - gy) / cell, ix = Math.floor(px), iy = Math.floor(py);
+      if (ix < 0 || iy < 0 || ix >= nx - 1 || iy >= ny - 1) { return -top * 0.06; }
+      const a = px - ix, b = py - iy, i = iy * nx + ix;
+      return (u[i] * (1 - a) + u[i + 1] * a) * (1 - b) + (u[i + nx] * (1 - a) + u[i + nx + 1] * a) * b;
+    } };
+    return outlines.puffed;
+  }
+
+  // ---------- Spin: half of the outline as a list of [radius, height] ----------
+  // side: "both" (the average, best for most things), "left" or "right" (leaves out a handle on the other side). shift moves the centre line,
+  // as a share of the width. open: a bowl or cup that was seen a little from above has an oval top, so it is cut off at the widest place.
+  // Gives { points, r: biggest radius, h: height, rim: true when it was cut } in pixels, or null.
+  function profile(outlines, side, shift, open) {
+    const box = bounds(outlines), rows = [], n = 220;
     if (!box) { return null; }
+    for (let k = 0; k <= n; k++) {              // more rows near the two ends, so round ends stay round
+      const y = box.y0 + box.h * (1 - Math.cos(Math.PI * Math.min(Math.max(k / n, 0.0025), 0.9975))) / 2;
+      let lo = Infinity, hi = -Infinity;
+      outlines.rings.forEach(function (r) {
+        for (let i = 0, p = r[r.length - 1]; i < r.length; i++) {
+          const q = r[i];
+          if ((p[1] > y) !== (q[1] > y)) { const x = p[0] + (y - p[1]) / (q[1] - p[1]) * (q[0] - p[0]); lo = Math.min(lo, x); hi = Math.max(hi, x); }
+          p = q;
+        }
+      });
+      rows.push([y - box.y0, lo, hi]);
+    }
+    const mids = rows.filter(function (r) { return r[2] > r[1]; }).map(function (r) { return (r[1] + r[2]) / 2; }).sort(function (a, b) { return a - b; });
+    if (!mids.length) { return null; }
+    const axis = mids[mids.length >> 1] + (shift || 0) * box.w;
+    let most = 0;
+    const points = rows.map(function (r) {
+      const v = r[2] <= r[1] ? 0 : side === "left" ? axis - r[1] : side === "right" ? r[2] - axis : (r[2] - r[1]) / 2, clean = Math.max(0, v);
+      most = Math.max(most, clean);
+      return [clean, r[0]];
+    });
+    if (most <= 0) { return null; }
+    let at = points.length - 1;
+    while (at > 0 && points[at][0] < most * 0.985) { at--; }
+    const oval = open && points[at][1] > box.h * 0.55 && points[points.length - 1][0] < most * 0.45 && points.every(function (q, i) { return i <= at + 1 || q[0] <= points[i - 1][0] + most * 0.01; });
+    return { points: oval ? points.slice(0, at + 1) : points, r: most, h: oval ? points[at][1] : box.h, rim: !!oval };
+  }
+
+  function turned(outlines, degrees) {         // the outlines turned, so a tilted bottle can stand up straight (for "spin" only)
+    if (!degrees) { return outlines; }
+    const c = Math.cos(degrees * Math.PI / 180), n = Math.sin(degrees * Math.PI / 180);
+    return { rings: outlines.rings.map(function (r) { return r.map(function (p) { return [p[0] * c + p[1] * n, p[1] * c - p[0] * n]; }); }), slack: outlines.slack };
+  }
+  function bounds(outlines) {
+    const s = size(outlines);
+    if (!s) { return null; }
+    let x0 = Infinity, y0 = Infinity;
+    outlines.rings.forEach(function (r) { r.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); }); });
+    return { x0: x0, y0: y0, w: s.w, h: s.h };
+  }
+  const FOOT = 0.03;                          // a curved underside is cut flat here, as a share of the height, so the model can stand
+  // The natural proportions of a shape: { w, h, d } in pixels, or null. d is null when any depth is fine.
+  function natural(outlines, o) {
+    const box = size(outlines);
+    if (!box) { return null; }
+    if (o.shape === "round") { const p = puff(outlines); return p && { w: box.w, h: box.h, d: p.thick * (o.half ? 0.5 : 1 - FOOT) }; }
+    if (o.shape === "spin") { const p = profile(outlines, o.side, o.shift, o.wall > 0); return p && { w: 2 * p.r, h: p.h * (stands(p) ? 1 : 1 - FOOT), d: 2 * p.r }; }
+    return { w: box.w, h: box.h, d: null };
+  }
+  function stands(p) { return p.points.some(function (q) { return q[1] < p.h * 0.02 && q[0] > p.r * 0.3; }); }   // the bottom is wide enough to stand on
+
+  // ---------- The solid ----------
+  // options: { shape: "flat", "round" or "spin", width, height, depth in mm, half: flat back (round), side, shift, wall: 0 = solid (spin) }.
+  // For "spin" the model stands up: width and depth are across it and height goes up. The others lie on the plate, with depth going up.
+  // Gives { buffer, check, pieces, dropped, thin, holes, steep, foot, closed, packed, rim } or null when nothing is left.
+  function build(lib, outlines, o) {
+    const box = bounds(outlines), bin = [], T = function (m) { bin.push(m); return m; };
+    if (!box) { return null; }
+    const width = o.width, height = o.height, depth = o.depth, goal = o.shape === "spin" ? [width, width, height] : [width, height, depth], about = { dropped: 0, thin: 0, holes: 0, foot: false, closed: false, packed: false, rim: false };
+    // Moves the solid to the middle of the plate and makes it exactly the size that was asked for.
+    function fit(m) {
+      const b = m.boundingBox(), s = [0, 1, 2].map(function (i) { return goal[i] / (b.max[i] - b.min[i]); });
+      return T(T(m.translate([-(b.min[0] + b.max[0]) / 2, -(b.min[1] + b.max[1]) / 2, -b.min[2]])).scale(s));
+    }
+    function main(m, part) {                  // without crumbs
+      const all = m.decompose();
+      all.forEach(T);
+      const most = all.reduce(function (n, p) { return Math.max(n, p.volume()); }, 0), keep = all.filter(function (p) { return p.volume() > most * part; });
+      about.dropped += all.length - keep.length;
+      return keep.length === all.length ? m : T(lib.Manifold.union(keep));
+    }
+    function finish(make) {
+      for (const rough of [1, 3, 8]) {        // a simpler surface is tried if the check fails
+        const solid = make(rough);
+        if (!solid || solid.isEmpty() || solid.status() !== "NoError") { continue; }
+        const mesh = solid.getMesh(), buffer = writeStl(mesh.vertProperties, mesh.triVerts), check = checkStl(buffer);
+        if (!check.closed || !check.outward) { continue; }
+        about.buffer = buffer; about.check = check; about.pieces = solid.decompose().map(T).length; about.steep = steep(mesh.vertProperties, mesh.triVerts, o.shape === "flat");
+        return about;
+      }
+      return null;
+    }
     try {
-      let x0 = Infinity, y0 = Infinity;
-      outlines.rings.forEach(function (r) { r.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); }); });
       const kx = width / box.w, ky = height / box.h;
-      const flat = T(lib.CrossSection.evenOdd(outlines.rings.map(function (r) { return r.map(function (p) { return [(p[0] - x0) * kx - width / 2, (p[1] - y0) * ky - height / 2]; }); })));
+      if (o.shape === "spin") {
+        const p = profile(outlines, o.side, o.shift, o.wall > 0);
+        if (!p) { return null; }
+        about.foot = !stands(p); about.rim = p.rim;
+        const cut = about.foot ? p.h * FOOT : 0, k = width / (2 * p.r), kz = height / (p.h - cut), pts = [];
+        p.points.forEach(function (q) { pts.push([q[0] * k, (q[1] - cut) * kz]); });
+        const ring = pts.concat(pts.slice().reverse().map(function (q) { return [-q[0], q[1]]; }));     // both halves, so the centre line is not an edge
+        let full = T(T(lib.CrossSection.nonZero([ring])).simplify(outlines.slack * Math.min(k, kz)));
+        const room = height + width + 10, above = T(T(lib.CrossSection.square([2 * room, 2 * room], true)).translate([0, room]));
+        full = T(full.intersect(above));      // nothing below the plate
+        if (o.wall > 0) {
+          const lip = pts.reduce(function (r, q) { return q[1] > height - o.wall * 1.05 ? Math.max(r, q[0]) : r; }, 0);
+          const tall = lip > o.wall + 0.5 ? T(full.add(T(T(lib.CrossSection.square([2 * lip, o.wall * 4], true)).translate([0, height + o.wall])))) : full;
+          const space = T(tall.offset(-o.wall, "Miter"));
+          about.packed = space.isEmpty();
+          full = T(full.subtract(space));
+          about.closed = full.numContour() > full.decompose().map(T).length;     // a space with wall all round it
+        }
+        return finish(function (rough) { return fit(main(T(T(full.revolve(96)).simplify(0.004 * rough)), 0.002)); });
+      }
+      const flat = T(lib.CrossSection.evenOdd(outlines.rings.map(function (r) { return r.map(function (p) { return [(p[0] - box.x0) * kx - width / 2, (p[1] - box.y0) * ky - height / 2]; }); })));
       let parts = flat.decompose();
       parts.forEach(T);
       const biggest = parts.reduce(function (n, p) { return Math.max(n, p.area()); }, 0), all = parts.length;
       parts = parts.filter(function (p) { return p.area() >= Math.max(biggest * 0.002, 0.05); });    // crumbs
       if (!parts.length) { return null; }
-      const whole = T(lib.CrossSection.union(parts));
-      for (const slack of [outlines.slack, outlines.slack * 3, outlines.slack * 8]) {                // a rougher outline is tried if the check fails
-        let shape = T(whole.simplify(slack * Math.min(kx, ky)));
-        if (shape.isEmpty()) { continue; }
-        const b = shape.bounds(), w = b.max[0] - b.min[0], h = b.max[1] - b.min[1];
-        shape = T(T(shape.translate([-(b.min[0] + b.max[0]) / 2, -(b.min[1] + b.max[1]) / 2])).scale([width / w, height / h]));   // exactly the size that was asked for
-        const solid = T(shape.extrude(depth)), mesh = solid.getMesh();
-        if (solid.status() !== "NoError" || solid.isEmpty()) { continue; }
-        const buffer = writeStl(mesh.vertProperties, mesh.triVerts), check = checkStl(buffer);
-        if (!check.closed || !check.outward) { continue; }
-        // Thin walls: shrink by half the smallest wall and grow back. Whatever does not come back was too thin.
-        const core = T(T(shape.offset(-WALL / 2, "Round")).offset(WALL / 2 + 0.06, "Round")), lost = T(shape.subtract(core)).decompose();
-        lost.forEach(T);
-        return { buffer: buffer, check: check, pieces: shape.decompose().map(T).length, dropped: all - parts.length, holes: shape.numContour() - parts.length,
-          thin: lost.reduce(function (n, p) { return n + (p.area() > 0.35 ? 1 : 0); }, 0) };
+      about.dropped = all - parts.length;
+      const whole = T(lib.CrossSection.union(parts)), shape = T(whole.simplify(outlines.slack * Math.min(kx, ky)));
+      about.holes = shape.numContour() - parts.length;
+      // Thin walls: shrink by half the smallest wall and grow back. Whatever does not come back was too thin.
+      const core = T(T(shape.offset(-WALL / 2, "Round")).offset(WALL / 2 + 0.06, "Round")), lost = T(shape.subtract(core)).decompose();
+      lost.forEach(T);
+      about.thin = lost.reduce(function (n, p) { return n + (p.area() > 0.35 ? 1 : 0); }, 0);
+      if (o.shape === "round") {
+        const p = puff(outlines);
+        if (!p) { return null; }
+        about.foot = !o.half;
+        const half = o.half ? depth : depth / (1 - FOOT) / 2, long = Math.max(width, height, half * 2), edge = Math.max(long / 75, Math.min(half / 9, long / 50));
+        const solid = T(lib.Manifold.levelSet(function (q) { const z = q[2] / half; return p.at((q[0] + width / 2) / kx + box.x0, (q[1] + height / 2) / ky + box.y0) / p.top - z * z; },
+          { min: [-width / 2 - edge, -height / 2 - edge, -half - edge], max: [width / 2 + edge, height / 2 + edge, half + edge] }, edge, 0, edge * 0.01));
+        const sitting = T(solid.trimByPlane([0, 0, 1], o.half ? 0 : -half * (1 - 2 * FOOT)));
+        return finish(function (rough) { return fit(main(T(sitting.simplify(edge * 0.012 * rough)), 0.004)); });
       }
-      return null;
+      return finish(function (rough) { return fit(T(T(whole.simplify(outlines.slack * rough * Math.min(kx, ky))).extrude(depth))); });
     } finally { bin.forEach(function (m) { m.delete(); }); }
   }
+  // The share of the surface that hangs over more than 45 degrees with nothing under it. A printer needs supports there.
+  function steep(pos, tri, never) {
+    if (never) { return 0; }
+    let all = 0, over = 0;
+    for (let t = 0; t < tri.length; t += 3) {
+      const a = tri[t] * 3, b = tri[t + 1] * 3, c = tri[t + 2] * 3, ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2], vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+      const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx, l = Math.hypot(x, y, z);
+      all += l;
+      if (z < -0.72 * l && Math.max(pos[a + 2], pos[b + 2], pos[c + 2]) > 0.05) { over += l; }
+    }
+    return over / all;
+  }
 
-  return { WALL: WALL, detect: detect, fillInside: fillInside, removePart: removePart, edgeShare: edgeShare, tidyMask: tidyMask, share: share, trace: trace, size: size, build: build, checkStl: checkStl };
+  return { WALL: WALL, detect: detect, fillInside: fillInside, removePart: removePart, edgeShare: edgeShare, tidyMask: tidyMask, share: share, trace: trace, size: size, natural: natural, turned: turned, build: build, checkStl: checkStl };
 }());
