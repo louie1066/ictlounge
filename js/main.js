@@ -760,11 +760,11 @@ document.addEventListener("touchstart", function () {}, { passive: true });
 
 /* Stop copying and pasting site content (applies to every page).
    Copy, cut, paste and the right-click menu are blocked everywhere except
-   form fields and the search boxes, so visitors can still type and search. */
+   form fields, the search boxes and the complete code of the web guides, so visitors can still type and search. */
 (function () {
   function isFormField(target) {
     if (!target || !target.closest) return false;
-    return !!target.closest("input, textarea, select, [contenteditable='true']");
+    return !!target.closest("input, textarea, select, [contenteditable='true'], .sg-copy"); // .sg-copy: the complete code of a web guide
   }
 
   ["copy", "cut", "paste", "contextmenu"].forEach(function (type) {
