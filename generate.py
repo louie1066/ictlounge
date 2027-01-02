@@ -3152,7 +3152,8 @@ def web_guide_url(guide, part):
 
 
 def web_guide_menu(guide, current):
-    """The row above and below the guide text: < Start, Project 1 ... >. Same look and phone behaviour as the image credits menu."""
+    """The row above and below the guide text: < Start, Project 1 ... >. Same look and phone behaviour as the image credits menu.
+    When the links do not fit in the row, js/guides.js swaps < and > for buttons that scroll it."""
     parts = guide["web"]["pages"]
     start = max(0, min(current - 1, len(parts) - 3))
 
