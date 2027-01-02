@@ -9,7 +9,7 @@
   // Distances are in metres, times in seconds. x and y are measured from the middle of the target: x to the right, y up.
   // After a change, run: node scripts/test_archery.js   It shows how a first-time and a practised player would score.
   const SETTINGS = {
-    questions: [5, 10, 15],        // the choices for "Questions for each player" on the page. Each right answer earns one arrow
+    questions: [5, 10, 15, 20, 25, 30, 40, 50, 75, 100],   // the choices for "Questions for each player" on the page. Each right answer earns one arrow
     usual: 10,                     // used when no choice is given
     timeLimit: 25,                 // to aim and shoot
     rings: [                       // from the middle outwards. Each one is smaller and worth more than the one around it
@@ -85,6 +85,8 @@
   function newGame(players, count, random, now, old, limit, each) {
     each = S.questions.includes(each) ? each : (old && old.each) || S.usual;
     const game = Deal.newGame(players, count, random, now, old, limit, each);
+    game.each = each;   // the shared dealer knows only Penalty Shootout's choices
+    if (count - game.seen.length < players.length * each) game.seen = [];
     game.players = game.players.map((p) => ({ name: p.name, char: p.char, col: p.col, right: 0, wrong: 0, points: 0, shots: 0, best: 0, marks: [] }));
     game.wind = null; return game;
   }

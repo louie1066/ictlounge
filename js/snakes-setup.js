@@ -80,7 +80,8 @@
   let party = 2;
   const seats = () => Number(count.value.slice(7)) || 0, players = () => (S.waiting() ? party : mode === "remote" ? seats() || 2 : Number(count.value) || 1), wanted = () => each() * players();
   const whole = () => b.filled().filter((q) => q.q.trim() && right(q) && !gaps(q)).length;   // questions that are ready to use
-  const few = () => "You have " + BQ.plural(whole(), "question") + " ready. " + (players() > 1 ? ["Two", "Three", "Four"][players() - 2] + " players need " + wanted() + ", so each player gets " + each() + "." : "You need " + wanted() + ".") + " Add " + (wanted() - whole()) + " more in step 2" + (each() > 5 ? ", or choose fewer questions for each player." : ".");
+  const most = Number(root.dataset.max) || 30;   // the most questions a game can hold
+  const few = () => wanted() > most ? "A game can have " + most + " questions at most. With " + players() + " players, choose " + Math.floor(most / players()) + " or fewer for each player." : "You have " + BQ.plural(whole(), "question") + " ready. " + (players() > 1 ? ["Two", "Three", "Four"][players() - 2] + " players need " + wanted() + ", so each player gets " + each() + "." : "You need " + wanted() + ".") + " Add " + (wanted() - whole()) + " more in step 2" + (each() > 5 ? ", or choose fewer questions for each player." : ".");
   function need() { const el = $("[data-need]"); if (!el) return; const short = whole() < wanted(); el.textContent = short ? few() : "You have " + BQ.plural(whole(), "question") + " ready. That is enough to play."; el.classList.toggle("is-short", short); }
   const ready = () => { const qs = b.readyToPlay(); if (qs && qs.length < wanted()) { note(few(), true); return null; } return qs; };
   const limit = () => Number($("[data-limit]").value);

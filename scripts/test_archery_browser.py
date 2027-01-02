@@ -64,7 +64,7 @@ with sync_playwright() as pw:
 
     print("Setup"); p = new(); setup(p, 19, "4"); ok("Four players need 20" in p.inner_text("[data-need]"), p.inner_text("[data-need]")); p.click("[data-start-game]"); ok(not p.query_selector(".sl-game"), "the game does not start with too few questions")
     p.select_option("[data-players-count]", "remote-3"); p.wait_for_timeout(500); ok("enough" in p.inner_text("[data-need]") and p.get_attribute("[data-mode='remote']", "aria-pressed") == "true", "3 devices: 19 are enough")
-    ok(p.eval_on_selector_all("[data-each-player] option", "(o) => o.map((x) => x.value).join()") == "5,10,15", "5, 10 or 15 questions each")
+    ok(p.eval_on_selector_all("[data-each-player] option", "(o) => o.map((x) => x.value).join()") == "5,10,15,20,25,30,40,50,75,100", "5 to 100 questions each")
 
     print("1 player, every zone"); p = new(); setup(p, 10, "1", "10"); p.click("[data-start-game]"); p.fill("#sl-name", "Ana"); p.click(".sl-choose .bq-btn--go"); sum_ = 0
     plan = [("BULLSEYE! +40", 40, 0, 0, 60), ("+20 2nd inner ring", 20, 0.14, 0, 60), ("+10 1st inner ring", 10, -0.3, 0, 60), ("+5 Outer ring", 5, 0, 0.5, 60), ("ide", 0, 0.85, 0, 60), ("Too little power", 0, 0, 0, 12), ("Too much power", 0, 0, 0.3, 97), ("late", 0, 0, 0, 0)]
