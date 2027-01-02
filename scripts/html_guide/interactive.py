@@ -21,6 +21,7 @@ NOW = (2027, 1, 13, 10, 15, 20)          # the pictures are taken "on" Wednesday
 BLANK = {**base.states(), "js": "// JavaScript goes here"}
 
 GUIDE = {
+    "demo": "garden-site-interactive",          # the finished website: files/guides/<demo>/, linked from the first and last page
     "id": "make-your-website-interactive", "title": "Make Your Website Interactive", "pdf": "Make_Your_Website_Interactive.pdf",
     "doc_title": "Make Your Website Interactive: a step-by-step JavaScript guide", "cover": "Add a menu, a photo gallery, a search box and more with JavaScript, one step at a time",
     "for": "For anyone who knows a little HTML and CSS", "page_title": "Free JavaScript Guide", "category": "web-design", "menu_blurb": "JavaScript for real web pages",
@@ -393,6 +394,10 @@ def make_starter(root):
 
 def photo_files(root):
     return [root / "images/guides/build-your-first-website/garden.jpg"] + [root / "images/guides" / GUIDE["id"] / p for p in PHOTOS]
+
+
+def site(root):
+    base.make_site(root, GUIDE["demo"], states(), photo_files(root))
 
 
 def states():
