@@ -64,14 +64,14 @@
 .bq-fish { position: absolute; left: -80px; width: clamp(38px, 5vw, 70px); opacity: 0.85; animation: bq-swim linear infinite; }
 .bq-fish svg { display: block; width: 100%; height: auto; }
 .bq-fish.is-back { animation-direction: reverse; } .bq-fish.is-back svg { transform: scaleX(-1); }
-.bq-shark, .bq-diver { --w: min(74vw, 840px); --up: -47vh; position: absolute; left: 50%; top: 79%; width: var(--w); margin: calc(var(--w) * -0.48) 0 0 calc(var(--w) / -2); transform-origin: 50% 76%; opacity: 0; animation: bq-shark 12s linear -3s infinite; }   /* top: where the jaws end up. --up: how far above that the chase begins, so that the name box does not hide it */
+.bq-shark, .bq-diver { --w: min(74vw, 840px); --up: -47vh; position: absolute; left: 50%; top: 79%; width: var(--w); margin: calc(var(--w) * -0.48) 0 0 calc(var(--w) / -2); transform-origin: 50% 76%; opacity: 0; animation: bq-shark 12s linear -3s infinite; }   /* top: where the mouth ends up. --up: how far above that the chase begins, so that the name box does not hide it */
 .bq-shark img, .bq-diver svg { display: block; width: 100%; height: auto; }
-.bq-shark .bq-bite { position: absolute; inset: 0; opacity: 0; animation: bq-bite 12s linear -3s infinite; }   /* the same shark with its jaws open, shown for the last part */
+.bq-shark img { animation: bq-weave 3s ease-in-out infinite alternate; }   /* drifts from side to side and leans into each turn. The tail beat is in the picture itself */
 .bq-diver { --w: min(30vw, 330px); margin-top: calc(var(--w) * -0.38); transform-origin: center; animation-name: bq-diver; }   /* always a little ahead of the shark, and gets away */
 .bq-arm, .bq-leg { transform-box: fill-box; transform-origin: right bottom; animation: bq-arm 0.45s ease-in-out infinite alternate; }
 .bq-leg { transform-origin: center bottom; animation-name: bq-leg; animation-duration: 0.3s; }
 @keyframes bq-shark { 0% { transform: translate(3vw, calc(var(--up) - 6vh)) scale(0.03) rotate(-3deg); opacity: 0; } 10% { opacity: 0.4; } 32% { transform: translate(9vw, calc(var(--up) - 5vh)) scale(0.2) rotate(4deg); opacity: 0.75; } 58% { transform: translate(7vw, var(--up)) scale(0.46) rotate(-3deg); opacity: 1; } 74% { transform: translate(0, 0) scale(0.95) rotate(2deg); opacity: 1; } 90% { transform: translate(0, 0) scale(1.6) rotate(-1deg); opacity: 1; } 100% { transform: translate(0, 2vh) scale(3.4); opacity: 0; } }
-@keyframes bq-bite { 0%, 70% { opacity: 0; } 75%, 100% { opacity: 1; } }
+@keyframes bq-weave { from { transform: translate(-5%, 1%) rotate(3deg); } to { transform: translate(5%, -1%) rotate(-3deg); } }
 @keyframes bq-diver { 0% { transform: translate(0, calc(var(--up) - 6vh)) scale(0.08) rotate(4deg); opacity: 0; } 8% { opacity: 0.6; } 32% { transform: translate(-12vw, calc(var(--up) - 7vh)) scale(0.36) rotate(-6deg); opacity: 0.9; } 54% { transform: translate(-25vw, calc(var(--up) - 4vh)) scale(0.62) rotate(6deg); opacity: 1; } 68% { transform: translate(-27vw, 0) scale(0.95) rotate(-5deg); opacity: 1; } 78% { transform: translate(-40vw, 3vh) scale(1.4) rotate(4deg); opacity: 1; } 88%, 100% { transform: translate(-130vw, 10vh) scale(2.4); opacity: 1; } }
 @keyframes bq-arm { from { transform: rotate(-16deg); } to { transform: rotate(14deg); } }
 @keyframes bq-leg { from { transform: scaleY(0.7); } to { transform: scaleY(1.08); } }
