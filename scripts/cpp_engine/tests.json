@@ -1,0 +1,592 @@
+[
+ {
+  "name": "hello",
+  "code": [
+   "#include <iostream>",
+   "int main() {",
+   "  std::cout << \"Hello\\n\";",
+   "}"
+  ],
+  "want": {
+   "end": "done",
+   "out": "^Hello\n$",
+   "warn": "^$"
+  }
+ },
+ {
+  "name": "typing",
+  "code": [
+   "#include <iostream>",
+   "#include <string>",
+   "int main() {",
+   "  std::string name, film; int age;",
+   "  std::cout << \"Name? \"; std::getline(std::cin, name);",
+   "  std::cout << \"Age? \"; std::cin >> age;",
+   "  std::cout << \"Film? \"; std::getline(std::cin >> std::ws, film);",
+   "  std::cout << name << \" \" << age + 1 << \" \" << film << \"\\n\";",
+   "}"
+  ],
+  "want": {
+   "end": "done",
+   "asks": 3,
+   "out": "^Name\\? Age\\? Film\\? Ana Lee 15 Up and Away\\n$"
+  },
+  "type": [
+   "Ana Lee",
+   "14",
+   "Up and Away"
+  ]
+ },
+ {
+  "name": "typing in accents",
+  "code": [
+   "#include <iostream>",
+   "#include <string>",
+   "int main() { std::string s; std::getline(std::cin, s); std::cout << s << s.size(); }"
+  ],
+  "want": {
+   "out": "^Zoë 🎈9$"
+  },
+  "type": [
+   "Zoë 🎈"
+  ]
+ },
+ {
+  "name": "bad input, ask again",
+  "code": [
+   "#include <iostream>",
+   "#include <limits>",
+   "int main() {",
+   "  int n;",
+   "  std::cout << \"1 to 4: \";",
+   "  while (!(std::cin >> n) || n < 1 || n > 4) {",
+   "    std::cin.clear();",
+   "    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\\n');",
+   "    std::cout << \"Again: \";",
+   "  }",
+   "  std::cout << \"OK \" << n;",
+   "}"
+  ],
+  "want": {
+   "end": "done",
+   "asks": 3,
+   "out": "^1 to 4: Again: Again: OK 3$"
+  },
+  "type": [
+   "abc",
+   "9",
+   "3"
+  ]
+ },
+ {
+  "name": "typing inside try, with objects",
+  "code": [
+   "#include <iostream>",
+   "#include <string>",
+   "struct Loud { ~Loud() { std::cout << \"bye\\n\"; } };",
+   "int main() {",
+   "  Loud a;",
+   "  int n = 0;",
+   "  try { Loud b; std::cout << \"n? \"; std::cin >> n; } catch (...) { std::cout << \"WRONG\"; }",
+   "  std::cout << n << \"\\n\";",
+   "}"
+  ],
+  "want": {
+   "end": "done",
+   "out": "^n\\? bye\\n7\\nbye\\n$"
+  },
+  "type": [
+   "7"
+  ]
+ },
+ {
+  "name": "submit: input ends",
+  "code": [
+   "#include <iostream>",
+   "int main() { int a = 0, b = 0; std::cin >> a; if (!(std::cin >> b)) { std::cout << \"no b \" << a; } }"
+  ],
+  "want": {
+   "end": "done",
+   "asks": 0,
+   "out": "^no b 5$"
+  },
+  "type": [
+   "5"
+  ],
+  "submit": true
+ },
+ {
+  "name": "random and time stay the same while typing",
+  "code": [
+   "#include <iostream>",
+   "#include <random>",
+   "#include <chrono>",
+   "int main() {",
+   "  std::random_device rd; std::mt19937 gen(rd()); std::uniform_int_distribution<int> die(1, 6);",
+   "  int a = die(gen), b; std::cout << a << \" \"; std::cin >> b; std::cout << (a >= 1 && a <= 6) << a << \"\\n\";",
+   "}"
+  ],
+  "want": {
+   "end": "done",
+   "out": "^(\\d) 1\\1\\n$"
+  },
+  "type": [
+   "1"
+  ]
+ },
+ {
+  "name": "operators and types",
+  "code": [
+   "#include <iostream>",
+   "#include <iomanip>",
+   "#include <cmath>",
+   "#include <string>",
+   "int main() {",
+   "  const double price = 2.5; char c = 'A'; bool ok = true; int n = 17;",
+   "  std::cout << n / 5 << \" \" << n % 5 << \" \" << static_cast<double>(n) / 5 << \" \" << ok << c << \"\\n\";",
+   "  n += 3; n++; std::cout << std::fixed << std::setprecision(2) << price * n << \" \" << std::sqrt(2.0) << \" \" << std::pow(2, 10) << \"\\n\";",
+   "}"
+  ],
+  "want": {
+   "out": "^3 2 3\\.4 1A\\n52\\.50 1\\.41 1024\\.00\\n$"
+  }
+ },
+ {
+  "name": "switch, loops",
+  "code": [
+   "#include <iostream>",
+   "int main() {",
+   "  for (int r = 1; r <= 3; r++) { for (int c = 0; c < r; c++) { std::cout << \"*\"; } std::cout << \"\\n\"; }",
+   "  int n = 3; do { if (n == 2) { n--; continue; } std::cout << n; n--; } while (n > 0);",
+   "  switch (n) { case 0: std::cout << \" zero\"; break; default: std::cout << \" other\"; }",
+   "}"
+  ],
+  "want": {
+   "out": "^\\*\\n\\*\\*\\n\\*\\*\\*\\n31 zero$"
+  }
+ },
+ {
+  "name": "functions, references, pointers",
+  "code": [
+   "#include <iostream>",
+   "#include <vector>",
+   "#include <string>",
+   "#include <array>",
+   "int area(int w, int h = 2);",
+   "int area(double r) { return static_cast<int>(3 * r * r); }",
+   "void up(int& n) { n++; }",
+   "int* find(std::vector<int>& v, int x) { for (int& n : v) { if (n == x) { return &n; } } return nullptr; }",
+   "int main() {",
+   "  std::array<int, 3> a{1, 2, 3}; int raw[3] = {4, 5, 6}; int* p = raw; p++;",
+   "  std::vector<int> v{7, 8}; up(v[0]); int* f = find(v, 8); *f = 1; if (!find(v, 99)) { std::cout << \"none \"; }",
+   "  std::cout << area(3) << area(2.0) << a[1] << *p << *(p + 1) << v[0] << v[1];",
+   "}",
+   "int area(int w, int h) { return w * h; }"
+  ],
+  "want": {
+   "out": "^none 61225618$"
+  }
+ },
+ {
+  "name": "strings",
+  "code": [
+   "#include <iostream>",
+   "#include <string>",
+   "#include <cctype>",
+   "int main() {",
+   "  std::string m = \"ana@mail.com\"; auto at = m.find(\"@\");",
+   "  m[0] = static_cast<char>(std::toupper(m[0]));",
+   "  std::cout << m.substr(0, at) << \" \" << std::stoi(\"42\") + 1 << std::to_string(7) + \"!\";",
+   "}"
+  ],
+  "want": {
+   "out": "^Ana 437!$"
+  }
+ },
+ {
+  "name": "structs and enum class",
+  "code": [
+   "#include <iostream>",
+   "#include <string>",
+   "#include <vector>",
+   "enum class Kind { Cat, Dog };",
+   "struct Pet { std::string name; int age; Kind kind; };",
+   "int main() {",
+   "  std::vector<Pet> v{{\"Milo\", 3, Kind::Cat}, {\"Rex\", 5, Kind::Dog}}; Pet* p = &v[1]; p->age++;",
+   "  for (const auto& x : v) { std::cout << x.name << x.age << (x.kind == Kind::Dog) << \" \"; }",
+   "}"
+  ],
+  "want": {
+   "out": "^Milo30 Rex61 $"
+  }
+ },
+ {
+  "name": "files: write, add, read",
+  "code": [
+   "#include <iostream>",
+   "#include <fstream>",
+   "#include <string>",
+   "int main() {",
+   "  { std::ofstream f(\"diary.txt\"); f << \"one\\n\"; }",
+   "  { std::ofstream f(\"diary.txt\", std::ios::app); f << \"two\\n\"; }",
+   "  std::ifstream in(\"diary.txt\"); std::string s; while (std::getline(in, s)) { std::cout << \"[\" << s << \"]\"; }",
+   "  std::ifstream no(\"nope.txt\"); if (!no) { std::cout << \"missing\"; }",
+   "}"
+  ],
+  "want": {
+   "out": "^\\[one\\]\\[two\\]missing$",
+   "files": {
+    "diary.txt": "one\ntwo\n"
+   }
+  }
+ },
+ {
+  "name": "files: given file, split lines",
+  "code": [
+   "#include <iostream>",
+   "#include <fstream>",
+   "#include <sstream>",
+   "#include <string>",
+   "#include <vector>",
+   "struct S { std::string n; int p; };",
+   "int main() {",
+   "  std::ifstream in(\"scores.csv\"); std::string row; std::vector<S> v; int bad = 0;",
+   "  while (std::getline(in, row)) { std::stringstream s(row); S x; if (std::getline(s, x.n, ',') && s >> x.p) { v.push_back(x); } else { bad++; } }",
+   "  for (auto& x : v) { std::cout << x.n << x.p << \" \"; } std::cout << \"bad \" << bad;",
+   "}"
+  ],
+  "want": {
+   "out": "^Ana10 Ben20 bad 1$"
+  },
+  "files": {
+   "scores.csv": "Ana,10\noops\nBen,20\n"
+  }
+ },
+ {
+  "name": "classes, operators",
+  "code": [
+   "#include <iostream>",
+   "#include <string>",
+   "class Money {",
+   "public:",
+   "  explicit Money(int c) : cents(c) {}",
+   "  bool operator==(const Money& o) const { return cents == o.cents; }",
+   "  friend std::ostream& operator<<(std::ostream& out, const Money& m) { return out << m.cents << \"c\"; }",
+   "private:",
+   "  int cents;",
+   "};",
+   "int main() { Money a(5), b(5); std::cout << a << (a == b); }"
+  ],
+  "want": {
+   "out": "^5c1$"
+  }
+ },
+ {
+  "name": "virtual, smart pointers",
+  "code": [
+   "#include <iostream>",
+   "#include <memory>",
+   "#include <vector>",
+   "#include <utility>",
+   "struct Shape { virtual double area() const = 0; virtual ~Shape() { std::cout << \"~\"; } };",
+   "struct Sq : Shape { double s; explicit Sq(double x) : s(x) {} double area() const override { return s * s; } };",
+   "int main() {",
+   "  std::vector<std::unique_ptr<Shape>> v; v.push_back(std::make_unique<Sq>(2)); auto q = std::make_unique<Sq>(3); v.push_back(std::move(q));",
+   "  for (const auto& s : v) { std::cout << s->area() << \" \"; } std::cout << (q == nullptr);",
+   "  auto a = std::make_shared<int>(5); std::weak_ptr<int> w = a; auto b = a; std::cout << a.use_count() << w.expired(); int* n = new int(3); delete n;",
+   "}"
+  ],
+  "want": {
+   "out": "^4 9 120~~$"
+  }
+ },
+ {
+  "name": "templates and the STL",
+  "code": [
+   "#include <iostream>",
+   "#include <vector>",
+   "#include <map>",
+   "#include <set>",
+   "#include <stack>",
+   "#include <queue>",
+   "#include <unordered_map>",
+   "#include <algorithm>",
+   "#include <numeric>",
+   "#include <optional>",
+   "#include <string>",
+   "#include <iterator>",
+   "template <typename T> T biggest(const std::vector<T>& v) { return *std::max_element(v.begin(), v.end()); }",
+   "template <typename T> class Box { std::optional<T> v; public: void put(T x) { v = x; } bool empty() const { return !v; } };",
+   "int main() {",
+   "  std::vector<int> v{3, 1, 2}; Box<int> b; b.put(1);",
+   "  std::sort(v.begin(), v.end(), [](int a, int c) { return a > c; });",
+   "  v.erase(std::remove_if(v.begin(), v.end(), [](int n) { return n == 1; }), v.end());",
+   "  std::transform(v.begin(), v.end(), v.begin(), [](int n) { return n * 10; });",
+   "  std::map<std::string, int> m{{\"b\", 2}, {\"a\", 1}}; for (const auto& [k, x] : m) { std::cout << k << x; }",
+   "  std::set<int> s{2, 2, 1}; std::stack<int> st; st.push(4); std::queue<int> q; q.push(5); std::unordered_map<int, int> u{{1, 9}};",
+   "  std::cout << biggest(v) << std::accumulate(v.begin(), v.end(), 0) << b.empty() << s.size() << st.top() << q.front() << u[1] << std::count_if(v.begin(), v.end(), [](int n) { return n > 20; });",
+   "}"
+  ],
+  "want": {
+   "out": "^a1b23050024591$"
+  }
+ },
+ {
+  "name": "exceptions",
+  "code": [
+   "#include <iostream>",
+   "#include <stdexcept>",
+   "#include <string>",
+   "#include <vector>",
+   "class NotEnough : public std::runtime_error { using std::runtime_error::runtime_error; };",
+   "int main() {",
+   "  try { throw NotEnough(\"no money\"); } catch (const std::runtime_error& e) { std::cout << e.what() << \"|\"; }",
+   "  try { std::cout << std::stoi(\"abc\"); } catch (const std::invalid_argument&) { std::cout << \"not a number|\"; }",
+   "  try { std::vector<int> v(2); v.at(5) = 1; } catch (const std::exception& e) { std::cout << \"range\"; }",
+   "}"
+  ],
+  "want": {
+   "end": "done",
+   "out": "^no money\\|not a number\\|range$"
+  }
+ },
+ {
+  "name": "crash: exception not caught",
+  "code": [
+   "#include <iostream>",
+   "#include <stdexcept>",
+   "int main() { std::cout << \"before\"; throw std::runtime_error(\"boom\"); }"
+  ],
+  "want": {
+   "end": "crash",
+   "out": "^before$",
+   "crash": "runtime_error\\|0\\|boom"
+  }
+ },
+ {
+  "name": "crash: null pointer",
+  "code": [
+   "#include <iostream>",
+   "int main() {",
+   "  int* p = nullptr;",
+   "  std::cout << \"x\";",
+   "  std::cout << *p;",
+   "}"
+  ],
+  "want": {
+   "end": "crash",
+   "out": "^x$",
+   "crash": "^null\\|5\\|"
+  }
+ },
+ {
+  "name": "crash: vector index",
+  "code": [
+   "#include <iostream>",
+   "#include <vector>",
+   "int main() { std::vector<int> v{1}; int i = 5; std::cout << v[i]; }"
+  ],
+  "want": {
+   "end": "crash",
+   "crash": "^library.*vector"
+  }
+ },
+ {
+  "name": "crash: array index",
+  "code": [
+   "#include <iostream>",
+   "int main() {",
+   "  int a[3] = {1, 2, 3}; int i = 3;",
+   "  std::cout << a[i];",
+   "}"
+  ],
+  "want": {
+   "end": "crash",
+   "crash": "^index\\|4\\|3"
+  }
+ },
+ {
+  "name": "crash: overflow",
+  "code": [
+   "#include <iostream>",
+   "int main() {",
+   "  int n = 2147483647;",
+   "  n++;",
+   "  std::cout << n;",
+   "}"
+  ],
+  "want": {
+   "end": "crash",
+   "crash": "^overflow\\|4\\|"
+  }
+ },
+ {
+  "name": "crash: divide by zero",
+  "code": [
+   "#include <iostream>",
+   "int main() {",
+   "  int z = 0;",
+   "  std::cout << 5 / z;",
+   "}"
+  ],
+  "want": {
+   "end": "crash",
+   "crash": "^divide\\|4\\|"
+  }
+ },
+ {
+  "name": "crash: no return",
+  "code": [
+   "#include <iostream>",
+   "int f(int n) {",
+   "  if (n > 1) { return 1; }",
+   "}",
+   "int main() { std::cout << f(0); }"
+  ],
+  "want": {
+   "end": "crash",
+   "crash": "^return\\|2\\|"
+  }
+ },
+ {
+  "name": "crash: recursion",
+  "code": [
+   "#include <iostream>",
+   "int f(int n) { return n == -1 ? 0 : f(n + 1) + 1; }",
+   "int main() { std::cout << f(0); }"
+  ],
+  "want": {
+   "end": "crash",
+   "crash": "^stack"
+  }
+ },
+ {
+  "name": "crash: memory full",
+  "code": [
+   "#include <iostream>",
+   "#include <vector>",
+   "int main() { std::vector<std::vector<int>> v; while (true) { v.push_back(std::vector<int>(1000000)); } }"
+  ],
+  "want": {
+   "end": "crash",
+   "crash": "bad_alloc"
+  }
+ },
+ {
+  "name": "crash: assert",
+  "code": [
+   "#include <iostream>",
+   "#include <cassert>",
+   "int main() {",
+   "  int n = 5;",
+   "  assert(n == 6);",
+   "}"
+  ],
+  "want": {
+   "end": "crash",
+   "out": "Assertion failed: n == 6",
+   "crash": "^abort"
+  }
+ },
+ {
+  "name": "endless loop",
+  "code": [
+   "#include <iostream>",
+   "int main() { long n = 0; while (true) { n = n + 1 > 1000 ? 0 : n + 1; } std::cout << n; }"
+  ],
+  "want": {
+   "end": "time"
+  },
+  "limit": 1500
+ },
+ {
+  "name": "endless printing",
+  "code": [
+   "#include <iostream>",
+   "int main() { while (true) { std::cout << \"again\\n\"; } }"
+  ],
+  "want": {
+   "end": "crash",
+   "crash": "^flood"
+  }
+ },
+ {
+  "name": "std::exit",
+  "code": [
+   "#include <iostream>",
+   "#include <cstdlib>",
+   "int main() { std::cout << \"a\\n\"; std::exit(3); }"
+  ],
+  "want": {
+   "end": "done",
+   "code": 3,
+   "out": "^a\n$"
+  }
+ },
+ {
+  "name": "error: missing ;",
+  "code": [
+   "#include <iostream>",
+   "int main() {",
+   "  int n = 5",
+   "  std::cout << n;",
+   "}"
+  ],
+  "want": {
+   "end": "errors",
+   "text": "^3 error expected ';'"
+  }
+ },
+ {
+  "name": "error: spelling",
+  "code": [
+   "#include <iostream>",
+   "int main() {",
+   "  int score = 5;",
+   "  std::cout << scre;",
+   "}"
+  ],
+  "want": {
+   "end": "errors",
+   "text": "^4 error use of undeclared identifier 'scre'; did you mean 'score'"
+  }
+ },
+ {
+  "name": "error: in a library, led to by line 5",
+  "code": [
+   "#include <iostream>",
+   "#include <vector>",
+   "#include <algorithm>",
+   "struct P { int a; };",
+   "int main() {",
+   "  std::vector<P> v(3);",
+   "  std::sort(v.begin(), v.end());",
+   "}"
+  ],
+  "want": {
+   "end": "errors",
+   "text": "^7 error invalid operands"
+  }
+ },
+ {
+  "name": "error: no main",
+  "code": [
+   "#include <iostream>",
+   "void mian() {}"
+  ],
+  "want": {
+   "end": "errors",
+   "text": "main"
+  }
+ },
+ {
+  "name": "after an error, works again",
+  "code": [
+   "#include <iostream>",
+   "int main() { std::cout << \"fine\"; }"
+  ],
+  "want": {
+   "out": "^fine$"
+  }
+ }
+]
