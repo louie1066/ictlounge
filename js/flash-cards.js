@@ -315,7 +315,7 @@
   /* ---------- 6. Step 4: design ---------- */
   const form = $("[data-form]");
   const CHOICES = {
-    layout: [["term", "Term and definition", "Centred words"], ["qa", "Question and answer", "Words on the left"], ["image", "Picture and text", "Large picture on the front"], ["cloze", "Fill in the blank", "A gap to complete"]],
+    layout: [["term", "Term and definition", "Centred words"], ["qa", "Question and answer", "Key words become questions"], ["image", "Picture and text", "Large picture on the front"], ["cloze", "Fill in the blank", "A gap to complete"]],
     theme: Object.entries(P.THEMES).map(([k, t]) => [k, t.name, ""]),
     format: [["pdf", "PDF to print", "Best for paper cards"], ["pptx", "PowerPoint", "Words can be changed"], ["png", "PNG pictures", "ZIP, two for each card"], ["csv", "CSV", "For Anki and Quizlet"]],
   };

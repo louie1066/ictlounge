@@ -27,4 +27,16 @@ same(M.cloze({ front: "Router", back: "A router joins networks." }), { front: "A
 same(M.cloze({ front: "Router", back: "Joins networks." }), { front: "_______: joins networks.", back: "Router" });
 same(M.cloze({ front: "Byte", back: "A byte is [[8]] bits" }), { front: "A byte is _______ bits", back: "8" });
 same(M.fromLines("mouse\tinput\nprinter\toutput").length, 2); same(M.fromLines("This is a note.\nIt has no pairs.\nReally."), null);
+// Key words as questions
+const ask = (front, back, kind) => M.ask({ front, back, kind: kind || "term" });
+same(ask("Linker", "Combines separate sections of code"), "What does a linker do?");
+same(ask("Input device", "A device that sends data to a computer"), "What is an input device?");
+same(ask("USB port", "A socket for cables"), "What does \u201cUSB port\u201d mean?");
+same(ask("SD card", "A small memory card"), "What is an SD card?");
+same(ask("Portability", "How easy a device is to carry"), "What is portability?");
+same(ask("Smart card [smart cards]", "Card with a chip"), "What is a smart card?");
+same(ask("Delete", "A key that removes text"), "What does \u201cDelete\u201d mean?");
+same(ask("What is a byte?", "8 bits", "qa"), "What is a byte?"); same(ask("What is a byte", "8 bits"), "What is a byte?");
+same(ask("Name two input devices", "Mouse and keyboard"), "Name two input devices"); same(ask("3 + 4", "7"), "3 + 4"); same(ask("", "x"), "");
+same(ask("Rat\u00f3n", "Dispositivo que mueve el puntero por pantalla"), "Rat\u00f3n");
 console.log("flash-make: all tests passed");
