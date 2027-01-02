@@ -10,6 +10,7 @@
   /* ---------- 1. Helpers ---------- */
   BQ.esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   BQ.LETTERS = ["A", "B", "C", "D"];
+  BQ.category = (q) => (q.cat ? '<span class="bq-cat"><span class="visually-hidden">Category: </span>' + BQ.esc(q.cat) + '<span class="visually-hidden">. </span></span>' : "");   // goes inside the question's heading, above its words
   BQ.plural = (n, one, many) => n + " " + (n === 1 ? one : many || one + "s");
   BQ.points = (n) => Number(n).toLocaleString("en-GB");   // 12450 is shown as 12,450
   BQ.place = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
