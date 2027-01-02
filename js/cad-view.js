@@ -2,6 +2,7 @@
    touch and pen actions into changes. It does not keep the design itself: js/cad-designer.js gives it the shapes and the selection.
    window.CadView(THREE, core, frame, app) where core comes from js/cad-shapes.js, frame is the box on the page, and app has:
      shapes(), selection() (a Set of ids), step(), pick(id, add), several() (Select several is on), held(id), drawn(), pickMany(ids, add), begin(), live(), end(), say(text).
+     still: true (optional, js/image-to-stl.js) makes it a viewer only: every drag turns the view and shapes cannot be picked or moved.
    The handles are small page elements placed over the picture, so they stay easy to press on a phone.
    It draws only when something changes, so an open page does not use the battery. */
 (function () {
@@ -421,9 +422,9 @@
         listen(true); draw();
         return;
       }
-      const free = e.button !== 0, found = free ? null : hit(e), several = app.several(), touch = e.pointerType === "touch";
+      const free = e.button !== 0, found = free || app.still ? null : hit(e), several = app.several(), touch = e.pointerType === "touch";
       // Select several: a drag that starts on a selected shape moves the selection, any other drag draws a box, with a finger too.
-      const boxing = several ? !found || !app.selection().has(found.object.userData.id) : !found && e.pointerType === "mouse";
+      const boxing = several ? !found || !app.selection().has(found.object.userData.id) : !found && e.pointerType === "mouse" && !app.still;
       drag = { kind: "wait", id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, hit: found, add: e.shiftKey || e.ctrlKey || e.metaKey,
         then: free ? (e.button === 1 || e.shiftKey ? "pan" : "orbit") : boxing ? "band" : found ? "move" : "orbit" };   // left button selects, right button turns the view; a finger turns it
       if (touch && found && !several) {     // a finger held still on a shape turns on Select several

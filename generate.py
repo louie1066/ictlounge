@@ -7802,6 +7802,7 @@ TOOL_ICONS = {
     "ebook-converter": "M5 3h11v18H5zM8 7h5M8 10h5M8 13h3M18 8l3 3-3 3M21 11h-7",
     "cv-maker": "M5 3h14v18H5zM8 6.5h4v4H8zM14.5 7H16M14.5 10H16M8 14h8M8 17.5h5",
     "3d-designer": "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9",
+    "image-to-stl": "M3 3h10v8H3zM3 9l3-3 3 3 2-1.500 2 1.500M16 6h3v4M17 8l2 2 2-2M14 13l6 3v4l-6 2-6-2v-4zM8 16l6 2 6-2M14 18v4",
     "qr-code-generator": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM19 14h2M14 19h2M18 18h3v3h-3z",
 }
 
@@ -7842,7 +7843,7 @@ TOOL_SUBGROUPS = {
                                ("Logic and flowcharts", ("flowchart-creator", "logic-gate-simulator", "truth-table"))],
     "Number, data and code tools": [("Numbers and data", ("number-base-converter", "twos-complement-converter", "file-size-calculator", "random-data-generator")),
                                     ("Text codes", ("text-to-binary-converter", "morse-code", "caesar-cipher", "base64"))],
-    "Design and media tools": [("Design and make", ("colour-converter", "accessible-colour-finder", "3d-designer", "cv-maker", "qr-code-generator")),
+    "Design and media tools": [("Design and make", ("colour-converter", "accessible-colour-finder", "3d-designer", "image-to-stl", "cv-maker", "qr-code-generator")),
                                ("Convert media", ("image-converter", "video-converter", "ebook-converter"))],
 }
 
