@@ -23,7 +23,7 @@ GUIDE = {
     "for": "For absolute beginners of any age", "page_title": "Free HTML Guide for Beginners", "category": "web-design", "menu_blurb": "HTML for beginners, step by step",
     "intro": "Build a small website for a community garden in our free HTML editor. You start with one line and finish with a page that fits phones, tablets and computers. No experience needed, at any age.",
     "summary": "Build a small website from start to finish with HTML and a little CSS. Every step has the code and a real screenshot. Read it online or download the PDF.",
-    "related": "Want to practise more? Our free courses [HTML Basic](../html-course/index.html) and [CSS Basic](../css-course/index.html) go deeper. Ready to build? Open the [HTML, CSS and JavaScript Editor](../tools/html-css-js-editor.html).",
+    "related": "Want to practise more? Our free courses [HTML Basic](../html-course/index.html) and [CSS Basic](../css-course/index.html) go deeper. Ready to build? Open the [HTML, CSS and JavaScript Editor](../tools/html-css-js-editor.html). Finished it? Carry on with the next guide, [Make Your Website Interactive](make-your-website-interactive.html).",
     "contents_note": "You build one website all the way through, so work in order. Each section adds to the page from the section before.",
     "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
     "edition": "First edition, January 2027",
@@ -141,22 +141,28 @@ SECTIONS = [
      "wrong": [["A warning says that no picture has that name", "The name in `src` must match exactly. `Garden.jpg` and `garden.jpg` are different."], ["The picture is gone after you reload the page", "The editor does not keep pictures. Press **Choose files** and add it again, or open your ZIP."],
                ["The photo is too big to add", "Each picture can be up to 2 MB. Use ours, or make yours smaller with the [Image Converter](../tools/image-converter.html)."]]},
 
-    {"slug": "hyperlinks", "title": "Hyperlinks", "kind": "Links that work", "minutes": 10, "colour": "#4a4aa8",
-     "summary": "Link your page to two other websites, with words that say where each link goes.",
-     "description": "Free HTML guide for beginners, section 5: add links to other websites, write clear link text and test your links. With real screenshots.",
-     "add": ["A link to a page about community gardens", "A link to a map"],
-     "lessons": [("Your First Link", HTML + "adding-links")],
+    {"slug": "hyperlinks", "title": "Hyperlinks", "kind": "Links that work", "minutes": 15, "colour": "#4a4aa8",
+     "summary": "Link your page to two other websites, then add a link that jumps to a part of your own page.",
+     "description": "Free HTML guide for beginners, section 5: link to other websites, add a jump link to a part of your own page and test them. With real screenshots.",
+     "add": ["A link to a page about community gardens", "A link to a map", "A link that jumps down to **Visit us**"],
+     "lessons": [("Your First Link", HTML + "adding-links"), ("Jump to a Part of the Same Page", HTML + "jump-links")],
      "steps": [
          step("Under the line `<p>Every Saturday we dig, plant and share.</p>`, type a paragraph with a link.", "The address is long. On the web page of this guide, you can copy it.", sub=("plant and share.</p>\n", f'plant and share.</p>\n<p><a href="{WIKI}">Read about community gardens</a></p>\n')),
          run("The link Read about community gardens, in blue and underlined.", "a"),
          step("Click the link in the preview.", "The website opens in a new tab. Close that tab to come back to the editor.", act=[("link", "a")], pics=["status"], see="The message above the code box says that the link goes to en.wikipedia.org and opens in a new tab."),
          step("Under the paragraph about opening times, type a second link.", sub=("Entry is free.</p>\n", f'Entry is free.</p>\n<p><a href="{MAP}">Find us on the map</a></p>\n')),
-         run("The new link, Find us on the map, at the bottom of the page.", f"a[href='{MAP}']")],
+         run("The new link, Find us on the map, at the bottom of the page.", f"a[href='{MAP}']"),
+         step("In the heading `Visit us`, type a space and `id=\"visit\"` after `<h2`.", "This gives the heading a name, so that a link can find it.", sub=("<h2>Visit us</h2>", '<h2 id="visit">Visit us</h2>')),
+         step("Under the welcome text, type a link to that name.", "Do not forget the `#` before `visit`.", sub=(H_INTRO + "\n", H_INTRO + '\n<p><a href="#visit">Plan your visit</a></p>\n')),
+         run("The new link, Plan your visit, under the welcome text.", "a[href='#visit']"),
+         step("Click **Plan your visit** in the preview.", "The page moves down to show **Visit us**. Your page is still short, so it may move only a little, or not at all. You will try the link again in Section 12, when the page is longer.", act=[("jump", "a[href='#visit']")], pics=["preview"], frame="#visit", see="The page has moved down, so that the heading Visit us and the text under it are in view.")],
      "explain": ["`<a>` makes a link. The letter stands for **anchor**.",
                  "`href` is the address that the link goes to. For another website, type the full address, starting with `https://`.",
+                 "`id=\"visit\"` gives one element a name. Use each name only once on a page. `href=\"#visit\"` is a **jump link**: it goes to the element with that name. Visitors can find what they need without scrolling.",
                  "The words between `<a>` and `</a>` are what people click. Use words that say where the link goes, not “click here”.",
                  "The garden is not a real place, so the map link opens the front page of OpenStreetMap, a free map of the world. On your own website, link to your real address."],
-     "wrong": [["The link goes to the wrong place", "Compare every character of the address with the guide."], ["Half of the page has become a link", "The end tag `</a>` is missing."], ["Nothing opens", "Your browser may have blocked the new tab. Look for a message near the address bar."]]},
+     "wrong": [["The link goes to the wrong place", "Compare every character of the address with the guide."], ["Half of the page has become a link", "The end tag `</a>` is missing."], ["Nothing opens", "Your browser may have blocked the new tab. Look for a message near the address bar."],
+               ["**Plan your visit** does not jump", "The two names must match: `href=\"#visit\"` in the link and `id=\"visit\"` in the heading. Only the link has a `#`."]]},
 
     {"slug": "alignment", "title": "Alignment", "kind": "Your first CSS", "minutes": 10, "colour": "#a8481c",
      "summary": "Meet CSS, the code that changes how a page looks, and put your headings in the centre.",
@@ -225,7 +231,7 @@ SECTIONS = [
                  "`auto` shares the free space equally between left and right, so the photo moves to the centre. It needs `display: block`, which gives the photo a line of its own."],
      "wrong": [["There is still a pale strip above the green bar", "Put `margin: 0;` in the rule with the dark green background, not in the `h1, h2` rule."], ["A space does not change", "Do not put a space between the number and `px`. Write `20px`, not `20 px`."]]},
 
-    {"slug": "divs", "view": (3, 190), "title": "Divs", "kind": "Groups and layout", "minutes": 20, "colour": "#3b6b2a",
+    {"slug": "divs", "view": (3, 224), "title": "Divs", "kind": "Groups and layout", "minutes": 20, "colour": "#3b6b2a",
      "summary": "Put parts of the page into boxes, then line up three boxes side by side.",
      "description": "Free HTML guide for beginners, section 9: group parts of a web page with divs and classes, then make three cards side by side with CSS flexbox.",
      "add": ["A box around the whole page", "Three cards: **Grow**, **Share** and **Learn**", "A layout with the cards in a row"],
@@ -275,7 +281,7 @@ SECTIONS = [
                  "`viewport` tells a phone to use its real screen width. Without this line, a phone pretends to be a wide screen and makes everything tiny."],
      "wrong": [["You see some of the text at the top of the page", "A `>` or a quotation mark is missing. Each line needs a `\"` before and after each value."], ["You are not sure about the place", "All three lines go between `<head>` and `</head>`, above the title."]]},
 
-    {"slug": "responsive-design", "view": (-7, 330), "title": "Responsive design", "kind": "One page for every screen", "minutes": 15, "colour": "#a8481c",
+    {"slug": "responsive-design", "view": (-7, 364), "title": "Responsive design", "kind": "One page for every screen", "minutes": 15, "colour": "#a8481c",
      "summary": "Make the page change its shape, so that it is easy to use on a phone, a tablet and a computer.",
      "description": "Free HTML guide for beginners, section 11: make your website responsive with flexible widths, scalable images and a simple media query.",
      "add": ["A page width that can shrink", "A photo that fits every screen", "Cards that stack on a phone"],
@@ -308,9 +314,9 @@ SECTIONS = [
      "lessons": None, "final": True,
      "steps": [
          step("Press **Full screen**.", "There is more room, and the page in the preview looks bigger. On a phone or tablet, skip to step 6.", act=[("full", 1440, 900)], pics=["fullbar"], see="The editor fills the screen. The Full screen button now says Exit full screen."),
-         step("Press **Run**. Then drag the bar to the right for the **phone** size.", "The cards are one under the other. Scroll down to check the whole page.", act=[("run",), ("size", 375, 1440, 1560)], pics=["phone"], see="The finished site in a preview 375 pixels wide, like a phone. The heading bar, photo and text fill the width, and the cards are one under the other."),
-         step("Drag the bar to the left for the **tablet** size.", "The cards are in a row and the photo fills the page. On a small screen, hold `Ctrl` and press `-` (`Cmd` and `-` on a Mac) to zoom out and get more room. Press `Ctrl` and `0` to go back.", act=[("size", 768, 1440, 1160)], pics=["device"], see="The finished site in a preview 768 pixels wide, like a tablet. The photo is wide and the three cards are in a row."),
-         step("Drag the bar as far to the left as it goes for the **desktop** size.", "The page stops at 800 pixels and stays in the centre. Zoom out again if you need more room.", act=[("size", 926, 1920, 1400)], pics=["device"], see="The finished site in a wide preview, like a desktop screen. The page is in the centre, with pale green space on both sides."),
+         step("Press **Run**. Then drag the bar to the right for the **phone** size.", "The cards are one under the other. Scroll down to check the whole page. Then scroll back up and click **Plan your visit** to test your jump link.", act=[("run",), ("size", 375, 1440, 1600)], pics=["phone"], see="The finished site in a preview 375 pixels wide, like a phone. The heading bar, photo and text fill the width, and the cards are one under the other."),
+         step("Drag the bar to the left for the **tablet** size.", "The cards are in a row and the photo fills the page. On a small screen, hold `Ctrl` and press `-` (`Cmd` and `-` on a Mac) to zoom out and get more room. Press `Ctrl` and `0` to go back.", act=[("size", 768, 1440, 1200)], pics=["device"], see="The finished site in a preview 768 pixels wide, like a tablet. The photo is wide and the three cards are in a row."),
+         step("Drag the bar as far to the left as it goes for the **desktop** size.", "The page stops at 800 pixels and stays in the centre. Zoom out again if you need more room.", act=[("size", 926, 1920, 1440)], pics=["device"], see="The finished site in a wide preview, like a desktop screen. The page is in the centre, with pale green space on both sides."),
          step("Press **Exit full screen**.", act=[("exit",)], pics=["exit"], see="The buttons above the code box. The Full screen button has its first name again."),
          step("Press **Download ZIP** to save the finished website.", act=[("zip",)], pics=["saved"], see="The buttons above the code box with Download ZIP framed. The message says: Your ZIP file is ready: my-web-page.zip.")],
      "explain": None, "wrong": None},
@@ -324,11 +330,11 @@ def changed(before, after):
     return [j + 1 for tag, _, _, j1, j2 in diff if tag in ("replace", "insert") for j in range(j1, j2)]
 
 
-def states():
+def states(sections=None, blank=None):
     """Plays every step on the code. Adds to each step: n (its number), lang (the open box), new (its new lines), since (the lines that are new since the
     last Run) and code (both boxes after it); and to each section its final code (after) and its new lines. Stops if a change does not fit."""
-    code, lang, ran = dict(BLANK), "html", dict(BLANK)
-    for s in SECTIONS:
+    code, lang, ran = dict(blank or BLANK), "html", dict(blank or BLANK)
+    for s in sections or SECTIONS:
         n, first = 0, dict(code)
         for st in s["steps"]:
             if isinstance(st, tuple):
@@ -338,7 +344,9 @@ def states():
             st.update(n=n, lang=lang, before=code[lang])
             if "sub" in st:
                 old, new = st["sub"]
-                if old in ("*", ""):          # "*": select all and delete. "": type in the empty box
+                if old == "$":                # add at the end
+                    code[lang] += new
+                elif old in ("*", ""):        # "*": select all and delete. "": type in the empty box
                     assert old or not code[lang], (s["slug"], n)
                     code[lang] = new
                 else:

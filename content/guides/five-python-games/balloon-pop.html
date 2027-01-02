@@ -1,0 +1,250 @@
+<figure class="sg-hero"><img src="../images/guides/five-python-games/balloon-pop-finished.webp" alt="The code of Balloon Pop beside the game: a balloon in a blue sky, with the score above it." width="800" height="500"></figure>
+<h2>You will learn to</h2>
+<ul><li>Draw with the turtle</li><li>Write your own functions</li><li>Use a timer and mouse clicks</li></ul>
+<p>Course lessons that match: <a href="../python-course/writing-procedures.html">Writing your own procedures</a>, <a href="../python-course/local-and-global-variables.html">Local and global variables</a>, <a href="../python-course/combining-conditions.html">Combining Conditions</a>.</p>
+<h2>Make the sky</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Click in the code box, press <code>Ctrl</code> and <code>A</code> together, then press <code>Delete</code>.</p><p class="sg-note">Do you want to keep your last game? Press <strong>Download .py</strong> first.</p></div></li>
+<li data-n="2"><div class="sg-words"><p>Type the lines that make the game screen.</p><p class="sg-note"><code>bgcolor</code> sets the background colour. <code>tracer(0)</code> tells Python to wait, and to show new drawings only when you say <code>screen.update()</code>. This stops the picture from flickering.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">import turtle
+</mark><mark class="ln" data-n="2">import random
+</mark><mark class="ln" data-n="3"> 
+</mark><mark class="ln" data-n="4">screen = turtle.Screen()
+</mark><mark class="ln" data-n="5">screen.bgcolor("skyblue")
+</mark><mark class="ln" data-n="6">screen.tracer(0)
+</mark></code></pre></figure></li>
+<li data-n="3"><div class="sg-words"><p>Leave an empty line. Then make a pen.</p><p class="sg-note">The pen is a turtle that you cannot see. <code>penup</code> lifts it, so it moves without drawing a line.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="5">screen.bgcolor("skyblue")
+</span><span class="ln" data-n="6">screen.tracer(0)
+</span><mark class="ln" data-n="7"> 
+</mark><mark class="ln" data-n="8">pen = turtle.Turtle()
+</mark><mark class="ln" data-n="9">pen.hideturtle()
+</mark><mark class="ln" data-n="10">pen.penup()
+</mark></code></pre></figure></li>
+</ol>
+<h2>Draw a balloon</h2>
+<ol class="sg-steps sg-steps--code" start="4">
+<li data-n="4"><div class="sg-words"><p>Leave an empty line. Then type the place of the balloon.</p><p class="sg-note"><code>x</code> is how far right. <code>y</code> is how far up.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="9">pen.hideturtle()
+</span><span class="ln" data-n="10">pen.penup()
+</span><mark class="ln" data-n="11"> 
+</mark><mark class="ln" data-n="12">x = 0
+</mark><mark class="ln" data-n="13">y = 0
+</mark></code></pre></figure></li>
+<li data-n="5"><div class="sg-words"><p>Now write a function that draws the balloon, and use it in the last line.</p><p class="sg-note"><code>def</code> makes a <strong>function</strong>: a group of lines with a name. They run only when you use the name with brackets, as in the last line. That last line has no spaces in front.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="12">x = 0
+</span><span class="ln" data-n="13">y = 0
+</span><mark class="ln" data-n="14"> 
+</mark><mark class="ln" data-n="15">def draw_balloon():
+</mark><mark class="ln" data-n="16">    pen.clear()
+</mark><mark class="ln" data-n="17">    pen.goto(x, y)
+</mark><mark class="ln" data-n="18">    pen.pendown()
+</mark><mark class="ln" data-n="19">    pen.goto(x, y - 70)
+</mark><mark class="ln" data-n="20">    pen.penup()
+</mark><mark class="ln" data-n="21">    pen.goto(x, y)
+</mark><mark class="ln" data-n="22">    pen.dot(70, "red")
+</mark><mark class="ln" data-n="23">    screen.update()
+</mark><mark class="ln" data-n="24"> 
+</mark><mark class="ln" data-n="25">draw_balloon()
+</mark></code></pre></figure></li>
+<li data-n="6"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/balloon-pop-06.webp" alt="A red balloon with a black string in the middle of a blue sky." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Make it jump</h2>
+<ol class="sg-steps sg-steps--code" start="7">
+<li data-n="7"><div class="sg-words"><p>Replace the last line, <code>draw_balloon()</code>, with a new function and a new last line.</p><p class="sg-note"><code>ontimer</code> waits 1500 milliseconds (one and a half seconds) and then runs <code>next_balloon</code> again. There are no brackets after the name here.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="23">    screen.update()
+</span><span class="ln" data-n="24"> 
+</span><mark class="ln" data-n="25">def next_balloon():
+</mark><mark class="ln" data-n="26">    global x, y
+</mark><mark class="ln" data-n="27">    x = random.randint(-150, 150)
+</mark><mark class="ln" data-n="28">    y = random.randint(-110, 130)
+</mark><mark class="ln" data-n="29">    draw_balloon()
+</mark><mark class="ln" data-n="30">    screen.ontimer(next_balloon, 1500)
+</mark><mark class="ln" data-n="31"> 
+</mark><mark class="ln" data-n="32">next_balloon()
+</mark></code></pre></figure></li>
+<li data-n="8"><div class="sg-words"><p>Press <strong>Run</strong> and watch the balloon jump.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/five-python-games/balloon-pop-08a.webp" alt="The red balloon in a random place in the sky." width="400" height="400" loading="lazy" decoding="async"><img src="../images/guides/five-python-games/balloon-pop-08b.webp" alt="The same balloon a moment later, in a different place." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Pop it</h2>
+<ol class="sg-steps sg-steps--code" start="9">
+<li data-n="9"><div class="sg-words"><p>Under <code>y = 0</code>, make a score.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="12">x = 0
+</span><span class="ln" data-n="13">y = 0
+</span><mark class="ln" data-n="14">score = 0
+</mark><span class="ln" data-n="15"> 
+</span><span class="ln" data-n="16">def draw_balloon():
+</span></code></pre></figure></li>
+<li data-n="10"><div class="sg-words"><p>In <code>draw_balloon</code>, type two lines under the <code>dot</code> line to show the score.</p><p class="sg-note"><code>str</code> turns the number into text, so that it can be joined to other text.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="22">    pen.goto(x, y)
+</span><span class="ln" data-n="23">    pen.dot(70, "red")
+</span><mark class="ln" data-n="24">    pen.goto(-190, 170)
+</mark><mark class="ln" data-n="25">    pen.write("Score: " + str(score), font=("Arial", 16, "bold"))
+</mark><span class="ln" data-n="26">    screen.update()
+</span><span class="ln" data-n="27"> 
+</span></code></pre></figure></li>
+<li data-n="11"><div class="sg-words"><p>Above the last line, type the function for a click. Then tell the screen to use it.</p><p class="sg-note">Python gives your function the place of the click. The balloon is 70 wide, so a click less than 35 from the middle is a hit.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="33">    screen.ontimer(next_balloon, 1500)
+</span><span class="ln" data-n="34"> 
+</span><mark class="ln" data-n="35">def click(click_x, click_y):
+</mark><mark class="ln" data-n="36">    global score
+</mark><mark class="ln" data-n="37">    pen.goto(x, y)
+</mark><mark class="ln" data-n="38">    if pen.distance(click_x, click_y) &lt; 35:
+</mark><mark class="ln" data-n="39">        score = score + 1
+</mark><mark class="ln" data-n="40">        pen.clear()
+</mark><mark class="ln" data-n="41">        pen.write("POP!", align="center", font=("Arial", 30, "bold"))
+</mark><mark class="ln" data-n="42">        screen.update()
+</mark><mark class="ln" data-n="43"> 
+</mark><mark class="ln" data-n="44">screen.onclick(click)
+</mark><span class="ln" data-n="45">next_balloon()
+</span></code></pre></figure></li>
+<li data-n="12"><div class="sg-words"><p>Press <strong>Run</strong> and click the balloon.</p><p class="sg-note">The score changes when the next balloon appears.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/balloon-pop-12.webp" alt="The balloon is gone. The word POP! is in its place." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Fix a bug</h2>
+<ol class="sg-steps sg-steps--code" start="13">
+<li data-n="13"><div class="sg-words"><p>Press <strong>Run</strong> again. This time, click the balloon <strong>three times</strong> in the same place, quickly.</p><p class="sg-note">You get three points for one balloon! The program must remember that the balloon has already popped.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/balloon-pop-13.webp" alt="A new balloon. The score is 3 after only one balloon." width="400" height="400" loading="lazy" decoding="async"></div></li>
+<li data-n="14"><div class="sg-words"><p>Under <code>score = 0</code>, type this line.</p><p class="sg-note"><code>True</code> and <code>False</code> start with a capital letter.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="13">y = 0
+</span><span class="ln" data-n="14">score = 0
+</span><mark class="ln" data-n="15">popped = False
+</mark><span class="ln" data-n="16"> 
+</span><span class="ln" data-n="17">def draw_balloon():
+</span></code></pre></figure></li>
+<li data-n="15"><div class="sg-words"><p>In <code>next_balloon</code>, add <code>popped</code> to the <code>global</code> line and make it <code>False</code> again for each new balloon.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="28"> 
+</span><span class="ln" data-n="29">def next_balloon():
+</span><mark class="ln" data-n="30">    global x, y, popped
+</mark><mark class="ln" data-n="31">    popped = False
+</mark><span class="ln" data-n="32">    x = random.randint(-150, 150)
+</span><span class="ln" data-n="33">    y = random.randint(-110, 130)
+</span></code></pre></figure></li>
+<li data-n="16"><div class="sg-words"><p>In <code>click</code>, change the <code>global</code> line and the <code>if</code> line, and add a line under the <code>if</code>.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="36"> 
+</span><span class="ln" data-n="37">def click(click_x, click_y):
+</span><mark class="ln" data-n="38">    global score, popped
+</mark><span class="ln" data-n="39">    pen.goto(x, y)
+</span><mark class="ln" data-n="40">    if pen.distance(click_x, click_y) &lt; 35 and not popped:
+</mark><mark class="ln" data-n="41">        popped = True
+</mark><span class="ln" data-n="42">        score = score + 1
+</span><span class="ln" data-n="43">        pen.clear()
+</span></code></pre></figure></li>
+<li data-n="17"><div class="sg-words"><p>Press <strong>Run</strong> and try to cheat again.</p><p class="sg-note">Now you get only one point.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/balloon-pop-17.webp" alt="A new balloon. The score is 1 after one balloon." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>End the game</h2>
+<ol class="sg-steps sg-steps--code" start="18">
+<li data-n="18"><div class="sg-words"><p>Under <code>popped = False</code> near the top, count the balloons and set the waiting time.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="14">score = 0
+</span><span class="ln" data-n="15">popped = False
+</span><mark class="ln" data-n="16">balloons = 20
+</mark><mark class="ln" data-n="17">wait = 1500
+</mark><span class="ln" data-n="18"> 
+</span><span class="ln" data-n="19">def draw_balloon():
+</span></code></pre></figure></li>
+<li data-n="19"><div class="sg-words"><p>Change <code>next_balloon</code> so that it counts down and gets faster. Add two names to the <code>global</code> line and type the <code>if</code> under it. Move the old lines four spaces to the right, and change <code>1500</code> to <code>wait</code>. Then add the other new lines.</p><p class="sg-note">To move many lines, press <code>Tab</code> at the start of each one.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="30"> 
+</span><span class="ln" data-n="31">def next_balloon():
+</span><mark class="ln" data-n="32">    global x, y, popped, balloons, wait
+</mark><mark class="ln" data-n="33">    if balloons &gt; 0:
+</mark><mark class="ln" data-n="34">        popped = False
+</mark><mark class="ln" data-n="35">        x = random.randint(-150, 150)
+</mark><mark class="ln" data-n="36">        y = random.randint(-110, 130)
+</mark><mark class="ln" data-n="37">        draw_balloon()
+</mark><mark class="ln" data-n="38">        balloons = balloons - 1
+</mark><mark class="ln" data-n="39">        wait = wait - 40
+</mark><mark class="ln" data-n="40">        screen.ontimer(next_balloon, wait)
+</mark><mark class="ln" data-n="41">    else:
+</mark><mark class="ln" data-n="42">        game_over()
+</mark><span class="ln" data-n="43"> 
+</span><span class="ln" data-n="44">def click(click_x, click_y):
+</span></code></pre></figure></li>
+<li data-n="20"><div class="sg-words"><p>Above <code>screen.onclick(click)</code>, type the last function.</p><p class="sg-note"><code>popped = True</code> means that clicks no longer count.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="52">        screen.update()
+</span><span class="ln" data-n="53"> 
+</span><mark class="ln" data-n="54">def game_over():
+</mark><mark class="ln" data-n="55">    global popped
+</mark><mark class="ln" data-n="56">    popped = True
+</mark><mark class="ln" data-n="57">    pen.clear()
+</mark><mark class="ln" data-n="58">    pen.goto(0, 0)
+</mark><mark class="ln" data-n="59">    pen.write("You popped " + str(score) + " of 20", align="center", font=("Arial", 22, "bold"))
+</mark><mark class="ln" data-n="60">    screen.update()
+</mark><mark class="ln" data-n="61"> 
+</mark><span class="ln" data-n="62">screen.onclick(click)
+</span><span class="ln" data-n="63">next_balloon()
+</span></code></pre></figure></li>
+</ol>
+<h2>Add colours</h2>
+<ol class="sg-steps sg-steps--code" start="21">
+<li data-n="21"><div class="sg-words"><p>Under <code>pen.penup()</code> near the top, leave an empty line and type a list of colours.</p><p class="sg-note">A <strong>list</strong> keeps many values in one variable. It has square brackets, with commas between the values.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="10">pen.penup()
+</span><span class="ln" data-n="11"> 
+</span><mark class="ln" data-n="12">colours = ["red", "orange", "purple", "deeppink", "blue"]
+</mark><mark class="ln" data-n="13"> 
+</mark><span class="ln" data-n="14">x = 0
+</span><span class="ln" data-n="15">y = 0
+</span></code></pre></figure></li>
+<li data-n="22"><div class="sg-words"><p>In the <code>dot</code> line, change <code>"red"</code> to a random colour.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="26">    pen.penup()
+</span><span class="ln" data-n="27">    pen.goto(x, y)
+</span><mark class="ln" data-n="28">    pen.dot(70, random.choice(colours))
+</mark><span class="ln" data-n="29">    pen.goto(-190, 170)
+</span><span class="ln" data-n="30">    pen.write("Score: " + str(score), font=("Arial", 16, "bold"))
+</span></code></pre></figure></li>
+<li data-n="23"><div class="sg-words"><p>Press <strong>Run</strong> and play the whole game.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/five-python-games/balloon-pop-23a.webp" alt="The game in play: a coloured balloon and the score in the corner." width="400" height="400" loading="lazy" decoding="async"><img src="../images/guides/five-python-games/balloon-pop-23b.webp" alt="The end of the game. The screen says how many of the 20 balloons were popped." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>How it works</h2>
+<ul><li>A <strong>function</strong> is a job with a name. <code>draw_balloon()</code> draws one balloon, wherever <code>x</code> and <code>y</code> say.</li><li>A function can read the variables at the top of the program. To <strong>change</strong> one, it must name it in a <code>global</code> line first.</li><li><code>screen.ontimer(next_balloon, wait)</code> sets an alarm. When the time is up, <code>next_balloon</code> runs, and it sets the next alarm itself.</li><li><code>screen.onclick(click)</code> tells Python which function to run after a click in the drawing.</li><li><code>pen.distance(click_x, click_y)</code> measures how far the click is from the pen.</li><li><code>not popped</code> is true when <code>popped</code> is <code>False</code>.</li></ul>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The balloon never moves</td><td>Look for a mistake in <code>next_balloon</code>. Check that the <code>ontimer</code> line is there, and that the <code>global</code> line has every name.</td></tr><tr><td>Clicks do nothing</td><td>Check that the line <code>screen.onclick(click)</code> is there. Click the middle of the balloon.</td></tr><tr><td>The drawing stays blue</td><td>Is <code>screen.update()</code> the last line inside <code>draw_balloon</code>? Without it, nothing appears.</td></tr><tr><td><strong>UnboundLocalError</strong></td><td>Every variable that a function changes must be in its <code>global</code> line, including <code>balloons</code> and <code>wait</code>.</td></tr></tbody></table></div>
+<h2>Make it yours</h2>
+<ul><li>Make the balloon smaller. Change the <code>70</code> in the <code>dot</code> line to <code>50</code>, and the <code>35</code> in the <code>click</code> function to <code>25</code>.</li><li>Change <code>wait - 40</code> to <code>wait - 60</code>. Can you still hit the last balloons?</li><li>Add more colours to the list, such as <code>"green"</code> or <code>"gold"</code>.</li></ul>
+<h2>The complete code</h2>
+<p>Is your game still not working? Compare your code with this, or <a href="../tools/python-editor.html#code=paW1wb3J0IHR1cnRsZQppbXBvcnQgcmFuZG9tCgpzY3JlZW4gPSB0dXJ0bGUuU2NyZWVuKCkKc2NyZWVuLmJnY29sb3IoInNreWJsdWUiKQpzY3JlZW4udHJhY2VyKDApCgpwZW4gPSB0dXJ0bGUuVHVydGxlKCkKcGVuLmhpZGV0dXJ0bGUoKQpwZW4ucGVudXAoKQoKY29sb3VycyA9IFsicmVkIiwgIm9yYW5nZSIsICJwdXJwbGUiLCAiZGVlcHBpbmsiLCAiYmx1ZSJdCgp4ID0gMAp5ID0gMApzY29yZSA9IDAKcG9wcGVkID0gRmFsc2UKYmFsbG9vbnMgPSAyMAp3YWl0ID0gMTUwMAoKZGVmIGRyYXdfYmFsbG9vbigpOgogICAgcGVuLmNsZWFyKCkKICAgIHBlbi5nb3RvKHgsIHkpCiAgICBwZW4ucGVuZG93bigpCiAgICBwZW4uZ290byh4LCB5IC0gNzApCiAgICBwZW4ucGVudXAoKQogICAgcGVuLmdvdG8oeCwgeSkKICAgIHBlbi5kb3QoNzAsIHJhbmRvbS5jaG9pY2UoY29sb3VycykpCiAgICBwZW4uZ290bygtMTkwLCAxNzApCiAgICBwZW4ud3JpdGUoIlNjb3JlOiAiICsgc3RyKHNjb3JlKSwgZm9udD0oIkFyaWFsIiwgMTYsICJib2xkIikpCiAgICBzY3JlZW4udXBkYXRlKCkKCmRlZiBuZXh0X2JhbGxvb24oKToKICAgIGdsb2JhbCB4LCB5LCBwb3BwZWQsIGJhbGxvb25zLCB3YWl0CiAgICBpZiBiYWxsb29ucyA-IDA6CiAgICAgICAgcG9wcGVkID0gRmFsc2UKICAgICAgICB4ID0gcmFuZG9tLnJhbmRpbnQoLTE1MCwgMTUwKQogICAgICAgIHkgPSByYW5kb20ucmFuZGludCgtMTEwLCAxMzApCiAgICAgICAgZHJhd19iYWxsb29uKCkKICAgICAgICBiYWxsb29ucyA9IGJhbGxvb25zIC0gMQogICAgICAgIHdhaXQgPSB3YWl0IC0gNDAKICAgICAgICBzY3JlZW4ub250aW1lcihuZXh0X2JhbGxvb24sIHdhaXQpCiAgICBlbHNlOgogICAgICAgIGdhbWVfb3ZlcigpCgpkZWYgY2xpY2soY2xpY2tfeCwgY2xpY2tfeSk6CiAgICBnbG9iYWwgc2NvcmUsIHBvcHBlZAogICAgcGVuLmdvdG8oeCwgeSkKICAgIGlmIHBlbi5kaXN0YW5jZShjbGlja194LCBjbGlja195KSA8IDM1IGFuZCBub3QgcG9wcGVkOgogICAgICAgIHBvcHBlZCA9IFRydWUKICAgICAgICBzY29yZSA9IHNjb3JlICsgMQogICAgICAgIHBlbi5jbGVhcigpCiAgICAgICAgcGVuLndyaXRlKCJQT1AhIiwgYWxpZ249ImNlbnRlciIsIGZvbnQ9KCJBcmlhbCIsIDMwLCAiYm9sZCIpKQogICAgICAgIHNjcmVlbi51cGRhdGUoKQoKZGVmIGdhbWVfb3ZlcigpOgogICAgZ2xvYmFsIHBvcHBlZAogICAgcG9wcGVkID0gVHJ1ZQogICAgcGVuLmNsZWFyKCkKICAgIHBlbi5nb3RvKDAsIDApCiAgICBwZW4ud3JpdGUoIllvdSBwb3BwZWQgIiArIHN0cihzY29yZSkgKyAiIG9mIDIwIiwgYWxpZ249ImNlbnRlciIsIGZvbnQ9KCJBcmlhbCIsIDIyLCAiYm9sZCIpKQogICAgc2NyZWVuLnVwZGF0ZSgpCgpzY3JlZW4ub25jbGljayhjbGljaykKbmV4dF9iYWxsb29uKCk&amp;name=balloon_pop.py">open the finished Balloon Pop in the editor</a>. Download your own game first, because the link replaces the code in the box.</p>
+<figure class="sg-code"><figcaption>balloon_pop.py</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">import turtle
+</span><span class="ln" data-n="2">import random
+</span><span class="ln" data-n="3"> 
+</span><span class="ln" data-n="4">screen = turtle.Screen()
+</span><span class="ln" data-n="5">screen.bgcolor("skyblue")
+</span><span class="ln" data-n="6">screen.tracer(0)
+</span><span class="ln" data-n="7"> 
+</span><span class="ln" data-n="8">pen = turtle.Turtle()
+</span><span class="ln" data-n="9">pen.hideturtle()
+</span><span class="ln" data-n="10">pen.penup()
+</span><span class="ln" data-n="11"> 
+</span><span class="ln" data-n="12">colours = ["red", "orange", "purple", "deeppink", "blue"]
+</span><span class="ln" data-n="13"> 
+</span><span class="ln" data-n="14">x = 0
+</span><span class="ln" data-n="15">y = 0
+</span><span class="ln" data-n="16">score = 0
+</span><span class="ln" data-n="17">popped = False
+</span><span class="ln" data-n="18">balloons = 20
+</span><span class="ln" data-n="19">wait = 1500
+</span><span class="ln" data-n="20"> 
+</span><span class="ln" data-n="21">def draw_balloon():
+</span><span class="ln" data-n="22">    pen.clear()
+</span><span class="ln" data-n="23">    pen.goto(x, y)
+</span><span class="ln" data-n="24">    pen.pendown()
+</span><span class="ln" data-n="25">    pen.goto(x, y - 70)
+</span><span class="ln" data-n="26">    pen.penup()
+</span><span class="ln" data-n="27">    pen.goto(x, y)
+</span><span class="ln" data-n="28">    pen.dot(70, random.choice(colours))
+</span><span class="ln" data-n="29">    pen.goto(-190, 170)
+</span><span class="ln" data-n="30">    pen.write("Score: " + str(score), font=("Arial", 16, "bold"))
+</span><span class="ln" data-n="31">    screen.update()
+</span><span class="ln" data-n="32"> 
+</span><span class="ln" data-n="33">def next_balloon():
+</span><span class="ln" data-n="34">    global x, y, popped, balloons, wait
+</span><span class="ln" data-n="35">    if balloons &gt; 0:
+</span><span class="ln" data-n="36">        popped = False
+</span><span class="ln" data-n="37">        x = random.randint(-150, 150)
+</span><span class="ln" data-n="38">        y = random.randint(-110, 130)
+</span><span class="ln" data-n="39">        draw_balloon()
+</span><span class="ln" data-n="40">        balloons = balloons - 1
+</span><span class="ln" data-n="41">        wait = wait - 40
+</span><span class="ln" data-n="42">        screen.ontimer(next_balloon, wait)
+</span><span class="ln" data-n="43">    else:
+</span><span class="ln" data-n="44">        game_over()
+</span><span class="ln" data-n="45"> 
+</span><span class="ln" data-n="46">def click(click_x, click_y):
+</span><span class="ln" data-n="47">    global score, popped
+</span><span class="ln" data-n="48">    pen.goto(x, y)
+</span><span class="ln" data-n="49">    if pen.distance(click_x, click_y) &lt; 35 and not popped:
+</span><span class="ln" data-n="50">        popped = True
+</span><span class="ln" data-n="51">        score = score + 1
+</span><span class="ln" data-n="52">        pen.clear()
+</span><span class="ln" data-n="53">        pen.write("POP!", align="center", font=("Arial", 30, "bold"))
+</span><span class="ln" data-n="54">        screen.update()
+</span><span class="ln" data-n="55"> 
+</span><span class="ln" data-n="56">def game_over():
+</span><span class="ln" data-n="57">    global popped
+</span><span class="ln" data-n="58">    popped = True
+</span><span class="ln" data-n="59">    pen.clear()
+</span><span class="ln" data-n="60">    pen.goto(0, 0)
+</span><span class="ln" data-n="61">    pen.write("You popped " + str(score) + " of 20", align="center", font=("Arial", 22, "bold"))
+</span><span class="ln" data-n="62">    screen.update()
+</span><span class="ln" data-n="63"> 
+</span><span class="ln" data-n="64">screen.onclick(click)
+</span><span class="ln" data-n="65">next_balloon()
+</span></code></pre></figure>

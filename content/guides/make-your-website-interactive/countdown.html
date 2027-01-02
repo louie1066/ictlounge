@@ -1,0 +1,97 @@
+<h2>You will add</h2>
+<ul><li>A countdown to next Saturday at 9 am</li><li>A timer that runs once a second</li></ul>
+<p>Course lessons that match: <a href="../js-course/timers.html">Timers</a>, <a href="../js-course/return-values.html">return: Getting an Answer Back</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photos are missing, press <strong>Open ZIP</strong> and choose your last ZIP.</p></aside>
+<h2>Find the next garden day</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Under the line with <code>id="open-today"</code>, type another empty paragraph.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="76">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><span class="ln" data-n="77">&lt;p id="open-today"&gt;&lt;/p&gt;
+</span><mark class="ln" data-n="78">&lt;p id="countdown"&gt;&lt;/p&gt;
+</mark><span class="ln" data-n="79">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</span><span class="ln" data-n="80">&lt;footer&gt;&amp;copy; &lt;span id="year"&gt;&lt;/span&gt; Green Corner Garden&lt;/footer&gt;
+</span></code></pre></figure></li>
+<li data-n="2"><div class="sg-words"><p>Press the <strong>JavaScript</strong> tab. At the end, leave one empty line and type this code.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="78">  openToday.textContent = "Today is " + dayNames[today] + ". We are closed. See you on Saturday!";
+</span><span class="ln" data-n="79">}
+</span><mark class="ln" data-n="80"> 
+</mark><mark class="ln" data-n="81">// Countdown
+</mark><mark class="ln" data-n="82">const countdown = document.querySelector("#countdown");
+</mark><mark class="ln" data-n="83">function nextGardenDay() {
+</mark><mark class="ln" data-n="84">  const date = new Date();
+</mark><mark class="ln" data-n="85">  date.setDate(date.getDate() + 6 - date.getDay());
+</mark><mark class="ln" data-n="86">  date.setHours(9, 0, 0, 0);
+</mark><mark class="ln" data-n="87">  return date;
+</mark><mark class="ln" data-n="88">}
+</mark></code></pre></figure></li>
+<li data-n="3"><div class="sg-words"><p>Under the function, type a line to test it.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="87">  return date;
+</span><span class="ln" data-n="88">}
+</span><mark class="ln" data-n="89">countdown.textContent = nextGardenDay();
+</mark></code></pre></figure></li>
+<li data-n="4"><div class="sg-words"><p>Press <strong>Run</strong> and scroll down to <strong>Visit us</strong>.</p><p class="sg-note">You see the date of the next Saturday, at 9 o'clock. It is not pretty, but it shows that the function works.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/countdown-04-code.webp" alt="The JavaScript code box. Lines 80 to 89 are framed: // Countdown … countdown.textContent = nextGardenDay();" width="440" height="443" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/countdown-04-page.webp" alt="The preview. Under the white box is a long date that starts with Sat Jan 16 2027 09:00:00." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="5"><div class="sg-words"><p>On a Saturday after 9 am, this date is already in the past. Above the <code>return</code> line, type a test for that.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="85">  date.setDate(date.getDate() + 6 - date.getDay());
+</span><span class="ln" data-n="86">  date.setHours(9, 0, 0, 0);
+</span><mark class="ln" data-n="87">  if (date &lt; new Date()) {
+</mark><mark class="ln" data-n="88">    date.setDate(date.getDate() + 7);
+</mark><mark class="ln" data-n="89">  }
+</mark><span class="ln" data-n="90">  return date;
+</span><span class="ln" data-n="91">}
+</span></code></pre></figure></li>
+</ol>
+<h2>Work out the time that is left</h2>
+<ol class="sg-steps sg-steps--code" start="6">
+<li data-n="6"><div class="sg-words"><p>Delete the test line <code>countdown.textContent = nextGardenDay();</code> and type a new function in its place.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="90">  return date;
+</span><span class="ln" data-n="91">}
+</span><mark class="ln" data-n="92">function showCountdown() {
+</mark><mark class="ln" data-n="93">  const left = Math.floor((nextGardenDay() - new Date()) / 1000);
+</mark><mark class="ln" data-n="94">  const days = Math.floor(left / 86400);
+</mark><mark class="ln" data-n="95">  const hours = Math.floor(left / 3600) % 24;
+</mark><mark class="ln" data-n="96">  const minutes = Math.floor(left / 60) % 60;
+</mark><mark class="ln" data-n="97">  const seconds = left % 60;
+</mark><mark class="ln" data-n="98">}
+</mark></code></pre></figure></li>
+<li data-n="7"><div class="sg-words"><p>Above the last <code>}</code>, type the message.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="96">  const minutes = Math.floor(left / 60) % 60;
+</span><span class="ln" data-n="97">  const seconds = left % 60;
+</span><mark class="ln" data-n="98">  countdown.textContent = "Next garden day in " + days + " d " + hours + " h " + minutes + " min " + seconds + " s";
+</mark><span class="ln" data-n="99">}
+</span></code></pre></figure></li>
+<li data-n="8"><div class="sg-words"><p>Under the function, type a line that starts it.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="98">  countdown.textContent = "Next garden day in " + days + " d " + hours + " h " + minutes + " min " + seconds + " s";
+</span><span class="ln" data-n="99">}
+</span><mark class="ln" data-n="100">showCountdown();
+</mark></code></pre></figure></li>
+<li data-n="9"><div class="sg-words"><p>Press <strong>Run</strong>.</p><p class="sg-note">The time is right, but it does not move. The function ran only once.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/countdown-09-code.webp" alt="The JavaScript code box. Lines 87 to 89 and 92 to 96 are framed: if (date &lt; new Date()) { … const minutes = Math.floor(left / 60) % 60; More new lines are below." width="440" height="462" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/countdown-09-page.webp" alt="The preview. The line under the white box says: Next garden day in 2 d 22 h 44 min, and some seconds." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Make it tick</h2>
+<ol class="sg-steps sg-steps--code" start="10">
+<li data-n="10"><div class="sg-words"><p>At the end, type one more line.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="99">}
+</span><span class="ln" data-n="100">showCountdown();
+</span><mark class="ln" data-n="101">setInterval(showCountdown, 1000);
+</mark></code></pre></figure></li>
+<li data-n="11"><div class="sg-words"><p>Press <strong>Run</strong> and watch the seconds.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/countdown-11-code.webp" alt="The JavaScript code box. Line 101 is framed: setInterval(showCountdown, 1000);" width="440" height="179" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/countdown-11-page.webp" alt="The preview. The countdown shows fewer seconds than before." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>date.getDate() + 6 - date.getDay()</code> moves the date forward to Saturday. On Wednesday, <code>6 - 3</code> is 3 days. If the month ends, JavaScript goes on to the next month by itself.</li><li><code>setHours(9, 0, 0, 0)</code> sets the time to 9 o'clock exactly: hours, minutes, seconds and thousandths of a second.</li><li><code>return</code> gives the answer back to the line that asked for it.</li><li>When you take one date away from another, you get <strong>milliseconds</strong>. There are 1000 in a second, so the code divides by 1000.</li><li>A day has 86,400 seconds and an hour has 3600. <code>Math.floor</code> rounds down to a whole number.</li><li><code>%</code> gives what is left after a division. <code>70 % 60</code> is 10, because 70 seconds is 1 minute and 10 seconds.</li><li><code>setInterval(showCountdown, 1000)</code> runs the function again every 1000 milliseconds. There are no brackets after the name, because the timer starts it, not you.</li></ul>
+<h2>The JavaScript of this section</h2>
+<p>Compare it with yours. The complete HTML, CSS and JavaScript are in <a href="make-your-website-interactive-finish-and-challenges.html">Section 10</a>.</p>
+<figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="81">// Countdown
+</span><span class="ln" data-n="82">const countdown = document.querySelector("#countdown");
+</span><span class="ln" data-n="83">function nextGardenDay() {
+</span><span class="ln" data-n="84">  const date = new Date();
+</span><span class="ln" data-n="85">  date.setDate(date.getDate() + 6 - date.getDay());
+</span><span class="ln" data-n="86">  date.setHours(9, 0, 0, 0);
+</span><span class="ln" data-n="87">  if (date &lt; new Date()) {
+</span><span class="ln" data-n="88">    date.setDate(date.getDate() + 7);
+</span><span class="ln" data-n="89">  }
+</span><span class="ln" data-n="90">  return date;
+</span><span class="ln" data-n="91">}
+</span><span class="ln" data-n="92">function showCountdown() {
+</span><span class="ln" data-n="93">  const left = Math.floor((nextGardenDay() - new Date()) / 1000);
+</span><span class="ln" data-n="94">  const days = Math.floor(left / 86400);
+</span><span class="ln" data-n="95">  const hours = Math.floor(left / 3600) % 24;
+</span><span class="ln" data-n="96">  const minutes = Math.floor(left / 60) % 60;
+</span><span class="ln" data-n="97">  const seconds = left % 60;
+</span><span class="ln" data-n="98">  countdown.textContent = "Next garden day in " + days + " d " + hours + " h " + minutes + " min " + seconds + " s";
+</span><span class="ln" data-n="99">}
+</span><span class="ln" data-n="100">showCountdown();
+</span><span class="ln" data-n="101">setInterval(showCountdown, 1000);
+</span></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>You see <code>NaN</code></td><td>It is short for “not a number”. Check the names and the brackets in the first line of <code>showCountdown</code>.</td></tr><tr><td>The countdown does not move</td><td>Write <code>setInterval(showCountdown, 1000)</code>, not <code>setInterval(showCountdown(), 1000)</code>.</td></tr><tr><td>The time is a little different from ours</td><td>That is correct. Yours counts from now.</td></tr></tbody></table></div>

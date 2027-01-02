@@ -1,0 +1,145 @@
+<h2>You will add</h2>
+<ul><li>A list that shows where each plant grows</li><li>A search box that works while you type</li><li>A message with the number of results</li></ul>
+<p>Course lessons that match: <a href="../js-course/reading-an-input-box.html">Reading an Input Box</a>, <a href="../js-course/looping-through-an-array.html">Looping Through an Array</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photos are missing, press <strong>Open ZIP</strong> and choose your last ZIP.</p></aside>
+<h2>Make the list</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Add a link to the menu, above the link to <strong>Visit us</strong>.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="14">  &lt;a href="#what"&gt;What we do&lt;/a&gt;
+</span><span class="ln" data-n="15">  &lt;a href="#photos"&gt;Photos&lt;/a&gt;
+</span><mark class="ln" data-n="16">  &lt;a href="#plants"&gt;Plants&lt;/a&gt;
+</mark><span class="ln" data-n="17">  &lt;a href="#visit"&gt;Visit us&lt;/a&gt;
+</span><span class="ln" data-n="18">&lt;/nav&gt;
+</span></code></pre></figure></li>
+<li data-n="2"><div class="sg-words"><p>Above the heading <strong>Visit us</strong>, type a heading, a search box and an empty paragraph.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="59">  &lt;button type="button" id="next"&gt;Next&lt;/button&gt;
+</span><span class="ln" data-n="60">&lt;/div&gt;
+</span><mark class="ln" data-n="61">&lt;h2 id="plants"&gt;Plant finder&lt;/h2&gt;
+</mark><mark class="ln" data-n="62">&lt;label for="search"&gt;Type the name of a plant&lt;/label&gt;
+</mark><mark class="ln" data-n="63">&lt;input type="text" id="search"&gt;
+</mark><mark class="ln" data-n="64">&lt;p id="result" aria-live="polite"&gt;&lt;/p&gt;
+</mark><span class="ln" data-n="65">&lt;h2 id="visit"&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="66">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span></code></pre></figure></li>
+<li data-n="3"><div class="sg-words"><p>Under the empty paragraph, type the list.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="63">&lt;input type="text" id="search"&gt;
+</span><span class="ln" data-n="64">&lt;p id="result" aria-live="polite"&gt;&lt;/p&gt;
+</span><mark class="ln" data-n="65">&lt;ul id="plant-list"&gt;
+</mark><mark class="ln" data-n="66">  &lt;li&gt;Beans: bed 1&lt;/li&gt;
+</mark><mark class="ln" data-n="67">  &lt;li&gt;Carrots: bed 2&lt;/li&gt;
+</mark><mark class="ln" data-n="68">  &lt;li&gt;Courgettes: bed 3&lt;/li&gt;
+</mark><mark class="ln" data-n="69">  &lt;li&gt;Garlic: bed 2&lt;/li&gt;
+</mark><mark class="ln" data-n="70">  &lt;li&gt;Lettuce: bed 4&lt;/li&gt;
+</mark><mark class="ln" data-n="71">  &lt;li&gt;Onions: bed 2&lt;/li&gt;
+</mark><mark class="ln" data-n="72">  &lt;li&gt;Strawberries: bed 5&lt;/li&gt;
+</mark><mark class="ln" data-n="73">  &lt;li&gt;Tomatoes: bed 1&lt;/li&gt;
+</mark><mark class="ln" data-n="74">&lt;/ul&gt;
+</mark><span class="ln" data-n="75">&lt;h2 id="visit"&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="76">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span></code></pre></figure></li>
+<li data-n="4"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type a rule for labels and a rule for boxes.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="91">  margin: 15px 0;
+</span><span class="ln" data-n="92">}
+</span><mark class="ln" data-n="93">label {
+</mark><mark class="ln" data-n="94">  display: block;
+</mark><mark class="ln" data-n="95">  margin: 15px 0 5px;
+</mark><mark class="ln" data-n="96">  font-weight: bold;
+</mark><mark class="ln" data-n="97">}
+</mark><mark class="ln" data-n="98">input {
+</mark><mark class="ln" data-n="99">  width: 100%;
+</mark><mark class="ln" data-n="100">  box-sizing: border-box;
+</mark><mark class="ln" data-n="101">  padding: 12px;
+</mark><mark class="ln" data-n="102">  font-size: 16px;
+</mark><mark class="ln" data-n="103">  border: 2px solid #2e7d32;
+</mark><mark class="ln" data-n="104">}
+</mark></code></pre></figure></li>
+<li data-n="5"><div class="sg-words"><p>Press <strong>Run</strong> and scroll down to <strong>Plant finder</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/plant-finder-05-code.webp" alt="The CSS code box. Lines 93 to 104 are framed: label { display: block; margin: 15px 0 5px; font-weight: bold; } input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 2px solid #2e7d32; }" width="440" height="371" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/plant-finder-05-page.webp" alt="The preview. The heading Plant finder, a search box and a list of eight plants. Each plant has the number of its bed." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Search the list</h2>
+<ol class="sg-steps sg-steps--code" start="6">
+<li data-n="6"><div class="sg-words"><p>Press the <strong>JavaScript</strong> tab. At the end, leave one empty line and type these lines.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="48">  showPhoto(current - 1);
+</span><span class="ln" data-n="49">});
+</span><mark class="ln" data-n="50"> 
+</mark><mark class="ln" data-n="51">// Plant finder
+</mark><mark class="ln" data-n="52">const search = document.querySelector("#search");
+</mark><mark class="ln" data-n="53">const plants = document.querySelectorAll("#plant-list li");
+</mark><mark class="ln" data-n="54">const result = document.querySelector("#result");
+</mark></code></pre></figure></li>
+<li data-n="7"><div class="sg-words"><p>Under them, type the code that runs each time someone types.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="53">const plants = document.querySelectorAll("#plant-list li");
+</span><span class="ln" data-n="54">const result = document.querySelector("#result");
+</span><mark class="ln" data-n="55">search.addEventListener("input", function () {
+</mark><mark class="ln" data-n="56">  const word = search.value;
+</mark><mark class="ln" data-n="57">  for (const plant of plants) {
+</mark><mark class="ln" data-n="58">    plant.hidden = !plant.textContent.includes(word);
+</mark><mark class="ln" data-n="59">  }
+</mark><mark class="ln" data-n="60">});
+</mark></code></pre></figure></li>
+<li data-n="8"><div class="sg-words"><p>Press <strong>Run</strong>. Type <code>Car</code> in the search box.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/plant-finder-08-code.webp" alt="The JavaScript code box. Lines 50 to 58 are framed: // Plant finder … plant.hidden = !plant.textContent.includes(word); More new lines are below." width="440" height="462" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/plant-finder-08-page.webp" alt="The preview. The search box has the letters Car. The list has one plant: Carrots, bed 2." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="9"><div class="sg-words"><p>Delete the letters and type <code>car</code>, with a small c.</p><p class="sg-note">The list is empty. For the computer, <code>C</code> and <code>c</code> are different letters. People do not expect that.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/plant-finder-09.webp" alt="The preview. The search box has the letters car. There are no plants under it." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Make it friendlier</h2>
+<ol class="sg-steps sg-steps--code" start="10">
+<li data-n="10"><div class="sg-words"><p>Change the line that makes <code>word</code>.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="54">const result = document.querySelector("#result");
+</span><span class="ln" data-n="55">search.addEventListener("input", function () {
+</span><mark class="ln" data-n="56">  const word = search.value.trim().toLowerCase();
+</mark><span class="ln" data-n="57">  for (const plant of plants) {
+</span><span class="ln" data-n="58">    plant.hidden = !plant.textContent.includes(word);
+</span></code></pre></figure></li>
+<li data-n="11"><div class="sg-words"><p>In the line with <code>includes</code>, add <code>.toLowerCase()</code> after <code>textContent</code>.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="56">  const word = search.value.trim().toLowerCase();
+</span><span class="ln" data-n="57">  for (const plant of plants) {
+</span><mark class="ln" data-n="58">    plant.hidden = !plant.textContent.toLowerCase().includes(word);
+</mark><span class="ln" data-n="59">  }
+</span><span class="ln" data-n="60">});
+</span></code></pre></figure></li>
+<li data-n="12"><div class="sg-words"><p>Press <strong>Run</strong> and type <code>car</code> again.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/plant-finder-12-code.webp" alt="The JavaScript code box. Lines 56 and 58 are framed: const word = search.value.trim().toLowerCase(); plant.hidden = !plant.textContent.toLowerCase().includes(word);" width="440" height="371" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/plant-finder-12-page.webp" alt="The preview. The search box has the letters car and the list shows Carrots, bed 2." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Count the results</h2>
+<ol class="sg-steps sg-steps--code" start="13">
+<li data-n="13"><div class="sg-words"><p>Above the line that starts with <code>for</code>, type a counter.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="55">search.addEventListener("input", function () {
+</span><span class="ln" data-n="56">  const word = search.value.trim().toLowerCase();
+</span><mark class="ln" data-n="57">  let found = 0;
+</mark><span class="ln" data-n="58">  for (const plant of plants) {
+</span><span class="ln" data-n="59">    plant.hidden = !plant.textContent.toLowerCase().includes(word);
+</span></code></pre></figure></li>
+<li data-n="14"><div class="sg-words"><p>Under the line with <code>includes</code>, type an <code>if</code> that counts.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="58">  for (const plant of plants) {
+</span><span class="ln" data-n="59">    plant.hidden = !plant.textContent.toLowerCase().includes(word);
+</span><mark class="ln" data-n="60">    if (!plant.hidden) {
+</mark><mark class="ln" data-n="61">      found = found + 1;
+</mark><mark class="ln" data-n="62">    }
+</mark><span class="ln" data-n="63">  }
+</span><span class="ln" data-n="64">});
+</span></code></pre></figure></li>
+<li data-n="15"><div class="sg-words"><p>Under the <code>}</code> that closes the <code>for</code> loop, show the result.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="62">    }
+</span><span class="ln" data-n="63">  }
+</span><mark class="ln" data-n="64">  if (found === 0) {
+</mark><mark class="ln" data-n="65">    result.textContent = "No plants found. Try a different word.";
+</mark><mark class="ln" data-n="66">  } else {
+</mark><mark class="ln" data-n="67">    result.textContent = "Plants found: " + found;
+</mark><mark class="ln" data-n="68">  }
+</mark><span class="ln" data-n="69">});
+</span></code></pre></figure></li>
+<li data-n="16"><div class="sg-words"><p>Press <strong>Run</strong> and type <code>bed 2</code>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/plant-finder-16-code.webp" alt="The JavaScript code box. Lines 57 and 60 to 66 are framed: let found = 0; if (!plant.hidden) { found = found + 1; } } if (found === 0) { result.textContent = &quot;No plants found. Try a different word.&quot;; } else { More new lines are below." width="440" height="462" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/plant-finder-16-page.webp" alt="The preview. The search box has the words bed 2. The message says Plants found: 3, above Carrots, Garlic and Onions." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="17"><div class="sg-words"><p>Type <code>pizza</code>.</p><p class="sg-note">A clear message is better than an empty list.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/plant-finder-17.webp" alt="The preview. The search box has the word pizza. The message says: No plants found. Try a different word." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li>The <code>input</code> event happens each time the text in the box changes.</li><li><code>search.value</code> is the text in the box. <code>trim()</code> removes spaces from both ends. <code>toLowerCase()</code> makes every letter small.</li><li><code>for (const plant of plants)</code> is a <strong>loop</strong>. It does the same job for each plant in the list, one after another.</li><li><code>includes(word)</code> answers <code>true</code> if the word is in the text. The <code>!</code> turns the answer round, so plants that do <strong>not</strong> match are hidden.</li><li>Every text includes an empty word. So when the box is empty, all the plants come back.</li><li><code>&lt;label for="search"&gt;</code> belongs to the box with <code>id="search"</code>. Click the label and the cursor goes to the box.</li></ul>
+<h2>The JavaScript of this section</h2>
+<p>Compare it with yours. The complete HTML, CSS and JavaScript are in <a href="make-your-website-interactive-finish-and-challenges.html">Section 10</a>.</p>
+<figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="51">// Plant finder
+</span><span class="ln" data-n="52">const search = document.querySelector("#search");
+</span><span class="ln" data-n="53">const plants = document.querySelectorAll("#plant-list li");
+</span><span class="ln" data-n="54">const result = document.querySelector("#result");
+</span><span class="ln" data-n="55">search.addEventListener("input", function () {
+</span><span class="ln" data-n="56">  const word = search.value.trim().toLowerCase();
+</span><span class="ln" data-n="57">  let found = 0;
+</span><span class="ln" data-n="58">  for (const plant of plants) {
+</span><span class="ln" data-n="59">    plant.hidden = !plant.textContent.toLowerCase().includes(word);
+</span><span class="ln" data-n="60">    if (!plant.hidden) {
+</span><span class="ln" data-n="61">      found = found + 1;
+</span><span class="ln" data-n="62">    }
+</span><span class="ln" data-n="63">  }
+</span><span class="ln" data-n="64">  if (found === 0) {
+</span><span class="ln" data-n="65">    result.textContent = "No plants found. Try a different word.";
+</span><span class="ln" data-n="66">  } else {
+</span><span class="ln" data-n="67">    result.textContent = "Plants found: " + found;
+</span><span class="ln" data-n="68">  }
+</span><span class="ln" data-n="69">});
+</span></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>Nothing happens when you type</td><td>Look for a red message. Check the word <code>"input"</code> and the <code>#</code> in <code>"#plant-list li"</code>.</td></tr><tr><td>The message always says 0 or 1</td><td><code>let found = 0;</code> must be above the loop, not inside it.</td></tr><tr><td>The list is always empty</td><td>Check that there is a <code>!</code> in front of <code>plant.textContent</code>.</td></tr></tbody></table></div>

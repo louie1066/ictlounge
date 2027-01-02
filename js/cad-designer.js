@@ -310,6 +310,10 @@
       say("Added " + file.name + ": " + got.shape.size.map(function (v) { return round(v, 1); }).join(" × ") + " mm." + (got.filled ? " It had gaps in its surface, and these were closed. Check that it looks right." : ""));
     }).catch(function (e) { window.console.warn(e); say(STL_PROBLEMS[e.message] || STL_PROBLEMS.file, true); });
   }
+  function receive() {                    // a model sent here by the Image to STL tool (js/cad-handoff.js)
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    window.CadHandoff.take().then(function (m) { if (m) { addStl(new File([m.buffer], m.name)); } }).catch(function (e) { window.console.warn(e); say("The model could not be passed on. Download the STL file, then use File and Open here.", true); });
+  }
   function loadFonts(list) {
     return Promise.all(core.fontsNeeded(list).map(function (name) {
       return fetch(new URL("cad-fonts/" + name + ".json", VENDOR)).then(function (r) { if (!r.ok) { throw new Error("font"); } return r.json(); }).then(function (d) { core.fonts[name] = d; });
@@ -668,6 +672,7 @@
       shapeButtons();
       load([], title, plate);
       say("Press a shape to begin.");
+      if (!host && window.CadHandoff && window.location.hash === window.CadHandoff.HASH) { receive(); }
       if (host) {
         host.ready({ core: core, view: view, say: say, load: load, loadFonts: loadFonts, leave: function () { endDraw(false); if (stage.classList.contains("c3--full")) { setFull(false); } },
           design: function () { return { name: title, plate: plate, shapes: shapes, meshes: core.saveMeshes(shapes) }; } });

@@ -1,6 +1,6 @@
 <h2>You will add</h2>
-<ul><li>A link to a page about community gardens</li><li>A link to a map</li></ul>
-<p>Course lessons that match: <a href="../html-course/adding-links.html">Your First Link</a>.</p>
+<ul><li>A link to a page about community gardens</li><li>A link to a map</li><li>A link that jumps down to <strong>Visit us</strong></li></ul>
+<p>Course lessons that match: <a href="../html-course/adding-links.html">Your First Link</a>, <a href="../html-course/jump-links.html">Jump to a Part of the Same Page</a>.</p>
 <aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photo is missing, press <strong>Choose files</strong> and add <code>garden.jpg</code> again.</p></aside>
 <h2>Build it</h2>
 <ol class="sg-steps sg-steps--code" start="1">
@@ -19,9 +19,23 @@
 </span><span class="ln" data-n="17">&lt;/html&gt;
 </span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/hyperlinks-04.webp" alt="The HTML code box. Line 15 is framed: &lt;p&gt;&lt;a href=&quot;https://www.openstreetmap.org/&quot;&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;" width="440" height="299" loading="lazy" decoding="async"></div></li>
 <li data-n="5"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/hyperlinks-05-code.webp" alt="The HTML code box. Line 15 is framed: &lt;p&gt;&lt;a href=&quot;https://www.openstreetmap.org/&quot;&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;" width="440" height="299" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/hyperlinks-05-page.webp" alt="The preview. The new link, Find us on the map, at the bottom of the page." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="6"><div class="sg-words"><p>In the heading <code>Visit us</code>, type a space and <code>id="visit"</code> after <code>&lt;h2</code>.</p><p class="sg-note">This gives the heading a name, so that a link can find it.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="11">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span><span class="ln" data-n="12">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</span><mark class="ln" data-n="13">&lt;h2 id="visit"&gt;Visit us&lt;/h2&gt;
+</mark><span class="ln" data-n="14">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><span class="ln" data-n="15">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/hyperlinks-06.webp" alt="The HTML code box. Line 13 is framed: &lt;h2 id=&quot;visit&quot;&gt;Visit us&lt;/h2&gt;" width="440" height="338" loading="lazy" decoding="async"></div></li>
+<li data-n="7"><div class="sg-words"><p>Under the welcome text, type a link to that name.</p><p class="sg-note">Do not forget the <code>#</code> before <code>visit</code>.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="8">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
+</span><span class="ln" data-n="9">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
+</span><mark class="ln" data-n="10">&lt;p&gt;&lt;a href="#visit"&gt;Plan your visit&lt;/a&gt;&lt;/p&gt;
+</mark><span class="ln" data-n="11">&lt;h2&gt;What we do&lt;/h2&gt;
+</span><span class="ln" data-n="12">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/hyperlinks-07.webp" alt="The HTML code box. Line 10 is framed: &lt;p&gt;&lt;a href=&quot;#visit&quot;&gt;Plan your visit&lt;/a&gt;&lt;/p&gt;" width="440" height="362" loading="lazy" decoding="async"></div></li>
+<li data-n="8"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/hyperlinks-08-code.webp" alt="The HTML code box. Lines 10 and 14 are framed: &lt;p&gt;&lt;a href=&quot;#visit&quot;&gt;Plan your visit&lt;/a&gt;&lt;/p&gt; &lt;h2 id=&quot;visit&quot;&gt;Visit us&lt;/h2&gt;" width="440" height="471" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/hyperlinks-08-page.webp" alt="The preview. The new link, Plan your visit, under the welcome text." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="9"><div class="sg-words"><p>Click <strong>Plan your visit</strong> in the preview.</p><p class="sg-note">The page moves down to show <strong>Visit us</strong>. Your page is still short, so it may move only a little, or not at all. You will try the link again in Section 12, when the page is longer.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/hyperlinks-09.webp" alt="The preview. The page has moved down, so that the heading Visit us and the text under it are in view." width="434" height="588" loading="lazy" decoding="async"></div></li>
 </ol>
 <h2>What the code does</h2>
-<ul><li><code>&lt;a&gt;</code> makes a link. The letter stands for <strong>anchor</strong>.</li><li><code>href</code> is the address that the link goes to. For another website, type the full address, starting with <code>https://</code>.</li><li>The words between <code>&lt;a&gt;</code> and <code>&lt;/a&gt;</code> are what people click. Use words that say where the link goes, not “click here”.</li><li>The garden is not a real place, so the map link opens the front page of OpenStreetMap, a free map of the world. On your own website, link to your real address.</li></ul>
+<ul><li><code>&lt;a&gt;</code> makes a link. The letter stands for <strong>anchor</strong>.</li><li><code>href</code> is the address that the link goes to. For another website, type the full address, starting with <code>https://</code>.</li><li><code>id="visit"</code> gives one element a name. Use each name only once on a page. <code>href="#visit"</code> is a <strong>jump link</strong>: it goes to the element with that name. Visitors can find what they need without scrolling.</li><li>The words between <code>&lt;a&gt;</code> and <code>&lt;/a&gt;</code> are what people click. Use words that say where the link goes, not “click here”.</li><li>The garden is not a real place, so the map link opens the front page of OpenStreetMap, a free map of the world. On your own website, link to your real address.</li></ul>
 <h2>Your code so far</h2>
 <p>The highlighted lines are new in this section.</p>
 <figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">&lt;!DOCTYPE html&gt;
@@ -33,14 +47,15 @@
 </span><span class="ln" data-n="7">&lt;h1&gt;Green Corner Garden&lt;/h1&gt;
 </span><span class="ln" data-n="8">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
 </span><span class="ln" data-n="9">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
-</span><span class="ln" data-n="10">&lt;h2&gt;What we do&lt;/h2&gt;
-</span><span class="ln" data-n="11">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
-</span><mark class="ln" data-n="12">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
-</mark><span class="ln" data-n="13">&lt;h2&gt;Visit us&lt;/h2&gt;
-</span><span class="ln" data-n="14">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
-</span><mark class="ln" data-n="15">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
-</mark><span class="ln" data-n="16">&lt;/body&gt;
-</span><span class="ln" data-n="17">&lt;/html&gt;
+</span><mark class="ln" data-n="10">&lt;p&gt;&lt;a href="#visit"&gt;Plan your visit&lt;/a&gt;&lt;/p&gt;
+</mark><span class="ln" data-n="11">&lt;h2&gt;What we do&lt;/h2&gt;
+</span><span class="ln" data-n="12">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span><mark class="ln" data-n="13">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</mark><mark class="ln" data-n="14">&lt;h2 id="visit"&gt;Visit us&lt;/h2&gt;
+</mark><span class="ln" data-n="15">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><mark class="ln" data-n="16">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</mark><span class="ln" data-n="17">&lt;/body&gt;
+</span><span class="ln" data-n="18">&lt;/html&gt;
 </span></code></pre></figure>
 <h2>If something goes wrong</h2>
-<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The link goes to the wrong place</td><td>Compare every character of the address with the guide.</td></tr><tr><td>Half of the page has become a link</td><td>The end tag <code>&lt;/a&gt;</code> is missing.</td></tr><tr><td>Nothing opens</td><td>Your browser may have blocked the new tab. Look for a message near the address bar.</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The link goes to the wrong place</td><td>Compare every character of the address with the guide.</td></tr><tr><td>Half of the page has become a link</td><td>The end tag <code>&lt;/a&gt;</code> is missing.</td></tr><tr><td>Nothing opens</td><td>Your browser may have blocked the new tab. Look for a message near the address bar.</td></tr><tr><td><strong>Plan your visit</strong> does not jump</td><td>The two names must match: <code>href="#visit"</code> in the link and <code>id="visit"</code> in the heading. Only the link has a <code>#</code>.</td></tr></tbody></table></div>

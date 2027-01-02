@@ -1,0 +1,357 @@
+<h2>In this section</h2>
+<ul><li>Nothing new. You check your code, test the page and save it. Then you build something without steps</li></ul>
+<h2>The complete code</h2>
+<p>Your code should look like this. Small differences in the words are fine, because it is your website.</p>
+<figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">&lt;!DOCTYPE html&gt;
+</span><span class="ln" data-n="2">&lt;html lang="en"&gt;
+</span><span class="ln" data-n="3">&lt;head&gt;
+</span><span class="ln" data-n="4">&lt;meta charset="utf-8"&gt;
+</span><span class="ln" data-n="5">&lt;meta name="description" content="A friendly community garden, open to everyone on Saturdays."&gt;
+</span><span class="ln" data-n="6">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+</span><span class="ln" data-n="7">&lt;title&gt;Green Corner Garden&lt;/title&gt;
+</span><span class="ln" data-n="8">&lt;/head&gt;
+</span><span class="ln" data-n="9">&lt;body&gt;
+</span><span class="ln" data-n="10">&lt;div class="page"&gt;
+</span><span class="ln" data-n="11">&lt;h1&gt;Green Corner Garden&lt;/h1&gt;
+</span><span class="ln" data-n="12">&lt;button type="button" id="menu-button" aria-expanded="false"&gt;Menu&lt;/button&gt;
+</span><span class="ln" data-n="13">&lt;nav id="menu"&gt;
+</span><span class="ln" data-n="14">  &lt;a href="#what"&gt;What we do&lt;/a&gt;
+</span><span class="ln" data-n="15">  &lt;a href="#photos"&gt;Photos&lt;/a&gt;
+</span><span class="ln" data-n="16">  &lt;a href="#plants"&gt;Plants&lt;/a&gt;
+</span><span class="ln" data-n="17">  &lt;a href="#visit"&gt;Visit us&lt;/a&gt;
+</span><span class="ln" data-n="18">  &lt;a href="#book"&gt;Book&lt;/a&gt;
+</span><span class="ln" data-n="19">&lt;/nav&gt;
+</span><span class="ln" data-n="20">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
+</span><span class="ln" data-n="21">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
+</span><span class="ln" data-n="22">&lt;button type="button" id="more-button"&gt;Read more&lt;/button&gt;
+</span><span class="ln" data-n="23">&lt;p id="more-text" hidden&gt;We started in 2015 with one raised bed. Now we have twelve beds, a shed and a small pond.&lt;/p&gt;
+</span><span class="ln" data-n="24">&lt;p&gt;&lt;a href="#visit"&gt;Plan your visit&lt;/a&gt;&lt;/p&gt;
+</span><span class="ln" data-n="25">&lt;h2 id="what"&gt;What we do&lt;/h2&gt;
+</span><span class="ln" data-n="26">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span><span class="ln" data-n="27">&lt;div class="cards"&gt;
+</span><span class="ln" data-n="28">  &lt;div class="card"&gt;
+</span><span class="ln" data-n="29">    &lt;h3&gt;Grow&lt;/h3&gt;
+</span><span class="ln" data-n="30">    &lt;p&gt;Plant seeds and watch them grow.&lt;/p&gt;
+</span><span class="ln" data-n="31">  &lt;/div&gt;
+</span><span class="ln" data-n="32">  &lt;div class="card"&gt;
+</span><span class="ln" data-n="33">    &lt;h3&gt;Share&lt;/h3&gt;
+</span><span class="ln" data-n="34">    &lt;p&gt;Take home fresh vegetables.&lt;/p&gt;
+</span><span class="ln" data-n="35">  &lt;/div&gt;
+</span><span class="ln" data-n="36">  &lt;div class="card"&gt;
+</span><span class="ln" data-n="37">    &lt;h3&gt;Learn&lt;/h3&gt;
+</span><span class="ln" data-n="38">    &lt;p&gt;Get tips from our gardeners.&lt;/p&gt;
+</span><span class="ln" data-n="39">  &lt;/div&gt;
+</span><span class="ln" data-n="40">&lt;/div&gt;
+</span><span class="ln" data-n="41">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</span><span class="ln" data-n="42">&lt;h2 id="photos"&gt;Photos&lt;/h2&gt;
+</span><span class="ln" data-n="43">&lt;div id="gallery"&gt;
+</span><span class="ln" data-n="44">  &lt;figure&gt;
+</span><span class="ln" data-n="45">    &lt;img src="harvest.jpg" alt="A wooden basket of tomatoes, onions and other vegetables"&gt;
+</span><span class="ln" data-n="46">    &lt;figcaption&gt;Our harvest in August&lt;/figcaption&gt;
+</span><span class="ln" data-n="47">  &lt;/figure&gt;
+</span><span class="ln" data-n="48">  &lt;figure hidden&gt;
+</span><span class="ln" data-n="49">    &lt;img src="strawberries.jpg" alt="A red strawberry and two green ones on a plant"&gt;
+</span><span class="ln" data-n="50">    &lt;figcaption&gt;Strawberries in June&lt;/figcaption&gt;
+</span><span class="ln" data-n="51">  &lt;/figure&gt;
+</span><span class="ln" data-n="52">  &lt;figure hidden&gt;
+</span><span class="ln" data-n="53">    &lt;img src="sunflower.jpg" alt="A bee flying to an orange sunflower"&gt;
+</span><span class="ln" data-n="54">    &lt;figcaption&gt;A visitor in July&lt;/figcaption&gt;
+</span><span class="ln" data-n="55">  &lt;/figure&gt;
+</span><span class="ln" data-n="56">&lt;/div&gt;
+</span><span class="ln" data-n="57">&lt;div class="gallery-buttons"&gt;
+</span><span class="ln" data-n="58">  &lt;button type="button" id="previous"&gt;Previous&lt;/button&gt;
+</span><span class="ln" data-n="59">  &lt;span id="photo-number" aria-live="polite"&gt;Photo 1 of 3&lt;/span&gt;
+</span><span class="ln" data-n="60">  &lt;button type="button" id="next"&gt;Next&lt;/button&gt;
+</span><span class="ln" data-n="61">&lt;/div&gt;
+</span><span class="ln" data-n="62">&lt;h2 id="plants"&gt;Plant finder&lt;/h2&gt;
+</span><span class="ln" data-n="63">&lt;label for="search"&gt;Type the name of a plant&lt;/label&gt;
+</span><span class="ln" data-n="64">&lt;input type="text" id="search"&gt;
+</span><span class="ln" data-n="65">&lt;p id="result" aria-live="polite"&gt;&lt;/p&gt;
+</span><span class="ln" data-n="66">&lt;ul id="plant-list"&gt;
+</span><span class="ln" data-n="67">  &lt;li&gt;Beans: bed 1&lt;/li&gt;
+</span><span class="ln" data-n="68">  &lt;li&gt;Carrots: bed 2&lt;/li&gt;
+</span><span class="ln" data-n="69">  &lt;li&gt;Courgettes: bed 3&lt;/li&gt;
+</span><span class="ln" data-n="70">  &lt;li&gt;Garlic: bed 2&lt;/li&gt;
+</span><span class="ln" data-n="71">  &lt;li&gt;Lettuce: bed 4&lt;/li&gt;
+</span><span class="ln" data-n="72">  &lt;li&gt;Onions: bed 2&lt;/li&gt;
+</span><span class="ln" data-n="73">  &lt;li&gt;Strawberries: bed 5&lt;/li&gt;
+</span><span class="ln" data-n="74">  &lt;li&gt;Tomatoes: bed 1&lt;/li&gt;
+</span><span class="ln" data-n="75">&lt;/ul&gt;
+</span><span class="ln" data-n="76">&lt;h2 id="visit"&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="77">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><span class="ln" data-n="78">&lt;p id="open-today"&gt;&lt;/p&gt;
+</span><span class="ln" data-n="79">&lt;p id="countdown"&gt;&lt;/p&gt;
+</span><span class="ln" data-n="80">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</span><span class="ln" data-n="81">&lt;h2 id="book"&gt;Book a visit&lt;/h2&gt;
+</span><span class="ln" data-n="82">&lt;form id="visit-form" novalidate&gt;
+</span><span class="ln" data-n="83">  &lt;label for="visitor"&gt;Your name&lt;/label&gt;
+</span><span class="ln" data-n="84">  &lt;input type="text" id="visitor" autocomplete="name"&gt;
+</span><span class="ln" data-n="85">  &lt;label for="people"&gt;How many people? (1 to 10)&lt;/label&gt;
+</span><span class="ln" data-n="86">  &lt;input type="number" id="people"&gt;
+</span><span class="ln" data-n="87">  &lt;button&gt;Check my booking&lt;/button&gt;
+</span><span class="ln" data-n="88">  &lt;p id="form-message" role="status"&gt;&lt;/p&gt;
+</span><span class="ln" data-n="89">&lt;/form&gt;
+</span><span class="ln" data-n="90">&lt;footer&gt;&amp;copy; &lt;span id="year"&gt;&lt;/span&gt; Green Corner Garden&lt;/footer&gt;
+</span><span class="ln" data-n="91">&lt;/div&gt;
+</span><span class="ln" data-n="92">&lt;/body&gt;
+</span><span class="ln" data-n="93">&lt;/html&gt;
+</span></code></pre></figure>
+<figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">h1, h2 {
+</span><span class="ln" data-n="2">  text-align: center;
+</span><span class="ln" data-n="3">}
+</span><span class="ln" data-n="4">body {
+</span><span class="ln" data-n="5">  background-color: #f1f8e9;
+</span><span class="ln" data-n="6">  color: #263238;
+</span><span class="ln" data-n="7">  margin: 0 20px;
+</span><span class="ln" data-n="8">}
+</span><span class="ln" data-n="9">h1 {
+</span><span class="ln" data-n="10">  background-color: #2e7d32;
+</span><span class="ln" data-n="11">  color: white;
+</span><span class="ln" data-n="12">  margin: 0;
+</span><span class="ln" data-n="13">  padding: 20px;
+</span><span class="ln" data-n="14">}
+</span><span class="ln" data-n="15">a {
+</span><span class="ln" data-n="16">  color: #1b5e20;
+</span><span class="ln" data-n="17">}
+</span><span class="ln" data-n="18">img {
+</span><span class="ln" data-n="19">  display: block;
+</span><span class="ln" data-n="20">  margin: 20px auto;
+</span><span class="ln" data-n="21">  width: 100%;
+</span><span class="ln" data-n="22">  height: auto;
+</span><span class="ln" data-n="23">}
+</span><span class="ln" data-n="24">h2 {
+</span><span class="ln" data-n="25">  margin: 30px 0 10px;
+</span><span class="ln" data-n="26">}
+</span><span class="ln" data-n="27">.page {
+</span><span class="ln" data-n="28">  max-width: 800px;
+</span><span class="ln" data-n="29">  margin: 0 auto;
+</span><span class="ln" data-n="30">}
+</span><span class="ln" data-n="31">.card {
+</span><span class="ln" data-n="32">  background-color: white;
+</span><span class="ln" data-n="33">  padding: 15px;
+</span><span class="ln" data-n="34">  flex: 1;
+</span><span class="ln" data-n="35">}
+</span><span class="ln" data-n="36">.cards {
+</span><span class="ln" data-n="37">  display: flex;
+</span><span class="ln" data-n="38">  gap: 20px;
+</span><span class="ln" data-n="39">}
+</span><span class="ln" data-n="40">@media (max-width: 600px) {
+</span><span class="ln" data-n="41">  .cards {
+</span><span class="ln" data-n="42">    flex-direction: column;
+</span><span class="ln" data-n="43">  }
+</span><span class="ln" data-n="44">}
+</span><span class="ln" data-n="45">footer {
+</span><span class="ln" data-n="46">  text-align: center;
+</span><span class="ln" data-n="47">  padding: 20px;
+</span><span class="ln" data-n="48">}
+</span><span class="ln" data-n="49">button {
+</span><span class="ln" data-n="50">  background-color: #2e7d32;
+</span><span class="ln" data-n="51">  color: white;
+</span><span class="ln" data-n="52">  border: none;
+</span><span class="ln" data-n="53">  border-radius: 6px;
+</span><span class="ln" data-n="54">  padding: 12px 20px;
+</span><span class="ln" data-n="55">  font-size: 16px;
+</span><span class="ln" data-n="56">  cursor: pointer;
+</span><span class="ln" data-n="57">}
+</span><span class="ln" data-n="58">#menu {
+</span><span class="ln" data-n="59">  display: flex;
+</span><span class="ln" data-n="60">  justify-content: center;
+</span><span class="ln" data-n="61">  gap: 20px;
+</span><span class="ln" data-n="62">  padding: 15px;
+</span><span class="ln" data-n="63">  background-color: #c8e6c9;
+</span><span class="ln" data-n="64">}
+</span><span class="ln" data-n="65">#menu-button {
+</span><span class="ln" data-n="66">  display: none;
+</span><span class="ln" data-n="67">}
+</span><span class="ln" data-n="68">@media (max-width: 600px) {
+</span><span class="ln" data-n="69">  #menu-button {
+</span><span class="ln" data-n="70">    display: block;
+</span><span class="ln" data-n="71">    width: 100%;
+</span><span class="ln" data-n="72">    margin-top: 10px;
+</span><span class="ln" data-n="73">  }
+</span><span class="ln" data-n="74">  #menu {
+</span><span class="ln" data-n="75">    display: none;
+</span><span class="ln" data-n="76">    flex-direction: column;
+</span><span class="ln" data-n="77">  }
+</span><span class="ln" data-n="78">  #menu.open {
+</span><span class="ln" data-n="79">    display: flex;
+</span><span class="ln" data-n="80">  }
+</span><span class="ln" data-n="81">}
+</span><span class="ln" data-n="82">figure {
+</span><span class="ln" data-n="83">  margin: 0;
+</span><span class="ln" data-n="84">  text-align: center;
+</span><span class="ln" data-n="85">}
+</span><span class="ln" data-n="86">.gallery-buttons {
+</span><span class="ln" data-n="87">  display: flex;
+</span><span class="ln" data-n="88">  justify-content: center;
+</span><span class="ln" data-n="89">  align-items: center;
+</span><span class="ln" data-n="90">  gap: 15px;
+</span><span class="ln" data-n="91">  margin: 15px 0;
+</span><span class="ln" data-n="92">}
+</span><span class="ln" data-n="93">label {
+</span><span class="ln" data-n="94">  display: block;
+</span><span class="ln" data-n="95">  margin: 15px 0 5px;
+</span><span class="ln" data-n="96">  font-weight: bold;
+</span><span class="ln" data-n="97">}
+</span><span class="ln" data-n="98">input {
+</span><span class="ln" data-n="99">  width: 100%;
+</span><span class="ln" data-n="100">  box-sizing: border-box;
+</span><span class="ln" data-n="101">  padding: 12px;
+</span><span class="ln" data-n="102">  font-size: 16px;
+</span><span class="ln" data-n="103">  border: 2px solid #2e7d32;
+</span><span class="ln" data-n="104">}
+</span><span class="ln" data-n="105">#open-today {
+</span><span class="ln" data-n="106">  background-color: white;
+</span><span class="ln" data-n="107">  border-left: 6px solid #2e7d32;
+</span><span class="ln" data-n="108">  padding: 15px;
+</span><span class="ln" data-n="109">  font-weight: bold;
+</span><span class="ln" data-n="110">}
+</span><span class="ln" data-n="111">#visit-form button {
+</span><span class="ln" data-n="112">  margin-top: 15px;
+</span><span class="ln" data-n="113">}
+</span><span class="ln" data-n="114">#form-message {
+</span><span class="ln" data-n="115">  font-weight: bold;
+</span><span class="ln" data-n="116">}
+</span><span class="ln" data-n="117">a:focus-visible, button:focus-visible, input:focus-visible {
+</span><span class="ln" data-n="118">  outline: 4px solid #d84315;
+</span><span class="ln" data-n="119">  outline-offset: 3px;
+</span><span class="ln" data-n="120">}
+</span></code></pre></figure>
+<figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">// Year in the footer
+</span><span class="ln" data-n="2">document.querySelector("#year").textContent = new Date().getFullYear();
+</span><span class="ln" data-n="3"> 
+</span><span class="ln" data-n="4">// Read more button
+</span><span class="ln" data-n="5">const moreButton = document.querySelector("#more-button");
+</span><span class="ln" data-n="6">const moreText = document.querySelector("#more-text");
+</span><span class="ln" data-n="7">moreButton.addEventListener("click", function () {
+</span><span class="ln" data-n="8">  moreText.hidden = !moreText.hidden;
+</span><span class="ln" data-n="9">  if (moreText.hidden) {
+</span><span class="ln" data-n="10">    moreButton.textContent = "Read more";
+</span><span class="ln" data-n="11">  } else {
+</span><span class="ln" data-n="12">    moreButton.textContent = "Show less";
+</span><span class="ln" data-n="13">  }
+</span><span class="ln" data-n="14">});
+</span><span class="ln" data-n="15"> 
+</span><span class="ln" data-n="16">// Phone menu
+</span><span class="ln" data-n="17">const menuButton = document.querySelector("#menu-button");
+</span><span class="ln" data-n="18">const menu = document.querySelector("#menu");
+</span><span class="ln" data-n="19">menuButton.addEventListener("click", function () {
+</span><span class="ln" data-n="20">  const isOpen = menu.classList.toggle("open");
+</span><span class="ln" data-n="21">  menuButton.setAttribute("aria-expanded", isOpen);
+</span><span class="ln" data-n="22">});
+</span><span class="ln" data-n="23">menu.addEventListener("click", function () {
+</span><span class="ln" data-n="24">  menu.classList.remove("open");
+</span><span class="ln" data-n="25">  menuButton.setAttribute("aria-expanded", false);
+</span><span class="ln" data-n="26">});
+</span><span class="ln" data-n="27"> 
+</span><span class="ln" data-n="28">// Photo gallery
+</span><span class="ln" data-n="29">const photos = document.querySelectorAll("#gallery figure");
+</span><span class="ln" data-n="30">const photoNumber = document.querySelector("#photo-number");
+</span><span class="ln" data-n="31">let current = 0;
+</span><span class="ln" data-n="32">function showPhoto(number) {
+</span><span class="ln" data-n="33">  if (number === photos.length) {
+</span><span class="ln" data-n="34">    number = 0;
+</span><span class="ln" data-n="35">  }
+</span><span class="ln" data-n="36">  if (number &lt; 0) {
+</span><span class="ln" data-n="37">    number = photos.length - 1;
+</span><span class="ln" data-n="38">  }
+</span><span class="ln" data-n="39">  photos[current].hidden = true;
+</span><span class="ln" data-n="40">  current = number;
+</span><span class="ln" data-n="41">  photos[current].hidden = false;
+</span><span class="ln" data-n="42">  photoNumber.textContent = "Photo " + (current + 1) + " of " + photos.length;
+</span><span class="ln" data-n="43">}
+</span><span class="ln" data-n="44">document.querySelector("#next").addEventListener("click", function () {
+</span><span class="ln" data-n="45">  showPhoto(current + 1);
+</span><span class="ln" data-n="46">});
+</span><span class="ln" data-n="47">document.querySelector("#previous").addEventListener("click", function () {
+</span><span class="ln" data-n="48">  showPhoto(current - 1);
+</span><span class="ln" data-n="49">});
+</span><span class="ln" data-n="50"> 
+</span><span class="ln" data-n="51">// Plant finder
+</span><span class="ln" data-n="52">const search = document.querySelector("#search");
+</span><span class="ln" data-n="53">const plants = document.querySelectorAll("#plant-list li");
+</span><span class="ln" data-n="54">const result = document.querySelector("#result");
+</span><span class="ln" data-n="55">search.addEventListener("input", function () {
+</span><span class="ln" data-n="56">  const word = search.value.trim().toLowerCase();
+</span><span class="ln" data-n="57">  let found = 0;
+</span><span class="ln" data-n="58">  for (const plant of plants) {
+</span><span class="ln" data-n="59">    plant.hidden = !plant.textContent.toLowerCase().includes(word);
+</span><span class="ln" data-n="60">    if (!plant.hidden) {
+</span><span class="ln" data-n="61">      found = found + 1;
+</span><span class="ln" data-n="62">    }
+</span><span class="ln" data-n="63">  }
+</span><span class="ln" data-n="64">  if (found === 0) {
+</span><span class="ln" data-n="65">    result.textContent = "No plants found. Try a different word.";
+</span><span class="ln" data-n="66">  } else {
+</span><span class="ln" data-n="67">    result.textContent = "Plants found: " + found;
+</span><span class="ln" data-n="68">  }
+</span><span class="ln" data-n="69">});
+</span><span class="ln" data-n="70"> 
+</span><span class="ln" data-n="71">// Are we open today?
+</span><span class="ln" data-n="72">const openToday = document.querySelector("#open-today");
+</span><span class="ln" data-n="73">const today = new Date().getDay();
+</span><span class="ln" data-n="74">const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+</span><span class="ln" data-n="75">if (today === 6) {
+</span><span class="ln" data-n="76">  openToday.textContent = "We are open today, from 9 am to 1 pm.";
+</span><span class="ln" data-n="77">} else {
+</span><span class="ln" data-n="78">  openToday.textContent = "Today is " + dayNames[today] + ". We are closed. See you on Saturday!";
+</span><span class="ln" data-n="79">}
+</span><span class="ln" data-n="80"> 
+</span><span class="ln" data-n="81">// Countdown
+</span><span class="ln" data-n="82">const countdown = document.querySelector("#countdown");
+</span><span class="ln" data-n="83">function nextGardenDay() {
+</span><span class="ln" data-n="84">  const date = new Date();
+</span><span class="ln" data-n="85">  date.setDate(date.getDate() + 6 - date.getDay());
+</span><span class="ln" data-n="86">  date.setHours(9, 0, 0, 0);
+</span><span class="ln" data-n="87">  if (date &lt; new Date()) {
+</span><span class="ln" data-n="88">    date.setDate(date.getDate() + 7);
+</span><span class="ln" data-n="89">  }
+</span><span class="ln" data-n="90">  return date;
+</span><span class="ln" data-n="91">}
+</span><span class="ln" data-n="92">function showCountdown() {
+</span><span class="ln" data-n="93">  const left = Math.floor((nextGardenDay() - new Date()) / 1000);
+</span><span class="ln" data-n="94">  const days = Math.floor(left / 86400);
+</span><span class="ln" data-n="95">  const hours = Math.floor(left / 3600) % 24;
+</span><span class="ln" data-n="96">  const minutes = Math.floor(left / 60) % 60;
+</span><span class="ln" data-n="97">  const seconds = left % 60;
+</span><span class="ln" data-n="98">  countdown.textContent = "Next garden day in " + days + " d " + hours + " h " + minutes + " min " + seconds + " s";
+</span><span class="ln" data-n="99">}
+</span><span class="ln" data-n="100">showCountdown();
+</span><span class="ln" data-n="101">setInterval(showCountdown, 1000);
+</span><span class="ln" data-n="102"> 
+</span><span class="ln" data-n="103">// Visit form
+</span><span class="ln" data-n="104">const form = document.querySelector("#visit-form");
+</span><span class="ln" data-n="105">const visitorBox = document.querySelector("#visitor");
+</span><span class="ln" data-n="106">const peopleBox = document.querySelector("#people");
+</span><span class="ln" data-n="107">const formMessage = document.querySelector("#form-message");
+</span><span class="ln" data-n="108">form.addEventListener("submit", function (event) {
+</span><span class="ln" data-n="109">  event.preventDefault();
+</span><span class="ln" data-n="110">  const visitor = visitorBox.value.trim();
+</span><span class="ln" data-n="111">  const people = Number(peopleBox.value);
+</span><span class="ln" data-n="112">  if (visitor === "") {
+</span><span class="ln" data-n="113">    formMessage.textContent = "Please type your name.";
+</span><span class="ln" data-n="114">    visitorBox.focus();
+</span><span class="ln" data-n="115">  } else if (people &lt; 1 || people &gt; 10 || !Number.isInteger(people)) {
+</span><span class="ln" data-n="116">    formMessage.textContent = "Please type a whole number from 1 to 10.";
+</span><span class="ln" data-n="117">    peopleBox.focus();
+</span><span class="ln" data-n="118">  } else {
+</span><span class="ln" data-n="119">    formMessage.textContent = "Thank you, " + visitor + "! Number of visitors: " + people + ". This is a practice form, so nothing was sent.";
+</span><span class="ln" data-n="120">  }
+</span><span class="ln" data-n="121">});
+</span></code></pre></figure>
+<h2>Check your website at three sizes</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Press <strong>Full screen</strong>.</p><p class="sg-note">On a phone or tablet, skip to step 6.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/finish-and-challenges-01.webp" alt="The editor fills the screen. The Full screen button now says Exit full screen." width="1440" height="560" loading="lazy" decoding="async"></div></li>
+<li data-n="2"><div class="sg-words"><p>Press <strong>Run</strong>. Then drag the bar to the right for the <strong>phone</strong> size.</p><p class="sg-note">The menu is behind a button. Scroll down and try every part.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/finish-and-challenges-02.webp" alt="The finished site in a preview 375 pixels wide, like a phone, with the Menu button under the heading." width="494" height="1560" loading="lazy" decoding="async"></div></li>
+<li data-n="3"><div class="sg-words"><p>Drag the bar to the left for the <strong>tablet</strong> size.</p><p class="sg-note">The menu is in a row. On a small screen, hold <code>Ctrl</code> and press <code>-</code> (<code>Cmd</code> and <code>-</code> on a Mac) to zoom out and get more room. Press <code>Ctrl</code> and <code>0</code> to go back.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/finish-and-challenges-03.webp" alt="The finished site in a preview 768 pixels wide, like a tablet. The five links of the menu are in a row." width="1005" height="1020" loading="lazy" decoding="async"></div></li>
+<li data-n="4"><div class="sg-words"><p>Drag the bar as far to the left as it goes for the <strong>desktop</strong> size.</p><p class="sg-note">The page stops at 800 pixels and stays in the centre.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/finish-and-challenges-04.webp" alt="The finished site in a wide preview, like a desktop screen. The page is in the centre, with pale green space on both sides." width="1397" height="1260" loading="lazy" decoding="async"></div></li>
+<li data-n="5"><div class="sg-words"><p>Press <strong>Exit full screen</strong>.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/finish-and-challenges-05.webp" alt="The buttons above the code box. The Full screen button has its first name again." width="903" height="114" loading="lazy" decoding="async"></div></li>
+<li data-n="6"><div class="sg-words"><p>Press <strong>Download ZIP</strong> to save the finished website.</p><p class="sg-note">Unzip the file on your computer and double-click <code>index.html</code>. Your website works there too, without the editor.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/finish-and-challenges-06.webp" alt="The buttons above the code box with Download ZIP framed. The message says: Your ZIP file is ready: my-web-page.zip." width="903" height="167" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Five challenges</h2>
+<p>There are no steps here. Save your ZIP first, so that you can always go back. Make one small change at a time and press <strong>Run</strong> after each one.</p>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">Challenge</th><th scope="col">It works when</th><th scope="col">A hint</th></tr></thead><tbody><tr><td><strong>1. One more photo.</strong> Add a fourth photo to the gallery.</td><td>The counter says “of 4” when you click <strong>Next</strong></td><td>Change only the HTML. The first counter text is in the HTML too</td></tr><tr><td><strong>2. Escape.</strong> Close the phone menu with the <code>Esc</code> key.</td><td>The menu closes and the keyboard is on the <strong>Menu</strong> button</td><td>Listen for <code>"keydown"</code> on <code>document</code> and check <code>event.key === "Escape"</code></td></tr><tr><td><strong>3. Open right now?</strong> Show a different message on Saturday before 9 am, during opening time and after 1 pm.</td><td>You have tested all three, without waiting for Saturday</td><td><code>new Date().getHours()</code> gives the hour, from 0 to 23</td></tr><tr><td><strong>4. Email.</strong> Add an email box to the form.</td><td>An address without <code>@</code> gets a clear message</td><td>Use <code>includes("@")</code> with the text in the box</td></tr><tr><td><strong>5. Your own site.</strong> Use these parts on a page about something that you care about.</td><td>A friend can use it on a phone without your help</td><td>Start with one part, such as the gallery</td></tr></tbody></table></div>
+<aside class="sg-play"><h3>No answers here</h3><p>If a challenge does not work, that is normal. Read the red message, test one line at a time and look back at the section with the same idea.</p></aside>
+<h2>Where to go next</h2>
+<ul><li>Learn each idea properly in our free course <a href="../js-course/index.html">JavaScript Basic</a>. Its last project is a quiz game.</li><li>Make bigger websites with <a href="../html-course-2/index.html">HTML and CSS Advanced</a>.</li></ul>
+<p>To put a website on the internet, you upload its files to a <strong>web host</strong>, a company that keeps websites online. Before you publish, check that you may use every photo. Do not share private details, such as a home address. If your real form collects names or email addresses, find out which privacy rules you must follow.</p>
