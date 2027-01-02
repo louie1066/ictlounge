@@ -40,7 +40,7 @@
     {
      "type": "learn",
      "title": "Create, and name the file",
-     "html": "<p><code>tar</code> takes letters that say what to do. <code>-c</code> creates an archive, <code>-z</code> compresses it and <code>-f</code> says that the file name comes next. So <code>f</code> is the last letter.</p>",
+     "html": "<p><code>tar</code> takes letters that say what to do. <code>-c</code> creates an archive, <code>-z</code> compresses it and <code>-f</code> says that the file name comes next. So <code>f</code> is the last letter.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ tar -c replaces a file without asking</strong><p><strong>What is lost:</strong> <code>tar -c</code> writes over a file that already has the archive name, and the old contents are gone for good.</p><p><strong>Do this first:</strong> check the name with <code>ls</code>, and always type the archive name straight after <code>-czf</code>.</p></div>",
      "code": [
       "tar -czf sightings.tar.gz sightings",
       "ls -l"
@@ -693,7 +693,7 @@
       "du -sh * | sort -h",
       "ln -s logs/wednesday.log latest.log"
      ],
-     "hint": "df is for the disks, du for the items. The star means every name in the folder."
+     "hint": "df is for the disks, du for the items. The star means every name in the folder that does not start with a dot."
     },
     {
      "type": "learn",
@@ -969,7 +969,7 @@
     {
      "type": "fill",
      "title": "Fill in the blanks",
-     "ask": "Complete the commands: save two columns of a file, then send the names out of the archive to the screen.",
+     "ask": "Complete the commands: save two columns of a file in out.csv, then list the names in an archive.",
      "code": [
       "cut -d, -f2,3 sightings/march.csv > [[out.csv]]",
       "tar [[-tzf]] request.tar.gz"
@@ -1000,14 +1000,14 @@
       },
       {
        "type": "file_has",
-       "label": "Has the February and March puffin rows",
+       "label": "Has the March puffin row",
        "fail": "Use all three files, for example with *.csv.",
        "path": "request/puffins.csv",
        "text": "2027-03-02,puffin,40,Mei"
       },
       {
        "type": "file_has",
-       "label": "Has all February rows",
+       "label": "Has both February puffin rows",
        "fail": "Use all three files.",
        "path": "request/puffins.csv",
        "text": [

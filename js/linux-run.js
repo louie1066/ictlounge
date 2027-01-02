@@ -839,6 +839,7 @@
       }
       const pkg = this.optional && (this.optional[name] || (this.catalog && this.catalog[name] && name));
       if (pkg && this.sh.interactive) { io.err("Command '" + name + "' not found, but can be installed with:\nsudo apt install " + pkg + "\n"); this.tip = "This program is not installed yet. apt can install it."; return 127; }
+      if (!this.getVar("PATH")) { return this.fail(io, this.who() + name + ": No such file or directory", tip, 127); }
       return this.fail(io, (this.sh.interactive ? "" : this.who()) + name + ": command not found", tip, 127);
     },
     script: function* (node, name, args, io, opts) {

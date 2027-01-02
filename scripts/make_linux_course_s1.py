@@ -58,7 +58,7 @@ L = [
               remember=["The prompt shows who you are, which computer this is and where you are.", "An option starts with <code>-</code> and changes how the command works.", "Capital letters matter: <code>date</code> works, <code>Date</code> does not."]),
     ),
     lesson("ask-for-help", "Ask for Help", "Let the computer explain its own commands, and get out of a manual page.",
-        learn("Nobody knows every option", "<p>People who use Linux every day still look things up. Add <code>--help</code> to a command, and it explains itself.</p>", code=["date --help"],
+        learn("Nobody knows every option", "<p>People who use Linux every day still look things up. Add <code>--help</code> to most commands, and they explain themselves. A few, such as <code>echo</code>, only show the words.</p>", code=["date --help"],
               after="<p>Options can be short, like <code>-u</code>, or long, like <code>--utc</code>. Here both do the same. A long one starts with two dashes.</p><p>The practice computer gives short help. A real one gives you more.</p>",
               cheat=cheat(("date --help", "Explains the command date"), ("--utc", "A long option has two dashes"))),
         learn("How to read the first line", "<p>Help starts with a line like this:</p>" + script("Usage: date [OPTION]... [+FORMAT]")
@@ -81,7 +81,7 @@ L = [
               remember=["<code>--help</code> gives short help. <code>man</code> opens the full manual page.", "Press <code>q</code> to leave the manual.", "Square brackets in the help mean that you can leave that part out."]),
     ),
     lesson("when-something-goes-wrong", "When Something Goes Wrong", "Read error messages without fear, and fix a mistake with a few keys.",
-        learn("The most famous error message", "<p>Everybody makes typing mistakes. This is what happens:</p>" + screen("hostnam") + "<p>Nothing is broken. Bash looked for a command with this name and did not find one.</p>",
+        learn("The most famous error message", "<p>Everybody makes typing mistakes. This is what happens:</p>" + screen("hostnam") + "<p>Nothing is broken. Bash looked for a command with this name and did not find one.</p><p>A real Ubuntu computer may say <code>Command 'hostnam' not found, did you mean:</code> and suggest a name. It means the same.</p>",
               image=pic("read-an-error.svg", "The error hostnam: command not found in two parts. Before the colon is the word with the problem. After it is what is wrong: there is no such command. So check the spelling of that word."),
               cheat=cheat(("command not found", "The first word is not a command. Check its spelling"))),
         learn("Three questions to ask", "<p>When you see an error, ask yourself:</p>" + steps("<strong>Who</strong> is speaking? It is the word before the first colon.", "<strong>What</strong> is the problem? Look at the last words.", "<strong>Which</strong> part of my line does it name?")
@@ -112,6 +112,7 @@ L = [
               image=pic("ways-to-get-linux.svg", "Four ways to get Linux. Windows: WSL, Linux inside Windows. Mac: its Terminal is very similar. Virtual machine: a pretend computer in a window. Live USB: starts from a stick and changes nothing."),
               after=bullets("<strong>Windows:</strong> WSL (Windows Subsystem for Linux) runs Ubuntu inside Windows. It comes from Microsoft and is free.", "<strong>Mac:</strong> open the app Terminal. Its shell is called zsh. Most commands in this course work, but some options differ.",
                             "<strong>Virtual machine:</strong> a program such as VirtualBox acts like a second computer in a window.", "<strong>Live USB:</strong> Ubuntu starts from a USB stick. Choose <strong>Try</strong>, not Install.")
+              + danger("Making the USB stick erases it", "Making the USB stick erases everything on it.", "Use an empty stick, or copy its files to another place first. Ask the owner of the computer before you start it from the stick.")
               + "<p>On a computer with Ubuntu, the keys <strong>Ctrl + Alt + T</strong> open a terminal.</p>", cheat=cheat(("Ctrl + Alt + T", "Opens a terminal on Ubuntu"))),
         quiz("What is WSL for?", ["To run Linux inside Windows", "To make Windows faster", "To delete Windows", "To send files to a Mac"], "WSL stands for Windows Subsystem for Linux. Windows stays as it is, and Ubuntu runs inside it."),
         learn("Installing is a big step", "<p>You can also install Linux as the main system of a computer. Think twice first.</p>"

@@ -44,7 +44,7 @@ def code(label, fail, pattern, **more):
 
 HEAD = "date,bird,count,ranger\n"
 CLEAN_BUG = ["#!/bin/bash", "set -u", "dir=${1:-}", "if [ ! -d $dir ]; then", '  echo "Give me a folder" >&2', "  exit 1",
-             "rm $dir/*", 'echo "Emptied $dir"']
+             'rm $dir/* && echo "Emptied $dir"']
 
 L = [
     # ------------------------------------------------------------------ 13.1
@@ -285,7 +285,7 @@ L = [
               cheat=cheat(("break", "Leaves the loop"), ("continue", "Goes to the next round"))),
         learn("Read a file line by line", "<p><code>done &lt; file</code> gives the file to the loop as its input. Each round, <code>read</code> takes the next line. When no line is left, <code>read</code> fails and the loop ends.</p>",
               **sh("lines.sh", ["#!/bin/bash", "while read -r line; do", '  echo "> $line"', "done < ~/station/readme.txt"]),
-              after="<p>The redirect stands after <code>done</code>, not after <code>read</code>. Otherwise each round would start at the first line again.</p>",
+              after="<p>The redirect stands after <code>done</code>, not after <code>read</code>. Otherwise each round would start at the first line again.</p><p>If the last line of a file does not end with Enter, this loop skips it. Files that you save in nano are fine, because nano adds the line end.</p>",
               cheat=cheat(("done < file", "Feeds a file to the loop"), ("while read -r line; do", "Takes one line in each round"))),
         learn("Split a CSV line", "<p>In a CSV file, commas separate the values. <code>IFS=,</code> in front of <code>read</code> tells it to split the line at commas. Give <code>read</code> one name for each column.</p><!--term-->",
               terms=[term("IFS", "Short for internal field separator: the characters where read cuts a line.", "IFS=,")],
@@ -318,7 +318,7 @@ L = [
               after="<p>Write functions near the top. Bash must read a function before it can run it.</p>",
               cheat=cheat(("name() { ... }", "Defines a function"))),
         learn("Arguments of a function", "<p>A function gets arguments like a script. Inside it, <code>$1</code> is the first word after the function's name, not the first argument of the script.</p>",
-              after="<p>The script below is run with <code>puffin</code>. Outside the function, <code>$1</code> is puffin. Inside, it is gull.</p>",
+              after="<p>This script is run with <code>puffin</code>. Outside the function, <code>$1</code> is puffin. Inside, it is gull.</p>",
               **sh("say.sh", ["#!/bin/bash", "say() {", '  echo "Inside: $1"', "}", 'echo "Outside: $1"', 'say "gull"'], run=["bash say.sh puffin"])),
         quiz("What does this script show with: bash who.sh seal", ["Hello tern", "Hello seal", "Hello", "Hello who.sh"],
              "Inside the function, $1 is the word given to the function: tern.", predict=True,
@@ -361,7 +361,7 @@ L = [
               cheat=cheat(("set -u", "Stops at a variable that was never set"), ("${1:-}", "The first argument, or empty text"))),
         quiz("Which mistake does set -u catch?", ["A variable name that you typed wrongly", "A variable that holds an empty text", "A command name that you typed wrongly", "A folder name that does not exist"],
              "set -u reacts to a variable that has never been set. A variable set to empty text passes."),
-        learn("pipefail, and the limits", "<p>The status of a pipeline is normally that of its last command. <code>set -o pipefail</code> makes it fail if any part fails. Many scripts start with <code>set -euo pipefail</code>.</p>"
+        learn("pipefail, and the limits", "<p>A <strong>pipeline</strong> is a line of commands joined with <code>|</code>. Its status is normally that of its last command. <code>set -o pipefail</code> makes it fail if any part fails. Many scripts start with <code>set -euo pipefail</code>.</p>"
               "<p>It does not catch everything. <code>set -e</code> ignores a test after <code>if</code>, and most commands before <code>&amp;&amp;</code> or <code>||</code>. Some commands fail in a normal way, such as <code>grep</code> when it finds nothing.</p>",
               **sh("pipe.sh", ["#!/bin/bash", "cat missing.txt | sort", 'echo "Status: $?"', "set -o pipefail", "cat missing.txt | sort", 'echo "Status: $?"']), error_ok=True,
               cheat=cheat(("set -o pipefail", "A pipeline fails if any part fails"), ("set -euo pipefail", "All three safety settings"))),
@@ -388,15 +388,15 @@ L = [
         task("Spot the bug: repair clean.sh", "<p><code>clean.sh</code> should remove the files in the folder that you give it, and nothing else. It has three mistakes:</p>"
              + bullets("The variables have no quotes.", "There is no test for an empty argument.", "A <code>fi</code> is missing.")
              + danger("This script deletes files", "Repair all three before you run it. With an empty <code>dir</code>, the last lines can reach <code>/*</code>. The files that it removes are gone for good.")
-             + "<p>Repair it, then run <code>bash clean.sh station/reports</code>. <code>*</code> does not include hidden files.</p>",
+             + "<p>Repair it, then run <code>bash clean.sh station/reports</code>. <code>*</code> does not include hidden files.</p><p><code>rm</code> deletes files only. If the folder is empty or holds another folder, <code>rm</code> shows an error. <code>&amp;&amp;</code> in the last line shows <strong>Emptied</strong> only if <code>rm</code> worked.</p>",
              [code("Tests for an empty argument", "Add [ -z \"$dir\" ] || in front of the folder test, inside the if line.", r"-z\s+\"\$|\$#\"?\s+-(eq|lt|ne)|=\s*\"\"|-n\s+\"\$"),
               runs("Empties the folder that you give it", "Keep the rm line, with quotes: \"$dir\"/*", "bash clean.sh station/reports",
                    [{"type": "gone", "path": "station/reports/a.txt"}, {"type": "gone", "path": "station/reports/b.txt"}, {"type": "exists", "path": "station/readme.txt"}, {"type": "exists", "path": "station/reports", "is": "dir"}], add={"station/reports/a.txt": "a", "station/reports/b.txt": "b"}),
               runs("Works with a space in the folder name", "Put double quotes round $dir in the test and in the rm line.", 'bash clean.sh "station/old notes"',
                    [{"type": "gone", "path": "station/old notes/ideas.txt"}, {"type": "exists", "path": "station/readme.txt"}], add={"station/old notes/ideas.txt": "x"}),
               runs("Refuses an empty argument", "With no argument, show Give me a folder and use exit 1. Check that the fi is there.", "bash clean.sh", [has("Give me a folder"), lacks("Emptied"), ends(1)])],
-             ["#!/bin/bash", "set -u", 'dir="${1:-}"', 'if [ -z "$dir" ] || [ ! -d "$dir" ]; then', '  echo "Give me a folder" >&2', "  exit 1", "fi", 'rm "$dir"/*', 'echo "Emptied $dir"'],
-             "The fi goes after exit 1. The test is [ -z \"$dir\" ] || [ ! -d \"$dir\" ], and the rm line is rm \"$dir\"/*",
+             ["#!/bin/bash", "set -u", 'dir="${1:-}"', 'if [ -z "$dir" ] || [ ! -d "$dir" ]; then', '  echo "Give me a folder" >&2', "  exit 1", "fi", 'rm "$dir"/* && echo "Emptied $dir"'],
+             "The fi goes after exit 1. The test is [ -z \"$dir\" ] || [ ! -d \"$dir\" ], and the last line is rm \"$dir\"/* && echo \"Emptied $dir\"",
              cmd=edit("clean.sh", ["bash clean.sh station/reports"], start=CLEAN_BUG)),
         learn("What you know now", "<p>You can now write scripts that stop before they do harm. Next, you put the whole section together.</p>",
               remember=["<code>set -euo pipefail</code> stops at many mistakes, but not at all of them.", "<code>bash -n</code> checks the grammar and <code>bash -x</code> shows each step.", "Before <code>rm</code> with a variable, test that it is not empty."]),
@@ -432,9 +432,9 @@ L = [
               runs("Shows each month and the total", "Skip the heading with tail -n +2, add column 3 with awk, and keep a running total with $((all + sum)).", "bash birds.sh",
                    [has("february: 65"), has("january: 64"), has("march: 85"), has("All: 214")]),
               runs("Counts a new file too", "Use the pattern *.csv, so that a new file is counted.", "bash birds.sh", [has("april: 7"), has("All: 221")], add={"station/sightings/april.csv": HEAD + "2027-04-01,puffin,7,Mei\n"})],
-             ["#!/bin/bash", "set -u", "all=0", "for f in ~/station/sightings/*.csv; do", "  sum=$(tail -n +2 \"$f\" | awk -F, '{s += $3} END {print s}')",
+             ["#!/bin/bash", "set -u", "all=0", "for f in ~/station/sightings/*.csv; do", '  sum=$(tail -n +2 "$f" |', "    awk -F, '{s += $3} END {print s + 0}')",
               '  echo "$(basename "$f" .csv): $sum"', "  all=$((all + sum))", "done", 'echo "All: $all"'],
-             "Start with all=0. In the loop, get sum for one file, show it, and add it to all.", cmd=edit("birds.sh", ["bash birds.sh"]), project=True),
+             "Start with all=0. In the loop, get sum for one file, show it, and add it to all. In awk, print s + 0 shows 0 for a file with no sightings. A line that ends with | goes on in the next line.", cmd=edit("birds.sh", ["bash birds.sh"]), project=True),
         learn("Well done, Robin", "<p>You wrote a real tool. But you still start it by hand. In Section 14 the computer will run your scripts by itself at set times, and you will face the final challenges.</p>",
               image=pic("script-for-loop.svg", "Three photo names go one at a time into the variable f. The lines between do and done run once for each name.")),
     ),

@@ -629,7 +629,7 @@
     {
      "type": "learn",
      "title": "What you know now",
-     "html": "<p>You decide where every word of a command goes. Next, you will send the output of one command straight into another.</p>",
+     "html": "<p>You decide where all the output of a command goes. Next, you will send the output of one command straight into another.</p>",
      "remember": [
       "0 is input, 1 is output and 2 is errors.",
       "<code>2&gt;</code> saves errors, and <code>2&gt;&amp;1</code> after the file name keeps them with the output.",
@@ -787,7 +787,7 @@
     {
      "type": "fill",
      "title": "Fill in the blanks",
-     "ask": "Complete the lines: count the photos, and count the words with ERROR lines only.",
+     "ask": "Complete the lines: count the photos, and count the words in the ERROR lines.",
      "code": [
       "ls photos [[|]] wc [[-l]]",
       "grep ERROR logs/monday.log | wc [[-w]]"
@@ -849,7 +849,7 @@
      "terms": [
       {
        "word": "Regular expression",
-       "say": "A pattern that describes text. grep, sed and awk understand it.",
+       "say": "A pattern that describes text. grep understands it, and so do sed and awk, which you meet in Section 7.",
        "eg": "^09"
       }
      ],

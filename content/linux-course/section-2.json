@@ -20,7 +20,7 @@
     {
      "type": "learn",
      "title": "One big tree",
-     "html": "<p>All folders in Linux belong to one tree. It starts at a folder called <code>/</code>, said \"root\" or \"slash\".</p><p>Linux has no drive letters such as C: in Windows. Every file is somewhere below <code>/</code>. An upside down tree is a good picture: the top folder splits into branches.</p><!--term-->",
+     "html": "<p>All folders in Linux belong to one tree. It starts at a folder called <code>/</code>, read as \"root\" or \"slash\".</p><p>Linux has no drive letters such as C: in Windows. Every file is somewhere below <code>/</code>. An upside-down tree is a good picture: the top folder splits into branches.</p><!--term-->",
      "terms": [
       {
        "word": "Root folder",
@@ -167,7 +167,7 @@
      ],
      "extra": [
       "cd",
-      "dir"
+      "list"
      ],
      "explain": "pwd prints the working directory. ls lists the names in it."
     },
@@ -287,7 +287,7 @@
     {
      "type": "learn",
      "title": "Hidden files",
-     "html": "<p>Go back to your home folder for this one. A name that starts with a dot is <strong>hidden</strong>. <code>ls</code> leaves it out, so that settings files do not get in your way. The option <code>-a</code> (for all) shows them.</p><!--term-->",
+     "html": "<p>Go back to your home folder for this one: type <code>cd</code> and press Enter. A name that starts with a dot is <strong>hidden</strong>. <code>ls</code> leaves it out, so that settings files do not get in your way. The option <code>-a</code> (for all) shows them.</p><!--term-->",
      "terms": [
       {
        "word": "Hidden file",
@@ -362,10 +362,12 @@
      "options": [
       "march.csv",
       "february.csv",
-      "january.csv"
+      "january.csv",
+      "The names in random order"
      ],
      "answer": 0,
      "explain": "-t puts the file that changed last at the front. The March counts are the newest.",
+     "pos": 0,
      "predict": true,
      "code": [
       "ls -t"
@@ -488,7 +490,7 @@
       "cd",
       "pwd"
      ],
-     "after": "<p><code>cd</code> with no name takes you home from anywhere. There is a space between <code>cd</code> and <code>..</code>.</p><p>You can also go up and in with one command: <code>cd ../logs</code>.</p>",
+     "after": "<p><code>cd</code> with no name takes you home from anywhere. Write a space between <code>cd</code> and the two dots.</p><p>You can also go up and in with one command: <code>cd ../logs</code>.</p>",
      "cheat": [
       {
        "code": "cd ..",

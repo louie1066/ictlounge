@@ -29,7 +29,7 @@ L = [
               terms=[term("Recursive", "Working through a folder, the folders in it, and so on, to the bottom.", "cp -r")],
               code=["cp -r photos photos-backup", "ls photos-backup"], cmd=S, cheat=cheat(("cp -r folder newfolder", "Copies a folder with everything in it"))),
         quiz("cp says: -r not specified. What does it mean?", ["You tried to copy a folder without -r", "The file you named does not exist", "The destination is already full", "You may not read the source"], "A folder needs the option -r. Without it, cp leaves the folder out."),
-        fill("Complete the commands: a copy of a whole folder, a copy that asks first, and a copy that shows what it did.", ["cp [[-r]] photos photos-backup", "cp [[-i]] notes.txt todo.txt", "cp [[-v]] notes.txt todo.txt"], ["-a", "-n"],
+        fill("Complete the commands: a copy of a whole folder, a copy that asks first, and a copy that shows what it did.", ["cp [[-r]] photos photos-backup", "cp [[-i]] notes.txt todo.txt", "cp [[-v]] notes.txt todo.txt"], ["-f", "-n"],
              "-r is for folders, -i asks before it replaces a file, and -v tells you what happened."),
         task("Your turn: make safe copies", "<p>You start in <code>~/station</code>.</p>" + steps("Copy <code>readme.txt</code> into the folder <code>reports</code>.", "Make a full copy of the folder <code>sightings</code> and call it <code>sightings-backup</code>."),
              [check("same_as", "reports has a copy of readme.txt", "Use cp with the file name first and the folder reports last.", path="reports/readme.txt", to="readme.txt"),
@@ -40,7 +40,7 @@ L = [
               remember=["<code>cp</code> takes the source first and the destination last.", "<code>cp</code> replaces a file without asking. <code>-i</code> makes it ask.", "A folder needs <code>cp -r</code>."]),
     ),
     lesson("move-and-rename", "Move and Rename", "Move files to new places and give them new names with one command.",
-        learn("One command, two jobs", "<p>The command <code>mv</code> (move) takes a file away from one place and puts it in another. Source first, destination last, as for <code>cp</code>. There is still only <strong>one</strong> file afterwards.</p>"
+        learn("One command, two jobs", "<p>The command <code>mv</code> (move) takes a file away from one place and puts it in another. Source first, destination last, as for <code>cp</code>. There is still only <strong>one</strong> file afterwards.</p><p>You can give <code>mv</code> several files. The last name must then be a folder, and all the files go into it. A file in that folder with the same name is replaced.</p>"
               + danger("mv replaces files without asking", "If a file with the destination name is already there, <code>mv</code> puts your file in its place. The file that was there is <strong>lost</strong>. There is no question and no undo.",
                        "Check the destination with <code>ls</code> first."),
               code=["mv reports/draft.txt sightings", "ls reports sightings"], cmd=S,
@@ -52,7 +52,7 @@ L = [
               code=["mv notes.txt todo.txt", "mv station/logs station/records", "ls station"], cmd={"start": "~"},
               cheat=cheat(("mv old.txt new.txt", "Renames a file"))),
         quiz("You run: mv a.txt b.txt. What is left in the folder?", ["Only b.txt", "a.txt and b.txt", "Only a.txt", "A folder called b.txt"], "mv does not make a copy. The file has a new name, and the old name is gone."),
-        learn("Stay safe with mv", "<p>Two options protect the file that is already there. <code>mv -i</code> asks you before it replaces it.</p><p><code>mv -n</code> (no clobber) never replaces: both files stay as they are, and it says nothing. To <strong>clobber</strong> a file means to write over it.</p>",
+        learn("Stay safe with mv", "<p>Two options protect the file that is already there. <code>mv -i</code> asks you before it replaces it.</p><p><code>mv -n</code> (no clobber) never replaces: both files stay as they are. Some versions of Ubuntu print \"not replacing\", and others say nothing. To <strong>clobber</strong> a file means to write over it.</p>",
               code=["mv -i notes.txt station/readme.txt", "n", "mv -n notes.txt station/readme.txt", "ls"], cmd={"start": "~"},
               cheat=cheat(("mv -i a.txt b.txt", "Asks before it replaces a file"), ("mv -n a.txt b.txt", "Never replaces a file"))),
         learn("A typing mistake", "<p>You want to move a file into the folder <code>reports</code>, but you type <code>reprots</code>. There is no folder with that name, so <code>mv</code> thinks it is a new name for your file.</p>"
@@ -105,13 +105,13 @@ L = [
     ),
     lesson("delete-a-folder", "Delete a Folder", "Delete a folder with everything in it, after you check, and see why rm -rf is dangerous.",
         learn("Everything inside", "<p>To delete a folder that is not empty, <code>rm</code> needs the option <code>-r</code> (recursive).</p>"
-              + danger("rm -r deletes everything inside", "It deletes the folder, every file in it, hidden files too, and every folder inside with all of their files. It does not ask. There is <strong>no Trash and no undo</strong>.",
+              + danger("rm -r deletes everything inside", "It deletes the folder, every file in it, hidden files too, and every folder inside with all of their files. It usually does not ask. There is <strong>no Trash and no undo</strong>.",
                        "First run <code>pwd</code> to check where you are. Then run <code>ls -aR</code> with the same path, to see all that you will lose. If anything matters, copy the folder with <code>cp -r</code>.")
               + "<p><code>rm -r</code> works on the practice files here, so you can try it safely.</p>",
               code=["pwd", "ls -aR \"old notes\"", "rm -r \"old notes\"", "ls"], cmd=S, cheat=cheat(("rm -r folder", "Deletes a folder and everything in it, for good"))),
         learn("Ask about every file", "<p>You can join two options. <code>rm -ri</code> deletes a folder and asks about each thing in it.</p><p>First it asks to <strong>descend</strong> into the folder, which means to go down into it. Answer <strong>n</strong> to anything that you want to keep.</p>",
-              code=["rm -ri \"old notes\"", "y", "n", "y", "ls \"old notes\""], cmd=S,
-              after="<p>Here only <code>ladder.txt</code> is deleted. The folder stays, because it still has a file in it.</p>", cheat=cheat(("rm -ri folder", "Deletes a folder, and asks about each item"))),
+              code=["rm -ri \"old notes\"", "y", "n", "y", "n", "ls \"old notes\""], cmd=S,
+              after="<p>Here only <code>ladder.txt</code> is deleted. At the end, <code>rm</code> asks about the folder itself. Answer <strong>n</strong>, because it still has a file in it.</p>", cheat=cheat(("rm -ri folder", "Deletes a folder, and asks about each item"))),
         learn("The option that stops the questions", "<p>The option <code>-f</code> (force) is often typed together with <code>-r</code>, as <code>rm -rf</code>.</p>"
               + danger("rm -f switches off the safety net", "With <code>-f</code>, <code>rm</code> never asks, even when Linux would ask you first. It also says nothing about a name that does not exist, so a typing mistake gives no warning.",
                        "<code>-f</code> also cancels an <code>-i</code> that comes before it. Do not add <code>-f</code> by habit. Check with <code>pwd</code> and <code>ls</code> first."),
@@ -123,7 +123,7 @@ L = [
               image=pic("rm-stray-space.svg", "In rm -rf station /old the space splits the line into two targets. The folder station, with all your work, is deleted. /old does not exist, and rm says nothing.")),
         quiz("Spot the bug: which line has a dangerous space?", ["rm -r photos /2027", "rm -r photos/2027", "rm -r \"old notes\"", "rm -r ./photos/2027"], "photos /2027 is two targets: all of photos, and a folder at the top of the computer. Quotes keep old notes as one name."),
         learn("What stops you, and what does not", "<p>The practice computer stops the very worst commands, such as one that would delete your whole home folder, and explains why. It does <strong>not</strong> stop the stray space that you saw.</p>"
-              "<p>A real Ubuntu computer refuses <code>rm -rf /</code>, the whole computer. It does not refuse <code>rm -rf ~</code>, which deletes everything in your home folder. You are the safety check.</p>"),
+              "<p>A real Ubuntu computer refuses <code>rm -rf /</code>. It does not refuse <code>rm -rf /*</code>, which tries to delete everything on the computer, or <code>rm -rf ~</code>, which deletes everything in your home folder. Never type any of these. You are the safety check.</p>"),
         quiz("You want to delete the folder old-maps. What do you run first?", ["pwd, and then ls old-maps", "rm -rf old-maps", "clear, and then history", "rmdir -f old-maps"], "Check where you are and what is inside. Only then delete."),
         fill("Complete the commands: check where you are, look at all of the folder, then delete it.", ["[[pwd]]", "ls [[-aR]] sightings-backup", "rm [[-r]] sightings-backup"], ["-f", "-d"],
              "pwd shows where you are. ls -aR shows every file, hidden ones too. rm -r then deletes the folder."),
@@ -149,7 +149,7 @@ L = [
         quiz("plan.txt holds your work. What does cp empty.txt plan.txt do?", ["Replaces your work with no question", "Adds the empty file to the end", "Asks before it replaces your work", "Makes a third file with both"], "cp writes over the destination without asking. Only -i makes it ask."),
         quiz("Which command can never delete a file?", ["rmdir", "rm -r", "rm -f", "mv"], "rmdir only removes empty folders. mv can destroy a file by replacing it."),
         quiz("You type mv seal.jpg seals, but there is no folder seals. What happens?", ["The photo is renamed to seals", "mv makes the folder seals", "mv shows an error and stops", "The photo is deleted"], "Without that folder, mv takes seals as a new name. The photo is still there."),
-        quiz("What is left in the folder photos after these commands?", ["best and the other four photos", "best and all five photos", "Only the folder best", "Only the five photos"], "mv moves the file, so it is no longer directly in photos. The folder best holds it.",
+        quiz("You are in ~/station/photos. What is left in this folder after these commands?", ["best and the other four photos", "best and all five photos", "Only the folder best", "Only the five photos"], "mv moves the file, so it is no longer directly in photos. The folder best holds it.",
              predict=True, code=["mkdir best", "mv puffin-02.jpg best", "ls"], cmd=PHOTOS),
         quiz("rm asks: remove regular file 'plan.txt'? You are not sure. What do you type?", ["n", "y", "rm", "-f"], "n keeps the file. You can look at it and decide later."),
         fill("Complete the commands: a copy that asks first, and a move that never replaces.", ["cp [[-i]] notes.txt backup", "mv [[-n]] notes.txt backup"], ["-r", "-f"],
@@ -185,7 +185,7 @@ L = [
         fill("Complete the command that makes the whole chain of folders for the records.", ["mkdir [[-p]] archive/[[2027]]"], ["-r", "2027.csv"],
              "-p makes archive first, and then 2027 inside it."),
         task("Challenge: tidy the station", "<p>You start in <code>~/station</code>. Do all of Mei's jobs:</p>"
-             + steps("Make a copy of the folder <code>sightings</code> called <code>sightings-backup</code>.", "Put <code>january.csv</code> and <code>february.csv</code> in the folder <code>archive/2027</code>.",
+             + steps("Make a copy of the folder <code>sightings</code> called <code>sightings-backup</code>.", "Move <code>january.csv</code> and <code>february.csv</code> from <code>sightings</code> into the folder <code>archive/2027</code>.",
                      "Move the three log files into <code>archive/logs</code>.", "Delete the folder <code>old notes</code>.", "Write a file <code>done.txt</code> in <code>~/station</code> with the line <strong>Tidy finished</strong>."),
              [check("exists", "The backup has january.csv", "Copy the whole folder sightings before you move anything.", path="sightings-backup/january.csv"),
               check("exists", "The backup has february.csv", "Copy the whole folder sightings before you move anything.", path="sightings-backup/february.csv"),

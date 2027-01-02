@@ -51,7 +51,7 @@ L = [
         quiz("tree is not installed. What does which tree show?", ["Nothing at all", "/usr/bin/tree", "A page about tree", "A question about installing"],
              "which only shows program files that exist. No output means that it found none.", predict=True, code=["which tree"], error_ok=True),
         learn("Remove or purge?", "<p><code>sudo apt remove</code> takes the program away, but keeps its <strong>settings</strong> for the whole system. <code>sudo apt purge</code> deletes those too.</p>"
-              + danger("Read what else will go", "Removing one package can remove others that need it, even your whole desktop. Read the list under <strong>REMOVING</strong>. If you see anything that you did not mean, type <strong>n</strong>. Purge also deletes settings that you cannot get back, so copy them first.")
+              + danger("Read what else will go", "Removing one package can remove others that need it, even your whole desktop. Read the list under <strong>REMOVING</strong>. If you see anything that you did not mean, type <strong>n</strong>. Purge also deletes settings, and for some packages their data too, such as a database. You cannot get them back, so copy them first.")
               + "<p>Files in your home folder stay in both cases.</p>",
               cheat=cheat(("sudo apt remove tree", "Removes the program, keeps its settings"), ("sudo apt purge tree", "Removes the program and its settings"))),
         learn("Clean up what is left", "<p>When you install a package, <code>apt</code> may add helper packages. Later nobody needs them. <code>sudo apt autoremove</code> removes those.</p>", code=["sudo apt autoremove"],
@@ -99,7 +99,7 @@ L = [
               "<p><code>dig</code> asks DNS. With <code>+short</code> it gives only the answer.</p>",
               terms=[term("DNS", "Domain Name System: finds the address that belongs to a name.", "www.example.com")],
               code=["dig www.example.com", "dig +short www.example.com"],
-              after="<p>The practice internet gives made-up addresses. A real one gives others.</p>", cheat=cheat(("dig www.example.com", "Asks DNS about a name"), ("dig +short www.example.com", "Shows only the address"))),
+              after="<p>The practice internet gives made-up addresses. A real one gives others, and it may show another name or several addresses.</p>", cheat=cheat(("dig www.example.com", "Asks DNS about a name"), ("dig +short www.example.com", "Shows only the address"))),
         quiz("What does this command show?", ["Only the IP address of the name", "The web page at the name", "A long report with the time", "The list of all names"], "+short cuts away the report and keeps the answer.", predict=True, code=["dig +short www.example.com"]),
         learn("Numbered doors", "<p>One computer can run many services. Each waits behind its own <strong>port</strong>, a number from 1 to 65535.</p><!--term-->"
               + table(["Port", "Used for"], ["22", "ssh, work on a far computer"], ["53", "DNS"], ["80", "http, web pages"], ["443", "https, safe web pages"], ["8080", "here: the nest camera"]),
@@ -175,14 +175,14 @@ L = [
               after="<p>Both commands run on <strong>your</strong> computer. Nothing after the colon means your home folder over there.</p>",
               cheat=cheat(("scp notes.txt robin@lighthouse:", "Copies a file to lighthouse"), ("scp -r station/logs robin@lighthouse:", "Copies a folder"))),
         learn("Smarter copies: rsync", "<p><code>rsync -av</code> copies only what is new or changed. <code>--dry-run</code> shows what would happen and changes nothing.</p>"
-              + danger("rsync can delete and overwrite", "A changed file at the destination is replaced, even a newer one. With <code>--delete</code>, every file there that is not in the source is <strong>removed</strong>. There is no undo. Always run <code>--dry-run</code> first, and read the list and both paths."),
+              + danger("rsync can delete and overwrite", "A changed file at the destination is replaced, even a newer one. With <code>--delete</code>, every file in the destination folder that is not in the source is <strong>removed</strong>. Take great care with a <code>/</code> at the end: <code>station/reports/</code> copied to <code>robin@lighthouse:</code> makes your whole home folder there the destination, so <code>--delete</code> would remove all your other files. There is no undo. Always run <code>--dry-run</code> first, and read the list and both paths."),
               code=["rsync -av --dry-run station/reports robin@lighthouse:", "rsync -av station/reports robin@lighthouse:"],
               after="<p><code>station/reports</code> copies the folder itself. With a <code>/</code> at the end, <code>station/reports/</code> copies only what is inside it.</p>",
               cheat=cheat(("rsync -av station/reports robin@lighthouse:", "Copies new and changed files"), ("--dry-run", "Shows what would happen"), ("--delete", "Removes extra files at the destination"))),
         quiz("What does rsync do with --dry-run?", ["It lists the changes but makes none", "It copies the files without a password", "It deletes files that are old", "It copies the files at night"], "A dry run is a rehearsal. Read its list, then run the command again without --dry-run."),
         quiz("You type scp plan.txt robin@lighthouse: on puffin. Which computer runs the command?", ["puffin", "lighthouse", "The router", "Both of them run it"], "You are on puffin, so scp runs there. lighthouse only receives the file."),
         fill("Complete the commands: copy a file, and rehearse a copy of a folder.", ["[[scp]] plan.txt robin@lighthouse:", "rsync -av [[--dry-run]] station/reports robin@lighthouse:"], ["--delete", "ssh"], "scp copies a file. --dry-run only shows what would happen."),
-        task("Your turn: send the reports", steps("Sign in to <strong>lighthouse</strong> as robin.", "Show its name, and come back.", "Preview a copy of the folder <strong>station/reports</strong> to your home folder there.", "Do the copy."),
+        task("Your turn: send the reports", steps("Sign in to <strong>lighthouse</strong> as robin. If it asks, type <strong>yes</strong>, and then the practice password <strong>puffin</strong>.", "Show its name, and come back.", "Preview a copy of the folder <strong>station/reports</strong> to your home folder there.", "Do the copy."),
              [check("typed", "Signs in to lighthouse", "Use ssh with robin@lighthouse.", pattern=r"^ssh (robin@)?lighthouse$"),
               check("typed", "Shows the name", "Type hostname while you are there.", pattern=r"^hostname$"),
               check("typed", "Comes back", "Type exit.", pattern=r"^(exit|logout)$"),

@@ -67,7 +67,7 @@
      "type": "learn",
      "title": "cron does not see what you see",
      "html": "<p>A command can work in your terminal and fail in cron. cron starts in your home folder, and its <code>PATH</code> is very short. It has no window, so you do not see the errors.</p>",
-     "after": "<ul><li>Write <strong>full paths</strong>, such as <code>/home/robin/bin/report.sh</code>.</li><li>Save the output: <code>&gt;&gt; /home/robin/cron.log 2&gt;&amp;1</code> adds the output and the errors to a file.</li></ul>"
+     "after": "<ul><li>Write <strong>full paths</strong>, such as <code>/home/robin/bin/report.sh</code>.</li><li>Save the output: <code>&gt;&gt; /home/robin/cron.log 2&gt;&amp;1</code> adds the output and the errors to a file.</li><li>In a cron line, the sign <code>%</code> has a special meaning. Put commands such as <code>date +%F</code> in a script, and let cron run the script.</li></ul>"
     },
     {
      "type": "learn",
@@ -279,7 +279,7 @@
     {
      "type": "code",
      "title": "Challenge: rescue the server",
-     "html": "<p>Find and repair all the faults. No steps are given.</p><ul><li>The slow computer is fast again.</li><li>The camera service <code>nestcam</code> runs, and <code>curl</code> shows the page at <code>http://localhost:8080</code>.</li><li>The service starts by itself after a restart.</li><li>Other users must not be able to read or change its settings file.</li></ul><p>The password for sudo is not asked here.</p>",
+     "html": "<p>Find and repair all the faults. No steps are given.</p><ul><li>The slow computer is fast again.</li><li>The camera service <code>nestcam</code> runs, and <code>curl</code> shows the page at <code>http://localhost:8080</code>.</li><li>The service starts by itself after a restart.</li><li>Other users must not be able to read or change its settings file.</li></ul><p>The service runs as the user <code>nestcam</code>, in the group <code>nestcam</code>. The password for sudo is not asked here.</p>",
      "cmd": {
       "sudo": true,
       "procs": [
@@ -402,8 +402,8 @@
     {
      "type": "learn",
      "title": "Pack and check",
-     "html": "<p>The option <code>-C \"$HOME\"</code> tells <code>tar</code> to go to that folder first. Then the archive holds <code>station/</code> and not the whole path. A backup is only good if you can read it, so <code>tar -tzf</code> lists it as a test.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Script\"><code>backup() {\n  local file\n  file=\"$BACKUPS/station-$(date +%F).tar.gz\"\n  tar -czf \"$file\" -C \"$HOME\" station\n  if tar -tzf \"$file\" &gt; /dev/null; then\n    log \"Backup made\"\n    echo \"Saved $file\"\n  else\n    log \"Backup FAILED\"\n    echo \"The backup is broken\" &gt;&amp;2\n    return 1\n  fi\n}</code></pre>",
-     "after": "<p>The list goes to <code>/dev/null</code>, because you only need to know if it worked.</p>",
+     "html": "<p>The option <code>-C \"$HOME\"</code> tells <code>tar</code> to go to that folder first. Then the archive holds <code>station/</code> and not the whole path. A backup is only good if you can read it, so <code>tar -tzf</code> lists it as a test.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Script\"><code>backup() {\n  local file\n  file=\"$BACKUPS/station-$(date +%F).tar.gz\"\n  if tar -czf \"$file\" -C \"$HOME\" station &amp;&amp;\n    tar -tzf \"$file\" &gt; /dev/null; then\n    log \"Backup made\"\n    echo \"Saved $file\"\n  else\n    log \"Backup FAILED\"\n    echo \"The backup is broken\" &gt;&amp;2\n    return 1\n  fi\n}</code></pre>",
+     "after": "<p>The <code>&amp;&amp;</code> after <code>if</code> is important: the second <code>tar</code> runs only if the first one worked, and <code>if</code> is true only when both worked. If packing or reading fails, the script goes to <code>else</code> and writes Backup FAILED in the log. A line that ends with <code>&amp;&amp;</code> goes on in the next line.</p><p>The list goes to <code>/dev/null</code>, because you only need to know if it worked.</p>",
      "cheat": [
       {
        "code": "tar -C folder",
@@ -443,7 +443,7 @@
     {
      "type": "learn",
      "title": "The report",
-     "html": "<p><code>grep -v '^date'</code> drops the heading lines. <code>awk</code> adds up the third column for each bird, and <code>sort -nr</code> puts the biggest number first.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Script\"><code>report() {\n  {\n    echo \"Birds:\"\n    cat \"$STATION\"/sightings/*.csv | grep -v '^date' |\n      awk -F, '{t[$2] += $3}\n        END {for (b in t) print t[b], b}' | sort -nr\n    echo \"Errors:\"\n    cat \"$STATION\"/logs/*.log | grep -c ERROR || true\n  } &gt; \"$HOME/report.txt\"\n  log \"Report made\"\n}</code></pre><p><code>grep -c</code> counts lines. When it counts 0, its exit status is 1, which means failed. <code>|| true</code> stops <code>set -e</code> from ending the script then.</p>"
+     "html": "<p>In <code>awk</code>, the condition <code>$1 != \"date\"</code> skips the heading lines: <code>!=</code> means \"is not\", so only lines that do not have date in column 1 are used. <code>awk</code> then adds up the third column for each bird, and <code>sort -nr</code> puts the biggest number first.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Script\"><code>report() {\n  {\n    echo \"Birds:\"\n    cat \"$STATION\"/sightings/*.csv |\n      awk -F, '$1 != \"date\" {t[$2] += $3}\n        END {for (b in t) print t[b], b}' | sort -nr\n    echo \"Errors:\"\n    cat \"$STATION\"/logs/*.log | grep -c ERROR || true\n  } &gt; \"$HOME/report.txt\"\n  log \"Report made\"\n}</code></pre><p><code>grep -c</code> counts lines. When it counts 0, its exit status is 1, which means failed. <code>|| true</code> stops <code>set -e</code> from ending the script then.</p>"
     },
     {
      "type": "quiz",
@@ -471,8 +471,9 @@
      "ask": "Complete the lines of the backup.",
      "code": [
       "[[local]] file",
-      "tar -czf \"$BACKUPS/station-[[$(date +%F)]].tar.gz\" -C \"$HOME\" station",
-      "tar [[-tzf]] \"$file\" > /dev/null"
+      "file=\"$BACKUPS/station-[[$(date +%F)]].tar.gz\"",
+      "if tar -czf \"$file\" -C \"$HOME\" station &&",
+      "  tar [[-tzf]] \"$file\" > /dev/null; then"
      ],
      "extra": [
       "-xzf",
@@ -600,8 +601,8 @@
       "backup() {",
       "  local file",
       "  file=\"$BACKUPS/station-$(date +%F).tar.gz\"",
-      "  tar -czf \"$file\" -C \"$HOME\" station",
-      "  if tar -tzf \"$file\" > /dev/null; then",
+      "  if tar -czf \"$file\" -C \"$HOME\" station &&",
+      "    tar -tzf \"$file\" > /dev/null; then",
       "    log \"Backup made\"",
       "    echo \"Saved $file\"",
       "  else",
@@ -614,8 +615,8 @@
       "report() {",
       "  {",
       "    echo \"Birds:\"",
-      "    cat \"$STATION\"/sightings/*.csv | grep -v '^date' |",
-      "      awk -F, '{t[$2] += $3}",
+      "    cat \"$STATION\"/sightings/*.csv |",
+      "      awk -F, '$1 != \"date\" {t[$2] += $3}",
       "        END {for (b in t) print t[b], b}' | sort -nr",
       "    echo \"Errors:\"",
       "    cat \"$STATION\"/logs/*.log | grep -c ERROR || true",
@@ -652,7 +653,7 @@
     {
      "type": "learn",
      "title": "Which files may go?",
-     "html": "<p>Backups pile up. <code>clean</code> removes only files that pass <strong>both</strong> tests: the name starts with <code>station-</code>, and the file changed more than 30 days ago.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Script\"><code>clean() {\n  find \"$BACKUPS\" -name \"station-*.tar.gz\" \\\n    -mtime +30 -delete\n  log \"Old backups removed\"\n}</code></pre><p>A <code>\\</code> at the very end of a line means that the command goes on in the next line.</p>",
+     "html": "<p>Backups pile up. <code>clean</code> removes only files that pass <strong>both</strong> tests: the name starts with <code>station-</code>, and the file changed more than 30 days ago. <code>find</code> counts whole days, so a file goes when it is at least 31 days old.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Script\"><code>clean() {\n  find \"$BACKUPS\" -name \"station-*.tar.gz\" \\\n    -mtime +30 -delete\n  log \"Old backups removed\"\n}</code></pre><p>A <code>\\</code> at the very end of a line means that the command goes on in the next line.</p>",
      "image": {
       "src": "linux-course/old-backups.svg",
       "alt": "Three files in the folder backups. station- from 60 days ago is deleted. station- from 4 days ago is kept because it is new. photos- from 60 days ago is kept because of its name.",
@@ -663,7 +664,7 @@
     {
      "type": "learn",
      "title": "Look before you delete",
-     "html": "<p>First make a test file that looks old: <code>touch -d \"40 days ago\"</code> gives a file that date. Then run <code>find</code> <strong>without</strong> <code>-delete</code>. It shows what would go.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ -delete removes files for good</strong><p><code>find ... -delete</code> does not ask, and there is no bin. <strong>Deleted backups cannot come back.</strong> Run the line without <code>-delete</code> first, read the list, and test on copies. Put <code>-delete</code> at the <strong>end</strong>: at the front it deletes before it tests.</p></div>",
+     "html": "<p>First make a test file that looks old: <code>touch -d \"40 days ago\"</code> gives a file that date. Then run <code>find</code> <strong>without</strong> <code>-delete</code>. It shows what would go.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ -delete removes files for good</strong><p><code>find ... -delete</code> does not ask, and there is no bin. <strong>Deleted backups cannot come back.</strong> Run the line without <code>-delete</code> first, read the list, and test on copies. Put <code>-delete</code> at the <strong>end</strong>. At the front, <code>find</code> deletes everything in the folder, whatever its name or age, and the folder too.</p></div>",
      "code": [
       "mkdir -p backups",
       "touch -d \"40 days ago\" backups/station-test.tar.gz",
@@ -765,8 +766,8 @@
        "backup() {",
        "  local file",
        "  file=\"$BACKUPS/station-$(date +%F).tar.gz\"",
-       "  tar -czf \"$file\" -C \"$HOME\" station",
-       "  if tar -tzf \"$file\" > /dev/null; then",
+       "  if tar -czf \"$file\" -C \"$HOME\" station &&",
+       "    tar -tzf \"$file\" > /dev/null; then",
        "    log \"Backup made\"",
        "    echo \"Saved $file\"",
        "  else",
@@ -779,8 +780,8 @@
        "report() {",
        "  {",
        "    echo \"Birds:\"",
-       "    cat \"$STATION\"/sightings/*.csv | grep -v '^date' |",
-       "      awk -F, '{t[$2] += $3}",
+       "    cat \"$STATION\"/sightings/*.csv |",
+       "      awk -F, '$1 != \"date\" {t[$2] += $3}",
        "        END {for (b in t) print t[b], b}' | sort -nr",
        "    echo \"Errors:\"",
        "    cat \"$STATION\"/logs/*.log | grep -c ERROR || true",
@@ -884,8 +885,8 @@
       "backup() {",
       "  local file",
       "  file=\"$BACKUPS/station-$(date +%F).tar.gz\"",
-      "  tar -czf \"$file\" -C \"$HOME\" station",
-      "  if tar -tzf \"$file\" > /dev/null; then",
+      "  if tar -czf \"$file\" -C \"$HOME\" station &&",
+      "    tar -tzf \"$file\" > /dev/null; then",
       "    log \"Backup made\"",
       "    echo \"Saved $file\"",
       "  else",
@@ -898,8 +899,8 @@
       "report() {",
       "  {",
       "    echo \"Birds:\"",
-      "    cat \"$STATION\"/sightings/*.csv | grep -v '^date' |",
-      "      awk -F, '{t[$2] += $3}",
+      "    cat \"$STATION\"/sightings/*.csv |",
+      "      awk -F, '$1 != \"date\" {t[$2] += $3}",
       "        END {for (b in t) print t[b], b}' | sort -nr",
       "    echo \"Errors:\"",
       "    cat \"$STATION\"/logs/*.log | grep -c ERROR || true",
@@ -935,7 +936,7 @@
      "cmd": {
       "add": {
        "~/station.sh": {
-        "text": "#!/bin/bash\n# station.sh: looks after the files of Puffin Point\nset -euo pipefail\nSTATION=\"$HOME/station\"\nBACKUPS=\"$HOME/backups\"\nLOG=\"$HOME/station.log\"\nmkdir -p \"$BACKUPS\"\n\nlog() { echo \"$(date +%F) $1\" >> \"$LOG\"; }\n\nbackup() {\n  local file\n  file=\"$BACKUPS/station-$(date +%F).tar.gz\"\n  tar -czf \"$file\" -C \"$HOME\" station\n  if tar -tzf \"$file\" > /dev/null; then\n    log \"Backup made\"\n    echo \"Saved $file\"\n  else\n    log \"Backup FAILED\"\n    echo \"The backup is broken\" >&2\n    return 1\n  fi\n}\n\nreport() {\n  {\n    echo \"Birds:\"\n    cat \"$STATION\"/sightings/*.csv | grep -v '^date' |\n      awk -F, '{t[$2] += $3}\n        END {for (b in t) print t[b], b}' | sort -nr\n    echo \"Errors:\"\n    cat \"$STATION\"/logs/*.log | grep -c ERROR || true\n  } > \"$HOME/report.txt\"\n  log \"Report made\"\n}\n\nclean() {\n  find \"$BACKUPS\" -name \"station-*.tar.gz\" \\\n    -mtime +30 -delete\n  log \"Old backups removed\"\n}\n\ncase \"${1:-help}\" in\n  backup) backup ;;\n  report) report ;;\n  clean) clean ;;\n  help) echo \"Use: station.sh backup, report or clean\" ;;\n  *)\n    echo \"Unknown word: $1\" >&2\n    exit 1\n    ;;\nesac\n",
+        "text": "#!/bin/bash\n# station.sh: looks after the files of Puffin Point\nset -euo pipefail\nSTATION=\"$HOME/station\"\nBACKUPS=\"$HOME/backups\"\nLOG=\"$HOME/station.log\"\nmkdir -p \"$BACKUPS\"\n\nlog() { echo \"$(date +%F) $1\" >> \"$LOG\"; }\n\nbackup() {\n  local file\n  file=\"$BACKUPS/station-$(date +%F).tar.gz\"\n  if tar -czf \"$file\" -C \"$HOME\" station &&\n    tar -tzf \"$file\" > /dev/null; then\n    log \"Backup made\"\n    echo \"Saved $file\"\n  else\n    log \"Backup FAILED\"\n    echo \"The backup is broken\" >&2\n    return 1\n  fi\n}\n\nreport() {\n  {\n    echo \"Birds:\"\n    cat \"$STATION\"/sightings/*.csv |\n      awk -F, '$1 != \"date\" {t[$2] += $3}\n        END {for (b in t) print t[b], b}' | sort -nr\n    echo \"Errors:\"\n    cat \"$STATION\"/logs/*.log | grep -c ERROR || true\n  } > \"$HOME/report.txt\"\n  log \"Report made\"\n}\n\nclean() {\n  find \"$BACKUPS\" -name \"station-*.tar.gz\" \\\n    -mtime +30 -delete\n  log \"Old backups removed\"\n}\n\ncase \"${1:-help}\" in\n  backup) backup ;;\n  report) report ;;\n  clean) clean ;;\n  help) echo \"Use: station.sh backup, report or clean\" ;;\n  *)\n    echo \"Unknown word: $1\" >&2\n    exit 1\n    ;;\nesac\n",
         "mode": "755",
         "owner": "robin:robin"
        }
@@ -972,7 +973,7 @@
     {
      "type": "learn",
      "title": "What you know now",
-     "html": "<p>You built a real tool. It saves, reports, tidies and runs by itself. One lesson is left.</p>",
+     "html": "<p>You built a real tool. It saves, reports and tidies, and cron runs the backup and the report by itself. Run <code>clean</code> by hand, after you have looked at the list. One lesson is left.</p>",
      "remember": [
       "Run <code>find</code> without <code>-delete</code> first.",
       "Catch wrong words with <code>*)</code> and end with <code>exit 1</code>.",
@@ -1153,9 +1154,9 @@
     {
      "type": "fill",
      "title": "Fill in the blanks",
-     "ask": "Complete the commands: count the same lines, and allow a script to run.",
+     "ask": "Complete the commands: count how often each word comes third in the error lines, and allow a script to run.",
      "code": [
-      "grep ERROR *.log | [[sort]] | uniq -c",
+      "grep ERROR monday.log | cut -d' ' -f3 | [[sort]] | uniq -c",
       "chmod [[u+x]] station.sh"
      ],
      "extra": [
@@ -1185,7 +1186,7 @@
      "cmd": {
       "add": {
        "~/station.sh": {
-        "text": "#!/bin/bash\n# station.sh: looks after the files of Puffin Point\nset -euo pipefail\nSTATION=\"$HOME/station\"\nBACKUPS=\"$HOME/backups\"\nLOG=\"$HOME/station.log\"\nmkdir -p \"$BACKUPS\"\n\nlog() { echo \"$(date +%F) $1\" >> \"$LOG\"; }\n\nbackup() {\n  local file\n  file=\"$BACKUPS/station-$(date +%F).tar.gz\"\n  tar -czf \"$file\" -C \"$HOME\" station\n  if tar -tzf \"$file\" > /dev/null; then\n    log \"Backup made\"\n    echo \"Saved $file\"\n  else\n    log \"Backup FAILED\"\n    echo \"The backup is broken\" >&2\n    return 1\n  fi\n}\n\nreport() {\n  {\n    echo \"Birds:\"\n    cat \"$STATION\"/sightings/*.csv | grep -v '^date' |\n      awk -F, '{t[$2] += $3}\n        END {for (b in t) print t[b], b}' | sort -nr\n    echo \"Errors:\"\n    cat \"$STATION\"/logs/*.log | grep -c ERROR || true\n  } > \"$HOME/report.txt\"\n  log \"Report made\"\n}\n\nclean() {\n  find \"$BACKUPS\" -name \"station-*.tar.gz\" \\\n    -mtime +30 -delete\n  log \"Old backups removed\"\n}\n\ncase \"${1:-help}\" in\n  backup) backup ;;\n  report) report ;;\n  clean) clean ;;\n  help) echo \"Use: station.sh backup, report or clean\" ;;\n  *)\n    echo \"Unknown word: $1\" >&2\n    exit 1\n    ;;\nesac\n",
+        "text": "#!/bin/bash\n# station.sh: looks after the files of Puffin Point\nset -euo pipefail\nSTATION=\"$HOME/station\"\nBACKUPS=\"$HOME/backups\"\nLOG=\"$HOME/station.log\"\nmkdir -p \"$BACKUPS\"\n\nlog() { echo \"$(date +%F) $1\" >> \"$LOG\"; }\n\nbackup() {\n  local file\n  file=\"$BACKUPS/station-$(date +%F).tar.gz\"\n  if tar -czf \"$file\" -C \"$HOME\" station &&\n    tar -tzf \"$file\" > /dev/null; then\n    log \"Backup made\"\n    echo \"Saved $file\"\n  else\n    log \"Backup FAILED\"\n    echo \"The backup is broken\" >&2\n    return 1\n  fi\n}\n\nreport() {\n  {\n    echo \"Birds:\"\n    cat \"$STATION\"/sightings/*.csv |\n      awk -F, '$1 != \"date\" {t[$2] += $3}\n        END {for (b in t) print t[b], b}' | sort -nr\n    echo \"Errors:\"\n    cat \"$STATION\"/logs/*.log | grep -c ERROR || true\n  } > \"$HOME/report.txt\"\n  log \"Report made\"\n}\n\nclean() {\n  find \"$BACKUPS\" -name \"station-*.tar.gz\" \\\n    -mtime +30 -delete\n  log \"Old backups removed\"\n}\n\ncase \"${1:-help}\" in\n  backup) backup ;;\n  report) report ;;\n  clean) clean ;;\n  help) echo \"Use: station.sh backup, report or clean\" ;;\n  *)\n    echo \"Unknown word: $1\" >&2\n    exit 1\n    ;;\nesac\n",
         "mode": "755",
         "owner": "robin:robin"
        }

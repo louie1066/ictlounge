@@ -62,7 +62,7 @@
       "width": 640,
       "height": 480
      },
-     "after": "<p>The first sign is the kind: <code>-</code> is a file, <code>d</code> is a folder and <code>l</code> is a link. Then come three signs for the owner, three for the group and three for others.</p>"
+     "after": "<p>The first sign is the kind: <code>-</code> is a file, <code>d</code> is a folder and <code>l</code> is a link, a kind of shortcut (lesson 9.3). Then come three signs for the owner, three for the group and three for others.</p>"
     },
     {
      "type": "quiz",
@@ -235,7 +235,7 @@
     {
      "type": "learn",
      "title": "Take a right away",
-     "html": "<p>The file <code>readme.txt</code> can be read by others. Watch the signs before and after.</p>",
+     "html": "<p>The group may change the file <code>readme.txt</code>. Watch the signs before and after.</p>",
      "code": [
       "ls -l readme.txt",
       "chmod g-w readme.txt",
@@ -248,7 +248,7 @@
     },
     {
      "type": "quiz",
-     "ask": "What will ls show after this change?",
+     "ask": "readme.txt starts as -rw-rw-r--. What will ls show after this change?",
      "options": [
       "-rw-rw----",
       "-rw-rw-r--",
@@ -1122,7 +1122,7 @@
     {
      "type": "learn",
      "title": "Share a folder safely",
-     "html": "<p>For a team, do two things: give the folder the <strong>team group</strong>, then give that <strong>group</strong> the rights. Others get nothing.</p>",
+     "html": "<p>For a team, do two things: give the folder the <strong>team group</strong>, then give that <strong>group</strong> the rights. Others get nothing.</p><p>A file that someone makes there later gets that person's own group. The command <code>chmod g+s</code> on the folder changes this: new files in it then get the group of the folder.</p>",
      "image": {
       "src": "linux-course/shared-folder.svg",
       "alt": "A folder reports with three parts: the owner robin may read, write and go in, the group rangers may do the same, and others may do nothing. The number is 770.",

@@ -863,7 +863,7 @@
     {
      "type": "learn",
      "title": "Save and leave",
-     "html": "<p><strong>Save</strong> with Ctrl + O, then press Enter to keep the name. <strong>Leave</strong> with Ctrl + X.</p><p>If you leave with changes that are not saved, nano asks: <code>Save modified buffer?</code> Press <strong>Y</strong> to save them or <strong>N</strong> to lose them. Buffer means the text that you are working on.</p>"
+     "html": "<p><strong>Save</strong> with Ctrl + O, then press Enter to keep the name. <strong>Leave</strong> with Ctrl + X.</p><p>If you leave with changes that are not saved, nano asks: <code>Save modified buffer?</code> Press <strong>Y</strong> to save them, then press Enter to keep the name. Press <strong>N</strong> to lose them. Buffer means the text that you are working on.</p>"
     },
     {
      "type": "quiz",
@@ -943,7 +943,7 @@
       "[[cat]] plan.txt"
      ],
      "extra": [
-      "vim",
+      "less",
       "touch"
      ],
      "explain": "nano writes the file, and cat shows it."
@@ -1069,8 +1069,8 @@
      "type": "quiz",
      "ask": "You start in ~/station. What does this show?",
      "options": [
-      "The number of the line and the line",
-      "Only the number of the lines",
+      "Each line, with its number before it",
+      "Only how many lines the file has",
       "The first line of the file",
       "An error about the option"
      ],

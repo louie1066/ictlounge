@@ -43,8 +43,8 @@ L = [
               + "<p>If you only want each line once, without counts, use <code>sort -u</code>. The letter u stands for unique.</p>",
               **ex("grep -oE 'puffin|gull|tern|seal' sightings/march.csv | sort | uniq -c | sort -nr", "grep -oE 'puffin|gull|tern|seal' sightings/march.csv | sort -u"),
               cheat=cheat(("sort | uniq -c | sort -nr", "The most common lines first"), ("sort -u", "Sorts and keeps each line once"))),
-        fill("Complete the lines: number order, then count the repeats of the names.", ["sort [[-n]] numbers.txt", "sort names.txt | [[uniq]] -c", "sort names.txt | uniq [[-c]]"], ["-t", "unique"],
-             "-n compares numbers. uniq -c counts equal lines that stand together."),
+        fill("Complete the lines: number order, count the repeats of the names, then sort in the opposite order.", ["sort [[-n]] numbers.txt", "sort names.txt | [[uniq]] -c", "sort [[-r]] names.txt"], ["-t", "unique"],
+             "-n compares numbers. uniq -c counts equal lines that stand together. -r turns the order round."),
         task("Your turn: the biggest count first", "<p>You start in the <code>station</code> folder. The count is column 3 of <code>sightings/january.csv</code>.</p>"
              + "<p>Show the January sightings <strong>without the heading</strong>, with the <strong>biggest count first</strong>.</p>",
              [check("typed", "Leaves out the heading and sorts the rest", "Take the heading out with grep -v date, then pipe the lines into sort.", pattern=r"^(cat (sightings/)?january\.csv ?\| ?)?(grep -v ['\"]?date['\"]?|tail -n \+2).*\| ?sort "),
@@ -55,7 +55,7 @@ L = [
     ),
     lesson("cut-and-change-characters", "Cut and Change Characters", "Take one column out of a file, and swap or remove single characters.",
         learn("Cut out a column", "<p><code>cut</code> shows only a part of each line. For columns, say two things:</p>"
-              + bullets("<code>-d,</code> the <strong>separator</strong> is a comma.", "<code>-f2</code> show field 2. A field is one column.") + "<!--term--><!--term-->",
+              + bullets("<code>-d,</code> the <strong>separator</strong> is a comma.", "<code>-f2</code> says: show field 2. A field is one column.") + "<!--term--><!--term-->",
               terms=[term("Separator", "The character between two columns. It is also called a delimiter.", "the comma in puffin,12"), term("Field", "One part of a line, such as one column.", "bird")],
               image=pic("cut-one-column.svg", "A line of four fields: date, bird, count and ranger. The command cut with -d, and -f2 keeps only the second field, bird."),
               **ex("cut -d, -f2 sightings/january.csv", "cut -d, -f2,3 sightings/january.csv"),
@@ -81,7 +81,7 @@ L = [
               cheat=cheat(("tr -d ','", "Removes every comma"))),
         quiz("Spot the bug: tr a-z A-Z names.txt gives an error. Why?", ["tr takes no file name, so use < names.txt", "tr needs the capitals first", "tr only works with numbers", "The file name must end in .csv"],
              "tr reads only from a pipe or from <. Write tr a-z A-Z < names.txt"),
-        fill("Complete the lines: column 2, and the names without the heading.", ["cut -d, [[-f2]] sightings/march.csv", "tail -n [[+2]] sightings/march.csv | cut -d, -f2", "echo tern | [[tr]] a-z A-Z"], ["-c2", "2"],
+        fill("Complete the lines: column 2, the names without the heading, and a word in capitals.", ["cut -d, [[-f2]] sightings/march.csv", "tail -n [[+2]] sightings/march.csv | cut -d, -f2", "echo tern | [[tr]] a-z A-Z"], ["-c2", "2"],
              "-f2 is field 2, +2 starts at line 2 and tr swaps characters."),
         task("Your turn: which birds in January?", "<p>You start in the <code>sightings</code> folder.</p>"
              + "<p>Show each bird of <code>january.csv</code> <strong>once</strong>, with the <strong>number of lines</strong> that name it. Put the most common bird <strong>first</strong>. Leave out the heading. One line of commands does it all.</p>",
@@ -106,8 +106,8 @@ L = [
              predict=True, code=["echo 'la la la' | sed 's/la/na/'"], cmd=IN),
         learn("Show some lines only", "<p><code>sed</code> can also pick lines by number. <code>-n</code> tells it to print nothing by itself. Then <code>2,4p</code> means: print lines 2 to 4. The letter p stands for print. This is handy when you want to look at the middle of a file.</p>",
               **ex("sed -n '2,4p' sightings/march.csv"), cheat=cheat(("sed -n '2,4p' file", "Shows lines 2 to 4"))),
-        learn("Change the file itself", "<p>The option <code>-i</code> (in place) writes the result back into the file. Put letters after it, and <code>sed</code> keeps the old file under that extra ending first.</p>"
-              + danger("sed -i changes the file for good", "The old text is gone, and there is no undo. <strong>First run the command without <code>-i</code></strong> and read the result. Then use <code>-i.bak</code>, so that a copy of the old file stays.")
+        learn("Change the file itself", "<p>The option <code>-i</code> (in place) writes the result back into the file. Put an ending such as <code>.bak</code> straight after it, with no space, and <code>sed</code> first keeps a copy of the old file with that ending added.</p>"
+              + danger("sed -i changes the file for good", "The old text is gone, and there is no undo. <strong>First run the command without <code>-i</code></strong> and read the result. Then use <code>-i.bak</code>, so that a copy of the old file stays. Run it only once: a second run writes over <code>file.bak</code> without asking, and the first text is lost.")
               + other("on a Mac, <code>-i</code> needs an ending after a space. Write <code>sed -i '' 's/old/new/' file</code> for no copy, or <code>-i.bak</code>."),
               **ex("sed -i.bak 's/tern/Tern/g' sightings/march.csv", "ls sightings", "cat sightings/march.csv"),
               cheat=cheat(("sed -i 's/old/new/g' file", "Changes the file itself, with no copy"), ("sed -i.bak 's/old/new/g' file", "Changes the file and keeps the old one as file.bak"))),
@@ -130,17 +130,17 @@ L = [
     ),
     lesson("columns-and-totals-with-awk", "Columns and Totals with awk", "Print columns, choose rows by their value and add up numbers.",
         learn("awk sees columns", "<p><code>awk</code> reads a file line by line and splits each line into <strong>fields</strong>, which are the columns. <code>$1</code> is the first field, <code>$2</code> the second.</p>",
-              image=pic("awk-columns.svg", "The line puffin,12,Mei split at the commas into three fields: $1 is puffin, $2 is 12 and $3 is Mei."),
               **ex("awk '{print $1}' logs/tuesday.log", "awk '{print $1, $2}' logs/tuesday.log"),
               after="<p>The instructions stand inside <code>{ }</code> and in <strong>single quotes</strong>, so that Bash leaves <code>$1</code> alone.</p>",
               cheat=cheat(("awk '{print $1}' file", "Shows the first field of each line"))),
         learn("Commas with -F", "<p><code>awk</code> normally splits at spaces and tabs. For a CSV file, write <code>-F,</code> to split at commas. A comma inside <code>print</code> puts a space between the fields. Without the comma, the two values would stick together, with no space between them.</p>",
+              image=pic("awk-columns.svg", "With -F, the line puffin,12,Mei is split at the commas into three fields: $1 is puffin, $2 is 12 and $3 is Mei."),
               **ex("awk -F, '{print $2, $3}' sightings/january.csv"), cheat=cheat(("awk -F, '{print $2}' file", "Shows column 2 of a CSV file"))),
         quiz("In the line 2027-03-02,puffin,40,Mei what is $3 with awk -F, ?", ["40", "puffin", "Mei", "2027-03-02"], "The fields are the date, the bird, the count and the ranger. $3 is the third."),
         learn("Choose the rows", "<p>Put a <strong>condition</strong> before the braces. <code>awk</code> then does the action only for lines where it is true. <code>NR</code> is the line number, so <code>NR &gt; 1</code> skips the heading. <code>&amp;&amp;</code> means and.</p><!--term-->",
               terms=[term("Condition", "A test that is true or false for a line.", "$3 > 10")],
               **ex("awk -F, '$3 > 10 {print $2, $3}' sightings/january.csv", "awk -F, 'NR > 1 && $3 > 10 {print $2, $3}' sightings/january.csv"),
-              after="<p>Look at the first result. The word <code>count</code> is not a number, so <code>awk</code> compared it as text, and the heading got in.</p>",
+              after="<p>Look at the first result. The heading word, <code>count</code>, is not a number, so <code>awk</code> compared it as text, and the heading got in.</p>",
               cheat=cheat(("awk 'condition {action}' file", "Does the action for the lines that fit"), ("NR > 1", "Every line after the first"))),
         quiz("Which rows does awk -F, 'NR > 1 && $3 > 20 {print $2}' march.csv use?", ["Rows after the heading with a count over 20", "Rows 3 to 20 of the file", "Rows after the heading with a count under 20", "Only row 20"],
              "NR > 1 leaves out line 1, and $3 > 20 keeps the counts over 20. && asks for both."),
@@ -148,7 +148,7 @@ L = [
               terms=[term("Variable", "A name that holds a value, which can change.", "sum")],
               **ex("awk -F, 'NR > 1 {sum += $3} END {print sum}' sightings/january.csv"),
               cheat=cheat(("awk -F, '{sum += $3} END {print sum}' file", "Adds up column 3"))),
-        learn("A total for each bird", "<p><code>t[$2] += $3</code> keeps one total <strong>for each name</strong> in column 2. In <code>END</code>, the loop <code>for (b in t)</code> goes through all the names.</p>"
+        learn("A total for each bird", "<p><code>t[$2] += $3</code> keeps one total <strong>for each name</strong> in column 2. In <code>END</code>, <code>for (b in t)</code> is a loop: it repeats the <code>print</code> once for each name. <code>b</code> is the name and <code>t[b]</code> is its total.</p>"
               "<p><code>awk</code> does not promise any order here, so sort the result. Here each line shows a total and a bird.</p>",
               **ex("awk -F, 'NR > 1 {t[$2] += $3} END {for (b in t) print t[b], b}' sightings/january.csv | sort -nr"),
               cheat=cheat(("t[$2] += $3", "One total for each name in column 2"), ("for (b in t)", "Goes through all the names"))),
@@ -175,7 +175,7 @@ L = [
         quiz("diff a.txt b.txt shows the line > seal. Where is the word seal?", ["Only in b.txt, the right file", "Only in a.txt, the left file", "In both files", "In neither file"],
              "> points to the right file, the second one in the command. < points to the left file."),
         learn("Two more ways to compare", "<p><code>-u</code> shows the style that programmers use: a few lines around each change, with <code>-</code> for a removed line and <code>+</code> for an added one.</p>"
-              "<p><code>-r</code> compares two folders, file by file. It also names a file that only one of them has.</p>",
+              "<p><code>-r</code> compares two folders, file by file. It also names a file that only one of them has. The example deletes one photo with <code>rm</code>, from the copy only, so that there is a difference to find.</p>",
               **ex("cp readme.txt new.txt", "echo 'Open at 9' >> new.txt", "diff -u readme.txt new.txt", "cp -r photos copy", "rm copy/seal-01.jpg", "diff -r photos copy"), error_ok=True,
               cheat=cheat(("diff -u old new", "Shows changes with the lines around them"), ("diff -r folder1 folder2", "Compares two folders"))),
         quiz("What does the last command show?", ["Nothing at all", "All the lines of the file", "The word same", "The number of lines"], "The copy is the same, so diff has nothing to report. No output means no difference.",

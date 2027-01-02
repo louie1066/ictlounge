@@ -10,10 +10,10 @@ BROKEN = {"sudo": True, "procs": ["thumbnailer"],
 TOP = ["#!/bin/bash", "# station.sh: looks after the files of Puffin Point", "set -euo pipefail",
        'STATION="$HOME/station"', 'BACKUPS="$HOME/backups"', 'LOG="$HOME/station.log"', 'mkdir -p "$BACKUPS"', ""]
 LOGGER = ['log() { echo "$(date +%F) $1" >> "$LOG"; }', ""]
-BACKUP = ["backup() {", "  local file", '  file="$BACKUPS/station-$(date +%F).tar.gz"', '  tar -czf "$file" -C "$HOME" station',
-          '  if tar -tzf "$file" > /dev/null; then', '    log "Backup made"', '    echo "Saved $file"', "  else", '    log "Backup FAILED"',
+BACKUP = ["backup() {", "  local file", '  file="$BACKUPS/station-$(date +%F).tar.gz"', '  if tar -czf "$file" -C "$HOME" station &&',
+          '    tar -tzf "$file" > /dev/null; then', '    log "Backup made"', '    echo "Saved $file"', "  else", '    log "Backup FAILED"',
           '    echo "The backup is broken" >&2', "    return 1", "  fi", "}", ""]
-REPORT = ["report() {", "  {", '    echo "Birds:"', '    cat "$STATION"/sightings/*.csv | grep -v \'^date\' |', "      awk -F, '{t[$2] += $3}",
+REPORT = ["report() {", "  {", '    echo "Birds:"', '    cat "$STATION"/sightings/*.csv |', "      awk -F, '$1 != \"date\" {t[$2] += $3}",
           "        END {for (b in t) print t[b], b}' | sort -nr", '    echo "Errors:"', '    cat "$STATION"/logs/*.log | grep -c ERROR || true',
           '  } > "$HOME/report.txt"', '  log "Report made"', "}", ""]
 CLEAN = ["clean() {", '  find "$BACKUPS" -name "station-*.tar.gz" \\', "    -mtime +30 -delete", '  log "Old backups removed"', "}", ""]
@@ -64,7 +64,7 @@ L = [
               + other("A real Ubuntu may ask which editor you want the first time. Choose nano. Linux can also plan jobs with <strong>systemd timers</strong>. This course uses cron."),
               cheat=cheat(("crontab -e", "Changes your cron jobs"), ("crontab -l", "Lists your cron jobs"), ("crontab -r", "Deletes ALL your cron jobs without asking"))),
         learn("cron does not see what you see", "<p>A command can work in your terminal and fail in cron. cron starts in your home folder, and its <code>PATH</code> is very short. It has no window, so you do not see the errors.</p>",
-              after=bullets("Write <strong>full paths</strong>, such as <code>/home/robin/bin/report.sh</code>.", "Save the output: <code>&gt;&gt; /home/robin/cron.log 2&gt;&amp;1</code> adds the output and the errors to a file.")),
+              after=bullets("Write <strong>full paths</strong>, such as <code>/home/robin/bin/report.sh</code>.", "Save the output: <code>&gt;&gt; /home/robin/cron.log 2&gt;&amp;1</code> adds the output and the errors to a file.", "In a cron line, the sign <code>%</code> has a special meaning. Put commands such as <code>date +%F</code> in a script, and let cron run the script.")),
         learn("Watch a job run", "<p>On the practice computer you do not have to wait. Press the clock button, and it jumps to the next job.</p>",
               code=["crontab -e", "» */15 * * * * date >> /home/robin/cron.log", "^T", "cat cron.log"],
               after="<p>The file <code>cron.log</code> now holds the date that the job wrote. On a real computer, wait a quarter of an hour and look.</p>"),
@@ -106,7 +106,7 @@ L = [
              "-u picks one service, and -n sets how many lines you see."),
         task("Challenge: rescue the server", "<p>Find and repair all the faults. No steps are given.</p>"
              + bullets("The slow computer is fast again.", "The camera service <code>nestcam</code> runs, and <code>curl</code> shows the page at <code>http://localhost:8080</code>.", "The service starts by itself after a restart.", "Other users must not be able to read or change its settings file.")
-             + "<p>The password for sudo is not asked here.</p>",
+             + "<p>The service runs as the user <code>nestcam</code>, in the group <code>nestcam</code>. The password for sudo is not asked here.</p>",
              [check("no_process", "Nothing eats the processor", "One program uses almost all of the processor. Find it in the list of processes and stop it.", name="thumbnailer"),
               check("service", "The camera service runs", "Read the status and the log of nestcam. The log names a file.", name="nestcam", **{"is": "running"}),
               check("service", "It starts after a restart", "Running now is not enough. One systemctl word makes it start at each start.", name="nestcam", enabled=True),
@@ -129,18 +129,18 @@ L = [
               + "<p><code>$1</code> inside a function is the word that you give to the function, such as <code>log \"Backup made\"</code>.</p>"),
         learn("Pack and check", "<p>The option <code>-C \"$HOME\"</code> tells <code>tar</code> to go to that folder first. Then the archive holds <code>station/</code> and not the whole path. A backup is only good if you can read it, so <code>tar -tzf</code> lists it as a test.</p>"
               + script(*BACKUP[:-1]),
-              after="<p>The list goes to <code>/dev/null</code>, because you only need to know if it worked.</p>", cheat=cheat(("tar -C folder", "Goes to the folder before it packs or unpacks"))),
+              after="<p>The <code>&amp;&amp;</code> after <code>if</code> is important: the second <code>tar</code> runs only if the first one worked, and <code>if</code> is true only when both worked. If packing or reading fails, the script goes to <code>else</code> and writes Backup FAILED in the log. A line that ends with <code>&amp;&amp;</code> goes on in the next line.</p><p>The list goes to <code>/dev/null</code>, because you only need to know if it worked.</p>", cheat=cheat(("tar -C folder", "Goes to the folder before it packs or unpacks"))),
         quiz("How can a script test that a new backup can be read?", ["List it with tar -tzf and check that it worked", "Look if the file name holds today's date", "Delete the folder and see what comes back", "Make a second backup with the same name"],
              "tar -tzf reads the whole archive. If it is broken, the command fails."),
         learn("One report from many commands", "<p>Braces <code>{ }</code> group commands. One <code>&gt;</code> after the closing brace sends the output of <strong>all</strong> of them to one file.</p>",
               code=["{ echo \"Birds:\"; wc -l station/sightings/*.csv; } > list.txt", "cat list.txt"],
               after="<p>On one line, put a space after <code>{</code> and a <code>;</code> before <code>}</code>.</p>", cheat=cheat(("{ a; b; } > file", "Sends the output of several commands to one file"))),
-        learn("The report", "<p><code>grep -v '^date'</code> drops the heading lines. <code>awk</code> adds up the third column for each bird, and <code>sort -nr</code> puts the biggest number first.</p>"
+        learn("The report", "<p>In <code>awk</code>, the condition <code>$1 != \"date\"</code> skips the heading lines: <code>!=</code> means \"is not\", so only lines that do not have date in column 1 are used. <code>awk</code> then adds up the third column for each bird, and <code>sort -nr</code> puts the biggest number first.</p>"
               + script(*REPORT[:-1])
               + "<p><code>grep -c</code> counts lines. When it counts 0, its exit status is 1, which means failed. <code>|| true</code> stops <code>set -e</code> from ending the script then.</p>"),
         quiz("This runs in station. What does it show?", ["4", "0", "ERROR", "12"],
              "cat joins the three logs, and grep -c counts the lines with ERROR.", predict=True, code=["cat logs/*.log | grep -c ERROR"], cmd={"start": "~/station"}),
-        fill("Complete the lines of the backup.", ["[[local]] file", "tar -czf \"$BACKUPS/station-[[$(date +%F)]].tar.gz\" -C \"$HOME\" station", "tar [[-tzf]] \"$file\" > /dev/null"], ["-xzf", "$date"],
+        fill("Complete the lines of the backup.", ["[[local]] file", "file=\"$BACKUPS/station-[[$(date +%F)]].tar.gz\"", "if tar -czf \"$file\" -C \"$HOME\" station &&", "  tar [[-tzf]] \"$file\" > /dev/null; then"], ["-xzf", "$date"],
              "local keeps the variable inside the function. $(date +%F) writes today's date, and -tzf lists the archive."),
         task("Build it: log, backup and report", "<p>The file <code>station.sh</code> has its top part and its <code>case</code> already. Write three functions at the comment line, then run the tool.</p>"
              + steps("<code>log</code> adds the date and <code>$1</code> to <code>\"$LOG\"</code>.", "<code>backup</code> packs <code>station</code> into <code>\"$BACKUPS\"</code> as <code>station-</code>, today's date, <code>.tar.gz</code>. It checks the archive, logs <strong>Backup made</strong> and shows <strong>Saved</strong> and the file.",
@@ -158,12 +158,12 @@ L = [
               remember=["Build one part, test it, then go on.", "Test a backup by listing it with <code>tar -tzf</code>.", "<code>{ } > file</code> collects the output of several commands."]),
     ),
     lesson("final-project-part-2", "Final Project, Part 2: Clean, Check and Schedule", "Delete old backups safely, handle wrong words, and put your tool on a timetable.",
-        learn("Which files may go?", "<p>Backups pile up. <code>clean</code> removes only files that pass <strong>both</strong> tests: the name starts with <code>station-</code>, and the file changed more than 30 days ago.</p>"
+        learn("Which files may go?", "<p>Backups pile up. <code>clean</code> removes only files that pass <strong>both</strong> tests: the name starts with <code>station-</code>, and the file changed more than 30 days ago. <code>find</code> counts whole days, so a file goes when it is at least 31 days old.</p>"
               + script(*CLEAN[:-1])
               + "<p>A <code>\\</code> at the very end of a line means that the command goes on in the next line.</p>",
               image=pic("old-backups.svg", "Three files in the folder backups. station- from 60 days ago is deleted. station- from 4 days ago is kept because it is new. photos- from 60 days ago is kept because of its name.")),
         learn("Look before you delete", "<p>First make a test file that looks old: <code>touch -d \"40 days ago\"</code> gives a file that date. Then run <code>find</code> <strong>without</strong> <code>-delete</code>. It shows what would go.</p>"
-              + danger("-delete removes files for good", "<code>find ... -delete</code> does not ask, and there is no bin. <strong>Deleted backups cannot come back.</strong> Run the line without <code>-delete</code> first, read the list, and test on copies. Put <code>-delete</code> at the <strong>end</strong>: at the front it deletes before it tests."),
+              + danger("-delete removes files for good", "<code>find ... -delete</code> does not ask, and there is no bin. <strong>Deleted backups cannot come back.</strong> Run the line without <code>-delete</code> first, read the list, and test on copies. Put <code>-delete</code> at the <strong>end</strong>. At the front, <code>find</code> deletes everything in the folder, whatever its name or age, and the folder too."),
               code=["mkdir -p backups", "touch -d \"40 days ago\" backups/station-test.tar.gz", "find backups -name \"station-*.tar.gz\" -mtime +30"],
               cheat=cheat(("touch -d \"40 days ago\" file", "Gives a file an older date, for a test"), ("find ... -mtime +30", "Finds files changed more than 30 days ago"))),
         quiz("Why does clean use -name \"station-*.tar.gz\"?", ["So that it can only delete its own backups", "So that find works faster on large drives", "So that the newest backup is packed again", "So that the files get today's date"],
@@ -192,7 +192,7 @@ L = [
               check("typed", "Lists the jobs", "Use crontab -l", pattern=r"^crontab -l$")],
              ["crontab -e", "» 0 2 * * * /home/robin/station.sh backup >> /home/robin/cron.log 2>&1", "» 0 7 * * 1 /home/robin/station.sh report >> /home/robin/cron.log 2>&1", "crontab -l"],
              "Each job is one line in the same editor. The weekday field is the fifth one.", cmd={"add": TOOL}),
-        learn("What you know now", "<p>You built a real tool. It saves, reports, tidies and runs by itself. One lesson is left.</p>",
+        learn("What you know now", "<p>You built a real tool. It saves, reports and tidies, and cron runs the backup and the report by itself. Run <code>clean</code> by hand, after you have looked at the list. One lesson is left.</p>",
               remember=["Run <code>find</code> without <code>-delete</code> first.", "Catch wrong words with <code>*)</code> and end with <code>exit 1</code>.", "In cron, use the full path of your script."]),
     ),
     lesson("final-quiz-and-certificate", "Final Quiz and Certificate", "Show what you know from all 14 sections, run your tool and get your certificate.",
@@ -217,7 +217,7 @@ L = [
              "One > empties the file first. Use >> to add to the end."),
         quiz("A web page tells you to paste: curl some-address | sudo bash. What do you do?", ["Do not run it before you have read the script", "Run it, because sudo keeps the computer safe", "Run it without sudo first, and then with sudo", "Run it if the page looks like a good one"],
              "That line runs a stranger's script as the administrator. Download it and read it first, and only use sources that you trust."),
-        fill("Complete the commands: count the same lines, and allow a script to run.", ["grep ERROR *.log | [[sort]] | uniq -c", "chmod [[u+x]] station.sh"], ["cat", "u+r"],
+        fill("Complete the commands: count how often each word comes third in the error lines, and allow a script to run.", ["grep ERROR monday.log | cut -d' ' -f3 | [[sort]] | uniq -c", "chmod [[u+x]] station.sh"], ["cat", "u+r"],
              "uniq counts lines that stand together, so sort comes first. u+x lets the owner run the file."),
         fill("Complete the commands: pack a folder, and find a process.", ["tar [[-czf]] logs.tar.gz logs", "ps aux | [[grep]] nestcam"], ["-xzf", "find"],
              "-czf creates a packed archive. grep keeps the lines that hold the word."),

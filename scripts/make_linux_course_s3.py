@@ -122,7 +122,7 @@ L = [
               cheat=cheat(("^O", "Saves in nano"), ("^X", "Leaves nano"), ("^W", "Searches in nano"), ("^K", "Cuts one line in nano"), ("^U", "Pastes it in nano"))),
         quiz("In nano, what does the sign ^ mean?", ["Hold the Ctrl key", "Hold the Shift key", "Press the up arrow", "Type the sign first"], "^O means hold Ctrl and press O."),
         learn("Save and leave", "<p><strong>Save</strong> with Ctrl + O, then press Enter to keep the name. <strong>Leave</strong> with Ctrl + X.</p>"
-              "<p>If you leave with changes that are not saved, nano asks: <code>Save modified buffer?</code> Press <strong>Y</strong> to save them or <strong>N</strong> to lose them. Buffer means the text that you are working on.</p>"),
+              "<p>If you leave with changes that are not saved, nano asks: <code>Save modified buffer?</code> Press <strong>Y</strong> to save them, then press Enter to keep the name. Press <strong>N</strong> to lose them. Buffer means the text that you are working on.</p>"),
         quiz("You changed a file and press Ctrl + X without saving. What happens?", ["nano asks if you want to save", "The changes are saved at once", "The changes are lost at once", "The file is deleted"], "nano asks before it leaves. Y saves, and N throws the changes away."),
         learn("Try it", "<p>Open a new file. Type two lines, then save with <strong>^O</strong> and Enter, and leave with <strong>^X</strong>. The buttons under the text do the same as the keys, so use either.</p>", cmd={"start": STATION}, code=["nano hello.txt"],
               after="<p>Then run <code>cat hello.txt</code> to see your text.</p>"),
@@ -131,7 +131,7 @@ L = [
               cheat=cheat(("Esc, :q!, Enter", "Leaves vim without saving"))),
         quiz("What is the difference between ^O and ^X in nano?", ["^O saves, and ^X leaves", "^O leaves, and ^X saves", "Both keys save the file", "Both keys leave nano"], "O is for write Out, the nano name for saving. X is for exit."),
         quiz("A new file: you run this, type Hi, and leave without saving. What does ls show for it?", ["The file is not there", "An empty file called note.txt", "A file called note.txt with Hi", "A hidden file called .note.txt"], "nano creates the file only when you save. If you answer N, nothing is written.", predict=True, code=["nano note.txt"], cmd={"start": STATION}),
-        fill("Complete the commands: open the file, then read it.", ["[[nano]] plan.txt", "[[cat]] plan.txt"], ["vim", "touch"], "nano writes the file, and cat shows it."),
+        fill("Complete the commands: open the file, then read it.", ["[[nano]] plan.txt", "[[cat]] plan.txt"], ["less", "touch"], "nano writes the file, and cat shows it."),
         task("Your turn: write the plan", "<p>You start in <code>~/station</code>. Mei wants a plan for the day.</p>"
              + steps("Open <code>plan.txt</code> in nano.", "Write two lines: <code>Check the nests</code> and <code>Charge the camera</code>.", "Save, leave, and read the file."),
              [check("file_is", "plan.txt has the two lines", "Write both lines exactly, save with Ctrl + O and press Enter.", path="plan.txt", text="Check the nests\nCharge the camera"),
@@ -149,7 +149,7 @@ L = [
         quiz("Which command shows only the first line of a file?", ["head -n 1 data.csv", "tail -n 1 data.csv", "cat -n data.csv", "less data.csv"], "head reads from the start, and -n 1 asks for one line."),
         quiz("You want to watch new lines as they reach a log. Which command do you use?", ["tail -f app.log", "head -f app.log", "less app.log", "cat -n app.log"], "-f follows the file. Ctrl + C stops it."),
         quiz("In nano, how do you save the file?", ["Ctrl + O, then Enter", "Ctrl + S, then q", "Press q", "Ctrl + C"], "nano calls it write Out, so the key is O."),
-        quiz("You start in ~/station. What does this show?", ["The number of the line and the line", "Only the number of the lines", "The first line of the file", "An error about the option"], "cat -n puts the number before each line of the file.", predict=True, code=["cat -n sightings/january.csv"], cmd={"start": STATION}),
+        quiz("You start in ~/station. What does this show?", ["Each line, with its number before it", "Only how many lines the file has", "The first line of the file", "An error about the option"], "cat -n puts the number before each line of the file.", predict=True, code=["cat -n sightings/january.csv"], cmd={"start": STATION}),
         fill("Complete the commands: the first 5 lines, and a new empty file.", ["[[head]] -n 5 monday.log", "[[touch]] notes.txt"], ["tail", "mkdir"], "head reads the start of a file, and touch makes an empty one."),
         fill("Complete the commands: a folder chain, then a text file that you write.", ["mkdir [[-p]] trips/south", "[[nano]] readme.txt"], ["-r", "cat"], "-p makes the folders in between, and nano is the editor."),
         task("Project: a new trip", "<p>The team is going south. You start in <code>~/station</code>. Build this:</p>"

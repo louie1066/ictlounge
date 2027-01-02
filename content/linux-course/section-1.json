@@ -397,7 +397,7 @@
     {
      "type": "learn",
      "title": "Nobody knows every option",
-     "html": "<p>People who use Linux every day still look things up. Add <code>--help</code> to a command, and it explains itself.</p>",
+     "html": "<p>People who use Linux every day still look things up. Add <code>--help</code> to most commands, and they explain themselves. A few, such as <code>echo</code>, only show the words.</p>",
      "code": [
       "date --help"
      ],
@@ -572,7 +572,7 @@
     {
      "type": "learn",
      "title": "The most famous error message",
-     "html": "<p>Everybody makes typing mistakes. This is what happens:</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: hostnam\"><code><span class=\"lx-prompt\">robin@puffin:~$ </span><b>hostnam</b>\nhostnam: command not found</code></pre><p>Nothing is broken. Bash looked for a command with this name and did not find one.</p>",
+     "html": "<p>Everybody makes typing mistakes. This is what happens:</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: hostnam\"><code><span class=\"lx-prompt\">robin@puffin:~$ </span><b>hostnam</b>\nhostnam: command not found</code></pre><p>Nothing is broken. Bash looked for a command with this name and did not find one.</p><p>A real Ubuntu computer may say <code>Command 'hostnam' not found, did you mean:</code> and suggest a name. It means the same.</p>",
      "image": {
       "src": "linux-course/read-an-error.svg",
       "alt": "The error hostnam: command not found in two parts. Before the colon is the word with the problem. After it is what is wrong: there is no such command. So check the spelling of that word.",
@@ -771,7 +771,7 @@
       "width": 640,
       "height": 480
      },
-     "after": "<ul><li><strong>Windows:</strong> WSL (Windows Subsystem for Linux) runs Ubuntu inside Windows. It comes from Microsoft and is free.</li><li><strong>Mac:</strong> open the app Terminal. Its shell is called zsh. Most commands in this course work, but some options differ.</li><li><strong>Virtual machine:</strong> a program such as VirtualBox acts like a second computer in a window.</li><li><strong>Live USB:</strong> Ubuntu starts from a USB stick. Choose <strong>Try</strong>, not Install.</li></ul><p>On a computer with Ubuntu, the keys <strong>Ctrl + Alt + T</strong> open a terminal.</p>",
+     "after": "<ul><li><strong>Windows:</strong> WSL (Windows Subsystem for Linux) runs Ubuntu inside Windows. It comes from Microsoft and is free.</li><li><strong>Mac:</strong> open the app Terminal. Its shell is called zsh. Most commands in this course work, but some options differ.</li><li><strong>Virtual machine:</strong> a program such as VirtualBox acts like a second computer in a window.</li><li><strong>Live USB:</strong> Ubuntu starts from a USB stick. Choose <strong>Try</strong>, not Install.</li></ul><div class=\"lx-danger\" role=\"note\"><strong>⚠ Making the USB stick erases it</strong><p>Making the USB stick erases everything on it.</p><p>Use an empty stick, or copy its files to another place first. Ask the owner of the computer before you start it from the stick.</p></div><p>On a computer with Ubuntu, the keys <strong>Ctrl + Alt + T</strong> open a terminal.</p>",
      "cheat": [
       {
        "code": "Ctrl + Alt + T",

@@ -169,17 +169,17 @@
     {
      "type": "fill",
      "title": "Fill in the blanks",
-     "ask": "Complete the lines: number order, then count the repeats of the names.",
+     "ask": "Complete the lines: number order, count the repeats of the names, then sort in the opposite order.",
      "code": [
       "sort [[-n]] numbers.txt",
       "sort names.txt | [[uniq]] -c",
-      "sort names.txt | uniq [[-c]]"
+      "sort [[-r]] names.txt"
      ],
      "extra": [
       "-t",
       "unique"
      ],
-     "explain": "-n compares numbers. uniq -c counts equal lines that stand together."
+     "explain": "-n compares numbers. uniq -c counts equal lines that stand together. -r turns the order round."
     },
     {
      "type": "code",
@@ -233,7 +233,7 @@
     {
      "type": "learn",
      "title": "Cut out a column",
-     "html": "<p><code>cut</code> shows only a part of each line. For columns, say two things:</p><ul><li><code>-d,</code> the <strong>separator</strong> is a comma.</li><li><code>-f2</code> show field 2. A field is one column.</li></ul><!--term--><!--term-->",
+     "html": "<p><code>cut</code> shows only a part of each line. For columns, say two things:</p><ul><li><code>-d,</code> the <strong>separator</strong> is a comma.</li><li><code>-f2</code> says: show field 2. A field is one column.</li></ul><!--term--><!--term-->",
      "terms": [
       {
        "word": "Separator",
@@ -391,7 +391,7 @@
     {
      "type": "fill",
      "title": "Fill in the blanks",
-     "ask": "Complete the lines: column 2, and the names without the heading.",
+     "ask": "Complete the lines: column 2, the names without the heading, and a word in capitals.",
      "code": [
       "cut -d, [[-f2]] sightings/march.csv",
       "tail -n [[+2]] sightings/march.csv | cut -d, -f2",
@@ -541,7 +541,7 @@
     {
      "type": "learn",
      "title": "Change the file itself",
-     "html": "<p>The option <code>-i</code> (in place) writes the result back into the file. Put letters after it, and <code>sed</code> keeps the old file under that extra ending first.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ sed -i changes the file for good</strong><p>The old text is gone, and there is no undo. <strong>First run the command without <code>-i</code></strong> and read the result. Then use <code>-i.bak</code>, so that a copy of the old file stays.</p></div><p><strong>On other systems:</strong> on a Mac, <code>-i</code> needs an ending after a space. Write <code>sed -i '' 's/old/new/' file</code> for no copy, or <code>-i.bak</code>.</p>",
+     "html": "<p>The option <code>-i</code> (in place) writes the result back into the file. Put an ending such as <code>.bak</code> straight after it, with no space, and <code>sed</code> first keeps a copy of the old file with that ending added.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ sed -i changes the file for good</strong><p>The old text is gone, and there is no undo. <strong>First run the command without <code>-i</code></strong> and read the result. Then use <code>-i.bak</code>, so that a copy of the old file stays. Run it only once: a second run writes over <code>file.bak</code> without asking, and the first text is lost.</p></div><p><strong>On other systems:</strong> on a Mac, <code>-i</code> needs an ending after a space. Write <code>sed -i '' 's/old/new/' file</code> for no copy, or <code>-i.bak</code>.</p>",
      "code": [
       "sed -i.bak 's/tern/Tern/g' sightings/march.csv",
       "ls sightings",
@@ -666,12 +666,6 @@
      "type": "learn",
      "title": "awk sees columns",
      "html": "<p><code>awk</code> reads a file line by line and splits each line into <strong>fields</strong>, which are the columns. <code>$1</code> is the first field, <code>$2</code> the second.</p>",
-     "image": {
-      "src": "linux-course/awk-columns.svg",
-      "alt": "The line puffin,12,Mei split at the commas into three fields: $1 is puffin, $2 is 12 and $3 is Mei.",
-      "width": 640,
-      "height": 480
-     },
      "code": [
       "awk '{print $1}' logs/tuesday.log",
       "awk '{print $1, $2}' logs/tuesday.log"
@@ -691,6 +685,12 @@
      "type": "learn",
      "title": "Commas with -F",
      "html": "<p><code>awk</code> normally splits at spaces and tabs. For a CSV file, write <code>-F,</code> to split at commas. A comma inside <code>print</code> puts a space between the fields. Without the comma, the two values would stick together, with no space between them.</p>",
+     "image": {
+      "src": "linux-course/awk-columns.svg",
+      "alt": "With -F, the line puffin,12,Mei is split at the commas into three fields: $1 is puffin, $2 is 12 and $3 is Mei.",
+      "width": 640,
+      "height": 480
+     },
      "code": [
       "awk -F, '{print $2, $3}' sightings/january.csv"
      ],
@@ -735,7 +735,7 @@
      "cmd": {
       "start": "~/station"
      },
-     "after": "<p>Look at the first result. The word <code>count</code> is not a number, so <code>awk</code> compared it as text, and the heading got in.</p>",
+     "after": "<p>Look at the first result. The heading word, <code>count</code>, is not a number, so <code>awk</code> compared it as text, and the heading got in.</p>",
      "cheat": [
       {
        "code": "awk 'condition {action}' file",
@@ -787,7 +787,7 @@
     {
      "type": "learn",
      "title": "A total for each bird",
-     "html": "<p><code>t[$2] += $3</code> keeps one total <strong>for each name</strong> in column 2. In <code>END</code>, the loop <code>for (b in t)</code> goes through all the names.</p><p><code>awk</code> does not promise any order here, so sort the result. Here each line shows a total and a bird.</p>",
+     "html": "<p><code>t[$2] += $3</code> keeps one total <strong>for each name</strong> in column 2. In <code>END</code>, <code>for (b in t)</code> is a loop: it repeats the <code>print</code> once for each name. <code>b</code> is the name and <code>t[b]</code> is its total.</p><p><code>awk</code> does not promise any order here, so sort the result. Here each line shows a total and a bird.</p>",
      "code": [
       "awk -F, 'NR > 1 {t[$2] += $3} END {for (b in t) print t[b], b}' sightings/january.csv | sort -nr"
      ],
@@ -926,7 +926,7 @@
     {
      "type": "learn",
      "title": "Two more ways to compare",
-     "html": "<p><code>-u</code> shows the style that programmers use: a few lines around each change, with <code>-</code> for a removed line and <code>+</code> for an added one.</p><p><code>-r</code> compares two folders, file by file. It also names a file that only one of them has.</p>",
+     "html": "<p><code>-u</code> shows the style that programmers use: a few lines around each change, with <code>-</code> for a removed line and <code>+</code> for an added one.</p><p><code>-r</code> compares two folders, file by file. It also names a file that only one of them has. The example deletes one photo with <code>rm</code>, from the copy only, so that there is a difference to find.</p>",
      "code": [
       "cp readme.txt new.txt",
       "echo 'Open at 9' >> new.txt",

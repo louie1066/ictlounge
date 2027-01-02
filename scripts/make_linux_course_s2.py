@@ -13,8 +13,8 @@ L = [
         learn("Folders hold files", "<p>A computer keeps its information in <strong>files</strong>, such as a photo or a list. Files are grouped in <strong>folders</strong>, and a folder can hold more folders.</p>"
               "<p>In Linux, a folder is also called a <strong>directory</strong>. Both words mean the same thing.</p><!--term-->",
               terms=[term("Directory", "A folder. It holds files and other folders.", "station")]),
-        learn("One big tree", "<p>All folders in Linux belong to one tree. It starts at a folder called <code>/</code>, said \"root\" or \"slash\".</p>"
-              "<p>Linux has no drive letters such as C: in Windows. Every file is somewhere below <code>/</code>. An upside down tree is a good picture: the top folder splits into branches.</p><!--term-->",
+        learn("One big tree", "<p>All folders in Linux belong to one tree. It starts at a folder called <code>/</code>, read as \"root\" or \"slash\".</p>"
+              "<p>Linux has no drive letters such as C: in Windows. Every file is somewhere below <code>/</code>. An upside-down tree is a good picture: the top folder splits into branches.</p><!--term-->",
               terms=[term("Root folder", "The folder at the top of the tree. All other folders are inside it.", "/")],
               image=pic("folder-tree.svg", TREE_ALT),
               cheat=cheat(("/", "The folder at the top of the tree"))),
@@ -33,7 +33,7 @@ L = [
               cheat=cheat(("ls", "Lists what is in this folder"))),
         quiz("What does the path /home/robin/station tell you?", ["station is inside robin, and robin is inside home", "home is inside robin, and robin is inside station", "All three folders are side by side in the top folder", "station is a file that holds home and robin"], "Read a path from left to right. Each name is inside the one before it."),
         quiz("You are in your home folder. What does ls show?", ["notes.txt and station", "/home/robin", "puffin", "robin"], "ls lists what is inside the folder. The path of the folder itself is what pwd shows.", predict=True, code=["ls"]),
-        fill("Complete the commands: show where you are, then list what is there.", ["[[pwd]]", "[[ls]]"], ["cd", "dir"], "pwd prints the working directory. ls lists the names in it."),
+        fill("Complete the commands: show where you are, then list what is there.", ["[[pwd]]", "[[ls]]"], ["cd", "list"], "pwd prints the working directory. ls lists the names in it."),
         task("Your turn: look around", "<p>Mei wants to know where you are and what is there.</p>" + steps("Show the folder that you are in.", "List what is in it."),
              [check("output_has", "Shows the folder you are in", "Use the command that prints the working directory. It has three letters.", text="/home/robin"),
               check("output_has", "Lists the folder", "Use the command that lists names. It has two letters.", text="notes.txt station")],
@@ -54,7 +54,7 @@ L = [
               "<p>You can write two options one by one, or join them after one dash.</p>", cmd={"start": PHOTOS}, code=["ls -l -h", "ls -lh"],
               after="<p><code>1K</code> is 1024 bytes, <code>1M</code> is 1024 K and <code>1G</code> is 1024 M. The total changes to <code>8.3M</code>.</p>",
               cheat=cheat(("ls -lh", "Long list with sizes such as 685K and 2.1M"), ("-lh", "Two options joined after one dash"))),
-        learn("Hidden files", "<p>Go back to your home folder for this one. A name that starts with a dot is <strong>hidden</strong>. <code>ls</code> leaves it out, so that settings files do not get in your way. The option <code>-a</code> (for all) shows them.</p><!--term-->",
+        learn("Hidden files", "<p>Go back to your home folder for this one: type <code>cd</code> and press Enter. A name that starts with a dot is <strong>hidden</strong>. <code>ls</code> leaves it out, so that settings files do not get in your way. The option <code>-a</code> (for all) shows them.</p><!--term-->",
               terms=[term("Hidden file", "A file or folder with a name that starts with a dot. A plain ls does not show it.", ".bashrc")],
               code=["ls", "ls -a"], after="<p>Files such as <code>.bashrc</code> hold settings. The single dot <code>.</code> means this folder, and <code>..</code> means the folder above it. Hidden does not mean protected or secret.</p>",
               cheat=cheat(("ls -a", "Shows all names, hidden ones too"))),
@@ -63,7 +63,7 @@ L = [
               after="<p>Here <code>gull-01.jpg</code> is the newest photo, and <code>puffin-01.jpg</code> is the oldest. With <code>-ltr</code>, the newest file is at the bottom, next to your prompt.</p>",
               cheat=cheat(("ls -t", "Sorts by time, newest first"), ("ls -r", "Turns the order round"))),
         quiz("What does ls -lt do?", ["Long list with the newest file first", "Long list with the biggest file first", "Long list with the oldest file first", "Short list with the hidden files too"], "-l is the long list and -t sorts by time. To see the oldest first, add -r."),
-        quiz("You are in the sightings folder. Which name does ls -t show first?", ["march.csv", "february.csv", "january.csv"], "-t puts the file that changed last at the front. The March counts are the newest.", predict=True, code=["ls -t"], cmd={"start": "~/station/sightings"}),
+        quiz("You are in the sightings folder. Which name does ls -t show first?", ["march.csv", "february.csv", "january.csv", "The names in random order"], "-t puts the file that changed last at the front. The March counts are the newest.", predict=True, code=["ls -t"], cmd={"start": "~/station/sightings"}),
         fill("Complete the commands: show hidden names, readable sizes, and the newest first.", ["ls [[-a]]", "ls -l [[-h]]", "ls -l [[-t]]"], ["-d", "-z"], "-a shows all names, -h makes sizes readable, and -t sorts by time."),
         task("Your turn: check the photos", "<p>You start in <code>~/station/photos</code>. The camera team wants to see the photos with their sizes.</p>"
              + steps("Show a long list with readable sizes, <strong>newest first</strong>.", "Show the same list again with the <strong>oldest first</strong>."),
@@ -80,7 +80,7 @@ L = [
         learn("Go up, and go home", "<p>Two dots, <code>..</code>, mean the folder above. It is also called the <strong>parent folder</strong>.</p><!--term-->",
               terms=[term("Parent folder", "The folder that holds the folder you are in.", "..")],
               image=pic("cd-moves.svg", CD_ALT),
-              cmd={"start": "~/station/logs"}, code=["cd ..", "cd", "pwd"], after="<p><code>cd</code> with no name takes you home from anywhere. There is a space between <code>cd</code> and <code>..</code>.</p><p>You can also go up and in with one command: <code>cd ../logs</code>.</p>",
+              cmd={"start": "~/station/logs"}, code=["cd ..", "cd", "pwd"], after="<p><code>cd</code> with no name takes you home from anywhere. Write a space between <code>cd</code> and the two dots.</p><p>You can also go up and in with one command: <code>cd ../logs</code>.</p>",
               cheat=cheat(("cd ..", "Goes up one folder"), ("cd ../logs", "Goes up one folder, then into logs"), ("cd", "Goes to your home folder"))),
         quiz("You are in ~/station/logs. Where are you after cd .. ?", ["~/station", "~/station/logs", "~", "/"], "cd .. goes up one folder, from logs to station."),
         learn("Jump back", "<p><code>cd -</code> takes you to the folder where you were before. It prints the name of that folder, so you know where you landed. It remembers only one step.</p>", cmd={"start": PHOTOS}, code=["cd /etc", "cd -"],

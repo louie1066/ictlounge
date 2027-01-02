@@ -18,7 +18,7 @@ L = [
         learn("Everything that runs", "<p><code>ps aux</code> lists <strong>every</strong> process, of every user. The list is long, so you can search it with <code>grep</code>.</p>"
               + table(["Column", "What it shows"], ["USER", "The owner"], ["PID", "The number"], ["%CPU", "Work of the processor"], ["%MEM", "Share of the memory"], ["COMMAND", "What was started"]),
               code=["ps aux", "ps aux | grep camera"], cmd=BUSY,
-              after="<p>The letters <code>aux</code> have no dash here. In <code>ps</code>, this old style is normal.</p>",
+              after="<p>The letters <code>aux</code> have no dash here. In <code>ps</code>, this old style is normal.</p><p>On a real computer you also see a line for <code>grep camera</code> itself. That is your search, not the camera program.</p>",
               cheat=cheat(("ps aux", "Lists all processes"), ("ps aux | grep camera", "Shows only the lines with the word camera"))),
         quiz("camera-sync is running in the background. What does a plain ps show?", ["Only the shell and ps itself", "Every process on the computer", "Only camera-sync", "A list of all users"],
              "ps alone shows the processes of this terminal. camera-sync does not belong to a terminal, so you need ps aux.", predict=True, code=["ps"], cmd=BUSY),
@@ -50,7 +50,7 @@ L = [
               terms=[term("Signal", "A short message from the system to a process.", "TERM, KILL")],
               image=pic("term-or-kill.svg", "Two signals. kill sends TERM: the program can save and then stop. kill -9 sends KILL: the system ends the program at once and nothing is saved.")),
         learn("Look before you stop", "<p>Follow these steps each time:</p>" + steps("Find the PID with <code>pgrep</code>.", "Check with <code>ps aux</code> that this number is the process that you mean.", "Send <code>kill</code> and the PID.", "Look again with <code>pgrep</code>.")
-              + danger("A wrong number stops something else", "<code>kill</code> does not ask \"Are you sure?\". If you type the wrong PID, another program stops and its unsaved work can be lost. Read the line in <code>ps aux</code> first.")
+              + danger("A wrong number stops something else", "<code>kill</code> does not ask \"Are you sure?\". If you type the wrong PID, another program stops and its unsaved work can be lost. Read the line in <code>ps aux</code> first. Ignore the line of the <code>grep</code> command itself.")
               + "<p>You may stop only your own processes. With <code>sudo</code> you can stop any, also those that other people and services need.</p>",
               code=["pgrep camera-sync", "ps aux | grep camera"], cmd=FROZEN, cheat=cheat(("kill 2415", "Asks process 2415 to stop"))),
         quiz("camera-sync is frozen and does not react to TERM. What does the last command show?", ["2415, because it is still running", "Nothing, because it has stopped", "An error about permission", "A new and different number"],

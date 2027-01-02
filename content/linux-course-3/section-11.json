@@ -276,7 +276,7 @@
     {
      "type": "learn",
      "title": "Remove or purge?",
-     "html": "<p><code>sudo apt remove</code> takes the program away, but keeps its <strong>settings</strong> for the whole system. <code>sudo apt purge</code> deletes those too.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Read what else will go</strong><p>Removing one package can remove others that need it, even your whole desktop. Read the list under <strong>REMOVING</strong>. If you see anything that you did not mean, type <strong>n</strong>. Purge also deletes settings that you cannot get back, so copy them first.</p></div><p>Files in your home folder stay in both cases.</p>",
+     "html": "<p><code>sudo apt remove</code> takes the program away, but keeps its <strong>settings</strong> for the whole system. <code>sudo apt purge</code> deletes those too.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Read what else will go</strong><p>Removing one package can remove others that need it, even your whole desktop. Read the list under <strong>REMOVING</strong>. If you see anything that you did not mean, type <strong>n</strong>. Purge also deletes settings, and for some packages their data too, such as a database. You cannot get them back, so copy them first.</p></div><p>Files in your home folder stay in both cases.</p>",
      "cheat": [
       {
        "code": "sudo apt remove tree",
@@ -599,7 +599,7 @@
       "dig www.example.com",
       "dig +short www.example.com"
      ],
-     "after": "<p>The practice internet gives made-up addresses. A real one gives others.</p>",
+     "after": "<p>The practice internet gives made-up addresses. A real one gives others, and it may show another name or several addresses.</p>",
      "cheat": [
       {
        "code": "dig www.example.com",
@@ -1066,7 +1066,7 @@
     {
      "type": "learn",
      "title": "Smarter copies: rsync",
-     "html": "<p><code>rsync -av</code> copies only what is new or changed. <code>--dry-run</code> shows what would happen and changes nothing.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ rsync can delete and overwrite</strong><p>A changed file at the destination is replaced, even a newer one. With <code>--delete</code>, every file there that is not in the source is <strong>removed</strong>. There is no undo. Always run <code>--dry-run</code> first, and read the list and both paths.</p></div>",
+     "html": "<p><code>rsync -av</code> copies only what is new or changed. <code>--dry-run</code> shows what would happen and changes nothing.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ rsync can delete and overwrite</strong><p>A changed file at the destination is replaced, even a newer one. With <code>--delete</code>, every file in the destination folder that is not in the source is <strong>removed</strong>. Take great care with a <code>/</code> at the end: <code>station/reports/</code> copied to <code>robin@lighthouse:</code> makes your whole home folder there the destination, so <code>--delete</code> would remove all your other files. There is no undo. Always run <code>--dry-run</code> first, and read the list and both paths.</p></div>",
      "code": [
       "rsync -av --dry-run station/reports robin@lighthouse:",
       "rsync -av station/reports robin@lighthouse:"
@@ -1130,7 +1130,7 @@
     {
      "type": "code",
      "title": "Your turn: send the reports",
-     "html": "<ol><li>Sign in to <strong>lighthouse</strong> as robin.</li><li>Show its name, and come back.</li><li>Preview a copy of the folder <strong>station/reports</strong> to your home folder there.</li><li>Do the copy.</li></ol>",
+     "html": "<ol><li>Sign in to <strong>lighthouse</strong> as robin. If it asks, type <strong>yes</strong>, and then the practice password <strong>puffin</strong>.</li><li>Show its name, and come back.</li><li>Preview a copy of the folder <strong>station/reports</strong> to your home folder there.</li><li>Do the copy.</li></ol>",
      "cmd": {},
      "checks": [
       {

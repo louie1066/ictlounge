@@ -165,7 +165,7 @@
       "cp [[-v]] notes.txt todo.txt"
      ],
      "extra": [
-      "-a",
+      "-f",
       "-n"
      ],
      "explain": "-r is for folders, -i asks before it replaces a file, and -v tells you what happened."
@@ -226,7 +226,7 @@
     {
      "type": "learn",
      "title": "One command, two jobs",
-     "html": "<p>The command <code>mv</code> (move) takes a file away from one place and puts it in another. Source first, destination last, as for <code>cp</code>. There is still only <strong>one</strong> file afterwards.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ mv replaces files without asking</strong><p>If a file with the destination name is already there, <code>mv</code> puts your file in its place. The file that was there is <strong>lost</strong>. There is no question and no undo.</p><p>Check the destination with <code>ls</code> first.</p></div>",
+     "html": "<p>The command <code>mv</code> (move) takes a file away from one place and puts it in another. Source first, destination last, as for <code>cp</code>. There is still only <strong>one</strong> file afterwards.</p><p>You can give <code>mv</code> several files. The last name must then be a folder, and all the files go into it. A file in that folder with the same name is replaced.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ mv replaces files without asking</strong><p>If a file with the destination name is already there, <code>mv</code> puts your file in its place. The file that was there is <strong>lost</strong>. There is no question and no undo.</p><p>Check the destination with <code>ls</code> first.</p></div>",
      "code": [
       "mv reports/draft.txt sightings",
       "ls reports sightings"
@@ -289,7 +289,7 @@
     {
      "type": "learn",
      "title": "Stay safe with mv",
-     "html": "<p>Two options protect the file that is already there. <code>mv -i</code> asks you before it replaces it.</p><p><code>mv -n</code> (no clobber) never replaces: both files stay as they are, and it says nothing. To <strong>clobber</strong> a file means to write over it.</p>",
+     "html": "<p>Two options protect the file that is already there. <code>mv -i</code> asks you before it replaces it.</p><p><code>mv -n</code> (no clobber) never replaces: both files stay as they are. Some versions of Ubuntu print \"not replacing\", and others say nothing. To <strong>clobber</strong> a file means to write over it.</p>",
      "code": [
       "mv -i notes.txt station/readme.txt",
       "n",
@@ -638,7 +638,7 @@
     {
      "type": "learn",
      "title": "Everything inside",
-     "html": "<p>To delete a folder that is not empty, <code>rm</code> needs the option <code>-r</code> (recursive).</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ rm -r deletes everything inside</strong><p>It deletes the folder, every file in it, hidden files too, and every folder inside with all of their files. It does not ask. There is <strong>no Trash and no undo</strong>.</p><p>First run <code>pwd</code> to check where you are. Then run <code>ls -aR</code> with the same path, to see all that you will lose. If anything matters, copy the folder with <code>cp -r</code>.</p></div><p><code>rm -r</code> works on the practice files here, so you can try it safely.</p>",
+     "html": "<p>To delete a folder that is not empty, <code>rm</code> needs the option <code>-r</code> (recursive).</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ rm -r deletes everything inside</strong><p>It deletes the folder, every file in it, hidden files too, and every folder inside with all of their files. It usually does not ask. There is <strong>no Trash and no undo</strong>.</p><p>First run <code>pwd</code> to check where you are. Then run <code>ls -aR</code> with the same path, to see all that you will lose. If anything matters, copy the folder with <code>cp -r</code>.</p></div><p><code>rm -r</code> works on the practice files here, so you can try it safely.</p>",
      "code": [
       "pwd",
       "ls -aR \"old notes\"",
@@ -664,12 +664,13 @@
       "y",
       "n",
       "y",
+      "n",
       "ls \"old notes\""
      ],
      "cmd": {
       "start": "~/station"
      },
-     "after": "<p>Here only <code>ladder.txt</code> is deleted. The folder stays, because it still has a file in it.</p>",
+     "after": "<p>Here only <code>ladder.txt</code> is deleted. At the end, <code>rm</code> asks about the folder itself. Answer <strong>n</strong>, because it still has a file in it.</p>",
      "cheat": [
       {
        "code": "rm -ri folder",
@@ -735,7 +736,7 @@
     {
      "type": "learn",
      "title": "What stops you, and what does not",
-     "html": "<p>The practice computer stops the very worst commands, such as one that would delete your whole home folder, and explains why. It does <strong>not</strong> stop the stray space that you saw.</p><p>A real Ubuntu computer refuses <code>rm -rf /</code>, the whole computer. It does not refuse <code>rm -rf ~</code>, which deletes everything in your home folder. You are the safety check.</p>"
+     "html": "<p>The practice computer stops the very worst commands, such as one that would delete your whole home folder, and explains why. It does <strong>not</strong> stop the stray space that you saw.</p><p>A real Ubuntu computer refuses <code>rm -rf /</code>. It does not refuse <code>rm -rf /*</code>, which tries to delete everything on the computer, or <code>rm -rf ~</code>, which deletes everything in your home folder. Never type any of these. You are the safety check.</p>"
     },
     {
      "type": "quiz",
@@ -916,7 +917,7 @@
     },
     {
      "type": "quiz",
-     "ask": "What is left in the folder photos after these commands?",
+     "ask": "You are in ~/station/photos. What is left in this folder after these commands?",
      "options": [
       "best and the other four photos",
       "best and all five photos",
@@ -1158,7 +1159,7 @@
     {
      "type": "code",
      "title": "Challenge: tidy the station",
-     "html": "<p>You start in <code>~/station</code>. Do all of Mei's jobs:</p><ol><li>Make a copy of the folder <code>sightings</code> called <code>sightings-backup</code>.</li><li>Put <code>january.csv</code> and <code>february.csv</code> in the folder <code>archive/2027</code>.</li><li>Move the three log files into <code>archive/logs</code>.</li><li>Delete the folder <code>old notes</code>.</li><li>Write a file <code>done.txt</code> in <code>~/station</code> with the line <strong>Tidy finished</strong>.</li></ol>",
+     "html": "<p>You start in <code>~/station</code>. Do all of Mei's jobs:</p><ol><li>Make a copy of the folder <code>sightings</code> called <code>sightings-backup</code>.</li><li>Move <code>january.csv</code> and <code>february.csv</code> from <code>sightings</code> into the folder <code>archive/2027</code>.</li><li>Move the three log files into <code>archive/logs</code>.</li><li>Delete the folder <code>old notes</code>.</li><li>Write a file <code>done.txt</code> in <code>~/station</code> with the line <strong>Tidy finished</strong>.</li></ol>",
      "cmd": {
       "start": "~/station"
      },

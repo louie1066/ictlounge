@@ -66,7 +66,7 @@
        "tidewatch"
       ]
      },
-     "after": "<p>The letters <code>aux</code> have no dash here. In <code>ps</code>, this old style is normal.</p>",
+     "after": "<p>The letters <code>aux</code> have no dash here. In <code>ps</code>, this old style is normal.</p><p>On a real computer you also see a line for <code>grep camera</code> itself. That is your search, not the camera program.</p>",
      "cheat": [
       {
        "code": "ps aux",
@@ -298,7 +298,7 @@
     {
      "type": "learn",
      "title": "Look before you stop",
-     "html": "<p>Follow these steps each time:</p><ol><li>Find the PID with <code>pgrep</code>.</li><li>Check with <code>ps aux</code> that this number is the process that you mean.</li><li>Send <code>kill</code> and the PID.</li><li>Look again with <code>pgrep</code>.</li></ol><div class=\"lx-danger\" role=\"note\"><strong>⚠ A wrong number stops something else</strong><p><code>kill</code> does not ask \"Are you sure?\". If you type the wrong PID, another program stops and its unsaved work can be lost. Read the line in <code>ps aux</code> first.</p></div><p>You may stop only your own processes. With <code>sudo</code> you can stop any, also those that other people and services need.</p>",
+     "html": "<p>Follow these steps each time:</p><ol><li>Find the PID with <code>pgrep</code>.</li><li>Check with <code>ps aux</code> that this number is the process that you mean.</li><li>Send <code>kill</code> and the PID.</li><li>Look again with <code>pgrep</code>.</li></ol><div class=\"lx-danger\" role=\"note\"><strong>⚠ A wrong number stops something else</strong><p><code>kill</code> does not ask \"Are you sure?\". If you type the wrong PID, another program stops and its unsaved work can be lost. Read the line in <code>ps aux</code> first. Ignore the line of the <code>grep</code> command itself.</p></div><p>You may stop only your own processes. With <code>sudo</code> you can stop any, also those that other people and services need.</p>",
      "code": [
       "pgrep camera-sync",
       "ps aux | grep camera"

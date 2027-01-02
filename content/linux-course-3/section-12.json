@@ -362,7 +362,7 @@
     },
     {
      "type": "quiz",
-     "ask": "PATH is empty. What happens when you type ls?",
+     "ask": "PATH is empty, and there is no file called ls in this folder. What happens when you type ls?",
      "options": [
       "Bash does not find ls",
       "ls runs as it always does",
@@ -370,7 +370,7 @@
       "The computer starts again"
      ],
      "answer": 0,
-     "explain": "With no folders to search, Bash cannot find the program. The file is still there: /usr/bin/ls works with its full path.",
+     "explain": "The system folders are not in the list any more, so Bash cannot find the program. The file is still there: /usr/bin/ls works with its full path.",
      "pos": 2
     },
     {
@@ -1169,7 +1169,7 @@
     {
      "type": "fill",
      "title": "Fill in the blanks",
-     "ask": "Complete the lines about settings.",
+     "ask": "Complete the lines: load your settings file now, and store a value that other programs can see.",
      "code": [
       "[[source]] ~/.bashrc",
       "[[export]] EDITOR=nano"
@@ -1183,7 +1183,7 @@
     {
      "type": "fill",
      "title": "Fill in the blanks",
-     "ask": "Complete the lines about results.",
+     "ask": "Complete the lines: show the output of ls logs in a sentence, and run ls only if cd worked.",
      "code": [
       "echo \"Logs: [[$(ls logs)]]\"",
       "cd logs [[&&]] ls"

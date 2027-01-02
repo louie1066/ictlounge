@@ -9416,7 +9416,7 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a {check['type']} check needs a sheet with an \"adv\" list")
                     if check["type"] in ("values", "shown", "calculated") and not (isinstance(check.get("is"), list) and check["is"] and all(isinstance(row, list) for row in check["is"])):
                         sys.exit(f"{where}: a {check['type']} check needs \"is\": a list of rows of results")
-                    if check.get("on") and not (check["on"] == 2 and ((step.get("sheet") or {}).get("other") or {}).get("edit")):
+                    if check.get("on") and course["lang"] != "linux" and not (check["on"] == 2 and ((step.get("sheet") or {}).get("other") or {}).get("edit")):
                         sys.exit(f"{where}: \"on\" is 2 (the second sheet), and the sheet needs \"other\" with \"edit\": true")
                     if check["type"] == "cond_format" and not (check.get("rule") in ("gt", "lt", "eq", "formula") and isinstance(check.get("value"), (int, float, str)) and str(check.get("value")) != ""
                                                                 and check.get("style", "red") in ("red", "yellow", "green") and (step.get("sheet") or {}).get("cond")):

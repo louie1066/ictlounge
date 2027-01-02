@@ -592,7 +592,7 @@
     {
      "type": "learn",
      "title": "Size and age",
-     "html": "<p><code>-size +1M</code> means bigger than 1 MB.</p><p><code>-mtime</code> tests when a file was last changed, counted in days. <code>-7</code> means less than 7 days ago, and <code>+30</code> means more than 30 days ago.</p><p>You can put several tests in one line. A file must pass all of them.</p>",
+     "html": "<p><code>-size +1M</code> means bigger than 1 MB.</p><p><code>-mtime</code> tests when a file was last changed, counted in days. <code>-7</code> means less than 7 days ago, and <code>+30</code> means 31 days ago or more, because <code>find</code> counts whole days.</p><p>You can put several tests in one line. A file must pass all of them.</p>",
      "code": [
       "find . -type f -size +1M",
       "find . -type f -mtime -7",
@@ -612,7 +612,7 @@
       },
       {
        "code": "-mtime +30",
-       "say": "Changed more than 30 days ago"
+       "say": "Changed 31 days ago or more"
       }
      ]
     },
@@ -733,7 +733,7 @@
     {
      "type": "learn",
      "title": "One run for all the files",
-     "html": "<p>End with <code>+</code> instead of <code>\\;</code>, and <code>find</code> puts all the names after one command.</p><p>Write a space before <code>\\;</code> and before <code>+</code>. The backslash stops the shell from reading <code>;</code> for itself.</p>",
+     "html": "<p>End with <code>+</code> instead of <code>\\;</code>, and <code>find</code> puts all the names after one command. With <code>+</code>, write <code>{}</code> just before the <code>+</code>.</p><p>Write a space before <code>\\;</code> and before <code>+</code>. The backslash stops the shell from reading <code>;</code> for itself.</p>",
      "code": [
       "find . -name \"*.log\" -exec echo Found {} \\;",
       "find . -name \"*.log\" -exec echo Found {} +"

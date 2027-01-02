@@ -16,7 +16,7 @@ L = [
         learn("The ten signs", "<p>You have seen signs like <code>-rw-rw-r--</code> at the start of each line of <code>ls -l</code>. They are the <strong>permissions</strong>: the rules for who may do what.</p><!--term--><!--term-->",
               terms=[term("Permissions", "The rules of a file or folder that say who may read it, change it or run it.", "-rw-r--r--"), term("Others", "All users who are not the owner and are not in the group of the file.")],
               image=pic("permission-letters.svg", "The ten signs -rw-r----- in four parts. The first sign is the kind of thing. The next three, rw-, are for the owner. The next three, r--, are for the group. The last three, ---, are for others."),
-              after="<p>The first sign is the kind: <code>-</code> is a file, <code>d</code> is a folder and <code>l</code> is a link. Then come three signs for the owner, three for the group and three for others.</p>"),
+              after="<p>The first sign is the kind: <code>-</code> is a file, <code>d</code> is a folder and <code>l</code> is a link, a kind of shortcut (lesson 9.3). Then come three signs for the owner, three for the group and three for others.</p>"),
         quiz("What will ls show at the start of this line? The owner may read and write, the group may only read, others may do nothing.", ["-rw-r-----", "-rw-rw----", "-r--rw----", "-rw----r--"], "Three signs for the owner (rw-), three for the group (r--) and three for others (---).", predict=True, code=["ls -l /etc/shadow"]),
         learn("r, w and x on a file", "<p>Each part of three can hold these letters, always in this order. A dash means that the right is missing.</p>"
               + table(["Letter", "On a file, you may"], ["r (read)", "look at what is inside"], ["w (write)", "change what is inside"], ["x (execute)", "run it as a program"])
@@ -41,9 +41,9 @@ L = [
               terms=[term("Mode", "The permissions of a file or folder, written in letters or numbers.", "rw-r--r--")],
               after=table(["Who", "Means"], ["u", "the owner (user)"], ["g", "the group"], ["o", "others"], ["a", "all three"]) + table(["Sign", "Means"], ["+", "add the right"], ["-", "take the right away"], ["=", "set exactly these rights"]),
               cheat=cheat(("chmod o-r file", "Takes the read right away from others"), ("u g o a", "Owner, group, others, all"), ("+ - =", "Add, take away, set exactly"))),
-        learn("Take a right away", "<p>The file <code>readme.txt</code> can be read by others. Watch the signs before and after.</p>", code=["ls -l readme.txt", "chmod g-w readme.txt", "ls -l readme.txt"], cmd=ST,
+        learn("Take a right away", "<p>The group may change the file <code>readme.txt</code>. Watch the signs before and after.</p>", code=["ls -l readme.txt", "chmod g-w readme.txt", "ls -l readme.txt"], cmd=ST,
               after="<p><code>g-w</code> means: group, take away, write. Like many commands, <code>chmod</code> prints nothing when it works. Check with <code>ls -l</code>.</p>"),
-        quiz("What will ls show after this change?", ["-rw-rw----", "-rw-rw-r--", "-rw-r--r--", "----rw-r--"], "o-r takes the read right from others only. The owner and the group keep rw-.", predict=True, code=["chmod o-r readme.txt", "ls -l readme.txt"], cmd=ST),
+        quiz("readme.txt starts as -rw-rw-r--. What will ls show after this change?", ["-rw-rw----", "-rw-rw-r--", "-rw-r--r--", "----rw-r--"], "o-r takes the read right from others only. The owner and the group keep rw-.", predict=True, code=["chmod o-r readme.txt", "ls -l readme.txt"], cmd=ST),
         learn("Several at once", "<p>You can join letters. <code>go-rwx</code> takes all rights from the group and others. <code>a=r</code> gives everybody read, and nothing else.</p>",
               code=["chmod a=r readme.txt", "ls -l readme.txt", "chmod u+w readme.txt", "ls -l readme.txt"], cmd=ST,
               after="<p>With <code>=</code>, every right that you do not name is taken away. That is why the owner needed <code>u+w</code> again.</p>"),
@@ -168,7 +168,8 @@ L = [
               + "<p><code>-R</code> changes the folder and everything inside.</p>",
               code=["sudo chown -R robin:rangers reports", "ls -l reports"], cmd=PLAN,
               cheat=cheat(("sudo chown -R robin:rangers folder", "Changes owner and group of a folder and all in it"))),
-        learn("Share a folder safely", "<p>For a team, do two things: give the folder the <strong>team group</strong>, then give that <strong>group</strong> the rights. Others get nothing.</p>",
+        learn("Share a folder safely", "<p>For a team, do two things: give the folder the <strong>team group</strong>, then give that <strong>group</strong> the rights. Others get nothing.</p>"
+              "<p>A file that someone makes there later gets that person's own group. The command <code>chmod g+s</code> on the folder changes this: new files in it then get the group of the folder.</p>",
               image=pic("shared-folder.svg", "A folder reports with three parts: the owner robin may read, write and go in, the group rangers may do the same, and others may do nothing. The number is 770."),
               after="<p>On a real Ubuntu computer, other users also need x on every folder above. Home folders are closed to them, so team folders often live outside, for example in <code>/srv</code>.</p>"),
         quiz("What is the safe way to let a team of rangers change the files in a folder?", ["Give it the group rangers and group rights", "Give it the number 777", "Give everybody the password of the owner", "Copy it to every home folder with sudo"], "The group rights reach only the team. 777 would let every user change the files."),
