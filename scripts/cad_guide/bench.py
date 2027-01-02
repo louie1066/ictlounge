@@ -39,15 +39,15 @@ class Bench:
         self.step("part", note, shape=shape, size=size, at=at, colour=colour, turn=turn or {}, sets=sets or {}, flip=flip or [], hole=hole)
         self.rows.append([what or key, shape, size, at, colour, turn or {}, sets or {}, flip or [], hole, self.section])
 
-    def again(self, key, at=None, size=None, turn=None, flip=None, colour=None, hole=None, note="", what="", times=1):
+    def again(self, key, at=None, size=None, turn=None, flip=None, colour=None, hole=None, note="", what="", times=1, sets=None):
         """Duplicate the selected shape. times > 1: pressed again and again, for equal gaps."""
         old = self.find(self.now)
         for k in range(times):
             new = {"key": key if times == 1 else f"{key}{k + 1}", "name": old["name"], "hole": old["hole"] if hole is None else hole}
             self.shapes.append(new)
         self.now = new["key"]
-        self.step("again", note, at=at, size=size, turn=turn or {}, flip=flip or [], colour=colour, times=times, hole=bool(hole) and not old["hole"])
-        self.rows.append([what or key, "Copy" if times == 1 else f"{times} copies", size, at, colour, turn or {}, {}, flip or [], self.find(self.now)["hole"], self.section])
+        self.step("again", note, at=at, size=size, turn=turn or {}, flip=flip or [], colour=colour, times=times, hole=bool(hole) and not old["hole"], sets=sets or {})
+        self.rows.append([what or key, "Copy" if times == 1 else f"{times} copies", size, at, colour, turn or {}, sets or {}, flip or [], self.find(self.now)["hole"], self.section])
 
     def fuse(self, key, keys=None, note="", hole=False):
         """keys None: Select several, All, Group."""
@@ -106,7 +106,7 @@ def words(s):
     if k == "again":
         if s["times"] > 1:
             return "Press **Duplicate** " + {2: "two", 3: "three", 4: "four"}[s["times"]] + " more times."
-        first, last = typed(s["size"], s["at"], s["turn"])
+        first, last = typed(s["size"], s["at"], s["turn"], s["sets"])
         out = ["Press **Duplicate**." + (f" Under **Colour**, press **{s['colour']}**." if s["colour"] else "")] + first
         if s["flip"]:
             out.append("Under **Flip**, press " + listed([f"**{f}**" for f in s["flip"]]) + ".")

@@ -52,6 +52,12 @@
   margin: 0; padding: 0; border-radius: 50%; background: #0b6570; color: #fff; font-weight: 700; font-size: 1rem; }
 .sg-words p { margin: 0 0 8px; line-height: 1.75; }
 .sg-words .sg-note { color: var(--text-muted); }
+/* A checklist (Design Your Own Product): each item starts with an empty box */
+.lesson .sg-guide .sg-checks { list-style: none; padding-left: 0; }
+.lesson .sg-guide .sg-checks li { margin-bottom: 8px; padding-left: 1.6em; text-indent: -1.6em; }
+.lesson .sg-guide .sg-checks li::before { display: none; }
+/* A technical drawing keeps readable numbers on a phone: swipe it from side to side */
+@media (max-width: 767px) { .lesson .sg-guide .sg-drawing { overflow-x: auto; } .lesson .sg-guide .sg-drawing img { width: 620px; max-width: none; } .lesson .sg-guide .sg-drawing figcaption::after { content: " Swipe the drawing to see all of it."; } }
 .sg-pic { min-width: 0; }
 @media (min-width: 768px) { .lesson .sg-guide .sg-steps > li { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 24px; } }
 @media (max-width: 479px) { .lesson .sg-guide .sg-steps > li { padding-left: 0; } .lesson .sg-guide .sg-steps > li .sg-words { padding-left: 46px; min-height: 36px; } }

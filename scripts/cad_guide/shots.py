@@ -18,6 +18,9 @@ if "--guide=2" in sys.argv:
 elif "--guide=3" in sys.argv:
     sys.argv.remove("--guide=3")
     import projects3 as P
+elif "--guide=4" in sys.argv:
+    sys.argv.remove("--guide=4")
+    import projects4 as P
 else:
     import projects as P
 
@@ -173,6 +176,21 @@ class Tool:
                            self.shot(page.locator(".c3-bar--edit[data-editbar]"), [act("group")]))
             act("group").click()
             return "before"
+        if k == "goal":      # guide 4: the reader works out these steps alone, so there is only a picture of the result
+            self.quiet = True
+            for one in s["steps"]:
+                self.do(one)
+            self.quiet = False
+            return []
+        if k == "ungroup":
+            self.before = (self.shot(act("ungroup"), [act("ungroup")]),)
+            act("ungroup").click()
+            return "before"
+        if k == "delete":
+            if s["picked"]:
+                self.entry(s["picked"]).click()
+            act("delete").click()
+            return []
         if k in ("part", "again", "fuse", "place"):
             return self.bench(s)
         if k == "peek":
@@ -281,6 +299,8 @@ class Tool:
 
     def shot(self, loc, frames=(), pad=6):
         """A crop of the page round an element, with an orange frame round what to press or type in."""
+        if getattr(self, "quiet", False):
+            return None
         b = loc.bounding_box()
         kids = [f.bounding_box() for f in frames]
         full = Image.open(io.BytesIO(self.page.screenshot())).convert("RGB")
@@ -409,17 +429,29 @@ def main():
                     t.page.evaluate("document.querySelector('[data-pick]').style.visibility = 'hidden'")
                 view = view_shot(t)
                 t.page.evaluate("document.querySelector('[data-pick]').style.visibility = ''")
-                if s["do"] == "look":          # the whole view, with the button that was pressed
+                if s["do"] == "goal":          # only the result, with nothing selected
+                    t.page.evaluate("() => { window.__kept = [...__app.selection()]; __app.selection().clear(); __view.sync(); }")
+                    if s.get("way"):
+                        t.page.locator("[data-view]").select_option(label=s["way"])
+                    t.page.evaluate(FIT, s.get("zoom", 1.0))
+                    t.page.wait_for_timeout(200)
+                    view = view_shot(t)
+                    view.crop((58 * DSF, 52 * DSF, view.width - 58 * DSF, view.height - 52 * DSF)).save(name)
+                    t.page.evaluate("() => { __kept.forEach(i => __app.selection().add(i)); __view.sync(); }")
+                    if s.get("way"):
+                        t.page.locator("[data-view]").select_option(label="Corner")
+                elif s["do"] == "look":          # the whole view, with the button that was pressed
                     view.close()
                     t.shot(t.page.locator("[data-frame]"), [t.page.locator('[data-do="fit"]')], pad=0).save(name)
                 else:
                     parts = [row(x) if isinstance(x, tuple) else trim(x) for x in t.before if x] if show == "before" else [trim(t.shot(a, f)) for a, f in show]
-                    (beside_tall if s["do"] in ("part", "again", "fuse", "place", "peek") else beside)(parts, view).save(name)
+                    (beside_tall if s["do"] in ("part", "again", "fuse", "place", "peek", "ungroup") else beside)(parts, view).save(name)
                 if s["do"] == "peek":
                     t.page.locator("[data-view]").select_option(label="Corner")
-            if project is P.PROJECTS[-1]:
+            if slug == getattr(P, "COVER", P.PROJECTS[-1]["slug"]):
                 window_shot(t, OUT)
                 t.page.evaluate("() => { __app.selection().clear(); __view.sync(); }")
+            t.page.evaluate("() => { __app.selection().clear(); __view.sync(); }")
             # The finished model on its own: the buttons over the view are hidden for this one picture
             t.page.evaluate("""() => { const f = document.querySelector('[data-frame]'); f.style.width = '800px'; f.style.height = '500px'; f.style.position = 'fixed'; f.style.left = f.style.top = '0'; f.style.zIndex = 99;
                 f.querySelectorAll('[data-pick],[data-zoom]').forEach(e => { e.style.visibility = 'hidden'; }); __view.resize(); }""")

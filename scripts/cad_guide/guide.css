@@ -36,6 +36,8 @@ figcaption { margin-top: 1.5mm; font-size: 9.6pt; color: #5a6470; }
 ul.b { list-style: none; margin-bottom: 2.5mm; }
 ul.b li { position: relative; padding-left: 5.5mm; margin-bottom: 1mm; line-height: 1.42; }
 ul.b li::before { content: ""; position: absolute; left: 1.5mm; top: 2mm; width: 1.2mm; height: 1.2mm; border-radius: 50%; background: #c2410c; }
+ul.checks li { padding-left: 6.5mm; text-indent: -5mm; }
+ul.checks li::before { display: none; }
 .learn small { font-size: 10pt; color: #48525c; }
 .tip { margin: 3mm 0; padding: 2.5mm 4mm; border-left: 1.3mm solid #2196f3; border-radius: 0 1.5mm 1.5mm 0; background: #edfafe; }
 .play { margin: 4mm 0; padding: 3mm 4.5mm; border: .3mm solid #e8b278; border-radius: 2mm; background: #fff7e6; }

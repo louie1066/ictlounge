@@ -2,7 +2,8 @@
 and images/guides/five-3d-models/) and the PDF (files/guides/Five_Fun_3D_Models.pdf). Both come from the same blocks, so their
 words and pictures are the same.
 Add --guide=2 to both commands for "Five Useful 3D Models" (projects2.py, content/guides/five-useful-3d-models/ and so on), or
---guide=3 for "Five Working 3D Models" (projects3.py, with its own project_blocks() and three drawings from drawings3.py).
+--guide=3 for "Five Working 3D Models" (projects3.py, with its own project_blocks() and three drawings from drawings3.py), or
+--guide=4 for "Design Your Own Product" (projects4.py, drawings4.py, and the four worksheets of worksheets4.py with their own PDF).
     python3 scripts/cad_guide/shots.py SHOTS && python3 scripts/cad_guide/build.py SHOTS && python3 generate.py
 The settings, titles and top text of the web pages are in content/shop/guides.json; this script writes that entry too."""
 import html
@@ -22,6 +23,9 @@ if "--guide=2" in sys.argv:
 elif "--guide=3" in sys.argv:
     sys.argv.remove("--guide=3")
     import projects3 as P
+elif "--guide=4" in sys.argv:
+    sys.argv.remove("--guide=4")
+    import projects4 as P
 else:
     import projects as P
 
@@ -35,7 +39,7 @@ G = getattr(P, "GUIDE", {      # projects2.py has its own
     "contents_note": "The projects go from easiest to hardest. Each one starts from an empty design, so you can also jump straight to the one you like best.",
     "menu_blurb": "Basic: five models to build, for ages 10+", "image": "space-rocket", "page_title": "Free 3D Modelling Guide",
     "summary": "Build five 3D models in your browser, one step at a time, from a snowman to a trophy. Free for ages 10 and up: read it online or download the PDF.",
-    "related": "Finished these projects? Go on to the intermediate guide, [Five Useful 3D Models](five-useful-3d-models.html). After that, try the advanced guide, [Five Working 3D Models](five-working-3d-models.html).",
+    "related": "Finished these projects? Go on to the intermediate guide, [Five Useful 3D Models](five-useful-3d-models.html). After that, try the advanced guide, [Five Working 3D Models](five-working-3d-models.html), and then to [Design Your Own Product](design-your-own-product.html).",
     "after": "five-silly-programs.html"})
 ID, TITLE, SECOND = G["id"], G["title"], hasattr(P, "GUIDE")
 WEB, PICS, PDF = ROOT / "content/guides" / ID, ROOT / "images/guides" / ID, ROOT / "files/guides" / G["pdf"]
@@ -231,12 +235,14 @@ def web_page(blocks):
             out.append(f'<figure class="sg-hero">{img_tag(b[1], False)}</figure>')
         elif k in ("hero", "end"):
             out.append(f'<figure class="sg-hero">{img_tag(b[1], k == "end")}<figcaption>{rich(b[2])}</figcaption></figure>')
+        elif k == "sheet":
+            out.append(f'<h2>{rich(b[1]["title"])}</h2><figure class="sg-hero">{img_tag(b[2])}</figure>')
         elif k == "drawing":
-            out.append(f'<figure class="sg-hero">{img_tag(b[1])}<figcaption>{rich(b[2])}</figcaption></figure>')
+            out.append(f'<figure class="sg-hero sg-drawing">{img_tag(b[1])}<figcaption>{rich(b[2])}</figcaption></figure>')
         elif k == "labels":
             out.append('<ol class="sg-labels">' + "".join(f"<li>{rich(t)}</li>" for t in b[1]) + "</ol>")
         elif k == "ul":
-            out.append("<ul>" + "".join(f"<li>{rich(t)}</li>" for t in b[1]) + "</ul>")
+            out.append(('<ul class="sg-checks">' if b[1][0][0] == "☐" else "<ul>") + "".join(f"<li>{rich(t)}</li>" for t in b[1]) + "</ul>")
         elif k == "learn":
             out.append("<ul>" + "".join(f'<li>{rich(a)}<br><span class="sg-lesson">Course lesson: <a href="{href}">{html.escape(t)}</a></span></li>' if t else f"<li>{rich(a)}</li>" for a, t, href in b[1]) + "</ul>")
         elif k == "tip":
@@ -288,13 +294,15 @@ def pdf_html(book):
             elif k == "wide":
                 out.append(f'<figure class="b wide">{tag(b[1])}</figure>')
             elif k in ("hero", "end"):
-                out.append(f'<figure class="b {k}">{tag(b[1])}<figcaption>{rich(b[2])}</figcaption></figure>')
+                out.append(f'<figure class="b {k}">{tag(b[1], "", f";width:{b[3]}mm" if len(b) > 3 else "")}<figcaption>{rich(b[2])}</figcaption></figure>')
+            elif k == "sheet":
+                out.append(f'<div class="b ws">{b[1]["html"]}</div>')
             elif k == "drawing":
                 out.append(f'<figure class="b drawing">{tag(b[1])}<figcaption>{rich(b[2])}</figcaption></figure>')
             elif k == "labels":
                 out.append('<ol class="b labels">' + "".join(f"<li><span>{n}</span><div>{rich(t)}</div></li>" for n, t in enumerate(b[1], 1)) + "</ol>")
             elif k == "ul":
-                out.append('<ul class="b">' + "".join(f"<li>{rich(t)}</li>" for t in b[1]) + "</ul>")
+                out.append(f'<ul class="b{" checks" if b[1][0][0] == "☐" else ""}">' + "".join(f"<li>{rich(t)}</li>" for t in b[1]) + "</ul>")
             elif k == "learn":
                 out.append('<ul class="b learn">' + "".join(f'<li>{rich(a)}<br><small>Course lesson: <a href="{href}">{html.escape(t)}</a></small></li>' if t else f"<li>{rich(a)}</li>" for a, t, href in b[1]) + "</ul>")
             elif k == "tip":
@@ -305,7 +313,7 @@ def pdf_html(book):
                 out.append('<table class="b"><thead><tr>' + "".join(f'<th scope="col">{rich(c)}</th>' for c in b[1]) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{rich(c)}</td>" for c in r) + "</tr>" for r in b[2]) + "</tbody></table>")
         return link("\n".join(out))
 
-    tool = tag({"src": SHOTS / "tool.png", "alt": f"The finished {P.PROJECTS[-1]['title'].lower()} in the 3D CAD Designer.", "w": 1160, "h": 744})
+    tool = tag({"src": SHOTS / "tool.png", "alt": f"The finished {next(p['title'] for p in P.PROJECTS if p['slug'] == getattr(P, 'COVER', P.PROJECTS[-1]['slug'])).lower()} in the 3D CAD Designer.", "w": 1160, "h": 744})
     parts = []
     for name, p, blocks in book:
         colour = p["colour"] if p else "#2c5777"
@@ -314,7 +322,8 @@ def pdf_html(book):
         parts.append(f'<div class="part" data-name="{html.escape(name)}" data-tab="{number}" style="--c:{colour}">{top}{flow(blocks)}</div>')
     rows = '<a class="row" href="#s0"><b>Before you start</b><i></i><b class="pg" data-for="0"></b></a>' + "".join(
         f'<a class="row" href="#s{n}"><span class="num" style="background:{p["colour"]}">{n}</span><span><b>{p["title"]}</b><small>{p["kind"]} · {p["minutes"]} minutes</small></span><i></i><b class="pg" data-for="{n}"></b></a>' for n, p in enumerate(P.PROJECTS, 1))
-    css = (HERE / "guide.css").read_text(encoding="utf-8").replace("FONT", (ROOT / "css/fonts/lounge-display.woff2").as_uri())
+    rows += "".join(f'<a class="row" href="#s{n}"><b>{name}</b><i></i><b class="pg" data-for="{n}"></b></a>' for n, (name, p, _) in enumerate(book) if n and not p)
+    css = (HERE / "guide.css").read_text(encoding="utf-8").replace("FONT", (ROOT / "css/fonts/lounge-display.woff2").as_uri()) + (P.worksheets4.CSS if hasattr(P, "worksheets4") else "")
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{G["doc_title"]}</title><style>{css}</style></head><body>
 <div class="page cover"><div class="mark" aria-hidden="true">{logo}</div>{'<p class="level">' + G["level"] + "</p>" if SECOND else ""}<h1>{TITLE}</h1><p class="sub">{G["cover"]}</p>{tool}
 <div class="foot"><b>{G["for"]}</b><p>{G.get("edition", "First edition, December 2026")} · <a href="{SITE}">computelounge.com</a></p></div></div>
@@ -323,7 +332,7 @@ def pdf_html(book):
 
 
 # ---------- Settings of the web guide ----------
-def entry(pages):
+def entry(pages, extra):
     first = {"title": "Before you start", "slug": "", "label": "Start", "kind": "", "summary": "", "description": ""}
     size = PDF.stat().st_size / 1e6
     return {
@@ -333,9 +342,9 @@ def entry(pages):
         "summary": G["summary"],
         "web": {
             "pdf": f"files/guides/{PDF.name}", "pdf_note": f"{pages} pages, {size:.1f} MB", "page_title": G["page_title"], "intro": INTRO, "related": G["related"],
-            "terms": TERMS,
+            "terms": TERMS, **({"contents_heading": G["contents_heading"]} if "contents_heading" in G else {}),
             "contents_note": CONTENTS_NOTE,
-            "pages": [first] + [{"title": p["title"], "slug": p["slug"], "label": f"Project {n}", "kind": f"{p['kind']} · about {p['minutes']} minutes", "summary": p["summary"], "description": p["description"]} for n, p in enumerate(P.PROJECTS, 1)],
+            "pages": [first] + [{"title": p["title"], "slug": p["slug"], "label": f"Project {n}", "kind": f"{p['kind']} · about {p['minutes']} minutes", "summary": p["summary"], "description": p["description"]} for n, p in enumerate(P.PROJECTS, 1)] + extra,
         },
     }
 
@@ -346,11 +355,18 @@ def main():
         for old in d.iterdir():
             old.unlink()
     if hasattr(P, "project_blocks"):
-        import drawings3
-        drawings3.make(SHOTS)
-    book = [("Before you start", None, start_blocks())] + [(p["title"], p, project_blocks(p)) for p in P.PROJECTS]
-    for name, p, blocks in book:
-        (WEB / f'{p["slug"] if p else "start"}.html').write_text(web_page(blocks), encoding="utf-8")
+        __import__(getattr(P, "DRAWINGS", "drawings3")).make(SHOTS)
+    if hasattr(P, "extra_parts"):
+        P.worksheets4.make(SHOTS, ROOT / P.SHEETS_PDF)
+        card = Image.new("RGB", (2400, 1500), "#dbe7f1")      # the picture of their card: the four sheets in a row
+        for n, s in enumerate(P.worksheets4.SHEETS):
+            card.paste(Image.open(SHOTS / f"{s['slug']}.png").convert("RGB").resize((540, 764), Image.LANCZOS), (48 + n * 588, 368))
+        card.save(SHOTS / "worksheets-finished.png")
+        picture("worksheets-finished", 1, "")
+    extra = P.extra_parts(picture) if hasattr(P, "extra_parts") else []
+    book = [("Before you start", None, start_blocks())] + [(p["title"], p, project_blocks(p)) for p in P.PROJECTS] + [(e["title"], None, blocks) for e, blocks in extra]
+    for (name, p, blocks), slug in zip(book, ["start"] + [p["slug"] for p in P.PROJECTS] + [e["slug"] for e, _ in extra]):
+        (WEB / f"{slug}.html").write_text(web_page(blocks), encoding="utf-8")
     page_file = SHOTS / "guide.html"
     page_file.write_text(pdf_html(book), encoding="utf-8")
     with sync_playwright() as pw:
@@ -364,7 +380,7 @@ def main():
     print(pages, "pages.", problems or "Everything fits.")
     f = ROOT / "content/shop/guides.json"
     guides = json.loads(f.read_text(encoding="utf-8"))
-    new = entry(pages)
+    new = entry(pages, [e for e, _ in extra])
     at = next((i for i, g in enumerate(guides) if g["id"] == ID), None)
     if at is None:
         guides.insert(next(i for i, g in enumerate(guides) if g["id"] == G["after"].removesuffix(".html")) + 1, new)
