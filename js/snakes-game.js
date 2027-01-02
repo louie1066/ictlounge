@@ -33,7 +33,7 @@
       '<button type="button" class="bq-icon" data-full aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>' +
       '<button type="button" class="bq-icon" data-exit aria-label="End the game" title="End the game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></span></header>' +
       '<p class="bq-offline" data-offline role="status" hidden></p><main class="sl-stage" data-stage></main><p class="visually-hidden" data-say role="status" aria-live="polite"></p>';
-    document.body.appendChild(box); stage = $("[data-stage]");
+    document.body.appendChild(box); stage = $("[data-stage]"); if (KIND.dress) KIND.dress(box);   // Archery Quiz adds its own scenery
     BQ.stars(box); BQ.soundButton($("[data-sound]"));
     $("[data-sound]").addEventListener("click", musicIcon); $("[data-music]").addEventListener("click", musicPress); musicIcon(); $("[data-music]").hidden = !!KIND.quiet;
     box.addEventListener("click", () => BQ.sound.wake());   // after a reload, the browser waits for a tap before it allows sound
