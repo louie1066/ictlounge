@@ -1,0 +1,48 @@
+<h2>You will add</h2>
+<ul><li>Your first line of JavaScript</li><li>A footer that always shows the current year</li></ul>
+<p>Course lessons that match: <a href="../js-course/finding-an-element.html">Finding an Element</a>, <a href="../js-course/changing-text.html">Changing Text</a>.</p>
+<h2>Open the website</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Save <a href="../files/guides/garden-starter.zip">garden-starter.zip</a> on your computer. Do not unzip it.</p><p class="sg-note">It holds the finished garden page and all the photos that you need. If you want to use the page that you made in the first guide, open your own ZIP in step 2. Then add the three photos from our ZIP with <strong>Choose files</strong>.</p></div></li>
+<li data-n="2"><div class="sg-words"><p>Open the <a href="../tools/html-css-js-editor.html">HTML, CSS and JavaScript Editor</a>. Press <strong>Open ZIP</strong> and choose <code>garden-starter.zip</code>.</p><p class="sg-note">If the editor asks, press <strong>Yes, open the ZIP</strong>. This replaces any code that is in the editor now.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/first-javascript-02.webp" alt="The buttons above the code box with Open ZIP framed. The message says: Opened garden-starter.zip: 1 page and 4 pictures." width="903" height="145" loading="lazy" decoding="async"></div></li>
+<li data-n="3"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/first-javascript-03-code.webp" alt="The HTML code box." width="440" height="532" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/first-javascript-03-page.webp" alt="The preview. The garden website: a dark green heading bar, Green Corner Garden, above a photo of raised beds." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Write one line</h2>
+<ol class="sg-steps sg-steps--code" start="4">
+<li data-n="4"><div class="sg-words"><p>Press the <strong>JavaScript</strong> tab.</p><p class="sg-note">Your HTML and CSS are safe in their own tabs.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/first-javascript-04.webp" alt="The JavaScript tab is open. Line 1 has a note in grey: JavaScript goes here." width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="5"><div class="sg-words"><p>Delete the line <code>// JavaScript goes here</code>.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/first-javascript-05.webp" alt="The JavaScript code box is empty." width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="6"><div class="sg-words"><p>Type this line.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">document.querySelector("h1").textContent = "Hello from JavaScript!";
+</mark></code></pre></figure></li>
+<li data-n="7"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/first-javascript-07-code.webp" alt="The JavaScript code box. Line 1 is framed: document.querySelector(&quot;h1&quot;).textContent = &quot;Hello from JavaScript!&quot;;" width="440" height="170" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/first-javascript-07-page.webp" alt="The preview. The heading in the dark green bar now says Hello from JavaScript!" width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="8"><div class="sg-words"><p>Press the <strong>HTML</strong> tab and find the <code>&lt;h1&gt;</code> line.</p><p class="sg-note">It still says Green Corner Garden. JavaScript changed the page in the browser. It did not change your HTML.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/first-javascript-08.webp" alt="The HTML code box. The h1 line is framed. It still says Green Corner Garden." width="440" height="242" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Make something useful</h2>
+<ol class="sg-steps sg-steps--code" start="9">
+<li data-n="9"><div class="sg-words"><p>Above the last <code>&lt;/div&gt;</code>, type a footer.</p><p class="sg-note"><code>&amp;copy;</code> shows the sign ©. The <code>&lt;span&gt;</code> is empty. JavaScript will fill it.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="32">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><span class="ln" data-n="33">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</span><mark class="ln" data-n="34">&lt;footer&gt;&amp;copy; &lt;span id="year"&gt;&lt;/span&gt; Green Corner Garden&lt;/footer&gt;
+</mark><span class="ln" data-n="35">&lt;/div&gt;
+</span><span class="ln" data-n="36">&lt;/body&gt;
+</span></code></pre></figure></li>
+<li data-n="10"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type a rule for the footer.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="43">  }
+</span><span class="ln" data-n="44">}
+</span><mark class="ln" data-n="45">footer {
+</mark><mark class="ln" data-n="46">  text-align: center;
+</mark><mark class="ln" data-n="47">  padding: 20px;
+</mark><mark class="ln" data-n="48">}
+</mark></code></pre></figure></li>
+<li data-n="11"><div class="sg-words"><p>Press the <strong>JavaScript</strong> tab. Select all the code and delete it.</p><p class="sg-note">Press <code>Ctrl</code> and <code>A</code> together (<code>Cmd</code> and <code>A</code> on a Mac), then press <code>Delete</code>. The heading goes back to normal.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/first-javascript-11.webp" alt="The JavaScript code box is empty again." width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="12"><div class="sg-words"><p>Type these two lines.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">// Year in the footer
+</mark><mark class="ln" data-n="2">document.querySelector("#year").textContent = new Date().getFullYear();
+</mark></code></pre></figure></li>
+<li data-n="13"><div class="sg-words"><p>Press <strong>Run</strong> and scroll down to the footer.</p><p class="sg-note">You see the current year. In January it changes by itself.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/first-javascript-13-code.webp" alt="The JavaScript code box. Lines 1 to 2 are framed: // Year in the footer document.querySelector(&quot;#year&quot;).textContent = new Date().getFullYear();" width="440" height="170" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/first-javascript-13-page.webp" alt="The preview. The footer at the bottom of the page: © 2027 Green Corner Garden." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>document</code> is the web page. <code>querySelector</code> finds the first element that matches, in the same way as a CSS selector.</li><li><code>"h1"</code> finds the first <code>&lt;h1&gt;</code>. <code>"#year"</code> finds the element with <code>id="year"</code>. In CSS and JavaScript, <code>#</code> means <strong>id</strong>.</li><li>An <strong>id</strong> is a name for one element. Use each id only once on a page.</li><li><code>textContent</code> is the text inside the element. The <code>=</code> puts new text in it.</li><li>Words go inside quotation marks. Each instruction ends with a <code>;</code>.</li><li><code>new Date()</code> is the date and time on the visitor's computer. <code>getFullYear()</code> takes the year from it.</li></ul>
+<h2>The JavaScript of this section</h2>
+<p>Compare it with yours. The complete HTML, CSS and JavaScript are in <a href="make-your-website-interactive-finish-and-challenges.html">Section 10</a>.</p>
+<figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">// Year in the footer
+</mark><mark class="ln" data-n="2">document.querySelector("#year").textContent = new Date().getFullYear();
+</mark></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>Nothing changes</td><td>Press <strong>Run</strong> after each change. Check the capital <code>S</code> in <code>querySelector</code> and the capital <code>C</code> in <code>textContent</code>.</td></tr><tr><td>A red message says that it cannot set properties of null</td><td><strong>Null</strong> means “nothing found”. Check that the <code>id</code> in the HTML and the name after <code>#</code> are the same.</td></tr><tr><td>The photos are missing</td><td>The editor forgets photos when you reload the page. Open your ZIP again.</td></tr></tbody></table></div>

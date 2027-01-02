@@ -1,7 +1,8 @@
 """Does every step of sections.py in the real HTML, CSS and JavaScript Editor, with real clicks and typing, and takes the pictures.
 First build the site and serve it:  python3 generate.py && (cd build && python3 -m http.server 8123)
-    python3 scripts/html_guide/shots.py OUT_FOLDER
+    python3 scripts/html_guide/shots.py OUT_FOLDER [interactive]     (interactive: the second guide, interactive.py)
 Writes OUT/<section>-<step>[-code|-page].png and OUT/shots.json (size and place of each picture). Stops if the code in the tool is not the code of the step."""
+import importlib
 import io
 import json
 import pathlib
@@ -11,19 +12,24 @@ from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import sections as S
+S = importlib.import_module(sys.argv[2] if len(sys.argv) > 2 else "sections")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OUT = pathlib.Path(sys.argv[1])
 URL = "http://localhost:8123/tools/html-css-js-editor.html"
-PHOTO = ROOT / "images/guides" / S.GUIDE["id"] / "garden.jpg"
+PHOTO = ROOT / "images/guides/build-your-first-website/garden.jpg"
+PHOTOS = S.photo_files(ROOT) if hasattr(S, "photo_files") else [PHOTO]
+# A fixed date and time for the pictures, if the guide has one (NOW). The clock still runs.
+CLOCK = ("{const D = Date, s = new D(%d, %d, %d, %d, %d, %d).getTime() - D.now(); window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + s); } static now() { return D.now() + s; } }}"
+         % (S.NOW[0], S.NOW[1] - 1, *S.NOW[2:])) if hasattr(S, "NOW") else ""
 DSF, ORANGE = 2, "#e8590c"
 META = {}
 
 
 class Tool:
     def __init__(self, browser):
-        self.page = p = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=DSF)
+        self.page = p = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=DSF, timezone_id="Europe/London", locale="en-GB")
+        p.add_init_script(CLOCK)
         p.add_init_script("if (self === top) localStorage.setItem('theme', 'light')")
         p.goto(URL)
         p.wait_for_selector(".ce-area")
@@ -80,6 +86,10 @@ class Tool:
         lang, a, page = st["lang"], self.area(st["lang"]), self.page
         old, new = st["sub"]
         a.click()
+        if old == "$":
+            page.keyboard.press("Control+End")
+            page.keyboard.type(new)
+            new = ""
         if old == "*":
             page.keyboard.press("Control+a")
             page.keyboard.press("Delete")
@@ -149,10 +159,44 @@ class Tool:
         bottom = box[3] + 4 if whole else min(box[3] + 4, max(box[1] + end * zoom + 16, box[1] + 110))
         self.snap(name, [box[0] - 1, label[1] - 4, box[2] + 2, bottom], frames, alt)
 
-    def run(self):
+    def run(self, error=False):
         self.page.click("[data-run]")
         self.page.wait_for_timeout(1300)
-        assert self.page.locator("[data-error]").inner_text() == "", self.page.locator("[data-error]").inner_text()
+        self.check(error)
+
+    def check(self, error=False):
+        text = self.page.locator("[data-error]").inner_text()
+        assert bool(text) == error, text or "There is no error message"
+
+    def inside(self, a):
+        """Does something in the preview, as a visitor would: ("tap", selector), ("write", selector, text), ("focus", selector), ("key", key), ("wait", milliseconds), ("home",)."""
+        f = self.frame()
+        if a[0] == "tap":
+            f.locator(a[1]).first.click()
+        elif a[0] == "write":
+            f.locator(a[1]).fill("")
+            f.locator(a[1]).press_sequentially(a[2])
+        elif a[0] == "focus":
+            f.locator(a[1]).focus()
+        elif a[0] == "key":
+            self.page.keyboard.press(a[1])
+        elif a[0] == "wait":
+            self.page.wait_for_timeout(a[1])
+        elif a[0] == "home":
+            f.locator("body").evaluate("() => scrollTo(0, 0)")
+        else:
+            return False
+        self.page.wait_for_timeout(250)
+        return True
+
+    def error(self, name, alt):
+        """The end of the preview and the red message under it."""
+        e, box = self.box("[data-error]"), self.box(".ce-preview")
+        self.page.evaluate("y => window.scrollBy(0, Math.max(0, y - innerHeight + 30))", e[3])
+        self.page.wait_for_timeout(150)
+        e, box = self.box("[data-error]"), self.box(".ce-preview")
+        self.snap(name, [box[0] - 1, box[3] - 230, box[2] + 2, e[3] + 10], [e], alt)
+        self.top()
 
     def width(self, want):
         """Drags the bar with the mouse until the page in the preview is this many pixels wide."""
@@ -179,7 +223,7 @@ class Tool:
 
 def describe(lang, code, lines):
     text = code.split("\n")
-    name = {"html": "HTML", "css": "CSS"}[lang]
+    name = {"html": "HTML", "css": "CSS", "js": "JavaScript"}[lang]
     if not lines:
         return f"The {name} code box."
     words = [text[n - 1].strip() for n in lines if text[n - 1].strip()]
@@ -200,6 +244,7 @@ def main():
     for old in OUT.glob("*.*"):
         old.unlink()
     final = S.states()
+    starter = S.make_starter(ROOT) if hasattr(S, "make_starter") else None
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--disable-features=IsolateSandboxedIframes"])   # without this the preview is laid out at half its width in sharp (2x) pictures
         t = Tool(browser)
@@ -217,7 +262,14 @@ def main():
                     t.top()
                 target = None
                 for a in st.get("act", []):
-                    if a[0] == "line":          # click on an empty line
+                    if t.inside(a):
+                        continue
+                    if a[0] == "open":
+                        page.set_input_files("[data-zip]", str(starter))
+                        page.wait_for_timeout(700)
+                        page.evaluate("window.scrollTo(0, document.querySelector('.ce-toolbar').getBoundingClientRect().top + scrollY - 200)")
+                        page.wait_for_timeout(200)
+                    elif a[0] == "line":          # click on an empty line
                         y = t.rows(lang)[a[1]]
                         page.mouse.click(t.box(f"#ce-panel-{lang} textarea")[0] + 60, sum(y) / 2)
                     elif a[0] == "show":
@@ -268,19 +320,31 @@ def main():
                         page.wait_for_timeout(200)
                         b = t.box(".ce-toolbar")
                         t.snap(name + "-button", [b[0] - 12, b[1] - 12, b[2] + 6, b[3] + 8], [t.box("[data-run]")], "The row of buttons above the code box. The Run button is orange and framed.", pad=7)
-                    t.run()
+                    t.run(st.get("error", False))
                     t.top()
+                    for a in st.get("then", []):
+                        t.inside(a)
+                    t.check(st.get("error", False))
                 if st.get("run"):
                     if not st.get("norun") and st["since"]:
                         t.code(name + "-code", lang, st["since"], describe(lang, st["code"][lang], st["since"]))
                     elif not st.get("norun"):
                         t.code(name + "-code", lang, [], describe(lang, st["code"][lang], []))
+                    if st.get("error"):
+                        t.error(name + "-page", "The end of the preview. " + see)
+                        continue
                     t.preview(name + "-page", st["look"], "The preview. " + see, scroll=not st.get("still"))
                 elif "sub" in st and "pics" not in st:
                     t.code(name, lang, st["new"], describe(lang, st["code"][lang], st["new"]))
                 for what in st.get("pics", []):
                     if what == "code":
                         t.code(name, lang, st.get("lines", []), see, tabs=st.get("tabs", False))
+                    elif what == "page":
+                        t.check()
+                        t.preview(name, st["look"], "The preview. " + see, scroll=not st.get("still"))
+                    elif what == "error":
+                        t.check(True)
+                        t.error(name + "-error", "The end of the preview. " + see)
                     elif what in ("tool", "bar"):
                         b, w = t.box(".ce-toolbar"), t.box(".ce-workspace")
                         if what == "tool":
@@ -304,10 +368,10 @@ def main():
                         t.top()
                         b = t.box("[data-status]")
                         t.snap(name, [b[0] - 10, b[1] - 10, b[2] + 10, b[3] + 10], [b], see)
-                    elif what in ("saved", "exit"):
+                    elif what in ("saved", "exit", "opened"):
                         b, m = t.box(".ce-toolbar"), t.box("[data-status]")
-                        frames = [t.box("[data-download]"), m] if what == "saved" else [t.box("[data-full]")]
-                        t.snap(name, [b[0] - 10, b[1] - 12, b[2] + 10, (m[3] if what == "saved" else b[3]) + 10], frames, see)
+                        frames = [t.box("label[for='ce-zip']"), m] if what == "opened" else [t.box("[data-download]"), m] if what == "saved" else [t.box("[data-full]")]
+                        t.snap(name, [b[0] - 10, b[1] - 12, b[2] + 10, (b[3] if what == "exit" else m[3]) + 10], frames, see)
                     elif what == "fullbar":
                         t.snap(name, [0, 0, 1440, 560], [t.box("[data-full]")], see)
                     elif what == "preview":
@@ -316,19 +380,25 @@ def main():
                         t.frame().locator("body").evaluate("() => scrollTo(0, 0)")
                         page.wait_for_timeout(200)
                         t.preview(name, None, see, whole=what == "device")
+                for a in st.get("after", []):
+                    if a[0] == "middle":
+                        page.dblclick(".ce-split", position={"x": 5, "y": 200})
+                        page.wait_for_timeout(300)
+                        t.top()
         # The pictures of the finished state of each section: the same code, opened in the same tool
         for s in S.SECTIONS:
-            p2 = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=3)
+            p2 = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=3, timezone_id="Europe/London", locale="en-GB")
+            p2.add_init_script(CLOCK)
             p2.add_init_script("if (self === top) localStorage.setItem('theme', 'light')")
             p2.goto(URL)
             p2.wait_for_selector(".ce-area")
-            p2.set_input_files("#ce-file", str(PHOTO))
-            for lang in ("html", "css"):
+            p2.set_input_files("#ce-file", [str(p) for p in PHOTOS])
+            for lang in S.BLANK:
                 p2.click(f"#ce-tab-{lang}")
                 p2.fill(f"#ce-panel-{lang} textarea", s["after"][lang])
             p2.focus(".ce-split")
             p2.keyboard.press("Home")
-            view, scroll = s.get("view", (0, 0))          # how far to move the bar, and how far to scroll
+            view, scroll, more = (*s.get("view", (0, 0)), 0)[:3]          # how far to move the bar, and how far to scroll
             for _ in range(abs(view)):
                 p2.keyboard.press("Shift+ArrowLeft" if view > 0 else "ArrowRight")
             p2.click("[data-run]")
@@ -338,20 +408,23 @@ def main():
             p2.wait_for_timeout(200)
             b = p2.locator(".ce-preview").bounding_box()
             w = b["width"] - (20 if view >= 0 else 6)
-            p2.frame_locator(".ce-preview").locator("body").evaluate("(e, y) => scrollTo(0, y)", scroll)
+            for a in s.get("finish", []):
+                Tool.inside(type("Page", (), {"page": p2, "frame": lambda self: p2.frame_locator(".ce-preview")})(), a)
+            p2.frame_locator(".ce-preview").locator("body").evaluate("(e, [y, more]) => { if (typeof y === 'string') { e.style.paddingBottom = '900px'; y = document.querySelector(y).getBoundingClientRect().top + scrollY - 12 + more; } scrollTo(0, y); }", [scroll, more])
             p2.wait_for_timeout(150)
             img = Image.open(io.BytesIO(p2.screenshot(clip={"x": b["x"] + 3, "y": b["y"] + 3, "width": w, "height": w * 5 / 8}))).convert("RGB")
             img.save(OUT / f'{s["slug"]}-finished.png')
             META[f'{s["slug"]}-finished'] = {"w": 800, "h": 500, "alt": ""}
             p2.close()
         # The tool with numbered parts (section "Before you start")
-        p3 = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=DSF)
+        p3 = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=DSF, timezone_id="Europe/London", locale="en-GB")
+        p3.add_init_script(CLOCK)
         p3.add_init_script("if (self === top) localStorage.setItem('theme', 'light')")
         p3.goto(URL)
         p3.wait_for_selector(".ce-area")
         p3.add_style_tag(content="header { visibility: hidden !important; }")
-        p3.set_input_files("#ce-file", str(PHOTO))
-        for lang in ("css", "html"):
+        p3.set_input_files("#ce-file", [str(p) for p in PHOTOS])
+        for lang in list(S.BLANK)[1:] + ["html"]:
             p3.click(f"#ce-tab-{lang}")
             p3.fill(f"#ce-panel-{lang} textarea", final[lang])
         p3.evaluate("document.querySelector('#ce-panel-html textarea').scrollTop = 0")

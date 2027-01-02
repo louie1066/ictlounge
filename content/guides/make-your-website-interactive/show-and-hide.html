@@ -1,0 +1,87 @@
+<h2>You will add</h2>
+<ul><li>A <strong>Read more</strong> button</li><li>Text that opens and closes</li></ul>
+<p>Course lessons that match: <a href="../js-course/listening-for-clicks.html">Listening for Clicks</a>, <a href="../js-course/if-else.html">if ... else</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photos are missing, press <strong>Open ZIP</strong> and choose your last ZIP.</p></aside>
+<p>An <strong>event</strong> is something that happens on the page, such as a click. Your code can wait for an event and then do something.</p>
+<h2>Make the button</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Under the line that starts with <code>&lt;p&gt;Welcome!</code>, type a button.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="12">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
+</span><span class="ln" data-n="13">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
+</span><mark class="ln" data-n="14">&lt;button type="button" id="more-button"&gt;Read more&lt;/button&gt;
+</mark><span class="ln" data-n="15">&lt;h2&gt;What we do&lt;/h2&gt;
+</span><span class="ln" data-n="16">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span></code></pre></figure></li>
+<li data-n="2"><div class="sg-words"><p>Under the button, type a paragraph with the word <code>hidden</code> in its start tag.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="13">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
+</span><span class="ln" data-n="14">&lt;button type="button" id="more-button"&gt;Read more&lt;/button&gt;
+</span><mark class="ln" data-n="15">&lt;p id="more-text" hidden&gt;We started in 2015 with one raised bed. Now we have twelve beds, a shed and a small pond.&lt;/p&gt;
+</mark><span class="ln" data-n="16">&lt;h2&gt;What we do&lt;/h2&gt;
+</span><span class="ln" data-n="17">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span></code></pre></figure></li>
+<li data-n="3"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type a rule for all the buttons.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="47">  padding: 20px;
+</span><span class="ln" data-n="48">}
+</span><mark class="ln" data-n="49">button {
+</mark><mark class="ln" data-n="50">  background-color: #2e7d32;
+</mark><mark class="ln" data-n="51">  color: white;
+</mark><mark class="ln" data-n="52">  border: none;
+</mark><mark class="ln" data-n="53">  border-radius: 6px;
+</mark><mark class="ln" data-n="54">  padding: 12px 20px;
+</mark><mark class="ln" data-n="55">  font-size: 16px;
+</mark><mark class="ln" data-n="56">  cursor: pointer;
+</mark><mark class="ln" data-n="57">}
+</mark></code></pre></figure></li>
+<li data-n="4"><div class="sg-words"><p>Press <strong>Run</strong>.</p><p class="sg-note">The button does nothing yet. The new paragraph is hidden.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/show-and-hide-04-code.webp" alt="The CSS code box. Lines 49 to 57 are framed: button { background-color: #2e7d32; color: white; border: none; border-radius: 6px; padding: 12px 20px; font-size: 16px; cursor: pointer; }" width="440" height="299" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/show-and-hide-04-page.webp" alt="The preview. A green button, Read more, under the welcome text. The new paragraph is not on the page." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Make it work</h2>
+<ol class="sg-steps sg-steps--code" start="5">
+<li data-n="5"><div class="sg-words"><p>Press the <strong>JavaScript</strong> tab. At the end, leave one empty line and type these three lines.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">// Year in the footer
+</span><span class="ln" data-n="2">document.querySelector("#year").textContent = new Date().getFullYear();
+</span><mark class="ln" data-n="3"> 
+</mark><mark class="ln" data-n="4">// Read more button
+</mark><mark class="ln" data-n="5">const moreButton = document.querySelector("#more-button");
+</mark><mark class="ln" data-n="6">const moreText = document.querySelector("#more-text");
+</mark></code></pre></figure></li>
+<li data-n="6"><div class="sg-words"><p>Under them, type the code for a click.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="5">const moreButton = document.querySelector("#more-button");
+</span><span class="ln" data-n="6">const moreText = document.querySelector("#more-text");
+</span><mark class="ln" data-n="7">moreButton.addEventListener("click", function () {
+</mark><mark class="ln" data-n="8">  moreText.hidden = false;
+</mark><mark class="ln" data-n="9">});
+</mark></code></pre></figure></li>
+<li data-n="7"><div class="sg-words"><p>Press <strong>Run</strong>. Then click <strong>Read more</strong> in the preview.</p><p class="sg-note">Click it again. The text stays, because your code can only show it.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/show-and-hide-07-code.webp" alt="The JavaScript code box. Lines 3 to 9 are framed: // Read more button … });" width="440" height="384" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/show-and-hide-07-page.webp" alt="The preview. The hidden paragraph has appeared under the button. It starts: We started in 2015 with one raised bed." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="8"><div class="sg-words"><p>Change <code>false</code> to <code>!moreText.hidden</code>.</p><p class="sg-note">The <code>!</code> means <strong>not</strong>. Now each click changes hidden to not hidden, and back again.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="6">const moreText = document.querySelector("#more-text");
+</span><span class="ln" data-n="7">moreButton.addEventListener("click", function () {
+</span><mark class="ln" data-n="8">  moreText.hidden = !moreText.hidden;
+</mark><span class="ln" data-n="9">});
+</span></code></pre></figure></li>
+<li data-n="9"><div class="sg-words"><p>Press <strong>Run</strong>. Click the button twice. The text opens and closes.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/show-and-hide-09-code.webp" alt="The JavaScript code box. Line 8 is framed: moreText.hidden = !moreText.hidden;" width="440" height="203" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/show-and-hide-09-page.webp" alt="The preview. The paragraph is hidden again. Only the Read more button is there." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Change the words on the button</h2>
+<ol class="sg-steps sg-steps--code" start="10">
+<li data-n="10"><div class="sg-words"><p>Inside the function, under the line that you just changed, type an <code>if</code> and an <code>else</code>.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="7">moreButton.addEventListener("click", function () {
+</span><span class="ln" data-n="8">  moreText.hidden = !moreText.hidden;
+</span><mark class="ln" data-n="9">  if (moreText.hidden) {
+</mark><mark class="ln" data-n="10">    moreButton.textContent = "Read more";
+</mark><mark class="ln" data-n="11">  } else {
+</mark><mark class="ln" data-n="12">    moreButton.textContent = "Show less";
+</mark><mark class="ln" data-n="13">  }
+</mark><span class="ln" data-n="14">});
+</span></code></pre></figure></li>
+<li data-n="11"><div class="sg-words"><p>Press <strong>Run</strong> and click the button.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/show-and-hide-11-code.webp" alt="The JavaScript code box. Lines 9 to 13 are framed: if (moreText.hidden) { moreButton.textContent = &quot;Read more&quot;; } else { moreButton.textContent = &quot;Show less&quot;; }" width="440" height="323" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/show-and-hide-11-page.webp" alt="The preview. The text is open and the button now says Show less." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>const</code> gives a name to something, so that you can use it again. Here, <code>moreButton</code> is the button and <code>moreText</code> is the paragraph.</li><li><code>addEventListener("click", …)</code> waits for a click. It works for a mouse, a finger and the <code>Enter</code> key.</li><li>A <strong>function</strong> is a set of instructions. The browser runs the lines between <code>{</code> and <code>}</code> each time someone clicks.</li><li><code>hidden</code> can be <code>true</code> or <code>false</code>. A hidden element takes no space on the page, and screen readers skip it.</li><li><code>if</code> asks a question. If the answer is yes, the first part runs. If not, the part after <code>else</code> runs.</li></ul>
+<h2>The JavaScript of this section</h2>
+<p>Compare it with yours. The complete HTML, CSS and JavaScript are in <a href="make-your-website-interactive-finish-and-challenges.html">Section 10</a>.</p>
+<figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="4">// Read more button
+</span><span class="ln" data-n="5">const moreButton = document.querySelector("#more-button");
+</span><span class="ln" data-n="6">const moreText = document.querySelector("#more-text");
+</span><span class="ln" data-n="7">moreButton.addEventListener("click", function () {
+</span><span class="ln" data-n="8">  moreText.hidden = !moreText.hidden;
+</span><span class="ln" data-n="9">  if (moreText.hidden) {
+</span><span class="ln" data-n="10">    moreButton.textContent = "Read more";
+</span><span class="ln" data-n="11">  } else {
+</span><span class="ln" data-n="12">    moreButton.textContent = "Show less";
+</span><span class="ln" data-n="13">  }
+</span><span class="ln" data-n="14">});
+</span></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The button does nothing</td><td>Look for a red message under the preview. Check that <code>more-button</code> and <code>more-text</code> are spelled the same in the HTML and the JavaScript.</td></tr><tr><td>A red message says “Unexpected end of input”</td><td>A bracket is missing. The click code ends with <code>});</code> and each <code>{</code> needs its own <code>}</code>.</td></tr><tr><td>A name “has already been declared”</td><td>You typed the same <code>const</code> line twice. Delete one of them.</td></tr></tbody></table></div>

@@ -1,0 +1,138 @@
+<h2>You will add</h2>
+<ul><li>Three photos in one place</li><li><strong>Previous</strong> and <strong>Next</strong> buttons</li><li>A counter, such as “Photo 2 of 3”</li></ul>
+<p>Course lessons that match: <a href="../js-course/what-is-an-array.html">What an Array Is</a>, <a href="../js-course/parameters.html">Parameters</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photos are missing, press <strong>Open ZIP</strong> and choose your last ZIP.</p></aside>
+<h2>Put the photos on the page</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Add a link to the menu, above the link to <strong>Visit us</strong>.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="13">&lt;nav id="menu"&gt;
+</span><span class="ln" data-n="14">  &lt;a href="#what"&gt;What we do&lt;/a&gt;
+</span><mark class="ln" data-n="15">  &lt;a href="#photos"&gt;Photos&lt;/a&gt;
+</mark><span class="ln" data-n="16">  &lt;a href="#visit"&gt;Visit us&lt;/a&gt;
+</span><span class="ln" data-n="17">&lt;/nav&gt;
+</span></code></pre></figure></li>
+<li data-n="2"><div class="sg-words"><p>Above the heading <strong>Visit us</strong>, type a new heading and a gallery with one photo.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="37">&lt;/div&gt;
+</span><span class="ln" data-n="38">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</span><mark class="ln" data-n="39">&lt;h2 id="photos"&gt;Photos&lt;/h2&gt;
+</mark><mark class="ln" data-n="40">&lt;div id="gallery"&gt;
+</mark><mark class="ln" data-n="41">  &lt;figure&gt;
+</mark><mark class="ln" data-n="42">    &lt;img src="harvest.jpg" alt="A wooden basket of tomatoes, onions and other vegetables"&gt;
+</mark><mark class="ln" data-n="43">    &lt;figcaption&gt;Our harvest in August&lt;/figcaption&gt;
+</mark><mark class="ln" data-n="44">  &lt;/figure&gt;
+</mark><mark class="ln" data-n="45">&lt;/div&gt;
+</mark><span class="ln" data-n="46">&lt;h2 id="visit"&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="47">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span></code></pre></figure></li>
+<li data-n="3"><div class="sg-words"><p>Under the first <code>&lt;/figure&gt;</code>, type two more photos.</p><p class="sg-note">These two have <code>hidden</code> in the start tag. Only the first photo is on the page at the start.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="43">    &lt;figcaption&gt;Our harvest in August&lt;/figcaption&gt;
+</span><span class="ln" data-n="44">  &lt;/figure&gt;
+</span><mark class="ln" data-n="45">  &lt;figure hidden&gt;
+</mark><mark class="ln" data-n="46">    &lt;img src="strawberries.jpg" alt="A red strawberry and two green ones on a plant"&gt;
+</mark><mark class="ln" data-n="47">    &lt;figcaption&gt;Strawberries in June&lt;/figcaption&gt;
+</mark><mark class="ln" data-n="48">  &lt;/figure&gt;
+</mark><mark class="ln" data-n="49">  &lt;figure hidden&gt;
+</mark><mark class="ln" data-n="50">    &lt;img src="sunflower.jpg" alt="A bee flying to an orange sunflower"&gt;
+</mark><mark class="ln" data-n="51">    &lt;figcaption&gt;A visitor in July&lt;/figcaption&gt;
+</mark><mark class="ln" data-n="52">  &lt;/figure&gt;
+</mark><span class="ln" data-n="53">&lt;/div&gt;
+</span><span class="ln" data-n="54">&lt;h2 id="visit"&gt;Visit us&lt;/h2&gt;
+</span></code></pre></figure></li>
+<li data-n="4"><div class="sg-words"><p>Under the <code>&lt;/div&gt;</code> of the gallery, type the buttons and the counter.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="52">  &lt;/figure&gt;
+</span><span class="ln" data-n="53">&lt;/div&gt;
+</span><mark class="ln" data-n="54">&lt;div class="gallery-buttons"&gt;
+</mark><mark class="ln" data-n="55">  &lt;button type="button" id="previous"&gt;Previous&lt;/button&gt;
+</mark><mark class="ln" data-n="56">  &lt;span id="photo-number" aria-live="polite"&gt;Photo 1 of 3&lt;/span&gt;
+</mark><mark class="ln" data-n="57">  &lt;button type="button" id="next"&gt;Next&lt;/button&gt;
+</mark><mark class="ln" data-n="58">&lt;/div&gt;
+</mark><span class="ln" data-n="59">&lt;h2 id="visit"&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="60">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span></code></pre></figure></li>
+<li data-n="5"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type two rules.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="80">  }
+</span><span class="ln" data-n="81">}
+</span><mark class="ln" data-n="82">figure {
+</mark><mark class="ln" data-n="83">  margin: 0;
+</mark><mark class="ln" data-n="84">  text-align: center;
+</mark><mark class="ln" data-n="85">}
+</mark><mark class="ln" data-n="86">.gallery-buttons {
+</mark><mark class="ln" data-n="87">  display: flex;
+</mark><mark class="ln" data-n="88">  justify-content: center;
+</mark><mark class="ln" data-n="89">  align-items: center;
+</mark><mark class="ln" data-n="90">  gap: 15px;
+</mark><mark class="ln" data-n="91">  margin: 15px 0;
+</mark><mark class="ln" data-n="92">}
+</mark></code></pre></figure></li>
+<li data-n="6"><div class="sg-words"><p>Press <strong>Run</strong> and scroll down to <strong>Photos</strong>.</p><p class="sg-note">The buttons do nothing yet.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/photo-gallery-06-code.webp" alt="The CSS code box. Lines 82 to 92 are framed: figure { margin: 0; text-align: center; } .gallery-buttons { display: flex; justify-content: center; align-items: center; gap: 15px; margin: 15px 0; }" width="440" height="347" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/photo-gallery-06-page.webp" alt="The preview. The harvest photo with its caption. Under it are a Previous button, the words Photo 1 of 3 and a Next button." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Make the buttons work</h2>
+<ol class="sg-steps sg-steps--code" start="7">
+<li data-n="7"><div class="sg-words"><p>Press the <strong>JavaScript</strong> tab. At the end, leave one empty line and type these lines.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="25">  menuButton.setAttribute("aria-expanded", false);
+</span><span class="ln" data-n="26">});
+</span><mark class="ln" data-n="27"> 
+</mark><mark class="ln" data-n="28">// Photo gallery
+</mark><mark class="ln" data-n="29">const photos = document.querySelectorAll("#gallery figure");
+</mark><mark class="ln" data-n="30">const photoNumber = document.querySelector("#photo-number");
+</mark><mark class="ln" data-n="31">let current = 0;
+</mark></code></pre></figure></li>
+<li data-n="8"><div class="sg-words"><p>Under them, type a function that changes the photo.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="30">const photoNumber = document.querySelector("#photo-number");
+</span><span class="ln" data-n="31">let current = 0;
+</span><mark class="ln" data-n="32">function showPhoto(number) {
+</mark><mark class="ln" data-n="33">  photos[current].hidden = true;
+</mark><mark class="ln" data-n="34">  current = number;
+</mark><mark class="ln" data-n="35">  photos[current].hidden = false;
+</mark><mark class="ln" data-n="36">  photoNumber.textContent = "Photo " + (current + 1) + " of " + photos.length;
+</mark><mark class="ln" data-n="37">}
+</mark></code></pre></figure></li>
+<li data-n="9"><div class="sg-words"><p>Under the function, type the code for the two buttons.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="36">  photoNumber.textContent = "Photo " + (current + 1) + " of " + photos.length;
+</span><span class="ln" data-n="37">}
+</span><mark class="ln" data-n="38">document.querySelector("#next").addEventListener("click", function () {
+</mark><mark class="ln" data-n="39">  showPhoto(current + 1);
+</mark><mark class="ln" data-n="40">});
+</mark><mark class="ln" data-n="41">document.querySelector("#previous").addEventListener("click", function () {
+</mark><mark class="ln" data-n="42">  showPhoto(current - 1);
+</mark><mark class="ln" data-n="43">});
+</mark></code></pre></figure></li>
+<li data-n="10"><div class="sg-words"><p>Press <strong>Run</strong> and click <strong>Next</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/photo-gallery-10-code.webp" alt="The JavaScript code box. Lines 27 to 35 are framed: // Photo gallery … photos[current].hidden = false; More new lines are below." width="440" height="414" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/photo-gallery-10-page.webp" alt="The preview. The second photo, a strawberry. The counter says Photo 2 of 3." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Fix the ends</h2>
+<ol class="sg-steps sg-steps--code" start="11">
+<li data-n="11"><div class="sg-words"><p>Click <strong>Next</strong> two more times.</p><p class="sg-note">The photo disappears and a red message comes up. There is no fourth photo, so your code stops.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/photo-gallery-11-error.webp" alt="The end of the preview. The counter still says Photo 3 of 3. A red message under the preview says: JavaScript error on line 35: Uncaught TypeError: Cannot set properties of undefined (setting &#x27;hidden&#x27;)." width="434" height="292" loading="lazy" decoding="async"></div></li>
+<li data-n="12"><div class="sg-words"><p>At the start of the function, type two tests.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="31">let current = 0;
+</span><span class="ln" data-n="32">function showPhoto(number) {
+</span><mark class="ln" data-n="33">  if (number === photos.length) {
+</mark><mark class="ln" data-n="34">    number = 0;
+</mark><mark class="ln" data-n="35">  }
+</mark><mark class="ln" data-n="36">  if (number &lt; 0) {
+</mark><mark class="ln" data-n="37">    number = photos.length - 1;
+</mark><mark class="ln" data-n="38">  }
+</mark><span class="ln" data-n="39">  photos[current].hidden = true;
+</span><span class="ln" data-n="40">  current = number;
+</span></code></pre></figure></li>
+<li data-n="13"><div class="sg-words"><p>Press <strong>Run</strong>. Click <strong>Next</strong> three times.</p><p class="sg-note">After the last photo comes the first one. Try <strong>Previous</strong> too: it goes from the first photo to the last.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/photo-gallery-13-code.webp" alt="The JavaScript code box. Lines 33 to 38 are framed: if (number === photos.length) { number = 0; } if (number &lt; 0) { number = photos.length - 1; }" width="440" height="338" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/photo-gallery-13-page.webp" alt="The preview. The first photo is back. The counter says Photo 1 of 3." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>querySelectorAll</code> finds <strong>all</strong> the elements that match and puts them in a list.</li><li>The computer counts from 0. <code>photos[0]</code> is the first photo, <code>photos[1]</code> is the second and <code>photos[2]</code> is the third. That is why the counter shows <code>current + 1</code>.</li><li><code>photos.length</code> is how many photos there are. If you add a fourth photo to the HTML, the JavaScript still works.</li><li><code>let</code> is like <code>const</code>, but the value can change. <code>current</code> changes with every click.</li><li><code>number</code> is a <strong>parameter</strong>: information that you give to a function. <code>showPhoto(2)</code> shows the third photo.</li><li><code>===</code> asks “are these the same?”. One <code>=</code> puts a value into a name.</li><li><code>+</code> joins pieces of text together. <code>aria-live="polite"</code> asks screen readers to read the counter aloud when it changes.</li></ul>
+<h2>The JavaScript of this section</h2>
+<p>Compare it with yours. The complete HTML, CSS and JavaScript are in <a href="make-your-website-interactive-finish-and-challenges.html">Section 10</a>.</p>
+<figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="28">// Photo gallery
+</span><span class="ln" data-n="29">const photos = document.querySelectorAll("#gallery figure");
+</span><span class="ln" data-n="30">const photoNumber = document.querySelector("#photo-number");
+</span><span class="ln" data-n="31">let current = 0;
+</span><span class="ln" data-n="32">function showPhoto(number) {
+</span><span class="ln" data-n="33">  if (number === photos.length) {
+</span><span class="ln" data-n="34">    number = 0;
+</span><span class="ln" data-n="35">  }
+</span><span class="ln" data-n="36">  if (number &lt; 0) {
+</span><span class="ln" data-n="37">    number = photos.length - 1;
+</span><span class="ln" data-n="38">  }
+</span><span class="ln" data-n="39">  photos[current].hidden = true;
+</span><span class="ln" data-n="40">  current = number;
+</span><span class="ln" data-n="41">  photos[current].hidden = false;
+</span><span class="ln" data-n="42">  photoNumber.textContent = "Photo " + (current + 1) + " of " + photos.length;
+</span><span class="ln" data-n="43">}
+</span><span class="ln" data-n="44">document.querySelector("#next").addEventListener("click", function () {
+</span><span class="ln" data-n="45">  showPhoto(current + 1);
+</span><span class="ln" data-n="46">});
+</span><span class="ln" data-n="47">document.querySelector("#previous").addEventListener("click", function () {
+</span><span class="ln" data-n="48">  showPhoto(current - 1);
+</span><span class="ln" data-n="49">});
+</span></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>You see all three photos</td><td>Two of the <code>&lt;figure&gt;</code> tags need the word <code>hidden</code>.</td></tr><tr><td>A warning says that no picture has that name</td><td>Open the starter ZIP again, or add the photos with <strong>Choose files</strong>. Check the file names.</td></tr><tr><td>The counter says “Photo 01 of 3”</td><td>Put brackets round <code>(current + 1)</code>. Without them, JavaScript joins the numbers as text.</td></tr></tbody></table></div>

@@ -1,0 +1,91 @@
+<h2>You will add</h2>
+<ul><li>A message that says if the garden is open today</li><li>The name of the day</li></ul>
+<p>Course lessons that match: <a href="../js-course/if-else.html">if ... else</a>, <a href="../js-course/reading-items.html">Reading Items and .length</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photos are missing, press <strong>Open ZIP</strong> and choose your last ZIP.</p></aside>
+<p>Our pictures were made on a Wednesday. Your page shows the day that it is now, so yours may look different.</p>
+<h2>Find out which day it is</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Under the paragraph with the opening times, type an empty paragraph.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="74">&lt;h2 id="visit"&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="75">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><mark class="ln" data-n="76">&lt;p id="open-today"&gt;&lt;/p&gt;
+</mark><span class="ln" data-n="77">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</span><span class="ln" data-n="78">&lt;footer&gt;&amp;copy; &lt;span id="year"&gt;&lt;/span&gt; Green Corner Garden&lt;/footer&gt;
+</span></code></pre></figure></li>
+<li data-n="2"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type a rule that makes the message stand out.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="103">  border: 2px solid #2e7d32;
+</span><span class="ln" data-n="104">}
+</span><mark class="ln" data-n="105">#open-today {
+</mark><mark class="ln" data-n="106">  background-color: white;
+</mark><mark class="ln" data-n="107">  border-left: 6px solid #2e7d32;
+</mark><mark class="ln" data-n="108">  padding: 15px;
+</mark><mark class="ln" data-n="109">  font-weight: bold;
+</mark><mark class="ln" data-n="110">}
+</mark></code></pre></figure></li>
+<li data-n="3"><div class="sg-words"><p>Press the <strong>JavaScript</strong> tab. At the end, leave one empty line and type this code.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="68">  }
+</span><span class="ln" data-n="69">});
+</span><mark class="ln" data-n="70"> 
+</mark><mark class="ln" data-n="71">// Are we open today?
+</mark><mark class="ln" data-n="72">const openToday = document.querySelector("#open-today");
+</mark><mark class="ln" data-n="73">const today = new Date().getDay();
+</mark><mark class="ln" data-n="74">openToday.textContent = today;
+</mark></code></pre></figure></li>
+<li data-n="4"><div class="sg-words"><p>Press <strong>Run</strong> and scroll down to <strong>Visit us</strong>.</p><p class="sg-note">You see a number from 0 to 6. Sunday is 0, Monday is 1 and Saturday is 6. In our picture, 3 is Wednesday.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/open-today-04-code.webp" alt="The JavaScript code box. Lines 70 to 74 are framed: // Are we open today? const openToday = document.querySelector(&quot;#open-today&quot;); const today = new Date().getDay(); openToday.textContent = today;" width="440" height="251" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/open-today-04-page.webp" alt="The preview. A white box under the opening times with the number 3 in it." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Turn the number into words</h2>
+<ol class="sg-steps sg-steps--code" start="5">
+<li data-n="5"><div class="sg-words"><p>Delete the line <code>openToday.textContent = today;</code> and type an <code>if</code> and an <code>else</code> in its place.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="72">const openToday = document.querySelector("#open-today");
+</span><span class="ln" data-n="73">const today = new Date().getDay();
+</span><mark class="ln" data-n="74">if (today === 6) {
+</mark><mark class="ln" data-n="75">  openToday.textContent = "We are open today, from 9 am to 1 pm.";
+</mark><mark class="ln" data-n="76">} else {
+</mark><mark class="ln" data-n="77">  openToday.textContent = "We are closed today. See you on Saturday!";
+</mark><mark class="ln" data-n="78">}
+</mark></code></pre></figure></li>
+<li data-n="6"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/open-today-06-code.webp" alt="The JavaScript code box. Lines 74 to 78 are framed: if (today === 6) { openToday.textContent = &quot;We are open today, from 9 am to 1 pm.&quot;; } else { openToday.textContent = &quot;We are closed today. See you on Saturday!&quot;; }" width="440" height="275" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/open-today-06-page.webp" alt="The preview. The white box says: We are closed today. See you on Saturday!" width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Test the other answer</h2>
+<ol class="sg-steps sg-steps--code" start="7">
+<li data-n="7"><div class="sg-words"><p>Change <code>new Date().getDay()</code> to <code>6</code>.</p><p class="sg-note">You do not have to wait until Saturday. This tells your code that it is Saturday now. If today <strong>is</strong> Saturday, use <code>3</code>.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="71">// Are we open today?
+</span><span class="ln" data-n="72">const openToday = document.querySelector("#open-today");
+</span><mark class="ln" data-n="73">const today = 6;
+</mark><span class="ln" data-n="74">if (today === 6) {
+</span><span class="ln" data-n="75">  openToday.textContent = "We are open today, from 9 am to 1 pm.";
+</span></code></pre></figure></li>
+<li data-n="8"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/open-today-08-code.webp" alt="The JavaScript code box. Line 73 is framed: const today = 6;" width="440" height="218" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/open-today-08-page.webp" alt="The preview. The white box says: We are open today, from 9 am to 1 pm." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="9"><div class="sg-words"><p>Change <code>6</code> back to <code>new Date().getDay()</code>.</p><p class="sg-note">Do not forget this step, or the garden is open every day.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="71">// Are we open today?
+</span><span class="ln" data-n="72">const openToday = document.querySelector("#open-today");
+</span><mark class="ln" data-n="73">const today = new Date().getDay();
+</mark><span class="ln" data-n="74">if (today === 6) {
+</span><span class="ln" data-n="75">  openToday.textContent = "We are open today, from 9 am to 1 pm.";
+</span></code></pre></figure></li>
+</ol>
+<h2>Add the name of the day</h2>
+<ol class="sg-steps sg-steps--code" start="10">
+<li data-n="10"><div class="sg-words"><p>Under the line with <code>getDay()</code>, type a list of names.</p><p class="sg-note">Sunday must come first, because its number is 0.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="72">const openToday = document.querySelector("#open-today");
+</span><span class="ln" data-n="73">const today = new Date().getDay();
+</span><mark class="ln" data-n="74">const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+</mark><span class="ln" data-n="75">if (today === 6) {
+</span><span class="ln" data-n="76">  openToday.textContent = "We are open today, from 9 am to 1 pm.";
+</span></code></pre></figure></li>
+<li data-n="11"><div class="sg-words"><p>In the <code>else</code> part, change the message.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="76">  openToday.textContent = "We are open today, from 9 am to 1 pm.";
+</span><span class="ln" data-n="77">} else {
+</span><mark class="ln" data-n="78">  openToday.textContent = "Today is " + dayNames[today] + ". We are closed. See you on Saturday!";
+</mark><span class="ln" data-n="79">}
+</span></code></pre></figure></li>
+<li data-n="12"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/open-today-12-code.webp" alt="The JavaScript code box. Lines 73 to 74 and 78 are framed: const today = new Date().getDay(); … openToday.textContent = &quot;Today is &quot; + dayNames[today] + &quot;. We are closed. See you on Saturday!&quot;;" width="440" height="395" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/open-today-12-page.webp" alt="The preview. The white box says: Today is Wednesday. We are closed. See you on Saturday!" width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>getDay()</code> gives the day of the week as a number, from 0 to 6.</li><li><code>["Sunday", "Monday", …]</code> is an <strong>array</strong>: a list with an order. <code>dayNames[3]</code> is Wednesday, because the computer counts from 0.</li><li>The code checks the day when the page opens. It does not change at midnight if the page stays open.</li><li>The date comes from the visitor's own computer. If their clock is wrong, the message is wrong too. A visitor in another country may already have a different day.</li></ul>
+<h2>The JavaScript of this section</h2>
+<p>Compare it with yours. The complete HTML, CSS and JavaScript are in <a href="make-your-website-interactive-finish-and-challenges.html">Section 10</a>.</p>
+<figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="71">// Are we open today?
+</span><span class="ln" data-n="72">const openToday = document.querySelector("#open-today");
+</span><span class="ln" data-n="73">const today = new Date().getDay();
+</span><span class="ln" data-n="74">const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+</span><span class="ln" data-n="75">if (today === 6) {
+</span><span class="ln" data-n="76">  openToday.textContent = "We are open today, from 9 am to 1 pm.";
+</span><span class="ln" data-n="77">} else {
+</span><span class="ln" data-n="78">  openToday.textContent = "Today is " + dayNames[today] + ". We are closed. See you on Saturday!";
+</span><span class="ln" data-n="79">}
+</span></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The box is empty</td><td>Look for a red message. Check the spelling of <code>getDay</code>, with a capital <code>D</code>.</td></tr><tr><td>The day is wrong by one</td><td>Check that <code>"Sunday"</code> is the first name in the list.</td></tr><tr><td>It always says that you are open</td><td>Change <code>const today = 6;</code> back to <code>const today = new Date().getDay();</code></td></tr></tbody></table></div>

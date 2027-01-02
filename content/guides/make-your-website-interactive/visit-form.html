@@ -1,0 +1,109 @@
+<h2>You will add</h2>
+<ul><li>A form with two boxes and a button</li><li>A check for each box</li><li>Messages that say what to fix</li></ul>
+<p>Course lessons that match: <a href="../js-course/checking-input.html">Checking Input</a>, <a href="../js-course/else-if-chains.html">else if Chains</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photos are missing, press <strong>Open ZIP</strong> and choose your last ZIP.</p></aside>
+<p><strong>This form is for practice. It does not send or save anything.</strong> A real form sends its answers to a <strong>server</strong>, a computer that stores them. The checks that you write here are the same on a real website.</p>
+<h2>Make the form</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Add a link at the end of the menu, under the link to <strong>Visit us</strong>.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="16">  &lt;a href="#plants"&gt;Plants&lt;/a&gt;
+</span><span class="ln" data-n="17">  &lt;a href="#visit"&gt;Visit us&lt;/a&gt;
+</span><mark class="ln" data-n="18">  &lt;a href="#book"&gt;Book&lt;/a&gt;
+</mark><span class="ln" data-n="19">&lt;/nav&gt;
+</span><span class="ln" data-n="20">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
+</span></code></pre></figure></li>
+<li data-n="2"><div class="sg-words"><p>Above the <code>&lt;footer&gt;</code> line, type a heading and a form.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="78">&lt;p id="countdown"&gt;&lt;/p&gt;
+</span><span class="ln" data-n="79">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</span><mark class="ln" data-n="80">&lt;h2 id="book"&gt;Book a visit&lt;/h2&gt;
+</mark><mark class="ln" data-n="81">&lt;form id="visit-form" novalidate&gt;
+</mark><mark class="ln" data-n="82">  &lt;label for="visitor"&gt;Your name&lt;/label&gt;
+</mark><mark class="ln" data-n="83">  &lt;input type="text" id="visitor" autocomplete="name"&gt;
+</mark><mark class="ln" data-n="84">  &lt;label for="people"&gt;How many people? (1 to 10)&lt;/label&gt;
+</mark><mark class="ln" data-n="85">  &lt;input type="number" id="people"&gt;
+</mark><mark class="ln" data-n="86">  &lt;button&gt;Check my booking&lt;/button&gt;
+</mark><mark class="ln" data-n="87">  &lt;p id="form-message" role="status"&gt;&lt;/p&gt;
+</mark><mark class="ln" data-n="88">&lt;/form&gt;
+</mark><span class="ln" data-n="89">&lt;footer&gt;&amp;copy; &lt;span id="year"&gt;&lt;/span&gt; Green Corner Garden&lt;/footer&gt;
+</span><span class="ln" data-n="90">&lt;/div&gt;
+</span></code></pre></figure></li>
+<li data-n="3"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type two rules.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="109">  font-weight: bold;
+</span><span class="ln" data-n="110">}
+</span><mark class="ln" data-n="111">#visit-form button {
+</mark><mark class="ln" data-n="112">  margin-top: 15px;
+</mark><mark class="ln" data-n="113">}
+</mark><mark class="ln" data-n="114">#form-message {
+</mark><mark class="ln" data-n="115">  font-weight: bold;
+</mark><mark class="ln" data-n="116">}
+</mark></code></pre></figure></li>
+<li data-n="4"><div class="sg-words"><p>Press <strong>Run</strong> and scroll down to the form.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/visit-form-04-code.webp" alt="The CSS code box. Lines 111 to 116 are framed: #visit-form button { margin-top: 15px; } #form-message { font-weight: bold; }" width="440" height="227" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/visit-form-04-page.webp" alt="The preview. The heading Book a visit, two boxes with labels and a green button, Check my booking." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Check the name</h2>
+<ol class="sg-steps sg-steps--code" start="5">
+<li data-n="5"><div class="sg-words"><p>Press the <strong>JavaScript</strong> tab. At the end, leave one empty line and type these lines.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="100">showCountdown();
+</span><span class="ln" data-n="101">setInterval(showCountdown, 1000);
+</span><mark class="ln" data-n="102"> 
+</mark><mark class="ln" data-n="103">// Visit form
+</mark><mark class="ln" data-n="104">const form = document.querySelector("#visit-form");
+</mark><mark class="ln" data-n="105">const visitorBox = document.querySelector("#visitor");
+</mark><mark class="ln" data-n="106">const peopleBox = document.querySelector("#people");
+</mark><mark class="ln" data-n="107">const formMessage = document.querySelector("#form-message");
+</mark></code></pre></figure></li>
+<li data-n="6"><div class="sg-words"><p>Under them, type the first check.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="106">const peopleBox = document.querySelector("#people");
+</span><span class="ln" data-n="107">const formMessage = document.querySelector("#form-message");
+</span><mark class="ln" data-n="108">form.addEventListener("submit", function (event) {
+</mark><mark class="ln" data-n="109">  event.preventDefault();
+</mark><mark class="ln" data-n="110">  const visitor = visitorBox.value.trim();
+</mark><mark class="ln" data-n="111">  if (visitor === "") {
+</mark><mark class="ln" data-n="112">    formMessage.textContent = "Please type your name.";
+</mark><mark class="ln" data-n="113">    visitorBox.focus();
+</mark><mark class="ln" data-n="114">  }
+</mark><mark class="ln" data-n="115">});
+</mark></code></pre></figure></li>
+<li data-n="7"><div class="sg-words"><p>Press <strong>Run</strong>. Leave the boxes empty and press <strong>Check my booking</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/visit-form-07-code.webp" alt="The JavaScript code box. Lines 102 to 109 are framed: // Visit form … event.preventDefault(); More new lines are below." width="440" height="438" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/visit-form-07-page.webp" alt="The preview. The message under the button says: Please type your name. The cursor is in the name box." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Check the number of people</h2>
+<ol class="sg-steps sg-steps--code" start="8">
+<li data-n="8"><div class="sg-words"><p>Under the line that makes <code>visitor</code>, type a line for the number.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="109">  event.preventDefault();
+</span><span class="ln" data-n="110">  const visitor = visitorBox.value.trim();
+</span><mark class="ln" data-n="111">  const people = Number(peopleBox.value);
+</mark><span class="ln" data-n="112">  if (visitor === "") {
+</span><span class="ln" data-n="113">    formMessage.textContent = "Please type your name.";
+</span></code></pre></figure></li>
+<li data-n="9"><div class="sg-words"><p>After the <code>}</code> that closes the <code>if</code>, type an <code>else if</code> and an <code>else</code>.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="113">    formMessage.textContent = "Please type your name.";
+</span><span class="ln" data-n="114">    visitorBox.focus();
+</span><mark class="ln" data-n="115">  } else if (people &lt; 1 || people &gt; 10) {
+</mark><mark class="ln" data-n="116">    formMessage.textContent = "Please type a number from 1 to 10.";
+</mark><mark class="ln" data-n="117">    peopleBox.focus();
+</mark><mark class="ln" data-n="118">  } else {
+</mark><mark class="ln" data-n="119">    formMessage.textContent = "Thank you, " + visitor + "! Number of visitors: " + people + ". This is a practice form, so nothing was sent.";
+</mark><span class="ln" data-n="120">  }
+</span><span class="ln" data-n="121">});
+</span></code></pre></figure></li>
+<li data-n="10"><div class="sg-words"><p>Press <strong>Run</strong>. Type the name <code>Sam</code> and the number <code>50</code>. Press the button.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/visit-form-10-code.webp" alt="The JavaScript code box. Lines 111 and 115 to 118 are framed: const people = Number(peopleBox.value); } else if (people &lt; 1 || people &gt; 10) { formMessage.textContent = &quot;Please type a number from 1 to 10.&quot;; peopleBox.focus(); } else { More new lines are below." width="440" height="414" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/visit-form-10-page.webp" alt="The preview. The boxes have Sam and 50. The message says: Please type a number from 1 to 10." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="11"><div class="sg-words"><p>Change <code>50</code> to <code>4</code> and press the button again.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/visit-form-11.webp" alt="The preview. The message says: Thank you, Sam! Number of visitors: 4. This is a practice form, so nothing was sent." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li>The <code>submit</code> event happens when someone presses the button, or presses <code>Enter</code> in a box.</li><li>A browser normally loads a new page when a form is sent. <code>event.preventDefault()</code> stops that, so the visitor stays on your page.</li><li><code>novalidate</code> turns off the browser's own messages, so that visitors see yours.</li><li><code>""</code> is an empty text. <code>trim()</code> removes spaces, so a name made only of spaces is empty too.</li><li>A box always gives you text. <code>Number(…)</code> turns it into a number. An empty box becomes 0.</li><li><code>||</code> means <strong>or</strong>. The test is true if the number is too small or too big.</li><li><code>focus()</code> puts the cursor in the box with the mistake. <code>role="status"</code> asks screen readers to read the message aloud.</li><li>On a real website, the server must check the answers again. Anyone can switch off JavaScript in their browser.</li></ul>
+<h2>The JavaScript of this section</h2>
+<p>Compare it with yours. The complete HTML, CSS and JavaScript are in <a href="make-your-website-interactive-finish-and-challenges.html">Section 10</a>.</p>
+<figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="103">// Visit form
+</span><span class="ln" data-n="104">const form = document.querySelector("#visit-form");
+</span><span class="ln" data-n="105">const visitorBox = document.querySelector("#visitor");
+</span><span class="ln" data-n="106">const peopleBox = document.querySelector("#people");
+</span><span class="ln" data-n="107">const formMessage = document.querySelector("#form-message");
+</span><span class="ln" data-n="108">form.addEventListener("submit", function (event) {
+</span><span class="ln" data-n="109">  event.preventDefault();
+</span><span class="ln" data-n="110">  const visitor = visitorBox.value.trim();
+</span><span class="ln" data-n="111">  const people = Number(peopleBox.value);
+</span><span class="ln" data-n="112">  if (visitor === "") {
+</span><span class="ln" data-n="113">    formMessage.textContent = "Please type your name.";
+</span><span class="ln" data-n="114">    visitorBox.focus();
+</span><span class="ln" data-n="115">  } else if (people &lt; 1 || people &gt; 10) {
+</span><span class="ln" data-n="116">    formMessage.textContent = "Please type a number from 1 to 10.";
+</span><span class="ln" data-n="117">    peopleBox.focus();
+</span><span class="ln" data-n="118">  } else {
+</span><span class="ln" data-n="119">    formMessage.textContent = "Thank you, " + visitor + "! Number of visitors: " + people + ". This is a practice form, so nothing was sent.";
+</span><span class="ln" data-n="120">  }
+</span><span class="ln" data-n="121">});
+</span></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The message appears for a moment, or the page starts again</td><td><code>event.preventDefault();</code> is missing, or the word <code>event</code> is missing in <code>function (event)</code>.</td></tr><tr><td>A red message says “Unexpected token 'else'”</td><td>A <code>}</code> is missing or there is one too many. Compare your code with ours, line by line.</td></tr><tr><td>The same message stays</td><td>Press the button again after each change. The check runs only when you press it.</td></tr></tbody></table></div>

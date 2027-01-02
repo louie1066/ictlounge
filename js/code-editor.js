@@ -593,6 +593,8 @@
       "document.addEventListener(\"click\",function(e){var a=e.target&&e.target.closest?e.target.closest(\"a[href]\"):null;if(!a){return;}" +
       "var h=a.getAttribute(\"href\")||\"\";" +
       "if(/^(?:https?:)?\\/\\//i.test(h)){var u=h.indexOf(\"//\")===0?\"https:\"+h:h;if(a.getAttribute(\"target\")!==\"_blank\"){e.preventDefault();window.open(u,\"_blank\");}s({type:\"ext\",href:u});return;}" +
+      // A link to a part of the same page (#visit) jumps there. Left alone, it would load this whole editor inside the preview.
+      "if(h.charAt(0)===\"#\"){if(!e.defaultPrevented){e.preventDefault();location.replace(\"about:srcdoc\"+h);}return;}" +
       "if(/^(?:[a-z][a-z0-9+.-]*:|\\/\\/|#)/i.test(h)||!h){return;}" +
       "e.preventDefault();s({type:\"nav\",href:h});});})();<\/script>";
   }
@@ -622,8 +624,9 @@
     var html = code.html
       .replace(/<link\b[^>]*\bhref\s*=\s*(["'])(?:\.\/)?style\.css\1[^>]*>/gi, "")
       .replace(/<script\b[^>]*\bsrc\s*=\s*(["'])(?:\.\/)?script\.js\1[^>]*>\s*<\/script>/gi, "");
+    // The preview allows forms, so a "submit" listener works. This rule stops every form from sending anything.
     var page = assemble(swapNames(html),
-      reporterScript(id) + "\n<style>\n" + swapNames(css) + "\n</style>\n", scriptTag);
+      "<meta http-equiv=\"Content-Security-Policy\" content=\"form-action 'none'\">\n" + reporterScript(id) + "\n<style>\n" + swapNames(css) + "\n</style>\n", scriptTag);
     var at = page.lastIndexOf(scriptTag);
     jsStartLine = at === -1 ? 0 : page.slice(0, at + "<script>\n".length).split("\n").length - 1;
     return page;
