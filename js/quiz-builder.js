@@ -17,10 +17,10 @@
   /* ---------- 1. The quiz ---------- */
   let quiz = { title: "", questions: [] }, open = 0, saveTimer = 0;
   let picking = false, undo = null; const picked = new Set();   // choosing questions to delete, and the last ones deleted
-  const blank = () => ({ q: "", options: ["", "", "", ""], correct: 0, secs: FOUR ? 20 : Number($("[data-secs]").value), explain: "", img: "", alt: "", check: "" });   // "check" is the sentence from the notes behind a question AI wrote. It is emptied when the teacher accepts it.
+  const blank = () => ({ q: "", options: ["", "", "", ""], correct: 0, secs: FOUR ? 20 : Number($("[data-secs]").value), explain: "", cat: "", img: "", alt: "", check: "" });   // "check" is the sentence from the notes behind a question AI wrote. It is emptied when the teacher accepts it.
   const empty = (q) => !q.q.trim() && !q.options.some((o) => o.trim()) && !q.img;
   // A short text that changes whenever the quiz does, used to see if there is anything to save. Long pictures are sampled.
-  const mark = () => JSON.stringify([quiz.title.trim(), quiz.questions.filter((q) => !empty(q)).map((q) => [q.q, q.options, q.correct, q.secs, q.explain, q.alt, q.img.length, q.img.slice(q.img.length / 2, q.img.length / 2 + 60), q.img.slice(-60)].concat(q.check ? [q.check] : []))]);
+  const mark = () => JSON.stringify([quiz.title.trim(), quiz.questions.filter((q) => !empty(q)).map((q) => [q.q, q.options, q.correct, q.secs, q.explain, q.alt, q.img.length, q.img.slice(q.img.length / 2, q.img.length / 2 + 60), q.img.slice(-60)].concat(q.check ? [q.check] : [], q.cat ? ["category", q.cat] : []))]);
   function keep() {   // the draft is saved a moment after the last change
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
@@ -35,7 +35,7 @@
   function tidy(q) {
     const options = [], filled = q.options.map((o) => o.trim()); let correct = -1;
     filled.forEach((o, i) => { if (o) { if (i === q.correct) correct = options.length; options.push(o); } });
-    return { q: q.q.trim(), options: options, correct: correct, secs: q.secs, explain: q.explain.trim(), img: q.img, alt: q.alt.trim() };
+    return { q: q.q.trim(), options: options, correct: correct, secs: q.secs, explain: q.explain.trim(), cat: q.cat.trim(), img: q.img, alt: q.alt.trim() };
   }
   const ALL_OF = /^\s*(all|none|both|neither|either|any) of (the above|these|them)\b/i;
   function problem(q) {
@@ -59,7 +59,8 @@
       (i !== open ? "" : '<div class="bb-body"><div class="np-field"><label for="' + id + '-q">Question</label><textarea id="' + id + '-q" class="pdf-text" data-f="q" rows="2" maxlength="240">' + esc(q.q) + "</textarea></div>" +
       '<fieldset class="bb-options"><legend>Answers. Mark the right one with the circle.</legend>' + q.options.map((o, k) => '<div class="bb-option bq-a' + k + '"><label class="bb-right"><input type="radio" name="' + id + '-right" data-right="' + k + '"' + (q.correct === k ? " checked" : "") + '><span class="visually-hidden">Answer ' + BQ.LETTERS[k] + ' is right</span></label><b aria-hidden="true">' + BQ.LETTERS[k] + '</b><input type="text" class="pdf-text" data-o="' + k + '" maxlength="120" value="' + esc(o) + '" aria-label="Answer ' + BQ.LETTERS[k] + '"' + (k > 1 ? ' placeholder="Optional"' : "") + "></div>").join("") + "</fieldset>" +
       '<div class="bb-row"><div class="np-field bb-time"><label for="' + id + '-s">Time to answer</label><select id="' + id + '-s" class="pdf-text" data-f="secs">' + TIMES.concat(TIMES.includes(q.secs) ? [] : [q.secs]).sort((a, b) => a - b).map((t) => '<option value="' + t + '"' + (t === q.secs ? " selected" : "") + ">" + t + " seconds</option>").join("") + "</select></div>" +
-      '<div class="np-field"><label for="' + id + '-e">Why it is right (optional, shown after the question)</label><input id="' + id + '-e" type="text" class="pdf-text" data-f="explain" maxlength="300" value="' + esc(q.explain) + '"></div></div>' +
+      '<div class="np-field"><label for="' + id + '-e">Why it is right (optional, shown after the question)</label><input id="' + id + '-e" type="text" class="pdf-text" data-f="explain" maxlength="300" value="' + esc(q.explain) + '"></div>' +
+      '<div class="np-field"><label for="' + id + '-c">Category (optional, shown with the question)</label><input id="' + id + '-c" type="text" class="pdf-text" data-f="cat" maxlength="60" placeholder="Such as Biology" value="' + esc(q.cat) + '"></div></div>' +
       (q.check && FOUR ? '<div class="bb-verify"><p><strong>Check the new wrong answers:</strong> ' + esc(q.check) + '. Each one must be believable, but clearly wrong. Change any that could also be right.</p><div class="nt-buttons"><button type="button" class="quiz-button" data-do="accept">Accept</button></div></div>' : q.check ? '<div class="bb-verify"><p><strong>Check this question.</strong> AI wrote it, and AI can mark a wrong answer as right. It used this sentence from your notes:</p><blockquote>' + esc(q.check) + '</blockquote><div class="nt-buttons"><button type="button" class="quiz-button" data-do="accept">Accept</button><button type="button" class="quiz-button pdf-secondary" data-do="delete">Delete</button></div></div>' : "") +
       '<div class="bb-pic">' + (q.img ? '<img src="' + esc(q.img) + '" alt=""><div class="np-field"><label for="' + id + '-a">Describe the picture, for anyone who cannot see it</label><input id="' + id + '-a" type="text" class="pdf-text" data-f="alt" maxlength="160" value="' + esc(q.alt) + '"></div>' : "") + '<button type="button" class="quiz-button pdf-secondary" data-do="pic">' + (q.img ? "Change the picture" : "Add a picture") + "</button>" + (q.img ? '<button type="button" class="quiz-button pdf-secondary" data-do="nopic">Remove the picture</button>' : "") + "</div>" +
       '<p class="bb-problem" data-problem>' + esc(empty(q) ? "" : bad) + '</p><div class="bb-tools"><button type="button" class="pdf-small" data-do="up"' + (i ? "" : " disabled") + '>Move up</button><button type="button" class="pdf-small" data-do="down"' + (i < quiz.questions.length - 1 ? "" : " disabled") + '>Move down</button><button type="button" class="pdf-small" data-do="copy">Copy</button><button type="button" class="pdf-small" data-do="delete">Delete</button></div></div>') + "</li>";
@@ -182,13 +183,13 @@
     row.push(cell); rows.push(row);
     return rows.map((r) => r.map((v) => v.replace(/\s+/g, " ").trim()));
   }
-  // Finds each column from its heading. With no heading row the order is: question, 4 answers, right answer, time, reason.
+  // Finds each column from its heading. With no heading row the order is: question, 4 answers, right answer, time, reason, category.
   function columns(head) {
     const h = head.map((x) => x.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()), find = (re) => h.findIndex((x) => re.test(x));
     const q = find(/^(question|questions|question text)$/), correct = find(/^(correct|right|answer key|key)\b|^answer$/);
     if (q < 0 || correct < 0) return null;
     const options = [["1", "a"], ["2", "b"], ["3", "c"], ["4", "d"]].map((n) => find(new RegExp("^(answer|option|choice)? ?(" + n.join("|") + ")( text)?$")));
-    return { q: q, options: options, correct: correct, secs: find(/^(time|seconds|secs|timer)\b/), explain: find(/^(explanation|explain|reason|why|feedback)\b/) };
+    return { q: q, options: options, correct: correct, secs: find(/^(time|seconds|secs|timer)\b/), explain: find(/^(explanation|explain|reason|why|feedback)\b/), cat: find(/^(category|topic|subject)$/) };
   }
   function whichIsRight(value, options) {   // "B", "2", or the answer's own words. The words win, so an answer that is itself a number still works.
     const v = value.toLowerCase(), exact = options.indexOf(value), words = exact >= 0 && value ? exact : options.findIndex((o) => o && o.toLowerCase() === v), k = /^[a-d]$/.test(v) ? v.charCodeAt(0) - 97 : /^[1-4]$/.test(v) ? Number(v) - 1 : -1;
@@ -198,10 +199,10 @@
   function importRows(rows) {
     const top = rows.findIndex((r) => r.some(Boolean));
     if (top < 0) return say("That file is empty.", true);
-    const named = columns(rows[top]), col = named || { q: 0, options: [1, 2, 3, 4], correct: 5, secs: 6, explain: 7 }, get = (r, i) => (i >= 0 && r[i]) || "", good = [], bad = [];
+    const named = columns(rows[top]), col = named || { q: 0, options: [1, 2, 3, 4], correct: 5, secs: 6, explain: 7, cat: 8 }, get = (r, i) => (i >= 0 && r[i]) || "", good = [], bad = [];
     rows.forEach((r, n) => {
       if (n < top || (named && n === top) || !r.some(Boolean)) return;
-      const q = blank(); q.q = get(r, col.q).slice(0, 240); q.options = col.options.map((i) => get(r, i).slice(0, 120)); q.explain = get(r, col.explain).slice(0, 300);
+      const q = blank(); q.q = get(r, col.q).slice(0, 240); q.options = col.options.map((i) => get(r, i).slice(0, 120)); q.explain = get(r, col.explain).slice(0, 300); q.cat = get(r, col.cat).slice(0, 60);
       q.correct = whichIsRight(get(r, col.correct).slice(0, 120), q.options);
       const gap = q.options.findIndex((o) => !o), alone = get(r, col.correct).slice(0, 120);
       if (FOUR && q.correct < 0 && alone && gap >= 0 && (named || gap === 0) && !(gap > 0 && /^[a-d1-4]$/i.test(alone))) { q.options[gap] = alone; q.correct = gap; }   // only the right answer is given: the wrong ones are added later
@@ -235,7 +236,7 @@
     importCsv(await readText(f));
   });
   function download(text, name, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
-  $("[data-template]").addEventListener("click", () => download("\ufeffQuestion,Answer 1,Answer 2,Answer 3,Answer 4,Correct,Time,Explanation\r\nWhich device moves data between two networks?,Router,Monitor,Scanner,Printer,1,20,A router joins networks together and sends data the right way.\r\nHow many bits are in one byte?,4,8,,,B,15,One byte is 8 bits.\r\nRAM keeps its data when the power is off.,True,False,,,False,15,\"RAM is volatile, so it loses its data without power.\"\r\n", "Quiz template.csv", "text/csv"));
+  $("[data-template]").addEventListener("click", () => download("\ufeffQuestion,Answer 1,Answer 2,Answer 3,Answer 4,Correct,Time,Explanation,Category\r\nWhich device moves data between two networks?,Router,Monitor,Scanner,Printer,1,20,A router joins networks together and sends data the right way.,Networks\r\nHow many bits are in one byte?,4,8,,,B,15,One byte is 8 bits.,Data\r\nRAM keeps its data when the power is off.,True,False,,,False,15,\"RAM is volatile, so it loses its data without power.\",Hardware\r\n", "Quiz template.csv", "text/csv"));
 
   /* ---------- 5. Quiz files and ready-made quizzes ---------- */
   $("[data-save]").addEventListener("click", () => {
@@ -251,7 +252,7 @@
   });
   function load(d) {   // copies only the parts it knows, with the right types, because a file could hold anything
     const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
-    quiz = { title: str(d.title, 80), questions: d.questions.slice(0, MAX).map((q) => ({ q: str(q.q, 240), options: [0, 1, 2, 3].map((k) => str((q.options || [])[k], 120)), correct: [0, 1, 2, 3].includes(q.correct) ? q.correct : 0, secs: Math.min(120, Math.max(5, Number(q.secs) || 20)), explain: str(q.explain, 300), alt: str(q.alt, 160), check: str(q.check, 300), img: /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(q.img) && q.img.length < 160000 ? q.img : "" })) };
+    quiz = { title: str(d.title, 80), questions: d.questions.slice(0, MAX).map((q) => ({ q: str(q.q, 240), options: [0, 1, 2, 3].map((k) => str((q.options || [])[k], 120)), correct: [0, 1, 2, 3].includes(q.correct) ? q.correct : 0, secs: Math.min(120, Math.max(5, Number(q.secs) || 20)), explain: str(q.explain, 300), cat: str(q.cat, 60), alt: str(q.alt, 160), check: str(q.check, 300), img: /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(q.img) && q.img.length < 160000 ? q.img : "" })) };
     open = -1; draw();
   }
   const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -274,6 +275,12 @@
   const tag = (text) => { let h = 2166136261; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
   function recent() { try { const a = JSON.parse(localStorage.getItem(SEEN)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function remember(tags) { try { localStorage.setItem(SEEN, JSON.stringify(recent().filter((t) => !tags.includes(t)).concat(tags).slice(-KEEP))); } catch (e) { /* storage is off or full */ } }
+  // The category shown with a ready-made question: its topic in general knowledge ("Film and TV"), the science in KS3 Science
+  // ("Biology"), or else the subject or course ("History", "Python Basic"). A question with its own category (x.k) keeps it.
+  function categoryOf(unit, name) {
+    const p = unit.part, topic = name.replace(/^\d+\. /, "");
+    return p.s === "general" ? topic : p.s === "science" && topic.includes(":") ? topic.split(":")[0] : p.p.replace(/^(IGCSE|KS3) /, "");
+  }
   async function addReady(button, units, wanted, title) {   // adds ready-made questions from these units to the quiz
     const n = Math.min(wanted, room());
     if (n < 1) return say("Your quiz already has " + MAX + " questions, which is the most.", true);
@@ -283,7 +290,7 @@
     // One question is taken from each unit in turn until there are enough, so a big unit cannot crowd out a small one.
     const key = (q, right) => JSON.stringify([q, right]), used = new Set(quiz.questions.map((q) => key(q.q, q.options[q.correct]))), some = [];
     const hard = $("[data-difficulty]").value;   // only general knowledge questions have a level (q.l); the rest always pass
-    const all = mix(units).map((u) => mix((u.at === "all" ? sets[u.part.k].flatMap((x) => x.qs) : sets[u.part.k][u.at].qs).filter((q) => !(filter.core() && q.x) && !(FOUR && !fits4(q)) && !(hard && q.l && q.l !== hard))));
+    const all = mix(units).map((u) => mix((u.at === "all" ? sets[u.part.k] : [sets[u.part.k][u.at]]).flatMap((x) => x.qs.map((q) => Object.assign({}, q, { k: q.k || categoryOf(u, x.n) }))).filter((q) => !(filter.core() && q.x) && !(FOUR && !fits4(q)) && !(hard && q.l && q.l !== hard))));
     // New questions first. If there are not enough, the ones used longest ago fill the gap.
     const age = new Map(recent().map((t, i) => [t, i])), last = (x) => { const a = age.get(tag(key(x.q, x.c))); return a === undefined ? -1 : a; };
     const fresh = all.map((pile) => pile.filter((x) => last(x) < 0)), old = all.map((pile) => pile.filter((x) => last(x) >= 0).sort((a, b) => last(b) - last(a)));   // taken from the end
@@ -300,7 +307,7 @@
     if (!some.length) return say("All of these questions are already in your quiz. Tick something else.", true);
     if (!quiz.title) quiz.title = title || (units.length === 1 ? units[0].name.replace(/^\d+\. /, "") : units.every((u) => u.part === units[0].part) ? units[0].part.p + " revision" : "Mixed revision").slice(0, 80);
     remember(some.map((x) => tag(key(x.q, x.c))));
-    add(mix(some).map((x) => { const q = blank(); q.q = x.q; q.explain = x.e; if (x.s) q.secs = Math.max(q.secs, x.s); const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
+    add(mix(some).map((x) => { const q = blank(); q.q = x.q; q.explain = x.e; q.cat = x.k; if (x.s) q.secs = Math.max(q.secs, x.s); const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
     if (some.length < wanted) say(BQ.plural(some.length, "question") + " added. " + (room() ? "There are no more in what you ticked." : "A quiz can have " + MAX + " at most."));
   }
   $("[data-ready]").addEventListener("click", async (e) => {

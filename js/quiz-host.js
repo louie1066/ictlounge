@@ -138,7 +138,7 @@
   const answers = (options, extra) => '<ol class="bq-answers">' + options.map((o, i) => '<li class="bq-answer bq-a' + i + " " + (extra ? extra(i).cls : "") + '"><b>' + BQ.LETTERS[i] + "</b><span>" + esc(o) + "</span>" + (extra ? extra(i).html : "") + "</li>").join("") + "</ol>";
   function ask1(m) {
     last = m;
-    show('<p class="bq-n">Question ' + (m.n + 1) + " of " + m.total + '</p><h2 class="bq-q">' + esc(m.q) + "</h2>" + (m.img ? '<img class="bq-img" src="' + esc(m.img) + '" alt="' + esc(m.alt || "Picture for this question") + '">' : "") + '<p class="bq-ready" role="status"></p><div class="bq-live" hidden><div class="bq-fuel bq-fuel--big"><i></i><span class="bq-secs"></span></div>' + answers(m.options) + "</div>", "question",
+    show('<p class="bq-n">Question ' + (m.n + 1) + " of " + m.total + '</p><h2 class="bq-q">' + BQ.category(m) + esc(m.q) + "</h2>" + (m.img ? '<img class="bq-img" src="' + esc(m.img) + '" alt="' + esc(m.alt || "Picture for this question") + '">' : "") + '<p class="bq-ready" role="status"></p><div class="bq-live" hidden><div class="bq-fuel bq-fuel--big"><i></i><span class="bq-secs"></span></div>' + answers(m.options) + "</div>", "question",
       '<p class="bq-answered"><b data-a>0</b> of <span data-of>' + players.length + '</span> answered</p>' + (mine ? '<p class="bq-you" data-you role="status"></p>' : "") + '<button type="button" class="bq-btn bq-btn--plain" data-main>Show the answer now</button>');
     press("[data-main]", () => link.send({ t: "show", n: m.n }));
     BQ.sound.music(null);
@@ -157,7 +157,7 @@
   function reveal(m) {
     last = m; BQ.sound.music(null); BQ.sound.play("reveal");
     const none = m.players - m.counts.reduce((a, b) => a + b, 0);
-    show('<p class="bq-n">Question ' + (m.n + 1) + " of " + m.total + '</p><h2 class="bq-q bq-q--small">' + esc(m.q) + '</h2><ol class="bq-answers"><li class="bq-answer is-right bq-a' + m.correct + '"><b>' + BQ.LETTERS[m.correct] + "</b><span>" + esc(m.options[m.correct]) + "</span></li></ol>" +
+    show('<p class="bq-n">Question ' + (m.n + 1) + " of " + m.total + '</p><h2 class="bq-q bq-q--small">' + BQ.category(m) + esc(m.q) + '</h2><ol class="bq-answers"><li class="bq-answer is-right bq-a' + m.correct + '"><b>' + BQ.LETTERS[m.correct] + "</b><span>" + esc(m.options[m.correct]) + "</span></li></ol>" +
       (m.explain ? '<p class="bq-explain">' + esc(m.explain) + "</p>" : "") + '<p class="bq-facts">' + m.counts[m.correct] + " of " + m.players + " right" + (none ? ", " + none + " did not answer" : "") + (m.boosted ? ", " + BQ.plural(m.boosted, "booster") + " used" : "") + "</p>" + (mine ? '<p class="bq-facts" data-you role="status"></p>' : ""), "reveal",
       '<button type="button" class="bq-btn bq-btn--go" data-main>' + "Flight map</button>");
     press("[data-main]", () => map(m));
@@ -222,7 +222,7 @@
     if (m.t === "room") {
       quizTitle = m.title;
       if (m.phase === "setup" && quiz) {   // a new game: send the questions, then the pictures one by one
-        link.send({ t: "quiz", madeUp: quiz.madeUp, quiz: { title: quiz.title, questions: quiz.questions.map((q) => ({ q: q.q, options: q.options, correct: q.correct, secs: q.secs, explain: q.explain, alt: q.alt })) } });
+        link.send({ t: "quiz", madeUp: quiz.madeUp, quiz: { title: quiz.title, questions: quiz.questions.map((q) => ({ q: q.q, options: q.options, correct: q.correct, secs: q.secs, explain: q.explain, cat: q.cat, alt: q.alt })) } });
         quiz.questions.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); });
         link.send({ t: "ready" });
       } else { if (m.phase === "lobby") lobby(); if (m.phase !== "end") joinMe(); }

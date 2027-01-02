@@ -56,7 +56,7 @@
   }
   function ask(m) {
     question = m; boost = false;
-    show('<p class="bp-count">Question ' + (m.n + 1) + " of " + m.total + '</p><div class="bq-fuel" aria-hidden="true"><i></i></div><h1 class="bp-q">' + esc(m.q) + "</h1>" + (m.img ? '<img class="bp-img" src="' + esc(m.img) + '" alt="' + esc(m.alt || "Picture for this question") + '">' : "") +
+    show('<p class="bp-count">Question ' + (m.n + 1) + " of " + m.total + '</p><div class="bq-fuel" aria-hidden="true"><i></i></div><h1 class="bp-q">' + BQ.category(m) + esc(m.q) + "</h1>" + (m.img ? '<img class="bp-img" src="' + esc(m.img) + '" alt="' + esc(m.alt || "Picture for this question") + '">' : "") +
       '<p class="bp-ready" role="status"></p>' + (me.boosts > 0 ? '<button type="button" class="bp-boost" aria-pressed="false" hidden><span>Booster: <b>off</b></span><small>' + BQ.plural(me.boosts, "booster") + " left. Sure of your answer? Tap this first.</small></button>" : "") +
       '<div class="bp-answers" hidden>' + m.options.map((o, i) => '<button type="button" class="bq-answer bq-a' + i + '" data-c="' + i + '"><b>' + BQ.LETTERS[i] + "</b><span>" + esc(o) + "</span></button>").join("") + "</div>", "question");
     const fuel = $(".bq-fuel i"), open = () => {

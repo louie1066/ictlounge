@@ -233,7 +233,7 @@
     return out;
   }
   // The question on screen, without saying which answer is right.
-  const asked = (game, questions) => { const a = game.ask, q = a && questions[a.i]; return q ? { q: q.q, options: a.order.map((k) => q.options[k]), alt: q.alt || "", i: a.i, limit: game.limit, until: a.until } : null; };
+  const asked = (game, questions) => { const a = game.ask, q = a && questions[a.i]; return q ? { q: q.q, cat: q.cat || "", options: a.order.map((k) => q.options[k]), alt: q.alt || "", i: a.i, limit: game.limit, until: a.until } : null; };
   // Marks an answer (0 to 3, as shown, or -1 when the time ran out). Gives { who, choice, correct, right, explain }. Right: the same player rolls again.
   function answer(game, questions, choice) {
     if (game.phase !== "question" || !Number.isInteger(choice) || choice < -1 || choice > 3) return null;
