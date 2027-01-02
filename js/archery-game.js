@@ -170,7 +170,7 @@
     /* ---------- 6. One picture ---------- */
     let clockface = 0;   // the time of the frame that is being drawn. Even steps make smooth movement
     function draw() {
-      if (!X.box || !X.view || !X.view.game || !art.size($("[data-pitch]"))) return;
+      if (!X.box || !X.view || !X.view.game) return; art.check(performance.now()); if (!art.size($("[data-pitch]"))) return;
       const now = clockface || performance.now(), sec = BQ.calm ? 0 : now / 1000, G = X.view.game, s = shot && shot.s, t = shot ? (now - shot.at) / 1000 - LOOSE : 0, colour = shot ? shot.colour : X.ring(G.players[Math.min(G.turn, G.players.length - 1)]).split(":")[1];
       const u = s ? flown(s, t) : 0, landed = s ? t - airtime(s) : -1, breeze = s ? s.wind : live ? live.wind : { speed: 2, dir: 90 }, over = s && s.stop >= 2.19, ease = (v) => v * v * (3 - 2 * v);
       // The bow is not in the same place on every screen, so the path starts at the bow that is drawn and joins the real path by the time it lands.
