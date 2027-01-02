@@ -1,0 +1,44 @@
+h1, h2 {
+  text-align: center;
+}
+body {
+  background-color: #f1f8e9;
+  color: #263238;
+  margin: 0 20px;
+}
+h1 {
+  background-color: #2e7d32;
+  color: white;
+  margin: 0;
+  padding: 20px;
+}
+a {
+  color: #1b5e20;
+}
+img {
+  display: block;
+  margin: 20px auto;
+  width: 100%;
+  height: auto;
+}
+h2 {
+  margin: 30px 0 10px;
+}
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.card {
+  background-color: white;
+  padding: 15px;
+  flex: 1;
+}
+.cards {
+  display: flex;
+  gap: 20px;
+}
+@media (max-width: 600px) {
+  .cards {
+    flex-direction: column;
+  }
+}

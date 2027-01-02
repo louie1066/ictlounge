@@ -3225,6 +3225,8 @@ def web_guide_page(guide, number):
                 f'<h2>{esc(part["title"])}</h2>\n{body}')
     if web.get("related") and number == len(web["pages"]) - 1:   # the last project leads to the guide of the next level
         body += web_guide_related(web)
+    if web.get("demo") and number in (0, len(web["pages"]) - 1):   # first and last page: the website that the guide builds
+        head += (f'<p><a href="../{esc(web["demo"])}" target="_blank" rel="noopener"><strong>See the finished website</strong></a> (opens in a new tab)</p>\n')
     head, body = guide_new_tabs(head, guide), guide_new_tabs(body, guide)
     menu = web_guide_menu(guide, number)
     return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card sg-guide">\n'
