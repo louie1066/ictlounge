@@ -622,8 +622,9 @@
     var html = code.html
       .replace(/<link\b[^>]*\bhref\s*=\s*(["'])(?:\.\/)?style\.css\1[^>]*>/gi, "")
       .replace(/<script\b[^>]*\bsrc\s*=\s*(["'])(?:\.\/)?script\.js\1[^>]*>\s*<\/script>/gi, "");
+    // <base>: without it, a jump link (href="#visit") would load this whole website inside the preview. The same line is in js/html-course.js.
     var page = assemble(swapNames(html),
-      reporterScript(id) + "\n<style>\n" + swapNames(css) + "\n</style>\n", scriptTag);
+      "<base href=\"about:srcdoc\">" + reporterScript(id) + "\n<style>\n" + swapNames(css) + "\n</style>\n", scriptTag);
     var at = page.lastIndexOf(scriptTag);
     jsStartLine = at === -1 ? 0 : page.slice(0, at + "<script>\n".length).split("\n").length - 1;
     return page;
