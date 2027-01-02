@@ -3186,7 +3186,7 @@ def guide_new_tabs(text, guide):
     def link(m):
         attrs, words = m.groups()
         href = re.search(r'\bhref="([^"]*)"', attrs)
-        if not href or href.group(1).split("#")[0] in own or re.search(r"\s(download|target)\b", re.sub(r'"[^"]*"', "", attrs)) or href.group(1).startswith("mailto:"):
+        if not href or href.group(1).split("#")[0] in own or re.search(r"\s(download|target)\b", re.sub(r'"[^"]*"', "", attrs)) or href.group(1).startswith("mailto:") or href.group(1).endswith(".zip"):
             return m.group(0)
         attrs = re.sub(r'\srel="[^"]*"', "", attrs)
         return f'<a{attrs} {NEW_TAB}>{words}<span class="visually-hidden"> (opens in a new tab)</span></a>'
