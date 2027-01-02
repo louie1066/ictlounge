@@ -2,8 +2,9 @@
    A "mask" is a Uint8Array with one value for each pixel: 1 = object, 0 = background.
    ImageSolid.detect(rgba, w, h, map) finds the object, ImageSolid.trace(mask, w, h, detail) makes smooth outlines, and
    ImageSolid.build(lib, outlines, options) gives the finished STL file with the results of the printing checks.
-   Three shapes: "flat" gives the outline a thickness, "round" puffs it up like a cushion (a circle becomes a ball), and "spin" turns
-   half of the outline round an upright line, like clay on a potter's wheel.
+   Four shapes: "flat" gives the outline a thickness, "relief" also raises the light or dark areas inside it, "round" puffs it up like a
+   cushion (a circle becomes a ball), and "spin" turns half of the outline round an upright line, like clay on a potter's wheel.
+   All but "spin" can have a base plate under them, which joins separate pieces.
    lib is the Manifold library (js/vendor/manifold), which always makes closed shapes. Sizes are in mm, z goes up. */
 window.ImageSolid = (function () {
   "use strict";
@@ -240,12 +241,57 @@ window.ImageSolid = (function () {
       ring.forEach(function (p, i) { const q = ring[(i + 1) % ring.length]; area += p[0] * q[1] - q[0] * p[1]; });
       if (Math.abs(area) / 2 > 14 * big * big) { rings.push(ring); }
     }
+    if (share(mask) === 1) { rings.splice(0, rings.length, [[0, 0], [w, 0], [w, h], [0, h]]); }      // the whole picture: keep its corners square
     return { rings: rings, slack: (0.12 + (10 - detail) * 0.035) * big, field: { f: f, W: W, H: H, pad: pad, h: h } };
   }
   function size(outlines) {                   // { w, h } of the outlines in pixels, or null
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     outlines.rings.forEach(function (r) { r.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); });
     return x1 > x0 && y1 > y0 ? { w: x1 - x0, h: y1 - y0 } : null;
+  }
+
+  // ---------- Relief: how light each point of the object is ----------
+  // Gives { at(x, y): 0 (darkest) to 1 (lightest), x and y in pixels with y up, like the outlines, plain: true when there is hardly any difference }.
+  // Only pixels of the object count, so the background does not leak in at the edge. detail: as for trace().
+  function light(rgba, mask, w, h, detail) {
+    const n = w * h, v = new Float32Array(n), m = new Float32Array(n), r = Math.max(1, Math.round((1 + (10 - detail) * 0.7) * Math.max(w, h) / 800));
+    // Pixels on the very edge are a mix of object and background, so they are left out (unless the object is all thin lines).
+    const near = boxBlur(mask, w, h, Math.max(2, Math.round(Math.max(w, h) / 320))), core = new Uint8Array(n);
+    for (let i = 0; i < n; i++) { core[i] = mask[i] && near[i] > 0.999 ? 1 : 0; }
+    const use = share(core) > share(mask) * 0.1 ? core : mask;
+    for (let i = 0; i < n; i++) {
+      const a = rgba[i * 4 + 3] / 255;
+      if (use[i]) { m[i] = 1; v[i] = (rgba[i * 4] * 0.3 + rgba[i * 4 + 1] * 0.59 + rgba[i * 4 + 2] * 0.11) * a + 255 * (1 - a); }
+    }
+    let sum = v, count = m;
+    for (let k = 0; k < 2; k++) { sum = boxBlur(sum, w, h, r); count = boxBlur(count, w, h, r); }
+    // Just outside the object there are no values yet: a wider average fills them in.
+    const wide = r * 6 + 4, farSum = boxBlur(sum, w, h, wide), farCount = boxBlur(count, w, h, wide), bins = new Uint32Array(256), out = new Float32Array(n);
+    let all = 0;
+    for (let i = 0; i < n; i++) {
+      out[i] = count[i] > 0.02 ? sum[i] / count[i] : farCount[i] > 1e-4 ? farSum[i] / farCount[i] : 128;
+      if (use[i]) { bins[Math.min(255, Math.max(0, Math.floor(out[i])))]++; all++; }
+    }
+    const level = function (part) { let k = 0, c = bins[0]; while (k < 255 && c < all * part) { c += bins[++k]; } return k; }, lo = level(0.01), hi = level(0.99), span = Math.max(hi - lo, 12);
+    for (let i = 0; i < n; i++) { out[i] = Math.min(1, Math.max(0, (out[i] - lo) / span)); }
+    return { plain: hi - lo < 16, at: function (x, y) {
+      const px = Math.min(w - 1, Math.max(0, x - 0.5)), py = Math.min(h - 1, Math.max(0, h - y - 0.5)), ix = Math.min(w - 2, Math.floor(px)), iy = Math.min(h - 2, Math.floor(py)), a = px - ix, b = py - iy, i = iy * w + ix;
+      return (out[i] * (1 - a) + out[i + 1] * a) * (1 - b) + (out[i + w] * (1 - a) + out[i + w + 1] * a) * b;
+    } };
+  }
+  // A closed block over the area from -width / 2 to width / 2 (and the same for height), with a flat underside at z = -1 and top(x, y) as its upper side.
+  function block(lib, width, height, top) {
+    const cell = Math.max(width, height) / 260, nx = Math.ceil(width / cell) + 3, ny = Math.ceil(height / cell) + 3, n = nx * ny, x0 = -(nx - 1) * cell / 2, y0 = -(ny - 1) * cell / 2;
+    const pos = new Float32Array((n + 4) * 3), tri = [], side = function (list, a, b) { for (let i = 1; i < list.length; i++) { tri.push(a, list[i], list[i - 1]); } tri.push(a, b, list[list.length - 1]); };
+    for (let y = 0; y < ny; y++) { for (let x = 0; x < nx; x++) { pos.set([x0 + x * cell, y0 + y * cell, top(x0 + x * cell, y0 + y * cell)], (y * nx + x) * 3); } }
+    [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(function (c, i) { pos.set([x0 + c[0] * (nx - 1) * cell, y0 + c[1] * (ny - 1) * cell, -1], (n + i) * 3); });
+    for (let y = 0; y < ny - 1; y++) { for (let x = 0; x < nx - 1; x++) { const i = y * nx + x; tri.push(i, i + 1, i + nx + 1, i, i + nx + 1, i + nx); } }
+    const south = [], east = [], north = [], west = [];
+    for (let x = 0; x < nx; x++) { south.push(x); north.push(n - 1 - x); }
+    for (let y = 0; y < ny; y++) { east.push(y * nx + nx - 1); west.push((ny - 1 - y) * nx); }
+    side(south, n, n + 1); side(east, n + 1, n + 2); side(north, n + 2, n + 3); side(west, n + 3, n);
+    tri.push(n, n + 2, n + 1, n, n + 3, n + 2);
+    return new lib.Manifold(new lib.Mesh({ numProp: 3, vertProperties: pos, triVerts: new Uint32Array(tri) }));
   }
 
   // ---------- STL ----------
@@ -392,9 +438,11 @@ window.ImageSolid = (function () {
   function stands(p) { return p.points.some(function (q) { return q[1] < p.h * 0.02 && q[0] > p.r * 0.3; }); }   // the bottom is wide enough to stand on
 
   // ---------- The solid ----------
-  // options: { shape: "flat", "round" or "spin", width, height, depth in mm, half: flat back (round), side, shift, wall: 0 = solid (spin) }.
+  // options: { shape: "flat", "relief", "round" or "spin", width, height, depth in mm, half: flat back (round), side, shift, wall: 0 = solid (spin),
+  //   light: from light(), raise: "light" or "dark", detail: height of the raised part in mm, inside the depth (relief),
+  //   plate: null or { form: "outline", "rectangle" or "circle", thick, edge } in mm. The plate is added under the model and round it. }
   // For "spin" the model stands up: width and depth are across it and height goes up. The others lie on the plate, with depth going up.
-  // Gives { buffer, check, pieces, dropped, thin, holes, steep, foot, closed, packed, rim } or null when nothing is left.
+  // Gives { buffer, check, pieces, dropped, thin, holes, steep, foot, closed, packed, rim, detail } or null when nothing is left.
   function build(lib, outlines, o) {
     const box = bounds(outlines), bin = [], T = function (m) { bin.push(m); return m; };
     if (!box) { return null; }
@@ -411,13 +459,31 @@ window.ImageSolid = (function () {
       about.dropped += all.length - keep.length;
       return keep.length === all.length ? m : T(lib.Manifold.union(keep));
     }
+    // The base plate, as a flat shape. "outline" closes the gaps between the pieces a little more each time, until they are all joined.
+    function plateShape(shape) {
+      const p = o.plate, R = "Round";
+      if (p.form === "rectangle") { return T(T(lib.CrossSection.square([width, height], true)).offset(p.edge, R)); }
+      if (p.form === "circle") { return T(lib.CrossSection.circle(shape.toPolygons().reduce(function (n, r) { return r.reduce(function (m, q) { return Math.max(m, Math.hypot(q[0], q[1])); }, n); }, 0) + p.edge, 128)); }
+      const most = width + height, neck = Math.min(1.2, p.edge * 0.8), one = function (c) { const all = c.decompose(); all.forEach(T); return all.length === 1; };
+      for (let r = p.edge; r < most; r = r * 1.3 + 0.2) {
+        const outer = T(shape.offset(r, R)).toPolygons().filter(function (q) { return q.reduce(function (a, c, i) { const d = q[(i + 1) % q.length]; return a + c[0] * d[1] - d[0] * c[1]; }, 0) > 0; });
+        const grown = T(lib.CrossSection.nonZero(outer)), plate = r > p.edge ? T(grown.offset(p.edge - r, R)) : grown;
+        if (one(plate) && one(T(plate.offset(-neck, R)))) { return T(plate.simplify(0.02)); }
+      }
+      return T(T(lib.CrossSection.hull(shape)).offset(p.edge, R));
+    }
+    let plate = null;
+    function onPlate(m) {                     // the model goes 0.01 mm into the plate, so the two are really one solid
+      const t = o.plate.thick, sink = 0.01, tall = (depth + sink) / depth;
+      return T(T(T(m.scale([1, 1, tall])).translate([0, 0, t - sink])).add(T(plate.extrude(t))));
+    }
     function finish(make) {
       for (const rough of [1, 3, 8]) {        // a simpler surface is tried if the check fails
-        const solid = make(rough);
+        const bare = make(rough), solid = plate && bare ? onPlate(bare) : bare;
         if (!solid || solid.isEmpty() || solid.status() !== "NoError") { continue; }
         const mesh = solid.getMesh(), buffer = writeStl(mesh.vertProperties, mesh.triVerts), check = checkStl(buffer);
         if (!check.closed || !check.outward) { continue; }
-        about.buffer = buffer; about.check = check; about.pieces = solid.decompose().map(T).length; about.steep = steep(mesh.vertProperties, mesh.triVerts, o.shape === "flat");
+        about.buffer = buffer; about.check = check; about.pieces = solid.decompose().map(T).length; about.steep = steep(mesh.vertProperties, mesh.triVerts, o.shape === "flat" || o.shape === "relief");
         return about;
       }
       return null;
@@ -457,6 +523,13 @@ window.ImageSolid = (function () {
       const core = T(T(shape.offset(-WALL / 2, "Round")).offset(WALL / 2 + 0.06, "Round")), lost = T(shape.subtract(core)).decompose();
       lost.forEach(T);
       about.thin = lost.reduce(function (n, p) { return n + (p.area() > 0.35 ? 1 : 0); }, 0);
+      if (o.plate) { plate = plateShape(shape); }
+      if (o.shape === "relief") {
+        const rise = about.detail = Math.min(o.detail, Math.max(depth - 0.4, depth / 2)), dark = o.raise === "dark";
+        const land = T(block(lib, width, height, function (x, y) { const v = o.light.at((x + width / 2) / kx + box.x0, (y + height / 2) / ky + box.y0); return depth - rise * (dark ? v : 1 - v); }));
+        const cut = T(land.intersect(T(shape.extrude(depth + 1))));
+        return finish(function (rough) { return fit(T(cut.simplify(rise * 0.008 * rough))); });
+      }
       if (o.shape === "round") {
         const p = puff(outlines);
         if (!p) { return null; }
@@ -464,8 +537,12 @@ window.ImageSolid = (function () {
         const half = o.half ? depth : depth / (1 - FOOT) / 2, long = Math.max(width, height, half * 2), edge = Math.max(long / 75, Math.min(half / 9, long / 50));
         const solid = T(lib.Manifold.levelSet(function (q) { const z = q[2] / half; return p.at((q[0] + width / 2) / kx + box.x0, (q[1] + height / 2) / ky + box.y0) / p.top - z * z; },
           { min: [-width / 2 - edge, -height / 2 - edge, -half - edge], max: [width / 2 + edge, height / 2 + edge, half + edge] }, edge, 0, edge * 0.01));
-        const sitting = T(solid.trimByPlane([0, 0, 1], o.half ? 0 : -half * (1 - 2 * FOOT)));
-        return finish(function (rough) { return fit(main(T(sitting.simplify(edge * 0.012 * rough)), 0.004)); });
+        // Smaller pieces are thinner, so each one gets its own flat base and is put down on the plate. Otherwise they would float.
+        const sitting = o.half ? main(T(solid.trimByPlane([0, 0, 1], 0)), 0.004) : T(lib.Manifold.union(main(solid, 0.004).decompose().map(function (m) {
+          const b = T(m).boundingBox(), z = b.min[2] + (b.max[2] - b.min[2]) * FOOT;
+          return T(T(m.trimByPlane([0, 0, 1], z)).translate([0, 0, -z]));
+        })));
+        return finish(function (rough) { return fit(T(sitting.simplify(edge * 0.012 * rough))); });
       }
       return finish(function (rough) { return fit(T(T(whole.simplify(outlines.slack * rough * Math.min(kx, ky))).extrude(depth))); });
     } finally { bin.forEach(function (m) { m.delete(); }); }
@@ -483,5 +560,5 @@ window.ImageSolid = (function () {
     return over / all;
   }
 
-  return { WALL: WALL, detect: detect, fillInside: fillInside, removePart: removePart, edgeShare: edgeShare, tidyMask: tidyMask, share: share, trace: trace, size: size, natural: natural, turned: turned, build: build, checkStl: checkStl };
+  return { WALL: WALL, detect: detect, fillInside: fillInside, removePart: removePart, edgeShare: edgeShare, tidyMask: tidyMask, share: share, trace: trace, light: light, size: size, natural: natural, turned: turned, build: build, checkStl: checkStl };
 }());

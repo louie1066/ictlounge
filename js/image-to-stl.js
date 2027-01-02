@@ -12,10 +12,11 @@
   const pickBox = find("[data-file]"), camBox = find("[data-camera]"), drop = find("[data-drop]"), status = find("[data-status]"), status2 = find("[data-status2]"), status3 = find("[data-status3]");
   const step2 = find("[data-step2]"), step3 = find("[data-step3]"), canvas = find("[data-canvas]"), pen = canvas.getContext("2d"), wrap = find("[data-picture]"), ring = find("[data-ring]");
   const kindBox = find("[data-kind]"), sizeBox = find("[data-brush]"), fillBox = find("[data-fill]"), detailBox = find("[data-detail]"), lockBox = find("[data-lock]");
-  const wBox = find("[data-w]"), hBox = find("[data-h]"), dBox = find("[data-d]"), checks = find("[data-checks]"), halfBox = find("[data-half]"), hollowBox = find("[data-hollow]"), wallBox = find("[data-wall]"), sideBox = find("[data-side]"), shiftBox = find("[data-shift]"), tiltBox = find("[data-tilt]"), frame = find("[data-frame]"), loading = find("[data-loading]");
+  const wBox = find("[data-w]"), hBox = find("[data-h]"), dBox = find("[data-d]"), checks = find("[data-checks]"), halfBox = find("[data-half]"), hollowBox = find("[data-hollow]"), wallBox = find("[data-wall]"), sideBox = find("[data-side]"), shiftBox = find("[data-shift]"), tiltBox = find("[data-tilt]"), raiseBox = find("[data-raise]"), riseBox = find("[data-rise]"), plateBox = find("[data-plate]"), plateForm = find("[data-plateform]"), plateThick = find("[data-platethick]"), plateEdge = find("[data-plateedge]"), frame = find("[data-frame]"), loading = find("[data-loading]");
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let job = 0, name = "model", w = 0, h = 0, rgba = null, map = null, mask = null, past = [], tool = "look", traced = null, outlines = null, result = null, shape = null, made = false;
-  let form = "flat", flatDepth = "5";       // form: "flat", "round" or "spin"
+  let form = "flat", flatDepth = "5", light = null;       // form: "flat", "relief", "round" or "spin"; flatDepth is for the two flat ones
+  function isFlat() { return form === "flat" || form === "relief"; }
   root.hidden = false;
   find("[data-cam]").hidden = !window.matchMedia("(pointer: coarse)").matches;
 
@@ -94,12 +95,18 @@
     wrap.classList.remove("i3-scan");
     mask = d.mask; past = []; fillBox.checked = false; kindBox.value = d.kind;
     detailBox.value = d.kind === "drawing" ? 8 : 5;
+    raiseBox.value = d.kind === "drawing" && darker() ? "dark" : "light";
     changed();
     if (!d.found) { tell(status2, "No clear object was found. Take the photo again with one object in the middle, a plain background and even light, and leave space round it. You can also paint over the object with the Keep brush.", true); useTool("keep"); return; }
     let text = "The object is in colour, with a bright edge. The dark part will be left out. Correct it with the brushes if you need to.";
     if (S.edgeShare(mask, w, h) > 0.01) { text += " The object touches the edge of the picture, so part of it may be missing."; }
     if (!map && !d.plain && d.kind === "photo") { text += " The object finder did not load, so please check the edges."; }
     tell(status2, text);
+  }
+  function darker() {                         // is the object darker than what is round it, like ink on paper?
+    const sum = [0, 0], count = [0, 0];
+    for (let i = 0; i < w * h; i++) { const a = rgba[i * 4 + 3] / 255, k = mask[i]; count[k]++; sum[k] += (rgba[i * 4] * 0.3 + rgba[i * 4 + 1] * 0.59 + rgba[i * 4 + 2] * 0.11) * a + 255 * (1 - a); }
+    return !count[0] || !count[1] || sum[1] / count[1] < sum[0] / count[0];
   }
   function choose(box) { box.addEventListener("change", function () { const f = box.files[0]; box.value = ""; if (f) { open(f); } }); }
   choose(pickBox); choose(camBox);
@@ -214,10 +221,11 @@
   function neat(v) { return String(Math.round(v * 10) / 10); }
   function options() {
     const wall = form === "spin" && hollowBox.checked ? number(wallBox, 0.4) || 2 : 0;
-    return { shape: form, half: halfBox.checked, side: sideBox.value, shift: sideBox.value === "both" ? 0 : Number(shiftBox.value) / 100, wall: wall };
+    const plate = form !== "spin" && plateBox.checked ? { form: plateForm.value, thick: number(plateThick, 0.4) || 2, edge: number(plateEdge, 1) || 3 } : null;
+    return { shape: form, light: light, raise: raiseBox.value, detail: number(riseBox, 0.2) || 2, plate: plate, half: halfBox.checked, side: sideBox.value, shift: sideBox.value === "both" ? 0 : Number(shiftBox.value) / 100, wall: wall };
   }
   function fitSize(from) {                    // with the lock on, the other sizes follow the one that was typed (from: "w", "h", "d" or "new")
-    const n = S.natural(outlines, options()), flat = form === "flat";
+    const n = S.natural(outlines, options()), flat = isFlat();
     if (!n) { return; }
     let a = number(wBox, 1), b = number(hBox, 1), d = number(dBox, 0.4);
     if (from === "new" || lockBox.checked) {
@@ -246,11 +254,15 @@
     view.sync();
     if (fresh) { home(); }
     enable(true);
-    const size = result.check.size.map(neat), up = form === "spin";
-    tell(status3, "Model ready: " + size[0] + " mm wide, " + size[up ? 2 : 1] + " mm high and " + size[up ? 1 : 2] + " mm deep.");
+    const size = result.check.size.map(neat), up = form === "spin", plated = !up && plateBox.checked;
+    tell(status3, "Model ready: " + size[0] + " mm wide, " + size[up ? 2 : 1] + " mm high and " + size[up ? 1 : 2] + " mm deep" + (plated ? ", with the base plate." : "."));
     row("Closed on all sides (watertight), with every face pointing outwards.", "good");
-    row(result.foot ? "A small flat base was cut, so the model can stand on the plate." : "Flat base, resting on the plate.", "good");
-    if (result.holes) { row((result.holes === 1 ? "1 hole kept." : result.holes + " holes kept.") + (form === "round" ? " To close them, tick Fill in the holes in step 2." : ""), "good"); }
+    row(plated ? "The base plate is under the whole model and joins all its parts." : result.foot ? "A small flat base was cut, so the model can stand on the plate." : "Flat base, resting on the plate.", "good");
+    if (result.holes) { row((result.holes === 1 ? "1 hole kept." : result.holes + " holes kept.") + (plated ? " The base plate closes the bottom of each one." : form === "round" ? " To close them, tick Fill in the holes in step 2." : ""), "good"); }
+    if (form === "relief") {
+      if (light.plain) { row("The object is nearly the same brightness everywhere, so there is little to raise. For a drawing, press Whole picture in step 2.", "warn"); }
+      if (result.detail < options().detail - 0.01) { row("The raised detail was lowered to " + neat(result.detail) + " mm, so there is a solid layer under it. For more, make the depth bigger.", "warn"); }
+    }
     if (result.rim) { row("The top was opened at its widest place.", "good"); }
     if (result.dropped) { row("Tiny loose crumbs were removed.", "good"); }
     if (result.thin) { row((result.thin === 1 ? "1 place is" : result.thin + " places are") + " thinner than " + S.WALL + " mm and may not print or may snap. Make the model bigger, or paint the thin parts thicker with the Keep brush.", "warn"); }
@@ -259,14 +271,15 @@
     if (result.packed) { row("The wall is too thick to leave a space inside, so the model is solid.", "warn"); }
     if (form === "spin" && hollowBox.checked && Number(wallBox.value) < S.WALL) { row("The wall is thinner than " + S.WALL + " mm and may not print or may snap.", "warn"); }
     if (d < 1) { row("The model is less than 1 mm deep, so it may bend or snap.", "warn"); }
-    if (result.pieces > 1) { row("The model is in " + result.pieces + " separate pieces. Erase the ones you do not want, join them with the Keep brush, or add a base in the 3D CAD Designer.", "warn"); }
-    if (Math.max(a, b, d) > PLATE) { row("The model is bigger than " + PLATE + " mm, so it may not fit on a small printer.", "warn"); }
+    if (result.pieces > 1) { row("The model is in " + result.pieces + " separate pieces. Erase the ones you do not want, join them with the Keep brush, or " + (up ? "add a base in the 3D CAD Designer." : "tick Add a base plate."), "warn"); }
+    if (Math.max.apply(null, result.check.size) > PLATE) { row("The model is bigger than " + PLATE + " mm, so it may not fit on a small printer.", "warn"); }
   }
   let modelTimer = 0, traceTimer = 0;       // a short wait, so the model is not built for every key press or slider step
-  function soonModel() { clearTimeout(modelTimer); modelTimer = setTimeout(function () { remodel(false); if (shape) { view.reveal(shape); } }, form === "round" ? 300 : 140); }
+  function soonModel() { clearTimeout(modelTimer); modelTimer = setTimeout(function () { remodel(false); if (shape) { view.reveal(shape); } }, form === "round" || form === "relief" ? 300 : 140); }
   function retrace() {
     const o = S.trace(final(), w, h, Number(detailBox.value));
     traced = S.size(o) ? o : null;
+    light = traced && form === "relief" ? S.light(rgba, final(), w, h, Number(detailBox.value)) : null;
     outlines = traced && form === "spin" ? S.turned(traced, Number(tiltBox.value)) : traced;
     if (!outlines) { shape = result = null; checks.textContent = ""; enable(false); if (view) { view.sync(); } tell(status3, "Nothing is left of the object. Correct it in step 2.", true); }
     return !!outlines;
@@ -293,10 +306,11 @@
     });
   }
   [[wBox, "w"], [hBox, "h"]].forEach(function (x) { x[0].addEventListener("input", function () { if (outlines) { fitSize(x[1]); soonModel(); } }); });
-  dBox.addEventListener("input", function () { if (form === "flat") { flatDepth = dBox.value; } if (outlines) { fitSize("d"); soonModel(); } });
-  // ---------- Flat, Round or Spin ----------
+  dBox.addEventListener("input", function () { if (isFlat()) { flatDepth = dBox.value; } if (outlines) { fitSize("d"); soonModel(); } });
+  // ---------- Flat, Relief, Round or Spin ----------
   const HINTS = {
     flat: "Gives the outline a thickness, like a biscuit. Best for logos, key rings and tags.",
+    relief: "Raises the light or dark areas, like the picture on a coin. Best for photos, badges and line drawings.",
     round: "Puffs the outline up. A circle becomes a ball. Best for balls, fruit and simple animals.",
     spin: "Turns half of the outline round a centre line, like clay on a potter's wheel. Best for bottles, bowls, vases and chess pieces."
   };
@@ -305,14 +319,14 @@
     form = next;
     root.querySelectorAll("[data-form]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.form === form)); });
     find("[data-formhint]").textContent = HINTS[form];
-    find("[data-roundset]").hidden = form !== "round"; find("[data-spinset]").hidden = form !== "spin";
+    find("[data-roundset]").hidden = form !== "round"; find("[data-spinset]").hidden = form !== "spin"; find("[data-reliefset]").hidden = form !== "relief"; find("[data-plateset]").hidden = form === "spin";
     dBox.disabled = form === "spin";
     spinParts();
     if (old === form || !made) { return; }
-    if (form === "flat") { dBox.value = flatDepth; }
+    if (isFlat()) { dBox.value = flatDepth; }
     again(true);
   }
-  function spinParts() { find("[data-wallwrap]").hidden = !hollowBox.checked; find("[data-shiftwrap]").hidden = sideBox.value === "both"; }
+  function spinParts() { find("[data-wallwrap]").hidden = !hollowBox.checked; find("[data-shiftwrap]").hidden = sideBox.value === "both"; find("[data-platewrap]").hidden = !plateBox.checked; }
   function again(fresh) {                     // a shape setting changed: the sizes are worked out again from the width
     if (!retrace()) { return; }
     const lock = lockBox.checked;
@@ -322,6 +336,8 @@
   }
   root.querySelectorAll("[data-form]").forEach(function (b) { b.addEventListener("click", function () { setForm(b.dataset.form); }); });
   [halfBox, hollowBox, sideBox].forEach(function (b) { b.addEventListener("change", function () { spinParts(); if (made) { again(true); } }); });
+  [raiseBox, plateBox, plateForm].forEach(function (b) { b.addEventListener("change", function () { spinParts(); if (outlines && made) { remodel(false); if (shape) { view.reveal(shape); } } }); });
+  [riseBox, plateThick, plateEdge].forEach(function (b) { b.addEventListener("input", function () { if (outlines && made) { soonModel(); } }); });
   [shiftBox, tiltBox, wallBox].forEach(function (b) { b.addEventListener("input", function () { find("[data-tiltout]").textContent = tiltBox.value + "°"; if (made) { clearTimeout(traceTimer); traceTimer = setTimeout(function () { again(false); }, 160); } }); });
   [[wBox, 1], [hBox, 1], [dBox, 0.4]].forEach(function (x) { x[0].addEventListener("change", function () { const v = number(x[0], x[1]); if (v !== null && v !== Number(x[0].value)) { x[0].value = neat(v); } }); });
   lockBox.addEventListener("change", function () { if (outlines && lockBox.checked) { fitSize("w"); remodel(false); } });
@@ -332,6 +348,11 @@
   // ---------- Buttons ----------
   const actions = {
     undo: function () { if (past.length) { mask = past.pop(); changed(); tell(status2, "Last change undone."); } },
+    whole: function () {
+      if (!mask) { return; }
+      keepOld(); mask = new Uint8Array(w * h).fill(1); changed();
+      tell(status2, "The whole picture is used. In step 3, choose Relief to raise its light or dark areas. Press Undo to go back.");
+    },
     again: function () { if (rgba && mask) { detect(kindBox.value); } },
     make: make, home: function () { if (view) { home(); } },
     in: function () { view.zoom(0.8); }, out: function () { view.zoom(1.25); },
