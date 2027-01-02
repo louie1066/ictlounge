@@ -23,9 +23,9 @@
       body.append(b);
       if (body.scrollHeight <= body.clientHeight + 1) { return; }
       if (b.matches(".end")) {           // the last picture can be a little smaller, so it does not need a page of its own
-        const img = b.querySelector("img");
-        for (let w = 100; w >= 60; w -= 4) { img.style.width = w + "mm"; if (body.scrollHeight <= body.clientHeight + 1) { return; } }
-        img.style.width = "";
+        const img = b.querySelector("img"), own = img.style.width;
+        for (let w = parseFloat(own) || 100; w >= 60; w -= 4) { img.style.width = w + "mm"; if (body.scrollHeight <= body.clientHeight + 1) { return; } }
+        img.style.width = own;
       }
       if (b.matches(".play") && all[i - 1].matches(".end")) {     // guide 2: the challenge comes after the last picture
         const img = all[i - 1].querySelector("img");

@@ -315,7 +315,7 @@ GUIDE = {
     "contents_note": "The projects go from easiest to hardest. Project 5 uses the joints from the first four, so it is best to work in order. Each project starts from an empty design.",
     "menu_blurb": "Advanced: five objects with joints that work", "image": "marble-dispenser", "page_title": "Advanced 3D Modelling Guide",
     "summary": "Build five objects with parts that slide, turn, snap and lock. Learn to plan joints and work out clearances. Read it online or download the PDF.",
-    "related": f"Not ready yet? Start with the basic guide, [Five Fun 3D Models]({BASIC}), or the intermediate guide, [Five Useful 3D Models]({MIDDLE}). The free course [3D Design Basic](../cad-course/index.html) explains the tool and 3D printing. Ready to build? Open the [3D CAD Designer](../tools/3d-designer.html).",
+    "related": f"Not ready yet? Start with the basic guide, [Five Fun 3D Models]({BASIC}), or the intermediate guide, [Five Useful 3D Models]({MIDDLE}). The free course [3D Design Basic](../cad-course/index.html) explains the tool and 3D printing. Ready to build? Open the [3D CAD Designer](../tools/3d-designer.html). Ready to design for yourself? Go on to [Design Your Own Product](design-your-own-product.html).",
     "after": MIDDLE,
 }
 
