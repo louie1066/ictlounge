@@ -1,0 +1,39 @@
+<h2>You will add</h2>
+<ul><li>Your first CSS rule</li><li>Headings in the centre of the page</li></ul>
+<p>Course lessons that match: <a href="../css-course/your-first-rule.html">Your First Rule</a>, <a href="../css-course/align-and-spacing.html">Alignment and Spacing</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photo is missing, press <strong>Choose files</strong> and add <code>garden.jpg</code> again.</p></aside>
+<p>HTML says <strong>what</strong> is on the page. <strong>CSS</strong> says <strong>how it looks</strong>. CSS is short for Cascading Style Sheets. In the editor it has its own tab.</p>
+<h2>Build it</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Press the <strong>CSS</strong> tab.</p><p class="sg-note">Your HTML is safe. Press the <strong>HTML</strong> tab to see it again.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/alignment-01.webp" alt="The CSS tab is open. Line 1 has a note in grey: CSS goes here." width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="2"><div class="sg-words"><p>Delete the line <code>/&#42; CSS goes here &#42;/</code>.</p><p class="sg-note">It is only a note. Anything between <code>/&#42;</code> and <code>&#42;/</code> is ignored.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/alignment-02.webp" alt="The CSS code box is empty." width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="3"><div class="sg-words"><p>Type this rule for the main heading.</p><p class="sg-note">CSS uses the American spelling, <code>center</code>.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">h1 {
+</mark><mark class="ln" data-n="2">  text-align: center;
+</mark><mark class="ln" data-n="3">}
+</mark></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/alignment-03.webp" alt="The CSS code box. Lines 1 to 3 are framed: h1 { text-align: center; }" width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="4"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/alignment-04-code.webp" alt="The CSS code box. Lines 1 to 3 are framed: h1 { text-align: center; }" width="440" height="170" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/alignment-04-page.webp" alt="The preview. The main heading is in the centre of the page. The other text is still on the left." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="5"><div class="sg-words"><p>Change <code>center</code> to <code>right</code>.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">h1 {
+</span><mark class="ln" data-n="2">  text-align: right;
+</mark><span class="ln" data-n="3">}
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/alignment-05.webp" alt="The CSS code box. Line 2 is framed: text-align: right;" width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="6"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/alignment-06-code.webp" alt="The CSS code box. Line 2 is framed: text-align: right;" width="440" height="170" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/alignment-06-page.webp" alt="The preview. The main heading is on the right side of the page." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="7"><div class="sg-words"><p>Change <code>right</code> back to <code>center</code>.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">h1 {
+</span><mark class="ln" data-n="2">  text-align: center;
+</mark><span class="ln" data-n="3">}
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/alignment-07.webp" alt="The CSS code box. Line 2 is framed: text-align: center;" width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="8"><div class="sg-words"><p>Change <code>h1</code> to <code>h1, h2</code>. Now the rule is for both kinds of heading.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">h1, h2 {
+</mark><span class="ln" data-n="2">  text-align: center;
+</span><span class="ln" data-n="3">}
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/alignment-08.webp" alt="The CSS code box. Line 1 is framed: h1, h2 {" width="440" height="170" loading="lazy" decoding="async"></div></li>
+<li data-n="9"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/alignment-09-code.webp" alt="The CSS code box. Lines 1 to 2 are framed: h1, h2 { text-align: center;" width="440" height="170" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/alignment-09-page.webp" alt="The preview. The main heading and the heading What we do are in the centre." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>h1, h2</code> is the <strong>selector</strong>. It says which elements to change. A comma means “and”.</li><li>The rule goes between <code>{</code> and <code>}</code>.</li><li><code>text-align</code> is a <strong>property</strong>: the thing to change. <code>center</code> is its <strong>value</strong>. Put a <code>:</code> between them and a <code>;</code> at the end.</li><li><code>text-align</code> can be <code>left</code>, <code>center</code> or <code>right</code>. Text starts on the left if you do not choose.</li><li>Keep long paragraphs on the left. They are easier to read, because every line starts in the same place.</li></ul>
+<h2>Your code so far</h2>
+<p>The highlighted lines are new in this section.</p>
+<figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">h1, h2 {
+</mark><mark class="ln" data-n="2">  text-align: center;
+</mark><mark class="ln" data-n="3">}
+</mark></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>Nothing changes</td><td>Check the spelling of <code>center</code>, the <code>:</code> and the <code>;</code>. Make sure that you typed in the <strong>CSS</strong> tab.</td></tr><tr><td>The CSS appears as text on the page</td><td>You typed it in the <strong>HTML</strong> tab. Move it to the <strong>CSS</strong> tab.</td></tr></tbody></table></div>

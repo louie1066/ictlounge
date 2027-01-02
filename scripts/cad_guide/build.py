@@ -1,7 +1,8 @@
 """Makes the guide "Five Fun 3D Models" from projects.py and the pictures of shots.py: the web pages (content/guides/five-3d-models/
 and images/guides/five-3d-models/) and the PDF (files/guides/Five_Fun_3D_Models.pdf). Both come from the same blocks, so their
 words and pictures are the same.
-Add --guide=2 to both commands for "Five Useful 3D Models" (projects2.py, content/guides/five-useful-3d-models/ and so on).
+Add --guide=2 to both commands for "Five Useful 3D Models" (projects2.py, content/guides/five-useful-3d-models/ and so on), or
+--guide=3 for "Five Working 3D Models" (projects3.py, with its own project_blocks() and three drawings from drawings3.py).
     python3 scripts/cad_guide/shots.py SHOTS && python3 scripts/cad_guide/build.py SHOTS && python3 generate.py
 The settings, titles and top text of the web pages are in content/shop/guides.json; this script writes that entry too."""
 import html
@@ -18,6 +19,9 @@ sys.path.insert(0, str(HERE))
 if "--guide=2" in sys.argv:
     sys.argv.remove("--guide=2")
     import projects2 as P
+elif "--guide=3" in sys.argv:
+    sys.argv.remove("--guide=3")
+    import projects3 as P
 else:
     import projects as P
 
@@ -31,7 +35,7 @@ G = getattr(P, "GUIDE", {      # projects2.py has its own
     "contents_note": "The projects go from easiest to hardest. Each one starts from an empty design, so you can also jump straight to the one you like best.",
     "menu_blurb": "Basic: five models to build, for ages 10+", "image": "space-rocket", "page_title": "Free 3D Modelling Guide",
     "summary": "Build five 3D models in your browser, one step at a time, from a snowman to a trophy. Free for ages 10 and up: read it online or download the PDF.",
-    "related": "Finished these projects? Go on to the intermediate guide, [Five Useful 3D Models](five-useful-3d-models.html).",
+    "related": "Finished these projects? Go on to the intermediate guide, [Five Useful 3D Models](five-useful-3d-models.html). After that, try the advanced guide, [Five Working 3D Models](five-working-3d-models.html).",
     "after": "five-silly-programs.html"})
 ID, TITLE, SECOND = G["id"], G["title"], hasattr(P, "GUIDE")
 WEB, PICS, PDF = ROOT / "content/guides" / ID, ROOT / "images/guides" / ID, ROOT / "files/guides" / G["pdf"]
@@ -160,7 +164,9 @@ def start_blocks():
 
 def project_blocks(p):
     slug, thing = p["slug"], p["title"]
-    export, pieces = re.search(r": ([\d.]+ × [\d.]+ × [\d.]+ mm), (1 piece|2 separate pieces)\.", MODELS[slug]["export"]).groups()
+    export, pieces = re.search(r": ([\d.]+ × [\d.]+ × [\d.]+ mm), (1 piece|\d separate pieces)\.", MODELS[slug]["export"]).groups()
+    if hasattr(P, "project_blocks"):
+        return P.project_blocks(p, picture, (export, pieces), plain)
     assert pieces[0] == ("2" if "size" in p else "1"), slug
     out = [("hero", picture(f"{slug}-finished", 1, p["alt"]), "The finished model in the 3D CAD Designer"),
            ("h2", "You will learn to"),
@@ -225,6 +231,8 @@ def web_page(blocks):
             out.append(f'<figure class="sg-hero">{img_tag(b[1], False)}</figure>')
         elif k in ("hero", "end"):
             out.append(f'<figure class="sg-hero">{img_tag(b[1], k == "end")}<figcaption>{rich(b[2])}</figcaption></figure>')
+        elif k == "drawing":
+            out.append(f'<figure class="sg-hero">{img_tag(b[1])}<figcaption>{rich(b[2])}</figcaption></figure>')
         elif k == "labels":
             out.append('<ol class="sg-labels">' + "".join(f"<li>{rich(t)}</li>" for t in b[1]) + "</ol>")
         elif k == "ul":
@@ -251,7 +259,12 @@ def pdf_html(book):
     dark = logo.replace("#ffffff", "#22384c").replace("#e0f2fe", "#22384c")
     link = lambda t: re.sub(r'href="(?=[a-z0-9-]+\.html")', f'href="{SITE}guides/', t.replace('href="../', f'href="{SITE}'))
 
-    def tag(pic, cls=""):
+    # Guide 3: a step with many settings has a higher picture, so its words stay big enough to read
+    many = hasattr(P, "project_blocks")
+    pic_class = lambda p: "" if many else "tall" if p["h"] > p["w"] else ""
+    fit = lambda p: "" if not many else ";width:{0:.1f}mm;height:auto;max-height:none".format(min(95, p["w"] * (.168 if p["h"] <= p["w"] * 1.2 else .15), 78 * p["w"] / p["h"]))
+
+    def tag(pic, cls="", style=""):
         jpg = SHOTS / "print" / f"{pic['src'].stem}.jpg"
         if not jpg.exists() or jpg.stat().st_mtime < pic["src"].stat().st_mtime:
             jpg.parent.mkdir(exist_ok=True)
@@ -259,7 +272,7 @@ def pdf_html(book):
             big = pic["src"].stem.startswith("tool") or not pic["src"].stem[-1].isdigit()
             im.thumbnail((1500, 1500) if big else (950, 950), Image.LANCZOS)
             im.save(jpg, quality=84, subsampling=0)
-        return f'<img class="{cls}" src="{jpg.as_uri()}" alt="{html.escape(pic["alt"])}" style="aspect-ratio:{pic["w"]}/{pic["h"]}">'
+        return f'<img class="{cls}" src="{jpg.as_uri()}" alt="{html.escape(pic["alt"])}" style="aspect-ratio:{pic["w"]}/{pic["h"]}{style}">'
 
     def flow(blocks):
         out = []
@@ -267,7 +280,7 @@ def pdf_html(book):
             k = b[0]
             if k == "step":
                 note = f'<p class="note">{rich(b[3])}</p>' if b[3] else ""
-                out.append(f'<section class="b step"><span class="n">{b[1]}</span><div><p>{rich(b[2])}</p>{note}</div><div class="pic">{tag(b[4], "tall" if b[4]["h"] > b[4]["w"] else "")}</div></section>')
+                out.append(f'<section class="b step"><span class="n">{b[1]}</span><div><p>{rich(b[2])}</p>{note}</div><div class="pic">{tag(b[4], pic_class(b[4]), fit(b[4]))}</div></section>')
             elif k == "h2":
                 out.append(f'<h3 class="b">{rich(b[1])}</h3>')
             elif k == "p":
@@ -276,6 +289,8 @@ def pdf_html(book):
                 out.append(f'<figure class="b wide">{tag(b[1])}</figure>')
             elif k in ("hero", "end"):
                 out.append(f'<figure class="b {k}">{tag(b[1])}<figcaption>{rich(b[2])}</figcaption></figure>')
+            elif k == "drawing":
+                out.append(f'<figure class="b drawing">{tag(b[1])}<figcaption>{rich(b[2])}</figcaption></figure>')
             elif k == "labels":
                 out.append('<ol class="b labels">' + "".join(f"<li><span>{n}</span><div>{rich(t)}</div></li>" for n, t in enumerate(b[1], 1)) + "</ol>")
             elif k == "ul":
@@ -302,7 +317,7 @@ def pdf_html(book):
     css = (HERE / "guide.css").read_text(encoding="utf-8").replace("FONT", (ROOT / "css/fonts/lounge-display.woff2").as_uri())
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{G["doc_title"]}</title><style>{css}</style></head><body>
 <div class="page cover"><div class="mark" aria-hidden="true">{logo}</div>{'<p class="level">' + G["level"] + "</p>" if SECOND else ""}<h1>{TITLE}</h1><p class="sub">{G["cover"]}</p>{tool}
-<div class="foot"><b>{G["for"]}</b><p>First edition, December 2026 · <a href="{SITE}">computelounge.com</a></p></div></div>
+<div class="foot"><b>{G["for"]}</b><p>{G.get("edition", "First edition, December 2026")} · <a href="{SITE}">computelounge.com</a></p></div></div>
 <div class="page" id="contents"><div class="head">{G["header"]}</div><div class="mark" aria-hidden="true">{dark}</div><div class="body"><h2>Contents</h2>{rows}<p>{CONTENTS_NOTE}</p><p>{FREE}</p></div><div class="end-line"><span>Contents</span><b>2</b></div></div>
 <div id="flow">{"".join(parts)}</div><template id="mark">{dark}</template><script>const TITLE = {json.dumps(G["header"])};{(HERE / "guide.js").read_text(encoding="utf-8")}</script></body></html>'''
 
@@ -330,6 +345,9 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         for old in d.iterdir():
             old.unlink()
+    if hasattr(P, "project_blocks"):
+        import drawings3
+        drawings3.make(SHOTS)
     book = [("Before you start", None, start_blocks())] + [(p["title"], p, project_blocks(p)) for p in P.PROJECTS]
     for name, p, blocks in book:
         (WEB / f'{p["slug"] if p else "start"}.html').write_text(web_page(blocks), encoding="utf-8")

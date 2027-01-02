@@ -28,6 +28,7 @@ figure img { display: block; }
 figcaption { margin-top: 1.5mm; font-size: 9.6pt; color: #5a6470; }
 .hero img { width: 171mm; border: .5mm solid var(--c); border-radius: 2mm; }
 .end img { width: 104mm; border: .5mm solid var(--c); border-radius: 2mm; }
+.drawing img { width: 158mm; border: .3mm solid #cbd5e1; border-radius: 1.5mm; }
 .wide img { width: 104mm; margin: 0 auto; border: .3mm solid #cbd5e1; border-radius: 1.5mm; }
 .labels { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 1mm 8mm; list-style: none; font-size: 10pt; line-height: 1.35; margin-bottom: 1mm; }
 .labels li { display: grid; grid-template-columns: 5mm 1fr; gap: 2mm; }

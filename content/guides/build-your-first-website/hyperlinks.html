@@ -1,0 +1,46 @@
+<h2>You will add</h2>
+<ul><li>A link to a page about community gardens</li><li>A link to a map</li></ul>
+<p>Course lessons that match: <a href="../html-course/adding-links.html">Your First Link</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photo is missing, press <strong>Choose files</strong> and add <code>garden.jpg</code> again.</p></aside>
+<h2>Build it</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Under the line <code>&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;</code>, type a paragraph with a link.</p><p class="sg-note">The address is long. On the web page of this guide, you can copy it.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="10">&lt;h2&gt;What we do&lt;/h2&gt;
+</span><span class="ln" data-n="11">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span><mark class="ln" data-n="12">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</mark><span class="ln" data-n="13">&lt;h2&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="14">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/hyperlinks-01.webp" alt="The HTML code box. Line 12 is framed: &lt;p&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Community_garden&quot;&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;" width="440" height="314" loading="lazy" decoding="async"></div></li>
+<li data-n="2"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/hyperlinks-02-code.webp" alt="The HTML code box. Line 12 is framed: &lt;p&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Community_garden&quot;&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;" width="440" height="314" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/hyperlinks-02-page.webp" alt="The preview. The link Read about community gardens, in blue and underlined." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="3"><div class="sg-words"><p>Click the link in the preview.</p><p class="sg-note">The website opens in a new tab. Close that tab to come back to the editor.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/hyperlinks-03.webp" alt="The message above the code box says that the link goes to en.wikipedia.org and opens in a new tab." width="903" height="64" loading="lazy" decoding="async"></div></li>
+<li data-n="4"><div class="sg-words"><p>Under the paragraph about opening times, type a second link.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="13">&lt;h2&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="14">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><mark class="ln" data-n="15">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</mark><span class="ln" data-n="16">&lt;/body&gt;
+</span><span class="ln" data-n="17">&lt;/html&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/hyperlinks-04.webp" alt="The HTML code box. Line 15 is framed: &lt;p&gt;&lt;a href=&quot;https://www.openstreetmap.org/&quot;&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;" width="440" height="299" loading="lazy" decoding="async"></div></li>
+<li data-n="5"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/hyperlinks-05-code.webp" alt="The HTML code box. Line 15 is framed: &lt;p&gt;&lt;a href=&quot;https://www.openstreetmap.org/&quot;&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;" width="440" height="299" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/hyperlinks-05-page.webp" alt="The preview. The new link, Find us on the map, at the bottom of the page." width="434" height="588" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>&lt;a&gt;</code> makes a link. The letter stands for <strong>anchor</strong>.</li><li><code>href</code> is the address that the link goes to. For another website, type the full address, starting with <code>https://</code>.</li><li>The words between <code>&lt;a&gt;</code> and <code>&lt;/a&gt;</code> are what people click. Use words that say where the link goes, not “click here”.</li><li>The garden is not a real place, so the map link opens the front page of OpenStreetMap, a free map of the world. On your own website, link to your real address.</li></ul>
+<h2>Your code so far</h2>
+<p>The highlighted lines are new in this section.</p>
+<figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">&lt;!DOCTYPE html&gt;
+</span><span class="ln" data-n="2">&lt;html lang="en"&gt;
+</span><span class="ln" data-n="3">&lt;head&gt;
+</span><span class="ln" data-n="4">&lt;title&gt;Green Corner Garden&lt;/title&gt;
+</span><span class="ln" data-n="5">&lt;/head&gt;
+</span><span class="ln" data-n="6">&lt;body&gt;
+</span><span class="ln" data-n="7">&lt;h1&gt;Green Corner Garden&lt;/h1&gt;
+</span><span class="ln" data-n="8">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
+</span><span class="ln" data-n="9">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
+</span><span class="ln" data-n="10">&lt;h2&gt;What we do&lt;/h2&gt;
+</span><span class="ln" data-n="11">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span><mark class="ln" data-n="12">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
+</mark><span class="ln" data-n="13">&lt;h2&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="14">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><mark class="ln" data-n="15">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</mark><span class="ln" data-n="16">&lt;/body&gt;
+</span><span class="ln" data-n="17">&lt;/html&gt;
+</span></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The link goes to the wrong place</td><td>Compare every character of the address with the guide.</td></tr><tr><td>Half of the page has become a link</td><td>The end tag <code>&lt;/a&gt;</code> is missing.</td></tr><tr><td>Nothing opens</td><td>Your browser may have blocked the new tab. Look for a message near the address bar.</td></tr></tbody></table></div>

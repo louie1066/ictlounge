@@ -15,6 +15,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 if "--guide=2" in sys.argv:
     sys.argv.remove("--guide=2")
     import projects2 as P
+elif "--guide=3" in sys.argv:
+    sys.argv.remove("--guide=3")
+    import projects3 as P
 else:
     import projects as P
 
@@ -45,6 +48,8 @@ class Tool:
         page.evaluate("""() => { const c = document.querySelector('.c3'); document.body.append(c); [...document.body.children].forEach(e => { if (e !== c) { e.style.visibility = 'hidden'; } }); c.style.cssText = 'position:absolute;left:0;top:0;width:940px;padding:10px;background:#fff;z-index:99999';
             window.scrollTo(0, 0); }""")
         page.wait_for_timeout(500)
+        if hasattr(P, "project_blocks"):      # guide 3: a long list of shapes is shown in full
+            page.add_style_tag(content=".c3-list, .c3-panel { max-height: none !important; }")
 
     def field(self, section, label):
         box = self.page.locator(".c3-panel section", has=self.page.locator("h3", has_text=section)).first
@@ -168,6 +173,17 @@ class Tool:
                            self.shot(page.locator(".c3-bar--edit[data-editbar]"), [act("group")]))
             act("group").click()
             return "before"
+        if k in ("part", "again", "fuse", "place"):
+            return self.bench(s)
+        if k == "peek":
+            b = page.locator("[data-frame]").bounding_box()
+            page.mouse.click(b["x"] + b["width"] - 14, b["y"] + 60)
+            page.wait_for_timeout(200)
+            assert page.evaluate("__app.selection().size") == 0
+            box = page.locator("[data-view]")
+            box.select_option(label=s["way"])
+            self.before = (self.shot(page.locator(".c3-bar--view label", has=box), [box], pad=3),)
+            return "before"
         if k == "look":
             b = page.locator("[data-frame]").bounding_box()
             page.mouse.click(b["x"] + b["width"] - 14, b["y"] + 60)
@@ -176,6 +192,92 @@ class Tool:
             act("fit").click()
             return []
         raise ValueError(k)
+
+    def entry(self, named):
+        """One shape in the list, by its name and its place among the shapes with that name."""
+        item = self.page.locator(".c3-list .c3-item").get_by_text(named[0], exact=True)
+        assert item.count() == 1 if named[1] is None else item.count() > named[1], (named, item.count(), self.page.locator(".c3-list").inner_text())
+        return item.nth(named[1] or 0)
+
+    def bench(self, s):
+        """The actions of guide 3 (bench.py). The boxes are filled in the order of the sentence, and the pictures show them together."""
+        k, page = s["do"], self.page
+        act = lambda name: page.locator(f'[data-do="{name}"]')
+        if k == "fuse":
+            act("several").click()
+            if s["all"] or s["rest"]:
+                act("all").click()
+            for n in [] if s["all"] else s["rest"] or s["names"]:
+                self.entry(n).click()
+            page.mouse.move(1, 1)
+            page.wait_for_timeout(250)
+            before = [self.shot(page.locator("[data-pick]"), [act("all")] if s["all"] or s["rest"] else [], pad=0)]
+            if not s["all"]:
+                every = s["names"] + ([s["kept"]] if s["kept"] else [])
+                assert page.evaluate("__app.selection().size") == len(every), s
+                before.append(self.shot(self.section("Shapes in your design"), [self.entry(n) for n in s["rest"] or s["names"]]))
+            before.append(self.shot(act("group"), [act("group")]))
+            act("group").click()
+            assert page.evaluate("[...__app.selection()].length") == 1, s
+            if s["hole"]:
+                before.append(self.shot(act("hole"), [act("hole")]))
+                act("hole").click()
+            self.before = tuple(before)
+            return "before"
+        before = []
+        if k == "part":
+            b = page.locator(".c3-shape", has=page.get_by_text(s["shape"], exact=True))
+            assert b.count() == 1, s
+            b.click()
+            before.append(self.shot(b, [b]))
+        if k == "again":
+            before.append(self.shot(act("copy"), [act("copy")]))
+            for _ in range(s["times"]):
+                act("copy").click()
+        if k == "place" and s["picked"]:
+            item = self.entry(s["picked"])
+            item.click()
+            page.mouse.move(1, 1)
+            page.wait_for_timeout(250)
+            before.append(self.shot(self.section("Shapes in your design"), [item]))
+        show = []
+        if s.get("colour"):
+            page.locator(f'.c3-colour[title="{s["colour"]}"]').click()
+        for name, v in s.get("sets", {}).items():
+            self.type("Shape", name, v)
+        if s["size"]:
+            for label, v in zip(("Width", "Depth", "Height"), s["size"]):
+                self.type("Size (mm)", label, v)
+        for axis, v in s["turn"].items():
+            self.type("Turn (degrees)", P.AXES[axis], v)
+        if s.get("flip"):
+            fold = page.locator(".c3-fold", has=page.get_by_text("Flip and centre", exact=True))
+            if not fold.evaluate("e => e.open"):
+                fold.locator("summary").click()
+            for way in s["flip"]:
+                self.section("Flip").get_by_text(way, exact=True).click()
+        if s["at"]:
+            for label, v in zip(("Left / right", "Front / back", "Above base"), s["at"]):
+                self.type("Position (mm)", label, v)
+        if s.get("colour"):
+            c = self.shot(self.section("Colour"), [page.locator(f'.c3-colour[title="{s["colour"]}"]')])
+            before.append((before.pop(), c))      # side by side
+        if s.get("sets"):
+            show.append(self.shot(self.section("Shape"), [self.field("Shape", n) for n in s["sets"]]))
+        if s["size"]:
+            show.append(self.shot(self.section("Size (mm)"), [self.field("Size (mm)", n) for n in ("Width", "Depth", "Height")]))
+        if s["turn"]:
+            show.append(self.shot(self.section("Turn (degrees)"), [self.field("Turn (degrees)", P.AXES[a]) for a in s["turn"]]))
+        if s.get("flip"):
+            show.append(self.shot(self.section("Flip"), [self.section("Flip").get_by_text(w, exact=True) for w in s["flip"]]))
+        if s["at"]:
+            show.append(self.shot(self.section("Position (mm)"), [self.field("Position (mm)", n) for n in ("Left / right", "Front / back", "Above base")]))
+        if s.get("hole"):
+            show.append(self.shot(act("hole"), [act("hole")]))
+            act("hole").click()
+            assert page.evaluate("__app.shapes().filter(o => __app.selection().has(o.id)).every(o => o.hole)"), s
+        self.before = tuple(before + show)
+        return "before"
 
     def shot(self, loc, frames=(), pad=6):
         """A crop of the page round an element, with an orange frame round what to press or type in."""
@@ -201,6 +303,35 @@ def view_shot(t, final=False):
     img = Image.open(io.BytesIO(f.screenshot())).convert("RGB")
     w, h = img.size
     return img
+
+
+def row(parts):
+    """Two crops next to each other, as one picture."""
+    parts = [trim(p) for p in parts]
+    out = Image.new("RGB", (sum(p.width for p in parts) + 8 * DSF * (len(parts) - 1), max(p.height for p in parts)), "#ffffff")
+    x = 0
+    for p in parts:
+        out.paste(p, (x, (out.height - p.height) // 2))
+        x += p.width + 8 * DSF
+    return out
+
+
+def beside_tall(parts, view):
+    """As beside(), for a step with many settings (guide 3): the 3D view keeps its size, in the middle of the height."""
+    gap, side = 10 * DSF, 320 * DSF
+    left_w, left_h = max(p.width for p in parts), sum(p.height for p in parts) + gap * (len(parts) - 1)
+    w, h = view.size
+    cut = view.crop((58 * DSF, 52 * DSF, w - 58 * DSF, h - 52 * DSF))
+    edge = min(cut.width, cut.height)
+    cut = cut.crop(((cut.width - edge) // 2, (cut.height - edge) // 2, (cut.width + edge) // 2, (cut.height + edge) // 2)).resize((side, side), Image.LANCZOS)
+    high = max(side, left_h)
+    out = Image.new("RGB", (left_w + 12 * DSF + side, high), "#ffffff")
+    y = (high - left_h) // 2
+    for p in parts:
+        out.paste(p, (0, y))
+        y += p.height + gap
+    out.paste(cut, (left_w + 12 * DSF, (high - side) // 2))
+    return out
 
 
 def beside(parts, view):
@@ -267,7 +398,9 @@ def main():
                 if s["do"] == "head":
                     continue
                 show = t.do(s)
-                if not t.page.evaluate(CLOSE):
+                if s["do"] == "peek" and s["focus"] is not None:
+                    t.page.evaluate("([i, z]) => { const k = __app.selection(); k.add(__app.shapes()[i].id); __view.fit(); k.clear(); __view.zoom(z); __view.sync(); }", [s["focus"], s["zoom"]])
+                elif not t.page.evaluate(CLOSE):
                     t.page.evaluate(FIT, s.get("zoom", 1.12))
                 t.page.mouse.move(1, 1)
                 t.page.wait_for_timeout(200)
@@ -280,8 +413,10 @@ def main():
                     view.close()
                     t.shot(t.page.locator("[data-frame]"), [t.page.locator('[data-do="fit"]')], pad=0).save(name)
                 else:
-                    parts = [trim(x) for x in t.before if x] if show == "before" else [trim(t.shot(a, f)) for a, f in show]
-                    beside(parts, view).save(name)
+                    parts = [row(x) if isinstance(x, tuple) else trim(x) for x in t.before if x] if show == "before" else [trim(t.shot(a, f)) for a, f in show]
+                    (beside_tall if s["do"] in ("part", "again", "fuse", "place", "peek") else beside)(parts, view).save(name)
+                if s["do"] == "peek":
+                    t.page.locator("[data-view]").select_option(label="Corner")
             if project is P.PROJECTS[-1]:
                 window_shot(t, OUT)
                 t.page.evaluate("() => { __app.selection().clear(); __view.sync(); }")
