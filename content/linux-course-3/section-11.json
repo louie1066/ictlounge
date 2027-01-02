@@ -1,0 +1,1372 @@
+{
+ "lessons": [
+  {
+   "id": "install-software-with-apt",
+   "title": "Install Software with apt",
+   "summary": "Find, install and update software in a safe way.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Software comes in packages",
+     "html": "<p>On Ubuntu, software comes as <strong>packages</strong>. They wait in a <strong>repository</strong>, a server that Ubuntu looks after.</p><!--term--><!--term--><p>The tool <code>apt</code> fetches a package, puts it in place and adds what it needs. You do not have to search web pages for programs.</p>",
+     "terms": [
+      {
+       "word": "Package",
+       "say": "One piece of software, packed for installing.",
+       "eg": "tree"
+      },
+      {
+       "word": "Repository",
+       "say": "A server that holds packages for your system."
+      }
+     ],
+     "image": {
+      "src": "linux-course/apt-update-upgrade.svg",
+      "alt": "The repository on the internet and your computer. apt update fetches the new list of packages. apt upgrade fetches and installs the new versions.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "First get the news",
+     "html": "<p>Two commands sound alike but do different jobs:</p><ul><li><code>sudo apt update</code> fetches the newest <strong>list</strong> of packages. Nothing is installed.</li><li><code>sudo apt upgrade</code> installs the new <strong>versions</strong> of what you have.</li></ul><p>They need <code>sudo</code> because they change the system for every user.</p>",
+     "code": [
+      "sudo apt update"
+     ],
+     "after": "<p>Your numbers will differ on a real computer.</p>",
+     "cheat": [
+      {
+       "code": "sudo apt update",
+       "say": "Gets the newest list of packages"
+      },
+      {
+       "code": "sudo apt upgrade",
+       "say": "Installs new versions of your software"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Search, then install",
+     "html": "<p><code>apt search</code> looks in the list. <code>sudo apt install</code> installs a package. The small program <code>tree</code> draws folders as a picture.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Only trusted sources</strong><p>A package can change anything on your computer. Do not add a new <strong>repository</strong> or install a file from a web page unless you trust its maker. A bad one can steal or destroy your files.</p></div><p>Before you press <strong>Y</strong>, read the summary: what is installed, and what is <strong>removed</strong>.</p>",
+     "code": [
+      "apt search tree",
+      "sudo apt install tree",
+      "tree station"
+     ],
+     "cheat": [
+      {
+       "code": "apt search tree",
+       "say": "Looks for packages"
+      },
+      {
+       "code": "sudo apt install tree",
+       "say": "Installs a package"
+      },
+      {
+       "code": "tree station",
+       "say": "Draws a folder and all that is in it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does sudo apt update do?",
+     "options": [
+      "It gets the newest list of packages",
+      "It installs new versions of all software",
+      "It removes software that is old",
+      "It restarts the whole computer"
+     ],
+     "answer": 0,
+     "explain": "update only fetches the list. upgrade installs the new versions.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Upgrade with your eyes open",
+     "html": "<p>After <code>update</code>, run <code>upgrade</code>. It shows a summary and may ask <code>Continue? [Y/n]</code>. Type <strong>y</strong> for yes or <strong>n</strong> for no.</p><p>An upgrade can restart services. On a computer that other people use, ask when a good time is.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: sudo apt upgrade; y\"><code><span class=\"lx-prompt\">robin@puffin:~$ </span><b>sudo apt upgrade</b>\nUpgrading:\n  curl  rsync\n\nSummary:\n  Upgrading: 2, Installing: 0, Removing: 0, Not Upgrading: 0\n  Download size: 695 kB\n  Space needed: 0 B / 29.5 GB available\n\nContinue? [Y/n] y\nGet:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 curl amd64 8.18.0-1ubuntu2.1 [254 kB]\nGet:2 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 rsync amd64 3.4.1+ds1-7.1 [441 kB]\nFetched 695 kB in 1s (702 kB/s)\nUnpacking curl (8.18.0-1ubuntu2.1) over (8.18.0-1ubuntu2) ...\nUnpacking rsync (3.4.1+ds1-7.1) over (3.4.1+ds1-7) ...\nSetting up curl (8.18.0-1ubuntu2.1) ...\nSetting up rsync (3.4.1+ds1-7.1) ...</code></pre>",
+     "after": "<p>A capital letter in <code>[Y/n]</code> shows what Enter alone does: here it means yes.</p>",
+     "cheat": [
+      {
+       "code": "y",
+       "say": "Answers yes"
+      },
+      {
+       "code": "n",
+       "say": "Answers no and stops"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Spot the bug: why does this command fail?",
+     "options": [
+      "It needs sudo in front",
+      "The package name is wrong",
+      "install must be update",
+      "apt needs a dash before install"
+     ],
+     "answer": 0,
+     "explain": "Installing changes the system, so only the administrator may do it. Write sudo apt install tree.",
+     "pos": 3,
+     "code": [
+      "apt install tree"
+     ],
+     "error_ok": true
+    },
+    {
+     "type": "learn",
+     "title": "Other Linux families",
+     "html": "<p>The idea is the same everywhere, but the tool differs.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">System</th><th scope=\"col\">Install with</th></tr></thead><tbody><tr><td>Ubuntu, Debian</td><td><code>apt install</code></td></tr><tr><td>Fedora</td><td><code>dnf install</code></td></tr><tr><td>Arch Linux</td><td><code>pacman -S</code></td></tr><tr><td>openSUSE</td><td><code>zypper install</code></td></tr><tr><td>Alpine</td><td><code>apk add</code></td></tr></tbody></table></div><p>All of them need the rights of the administrator. Check which system you have before you copy a command from a web page.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A friend uses Fedora. Which tool installs software there?",
+     "options": [
+      "dnf",
+      "apt",
+      "apk",
+      "pacman"
+     ],
+     "answer": 0,
+     "explain": "Fedora uses dnf. apt is for Ubuntu and Debian, apk for Alpine and pacman for Arch.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: get the list, search, and install.",
+     "code": [
+      "sudo apt [[update]]",
+      "apt [[search]] tree",
+      "sudo apt [[install]] tree"
+     ],
+     "extra": [
+      "upgrade",
+      "find"
+     ],
+     "explain": "update gets the list, search looks in it and install adds the package."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add tree",
+     "html": "<ol><li>Get the newest package list.</li><li>Search for <strong>tree</strong>.</li><li>Install it.</li><li>Use it on the folder <strong>station</strong>.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Gets the newest list",
+       "fail": "Use sudo apt update.",
+       "pattern": "^sudo apt(-get)? update$"
+      },
+      {
+       "type": "typed",
+       "label": "Searches for tree",
+       "fail": "Use apt search with the word tree.",
+       "pattern": "^(sudo )?apt search tree$"
+      },
+      {
+       "type": "installed",
+       "label": "tree is installed",
+       "fail": "Use sudo apt install tree.",
+       "name": "tree"
+      },
+      {
+       "type": "output_has",
+       "label": "Draws the folder station",
+       "fail": "Type tree, a space, and station.",
+       "text": "15 files"
+      }
+     ],
+     "solution": [
+      "sudo apt update",
+      "apt search tree",
+      "sudo apt install tree",
+      "tree station"
+     ],
+     "hint": "Only the two commands that change the system need sudo."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can add software from a source that you can trust. Next, you will look up what is installed and remove it.</p>",
+     "remember": [
+      "<code>update</code> gets the list, and <code>upgrade</code> installs new versions.",
+      "Read the summary before you press Y.",
+      "Only add software from sources that you trust."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look-up-and-remove",
+   "title": "Look Up and Remove",
+   "summary": "See what is installed, where a program is, and remove it with care.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What is this package?",
+     "html": "<p><code>apt show</code> tells you about a package: its version, its size and what it does. It works before and after you install, and needs no <code>sudo</code>.</p>",
+     "code": [
+      "apt show tree"
+     ],
+     "cmd": {
+      "packages": [
+       "tree"
+      ]
+     },
+     "after": "<p>Use it when a web page tells you to install something that you do not know.</p>",
+     "cheat": [
+      {
+       "code": "apt show tree",
+       "say": "Describes a package"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What is installed, and where?",
+     "html": "<p><code>apt list --installed</code> lists your packages. A real computer has more than a thousand, so search the list with <code>grep</code>.</p><p><code>which</code> shows the file of a program. <code>dpkg -L</code> lists every file of a package.</p>",
+     "code": [
+      "apt list --installed | grep tree",
+      "which tree",
+      "dpkg -L tree"
+     ],
+     "cmd": {
+      "packages": [
+       "tree"
+      ]
+     },
+     "after": "<p>A warning about the <strong>CLI</strong> in the first command is normal: <code>apt</code> is made for people, not for scripts.</p>",
+     "cheat": [
+      {
+       "code": "apt list --installed",
+       "say": "Lists installed packages"
+      },
+      {
+       "code": "which tree",
+       "say": "Shows where a program is"
+      },
+      {
+       "code": "dpkg -L tree",
+       "say": "Lists the files of a package"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "tree is not installed. What does which tree show?",
+     "options": [
+      "Nothing at all",
+      "/usr/bin/tree",
+      "A page about tree",
+      "A question about installing"
+     ],
+     "answer": 0,
+     "explain": "which only shows program files that exist. No output means that it found none.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "which tree"
+     ],
+     "error_ok": true
+    },
+    {
+     "type": "learn",
+     "title": "Remove or purge?",
+     "html": "<p><code>sudo apt remove</code> takes the program away, but keeps its <strong>settings</strong> for the whole system. <code>sudo apt purge</code> deletes those too.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Read what else will go</strong><p>Removing one package can remove others that need it, even your whole desktop. Read the list under <strong>REMOVING</strong>. If you see anything that you did not mean, type <strong>n</strong>. Purge also deletes settings that you cannot get back, so copy them first.</p></div><p>Files in your home folder stay in both cases.</p>",
+     "cheat": [
+      {
+       "code": "sudo apt remove tree",
+       "say": "Removes the program, keeps its settings"
+      },
+      {
+       "code": "sudo apt purge tree",
+       "say": "Removes the program and its settings"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Clean up what is left",
+     "html": "<p>When you install a package, <code>apt</code> may add helper packages. Later nobody needs them. <code>sudo apt autoremove</code> removes those.</p>",
+     "code": [
+      "sudo apt autoremove"
+     ],
+     "after": "<p>Here there is nothing to remove. The same rule counts: read the list before you say yes.</p><p>Ubuntu also has <strong>snap</strong>, a second system for apps. Many other distributions use <strong>Flatpak</strong>.</p>",
+     "cheat": [
+      {
+       "code": "sudo apt autoremove",
+       "say": "Removes helpers that nothing needs"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want a program gone, and its settings too. Which word do you use?",
+     "options": [
+      "purge",
+      "remove",
+      "update",
+      "show"
+     ],
+     "answer": 0,
+     "explain": "remove keeps the settings for the system. purge deletes them with the program.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "apt asks Continue? [Y/n] after a remove. What do you read first?",
+     "options": [
+      "The list of packages that will go",
+      "The time on the clock",
+      "The size of your home folder",
+      "The name of the computer"
+     ],
+     "answer": 0,
+     "explain": "The list can hold more than you asked for. Answer n if something there surprises you.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: describe tree, find its program, and list its files.",
+     "code": [
+      "apt [[show]] tree",
+      "[[which]] tree",
+      "dpkg [[-L]] tree"
+     ],
+     "extra": [
+      "list",
+      "-l"
+     ],
+     "explain": "show describes, which finds the program and dpkg -L lists the files."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: say goodbye to tree",
+     "html": "<p><strong>tree</strong> is installed.</p><ol><li>Show what tree is.</li><li>Find where its program is.</li><li>Remove it together with its settings. Read the list, then answer <strong>y</strong>.</li></ol>",
+     "cmd": {
+      "packages": [
+       "tree"
+      ]
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Shows what tree is",
+       "fail": "Use apt show tree.",
+       "pattern": "^(sudo )?apt (show|info) tree$"
+      },
+      {
+       "type": "typed",
+       "label": "Finds the program",
+       "fail": "Use which with the name of the program.",
+       "pattern": "^(which tree|dpkg -L tree)$"
+      },
+      {
+       "type": "typed",
+       "label": "Removes it with its settings",
+       "fail": "remove keeps the settings. Which word deletes them too?",
+       "pattern": "^sudo apt(-get)? (purge (-y )?tree|remove --purge (-y )?tree)( -y)?$"
+      },
+      {
+       "type": "installed",
+       "label": "tree is gone",
+       "fail": "Answer y when apt asks.",
+       "name": "tree",
+       "is": false
+      }
+     ],
+     "solution": [
+      "apt show tree",
+      "which tree",
+      "sudo apt purge tree",
+      "y"
+     ],
+     "hint": "The word for program and settings starts with p."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know what is on the computer and how to take it off. Next, you will connect to the network.</p>",
+     "remember": [
+      "<code>apt show</code> describes a package, and <code>which</code> finds a program.",
+      "<code>remove</code> keeps settings. <code>purge</code> deletes them.",
+      "Read the list of what goes before you answer."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "addresses-and-ping",
+   "title": "Addresses and Ping",
+   "summary": "Find your own address and your router, and test if they answer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Every computer has an address",
+     "html": "<p>On a network, each computer has an <strong>IP address</strong>, such as 192.168.1.24. A <strong>router</strong> passes messages between your network and the internet.</p><!--term--><!--term--><p>The special address <strong>127.0.0.1</strong> always means \"this computer itself\". Its name is <code>localhost</code>.</p>",
+     "terms": [
+      {
+       "word": "IP address",
+       "say": "The number of a computer on a network.",
+       "eg": "192.168.1.24"
+      },
+      {
+       "word": "Router",
+       "say": "The box that links your network to other networks.",
+       "eg": "192.168.1.1"
+      }
+     ],
+     "image": {
+      "src": "linux-course/home-network.svg",
+      "alt": "puffin with address 192.168.1.24 and lighthouse with 192.168.1.40 connect to the router 192.168.1.1, and the router connects to the internet.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Find your address",
+     "html": "<p><code>ip addr</code> shows your network connections.</p>",
+     "code": [
+      "ip addr"
+     ],
+     "after": "<ul><li><code>lo</code> is the computer talking to itself.</li><li><code>wlp2s0</code> is the Wi-Fi here. The names differ between computers.</li><li>Your address follows the word <code>inet</code>. The <code>/24</code> tells how big the local network is.</li></ul><p><strong>On other systems:</strong> older guides use <code>ifconfig</code>. Ubuntu does not install it now.</p>",
+     "cheat": [
+      {
+       "code": "ip addr",
+       "say": "Shows your IP addresses"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Find the router",
+     "html": "<p><code>ip route</code> shows where messages go. The line that starts with <code>default</code> names your router.</p>",
+     "code": [
+      "ip route"
+     ],
+     "after": "<p>Read it as: \"for anything outside my network, send it via 192.168.1.1\".</p>",
+     "cheat": [
+      {
+       "code": "ip route",
+       "say": "Shows the way out, with the router"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "ip route shows: default via 192.168.1.1 dev wlp2s0. What is 192.168.1.1?",
+     "options": [
+      "The router",
+      "Your own computer",
+      "A website",
+      "The Wi-Fi password"
+     ],
+     "answer": 0,
+     "explain": "The default route is the way out of your network, and it goes through the router.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Is it there? ping",
+     "html": "<p><code>ping</code> sends a small message and times the answer. On Linux it goes on until <strong>Ctrl + C</strong>, so use <code>-c 4</code> to send four.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Only your own networks</strong><p>Test only computers and networks that are yours, or where the owner says yes. At school, ask your teacher.</p></div>",
+     "code": [
+      "ping -c 4 192.168.1.1"
+     ],
+     "after": "<p><code>0% packet loss</code> means that every message got an answer.</p>",
+     "cheat": [
+      {
+       "code": "ping -c 4 192.168.1.1",
+       "say": "Sends 4 test messages"
+      },
+      {
+       "code": "Ctrl + C",
+       "say": "Stops a ping"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How many replies does this command show?",
+     "options": [
+      "2",
+      "1",
+      "4",
+      "It never stops"
+     ],
+     "answer": 0,
+     "explain": "-c 2 means a count of two messages, and the router answers both.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "ping -c 2 192.168.1.1"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A website does not answer ping, but it opens in your browser. Why?",
+     "options": [
+      "Some servers do not answer ping",
+      "The browser is broken",
+      "ping only works at home",
+      "The website has no address"
+     ],
+     "answer": 0,
+     "explain": "Many servers are set to ignore ping. No answer alone does not prove that a computer is off.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: your address, your router, and four test messages.",
+     "code": [
+      "ip [[addr]]",
+      "ip [[route]]",
+      "ping [[-c]] 4 192.168.1.1"
+     ],
+     "extra": [
+      "-n",
+      "link"
+     ],
+     "explain": "addr shows addresses, route shows the way out and -c counts the messages."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: test the way to the router",
+     "html": "<ol><li>Find your own address.</li><li>Find the address of your router.</li><li>Send the router <strong>3</strong> test messages.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Shows your address",
+       "fail": "Use ip addr.",
+       "pattern": "^ip (-[\\w]+ )*a(d(dr(ess)?)?)?( show)?$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the router",
+       "fail": "Use ip route.",
+       "pattern": "^ip (-[\\w]+ )*r(oute)?( show)?$"
+      },
+      {
+       "type": "typed",
+       "label": "Sends 3 messages to the router",
+       "fail": "Use ping with -c, the number 3 and the address of the router.",
+       "pattern": "^ping -c ?3 192\\.168\\.1\\.1$"
+      }
+     ],
+     "solution": [
+      "ip addr",
+      "ip route",
+      "ping -c 3 192.168.1.1"
+     ],
+     "hint": "The router is on the line that starts with default."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know your place on the network. Next, you will turn names into addresses.</p>",
+     "remember": [
+      "<code>ip addr</code> shows your address, and <code>ip route</code> your router.",
+      "On Linux, <code>ping -c 4</code> stops after four messages.",
+      "Test only your own networks and computers."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "names-and-ports",
+   "title": "Names and Ports",
+   "summary": "Turn a name into an address, and see which programs wait for visitors.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The address book of the internet",
+     "html": "<p>People remember names, computers use numbers. <strong>DNS</strong> turns a name such as <code>www.example.com</code> into an IP address.</p><!--term--><p><code>dig</code> asks DNS. With <code>+short</code> it gives only the answer.</p>",
+     "terms": [
+      {
+       "word": "DNS",
+       "say": "Domain Name System: finds the address that belongs to a name.",
+       "eg": "www.example.com"
+      }
+     ],
+     "code": [
+      "dig www.example.com",
+      "dig +short www.example.com"
+     ],
+     "after": "<p>The practice internet gives made-up addresses. A real one gives others.</p>",
+     "cheat": [
+      {
+       "code": "dig www.example.com",
+       "say": "Asks DNS about a name"
+      },
+      {
+       "code": "dig +short www.example.com",
+       "say": "Shows only the address"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this command show?",
+     "options": [
+      "Only the IP address of the name",
+      "The web page at the name",
+      "A long report with the time",
+      "The list of all names"
+     ],
+     "answer": 0,
+     "explain": "+short cuts away the report and keeps the answer.",
+     "pos": 3,
+     "predict": true,
+     "code": [
+      "dig +short www.example.com"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Numbered doors",
+     "html": "<p>One computer can run many services. Each waits behind its own <strong>port</strong>, a number from 1 to 65535.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Port</th><th scope=\"col\">Used for</th></tr></thead><tbody><tr><td>22</td><td>ssh, work on a far computer</td></tr><tr><td>53</td><td>DNS</td></tr><tr><td>80</td><td>http, web pages</td></tr><tr><td>443</td><td>https, safe web pages</td></tr><tr><td>8080</td><td>here: the nest camera</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Port",
+       "say": "A numbered door of a computer, where a service waits for visitors.",
+       "eg": "443"
+      }
+     ],
+     "image": {
+      "src": "linux-course/ports-doors.svg",
+      "alt": "The computer puffin with four numbered doors: port 22 for ssh, port 80 for web pages, port 53 for names and port 8080 for the nest camera.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Which doors are open?",
+     "html": "<p><code>ss -tln</code> lists the ports where programs <strong>listen</strong>.</p><ul><li><code>-t</code>: TCP, the usual kind of connection</li><li><code>-l</code>: only listening</li><li><code>-n</code>: show numbers, not names</li></ul>",
+     "code": [
+      "ss -tln"
+     ],
+     "after": "<p>Read the number after the last colon under <code>Local Address</code>. <code>0.0.0.0</code> means all network connections. <code>127.0.0.53</code> can be reached only from this computer.</p>",
+     "cheat": [
+      {
+       "code": "ss -tln",
+       "say": "Lists the ports that wait for visitors"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which port does https use?",
+     "options": [
+      "443",
+      "80",
+      "22",
+      "53"
+     ],
+     "answer": 0,
+     "explain": "https is the safe form of the web and uses 443. Port 80 is plain http.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Check in this order",
+     "html": "<p>When something on the network fails, go from near to far:</p><ol><li><strong>My computer:</strong> <code>ip addr</code>. Do I have an address?</li><li><strong>Router:</strong> <code>ping -c 4</code> and its address.</li><li><strong>Internet:</strong> <code>ping -c 4 1.1.1.1</code>, a public server that answers.</li><li><strong>Name:</strong> <code>dig +short</code> and the name.</li></ol><p>The first step that fails shows you where to look.</p>",
+     "code": [
+      "ping -c 1 1.1.1.1",
+      "dig +short www.example.org"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You can ping the router and 1.1.1.1, but dig gives no answer for any name. What is broken?",
+     "options": [
+      "The DNS service",
+      "The cable to the router",
+      "Your IP address",
+      "The whole internet"
+     ],
+     "answer": 0,
+     "explain": "Numbers work, so the way to the internet is fine. Only the step from name to number fails.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: only the address of a name, and the listening ports.",
+     "code": [
+      "dig [[+short]] www.example.com",
+      "ss [[-tln]]"
+     ],
+     "extra": [
+      "-short",
+      "-help"
+     ],
+     "explain": "+short starts with a plus sign. t, l and n mean TCP, listening and numbers."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: name and door",
+     "html": "<ol><li>Find the address of <strong>www.example.com</strong>.</li><li>Check if something listens on port <strong>80</strong> on puffin.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Finds the address",
+       "fail": "Use dig with the name.",
+       "text": "203.0.113.10"
+      },
+      {
+       "type": "typed",
+       "label": "Lists the listening ports",
+       "fail": "Use ss with the options t, l and n.",
+       "pattern": "^(sudo )?ss (-\\w+ )*-\\w*l\\w*( -\\w+)*$"
+      }
+     ],
+     "solution": [
+      "dig +short www.example.com",
+      "ss -tln"
+     ],
+     "hint": "One command asks DNS, the other one lists doors."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Names lead to addresses, and ports lead to services. Next, you will fetch files from the web.</p>",
+     "remember": [
+      "DNS turns a name into an IP address. <code>dig +short</code> asks it.",
+      "Port 22 is ssh, 80 is http and 443 is https.",
+      "Check your computer, then the router, the internet and the name."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "get-files-from-the-web",
+   "title": "Get Files from the Web",
+   "summary": "Download a file, read a server's reply and stay safe with scripts from the web.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "curl shows a page",
+     "html": "<p><code>curl</code> asks a web server for a page and prints what comes back. You see the text of the page, not a picture of it.</p>",
+     "code": [
+      "curl https://www.example.com"
+     ],
+     "after": "<p>Some Ubuntu computers do not have <code>curl</code> yet: <code>sudo apt install curl</code> adds it. Another tool, <code>wget</code>, is often there already.</p>",
+     "cheat": [
+      {
+       "code": "curl https://www.example.com",
+       "say": "Shows what the server sends"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Save it in a file",
+     "html": "<p>Two options save the answer:</p><ul><li><code>-o name</code> saves under a name that you choose.</li><li><code>-O</code> (capital) keeps the name at the end of the address.</li></ul><div class=\"lx-danger\" role=\"note\"><strong>⚠ Saving can overwrite</strong><p><code>curl -o</code> and <code>curl -O</code> replace a file with the same name <strong>without asking</strong>. The old content is lost. Look with <code>ls</code> first.</p></div>",
+     "code": [
+      "curl -o today.csv https://www.example.com/tides.csv",
+      "curl -O https://www.example.com/birds.txt",
+      "ls"
+     ],
+     "after": "<p><code>wget</code> followed by an address saves a file too.</p>",
+     "cheat": [
+      {
+       "code": "curl -o today.csv https://www.example.com/tides.csv",
+       "say": "Saves under your name"
+      },
+      {
+       "code": "curl -O https://www.example.com/tides.csv",
+       "say": "Saves as tides.csv"
+      },
+      {
+       "code": "wget https://www.example.com/tides.csv",
+       "say": "Downloads a file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You run curl -O https://www.example.com/tides.csv. What is the name of the saved file?",
+     "options": [
+      "tides.csv",
+      "www.example.com",
+      "O",
+      "index.html"
+     ],
+     "answer": 0,
+     "explain": "The capital O takes the last part of the address as the name.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What did the server say?",
+     "html": "<p><code>curl -I</code> shows only the <strong>headers</strong>, the facts about the reply. The first line has a <strong>status code</strong>.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Code</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td>200</td><td>Good, here it is</td></tr><tr><td>301</td><td>Moved to a new address</td></tr><tr><td>404</td><td>Not found</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Status code",
+       "say": "A number in the reply of a web server that says how the request went.",
+       "eg": "404"
+      }
+     ],
+     "code": [
+      "curl -I https://www.example.com/tides.csv"
+     ],
+     "cheat": [
+      {
+       "code": "curl -I https://www.example.com/tides.csv",
+       "say": "Shows only the headers of the reply"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the first line of the reply for this old address?",
+     "options": [
+      "HTTP/2 301",
+      "HTTP/2 200",
+      "HTTP/2 404",
+      "HTTP/2 500"
+     ],
+     "answer": 0,
+     "explain": "301 says that the page has moved. The line location gives the new address.",
+     "pos": 3,
+     "predict": true,
+     "code": [
+      "curl -I https://www.example.com/old-tides.csv"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Follow a moved page",
+     "html": "<p>By default, <code>curl</code> does not follow to a new address. With <code>-L</code> it does.</p>",
+     "code": [
+      "curl -L https://www.example.com/old-tides.csv"
+     ],
+     "after": "<p>Now you get the tide table. When a saved file is tiny or looks wrong, check the reply with <code>-I</code>.</p>",
+     "cheat": [
+      {
+       "code": "curl -L https://www.example.com/old-tides.csv",
+       "say": "Follows a page that moved"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A script from the web",
+     "html": "<p>Some pages tell you to send a download straight into Bash.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Never pipe a strange page into bash</strong><p>A line such as <code>curl address | bash</code> runs the script before you can read it. It can delete your files or take over the computer. Download it with <code>-o</code>, read it with <code>less</code>, and run it only if you trust the maker and understand it. If in doubt, do not run it.</p></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is curl address | bash risky?",
+     "options": [
+      "The script runs before you read it",
+      "The download is very slow",
+      "The file is saved two times",
+      "bash cannot read web files"
+     ],
+     "answer": 0,
+     "explain": "The pipe hands every line to Bash at once. You see nothing first.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: save under a name, and show the headers.",
+     "code": [
+      "curl [[-o]] tides.csv https://www.example.com/tides.csv",
+      "curl [[-I]] https://www.example.com/tides.csv"
+     ],
+     "extra": [
+      "-O",
+      "-L"
+     ],
+     "explain": "Small o takes a name of your choice. Capital I shows the headers."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fetch the tides",
+     "html": "<ol><li>Check the reply of <strong>https://www.example.com/tides.csv</strong> without downloading the file.</li><li>Save the file as <strong>tides.csv</strong>.</li><li>Show its first 3 lines.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Checks the reply first",
+       "fail": "Use curl with the option that shows only headers.",
+       "pattern": "^curl (-s )?(-I|--head) https://www\\.example\\.com/tides\\.csv$"
+      },
+      {
+       "type": "file_has",
+       "label": "tides.csv holds the tide table",
+       "fail": "Save the page with curl and -o tides.csv",
+       "path": "tides.csv",
+       "text": "Monday,06:12,12:25"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the first 3 lines",
+       "fail": "Use head with -n 3 and the file name.",
+       "pattern": "^head (-n ?3|-3) tides\\.csv$"
+      }
+     ],
+     "solution": [
+      "curl -I https://www.example.com/tides.csv",
+      "curl -o tides.csv https://www.example.com/tides.csv",
+      "head -n 3 tides.csv"
+     ],
+     "hint": "Use a capital I to look, a small o to save and head to show the start."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can fetch files and read replies. Next, you will work on a second computer.</p>",
+     "remember": [
+      "<code>curl -o</code> saves under your name, and <code>-O</code> keeps the name from the address.",
+      "200 is good, 301 moved and 404 not found.",
+      "Read a script before you run it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "work-on-another-computer",
+   "title": "Work on Another Computer",
+   "summary": "Sign in to another computer with ssh, use a key and copy files safely.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Sign in with ssh",
+     "html": "<p><code>ssh</code> opens a shell on another computer. Write <code>user@computer</code>. Puffin Point has a second computer in the tower: <strong>lighthouse</strong>.</p><!--term--><p>The prompt tells you where you are. <code>exit</code> brings you home.</p>",
+     "terms": [
+      {
+       "word": "ssh",
+       "say": "Secure Shell: a safe, secret connection to a shell on another computer.",
+       "eg": "ssh robin@lighthouse"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The first visit",
+     "html": "<p>The first time, <code>ssh</code> shows a <strong>fingerprint</strong>, a short code for the other computer, and asks if you trust it.</p><!--term--><div class=\"lx-danger\" role=\"note\"><strong>⚠ Check who you are talking to</strong><p>Compare the fingerprint with one that the owner of that computer gives you. If <code>ssh</code> later warns that the host identification has <strong>changed</strong>, stop and ask the owner. A stranger could be in the middle, reading your password.</p></div><p>Sign in only to computers where you have permission.</p>",
+     "terms": [
+      {
+       "word": "Fingerprint",
+       "say": "A short code that identifies the key of a computer.",
+       "eg": "SHA256:..."
+      }
+     ],
+     "code": [
+      "ssh robin@lighthouse",
+      "hostname",
+      "exit"
+     ],
+     "after": "<p>Type <strong>yes</strong>, then the practice password <strong>puffin</strong>. On a real computer, nothing shows while you type a password.</p>",
+     "cheat": [
+      {
+       "code": "ssh robin@lighthouse",
+       "say": "Signs in to lighthouse"
+      },
+      {
+       "code": "exit",
+       "say": "Comes back to your own computer"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does hostname show here?",
+     "options": [
+      "lighthouse",
+      "puffin",
+      "robin",
+      "localhost"
+     ],
+     "answer": 0,
+     "explain": "After ssh, every command runs on the other computer until you type exit.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "ssh robin@lighthouse",
+      "hostname"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A key in place of a password",
+     "html": "<p><code>ssh-keygen</code> makes a <strong>key pair</strong>. <code>ssh-copy-id</code> puts the public half on the other computer.</p><!--term--><div class=\"lx-danger\" role=\"note\"><strong>⚠ Keep the private key secret</strong><p>Share only the file that ends in <code>.pub</code>. The other one, <code>id_ed25519</code>, is like your house key: never send or copy it to anyone. If <code>ssh-keygen</code> asks to overwrite a key, answer <strong>n</strong>, or you lose the old one.</p></div>",
+     "terms": [
+      {
+       "word": "Key pair",
+       "say": "Two files that belong together: a private key that you keep and a public key that you may give away."
+      }
+     ],
+     "image": {
+      "src": "linux-course/ssh-keys-pair.svg",
+      "alt": "ssh-keygen makes two files. The private key stays on puffin. The public key, which ends in .pub, is copied to lighthouse with ssh-copy-id.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "ssh-keygen",
+      "ssh-copy-id robin@lighthouse"
+     ],
+     "after": "<p>In the practice terminal, press Enter at each question of <code>ssh-keygen</code>. On a real computer, give the key a <strong>passphrase</strong> when asked: a password that protects the key file.</p>",
+     "cheat": [
+      {
+       "code": "ssh-keygen",
+       "say": "Makes a key pair"
+      },
+      {
+       "code": "ssh-copy-id robin@lighthouse",
+       "say": "Puts your public key there"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file may you give to other people?",
+     "options": [
+      "id_ed25519.pub",
+      "id_ed25519",
+      "Both files",
+      "None of the files"
+     ],
+     "answer": 0,
+     "explain": "The public key ends in .pub. The file without that ending is private.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Copy with scp",
+     "html": "<p><code>scp</code> copies files between computers. First what to copy, then where to. The <code>:</code> marks the far side. For folders, add <code>-r</code>.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Copies overwrite</strong><p><code>scp</code> replaces a file with the same name on the far side without asking. The old content is lost. Check with <code>ssh</code> and <code>ls</code> first.</p></div>",
+     "code": [
+      "scp notes.txt robin@lighthouse:",
+      "scp -r station/logs robin@lighthouse:"
+     ],
+     "after": "<p>Both commands run on <strong>your</strong> computer. Nothing after the colon means your home folder over there.</p>",
+     "cheat": [
+      {
+       "code": "scp notes.txt robin@lighthouse:",
+       "say": "Copies a file to lighthouse"
+      },
+      {
+       "code": "scp -r station/logs robin@lighthouse:",
+       "say": "Copies a folder"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Smarter copies: rsync",
+     "html": "<p><code>rsync -av</code> copies only what is new or changed. <code>--dry-run</code> shows what would happen and changes nothing.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ rsync can delete and overwrite</strong><p>A changed file at the destination is replaced, even a newer one. With <code>--delete</code>, every file there that is not in the source is <strong>removed</strong>. There is no undo. Always run <code>--dry-run</code> first, and read the list and both paths.</p></div>",
+     "code": [
+      "rsync -av --dry-run station/reports robin@lighthouse:",
+      "rsync -av station/reports robin@lighthouse:"
+     ],
+     "after": "<p><code>station/reports</code> copies the folder itself. With a <code>/</code> at the end, <code>station/reports/</code> copies only what is inside it.</p>",
+     "cheat": [
+      {
+       "code": "rsync -av station/reports robin@lighthouse:",
+       "say": "Copies new and changed files"
+      },
+      {
+       "code": "--dry-run",
+       "say": "Shows what would happen"
+      },
+      {
+       "code": "--delete",
+       "say": "Removes extra files at the destination"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does rsync do with --dry-run?",
+     "options": [
+      "It lists the changes but makes none",
+      "It copies the files without a password",
+      "It deletes files that are old",
+      "It copies the files at night"
+     ],
+     "answer": 0,
+     "explain": "A dry run is a rehearsal. Read its list, then run the command again without --dry-run.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You type scp plan.txt robin@lighthouse: on puffin. Which computer runs the command?",
+     "options": [
+      "puffin",
+      "lighthouse",
+      "The router",
+      "Both of them run it"
+     ],
+     "answer": 0,
+     "explain": "You are on puffin, so scp runs there. lighthouse only receives the file.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: copy a file, and rehearse a copy of a folder.",
+     "code": [
+      "[[scp]] plan.txt robin@lighthouse:",
+      "rsync -av [[--dry-run]] station/reports robin@lighthouse:"
+     ],
+     "extra": [
+      "--delete",
+      "ssh"
+     ],
+     "explain": "scp copies a file. --dry-run only shows what would happen."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: send the reports",
+     "html": "<ol><li>Sign in to <strong>lighthouse</strong> as robin.</li><li>Show its name, and come back.</li><li>Preview a copy of the folder <strong>station/reports</strong> to your home folder there.</li><li>Do the copy.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Signs in to lighthouse",
+       "fail": "Use ssh with robin@lighthouse.",
+       "pattern": "^ssh (robin@)?lighthouse$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the name",
+       "fail": "Type hostname while you are there.",
+       "pattern": "^hostname$"
+      },
+      {
+       "type": "typed",
+       "label": "Comes back",
+       "fail": "Type exit.",
+       "pattern": "^(exit|logout)$"
+      },
+      {
+       "type": "typed",
+       "label": "Previews the copy",
+       "fail": "Use rsync -av with --dry-run first.",
+       "pattern": "^rsync .*(--dry-run|-\\w*n\\w*) .*station/reports/? (robin@)?lighthouse:.*$|^rsync .*station/reports/? (robin@)?lighthouse:\\S* (--dry-run|-n)$"
+      },
+      {
+       "type": "exists",
+       "label": "The report is on lighthouse",
+       "fail": "Run rsync -av without --dry-run. Do not put a slash after reports.",
+       "path": "~/reports/draft.txt",
+       "on": "lighthouse"
+      }
+     ],
+     "solution": [
+      "ssh robin@lighthouse",
+      "hostname",
+      "exit",
+      "rsync -av --dry-run station/reports robin@lighthouse:",
+      "rsync -av station/reports robin@lighthouse:"
+     ],
+     "hint": "The far side ends with a colon: robin@lighthouse:"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can work on a far computer and move files with care. Next comes the section quiz.</p>",
+     "remember": [
+      "<code>ssh user@computer</code> signs in, and <code>exit</code> comes back.",
+      "Share only the <code>.pub</code> key.",
+      "Use <code>--dry-run</code> before <code>rsync</code> changes anything."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-11-quiz-and-project",
+   "title": "Section 11 Quiz and Project",
+   "summary": "Check what you know, then find out why a website does not open.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four checks for a website",
+     "html": "<p>A page does not open. Do not guess. Check from near to far, and then check the service itself.</p>",
+     "image": {
+      "src": "linux-course/four-network-checks.svg",
+      "alt": "Four checks in a row: 1 router with ping, 2 name with dig, 3 port with ss, 4 page with curl. Fix the first check that fails.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>If the website runs on your own computer, <code>localhost</code> reaches it. Before you start or restart a service that other people use, ask.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command gets the newest list of packages?",
+     "options": [
+      "sudo apt update",
+      "sudo apt upgrade",
+      "apt show",
+      "sudo apt autoremove"
+     ],
+     "answer": 0,
+     "explain": "update gets the list. upgrade installs new versions.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the address 127.0.0.1 mean?",
+     "options": [
+      "This computer itself",
+      "The router",
+      "Every computer",
+      "The internet"
+     ],
+     "answer": 0,
+     "explain": "127.0.0.1, also called localhost, never leaves your computer.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does dig +short give you?",
+     "options": [
+      "The IP address for a name",
+      "The name of your router",
+      "The list of open ports",
+      "The text of a web page"
+     ],
+     "answer": 0,
+     "explain": "dig asks DNS, and +short keeps only the answer.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "ss -tln shows no line with :80. What does it tell you?",
+     "options": [
+      "No program listens on port 80",
+      "Port 80 is very busy",
+      "The internet is down",
+      "DNS does not work"
+     ],
+     "answer": 0,
+     "explain": "A port with a waiting program has a LISTEN line. Without it, visitors cannot connect.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A web server replies with 404. What does it mean?",
+     "options": [
+      "The page was not found",
+      "The page is fine",
+      "The server is off",
+      "The password is wrong"
+     ],
+     "answer": 0,
+     "explain": "The server did answer, so it is running. It only has no page at that address.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do if ssh warns that the host identification has changed?",
+     "options": [
+      "Stop and ask the owner why",
+      "Type yes and go on",
+      "Delete your private key",
+      "Send the key to the owner"
+     ],
+     "answer": 0,
+     "explain": "A changed key can mean a new installation, or someone pretending to be that computer. Find out which before you connect.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the headers of a page, and the listening ports.",
+     "code": [
+      "curl [[-I]] https://www.example.com",
+      "ss [[-tln]]"
+     ],
+     "extra": [
+      "-O",
+      "-aux"
+     ],
+     "explain": "-I shows only headers. -tln lists TCP ports that listen, as numbers."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: one test message to the router, and the address of a name.",
+     "code": [
+      "ping [[-c]] 1 192.168.1.1",
+      "[[dig]] +short www.example.com"
+     ],
+     "extra": [
+      "-n",
+      "curl"
+     ],
+     "explain": "-c sets the count. dig asks DNS."
+    },
+    {
+     "type": "code",
+     "title": "Project: the website is down",
+     "html": "<p>The page of Puffin Point on this computer does not open. Its web server is <strong>nginx</strong>.</p><ol><li>Send <strong>1</strong> test message to the router, 192.168.1.1.</li><li>Check that the name <strong>www.example.com</strong> gives an address.</li><li>Look at the listening ports. Is port 80 there?</li><li>Start the service.</li><li>Ask for the headers of <strong>http://localhost</strong>.</li></ol>",
+     "cmd": {
+      "services": {
+       "nginx": "stopped"
+      }
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Tests the router",
+       "fail": "Use ping with -c 1.",
+       "pattern": "^ping -c ?1 192\\.168\\.1\\.1$"
+      },
+      {
+       "type": "output_has",
+       "label": "Finds the address of the name",
+       "fail": "Use dig +short with www.example.com.",
+       "text": "203.0.113.10"
+      },
+      {
+       "type": "typed",
+       "label": "Looks at the ports",
+       "fail": "Use ss -tln.",
+       "pattern": "^(sudo )?ss (-\\w+ )*-\\w*l\\w*( -\\w+)*$"
+      },
+      {
+       "type": "service",
+       "label": "nginx runs",
+       "fail": "Start nginx with sudo systemctl.",
+       "name": "nginx",
+       "is": "running"
+      },
+      {
+       "type": "output_has",
+       "label": "The page answers with 200",
+       "fail": "After the start, use curl -I http://localhost",
+       "text": "200 OK"
+      }
+     ],
+     "solution": [
+      "ping -c 1 192.168.1.1",
+      "dig +short www.example.com",
+      "ss -tln",
+      "sudo systemctl start nginx",
+      "curl -I http://localhost"
+     ],
+     "hint": "Go through the steps in order. Only the start of the service needs sudo.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done, Robin",
+     "html": "<p>The website is back, and you found the cause in a clear order. In Section 12 you will make the shell your own, with variables and short names for long commands.</p>"
+    }
+   ]
+  }
+ ]
+}

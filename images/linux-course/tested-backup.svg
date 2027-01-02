@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Test a backup: pack, unpack somewhere else and compare</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <path d="M30 170V54Q30 50 34 50H91.19999999999999L104.8 61H196Q200 61 200 65V170Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="115.0" y="124.86" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">station</text>
+  <path d="M215 110H400" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="307" y="92" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">1. pack</text>
+  <rect x="415" y="50" width="195" height="120" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="512" y="102" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">backup</text>
+  <text x="512" y="138" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">.tar.gz</text>
+  <path d="M512 180V268" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="495" y="232" font-size="24" text-anchor="end" fill="#1e293b" font-weight="700">2. unpack</text>
+  <path d="M415 398V282Q415 278 419 278H485.2L500.8 289H606Q610 289 610 293V398Z" fill="#dcfce7" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="512.5" y="352.86" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">check</text>
+  <path d="M400 338H215" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="307" y="320" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">3. diff -r</text>
+  <path d="M30 398V282Q30 278 34 278H91.19999999999999L104.8 289H196Q200 289 200 293V398Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="115.0" y="352.86" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">station</text>
+  <circle cx="160" cy="444" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M151.9 444.9L158.2 452.1L169.0 436.8" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="190" y="452" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700">no output means: the same</text>
+</svg>

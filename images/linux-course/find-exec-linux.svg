@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>find runs ls -l once for each file that it finds</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="40" y="24" width="560" height="112" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="54" y="62" font-size="28" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">find . -name "*.csv"</text>
+  <text x="54" y="102" font-size="28" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">     -exec ls -l {} \;</text>
+  <text x="320" y="176" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">{} becomes one file name each time</text>
+  <path d="M60 206H96.0L110 220.0V270H60Z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M96.0 206V220.0H110" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M69 230H101" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M69 241H101" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M69 253H101" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M130 238H190" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="200" y="210" width="400" height="56" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="214" y="240" font-size="20" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ls -l ./sightings/january.csv</text>
+  <path d="M60 290H96.0L110 304.0V354H60Z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M96.0 290V304.0H110" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M69 314H101" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M69 325H101" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M69 337H101" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M130 322H190" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="200" y="294" width="400" height="56" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="214" y="324" font-size="20" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ls -l ./sightings/february.csv</text>
+  <path d="M60 374H96.0L110 388.0V438H60Z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M96.0 374V388.0H110" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M69 398H101" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M69 409H101" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M69 421H101" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M130 406H190" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="200" y="378" width="400" height="56" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="214" y="408" font-size="20" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ls -l ./sightings/march.csv</text>
+</svg>

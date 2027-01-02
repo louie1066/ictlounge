@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The parts of the sed script s/gull/Gull/g</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <text x="320" y="52" font-size="32" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">sed 's/gull/Gull/g'</text>
+  <rect x="110" y="100" width="60" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="140.0" y="146" font-size="32" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">s</text>
+  <path d="M140 176L92 262" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="20" y="270" width="144" height="96" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="92" y="310" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">substitute</text>
+  <text x="92" y="344" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">(replace)</text>
+  <rect x="200" y="100" width="130" height="70" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="265.0" y="146" font-size="32" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">gull</text>
+  <path d="M265 176L248 262" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="176" y="270" width="144" height="96" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="248" y="310" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">the old</text>
+  <text x="248" y="344" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">text</text>
+  <rect x="360" y="100" width="130" height="70" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="425.0" y="146" font-size="32" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">Gull</text>
+  <path d="M425 176L404 262" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="332" y="270" width="144" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="404" y="310" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">the new</text>
+  <text x="404" y="344" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">text</text>
+  <rect x="520" y="100" width="60" height="70" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="550.0" y="146" font-size="32" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">g</text>
+  <path d="M550 176L556 262" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="484" y="270" width="144" height="96" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="556" y="310" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">every one</text>
+  <text x="556" y="344" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">in a line</text>
+  <text x="185" y="146" font-size="32" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">/</text>
+  <text x="345" y="146" font-size="32" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">/</text>
+  <text x="505" y="146" font-size="32" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">/</text>
+  <text x="320" y="430" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">The slashes separate the parts</text>
+</svg>

@@ -1,0 +1,1177 @@
+{
+ "lessons": [
+  {
+   "id": "make-folders",
+   "title": "Make Folders",
+   "summary": "Make one folder, several folders, or a whole chain of folders with one command.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A new folder",
+     "html": "<p>The command <code>mkdir</code> (make directory) creates a folder. Type <code>mkdir</code>, a space and the new name. The folder appears inside the folder where you are now. Try it.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "code": [
+      "mkdir maps",
+      "ls"
+     ],
+     "after": "<p>No message means that it worked. <code>ls</code> shows the new folder.</p>",
+     "cheat": [
+      {
+       "code": "mkdir maps",
+       "say": "Makes the folder maps"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "It is there already",
+     "html": "<p>A folder cannot hold two things with the same name. If you try, you get an error, and nothing changes.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: mkdir maps; mkdir maps\"><code><span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>mkdir maps</b>\n<span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>mkdir maps</b>\nmkdir: cannot create directory 'maps': File exists</code></pre><p>You can give <code>mkdir</code> several names, with spaces between them, and it makes one folder for each name.</p>",
+     "code": [
+      "mkdir nests eggs"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "mkdir nests eggs",
+       "say": "Makes two folders"
+      },
+      {
+       "code": "File exists",
+       "say": "Something with this name is there already"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this command do in a folder with neither of these names: mkdir old photos",
+     "options": [
+      "It makes two folders, old and photos",
+      "It makes one folder called old photos",
+      "It makes photos inside the folder old",
+      "It shows an error and makes nothing"
+     ],
+     "answer": 0,
+     "explain": "A space separates names. For one folder with a space in its name, use quotes.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "A whole chain",
+     "html": "<p>You want <code>trips/north/day1</code>, but <code>trips</code> does not exist yet. Plain <code>mkdir</code> fails. The option <code>-p</code> (parents) also makes the folders in between, one inside the other.</p>",
+     "image": {
+      "src": "linux-course/mkdir-p.svg",
+      "alt": "mkdir -p trips/north/day1 makes three folders in one go: trips, then north inside it, then day1 inside north.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: mkdir trips/north/day1\"><code><span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>mkdir trips/north/day1</b>\nmkdir: cannot create directory 'trips/north/day1': No such file or directory</code></pre><p>Now try it with <code>-p</code>. It also stays quiet when a folder is there already.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try -p",
+     "html": "<p>Make the chain, and then list everything inside <code>trips</code>. You see <code>north</code> in <code>trips</code>, and <code>day1</code> in <code>north</code>. The last folder is empty, so nothing is listed under it. The order is always from the outside in.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "code": [
+      "mkdir -p trips/north/day1",
+      "ls -R trips"
+     ],
+     "cheat": [
+      {
+       "code": "mkdir -p a/b/c",
+       "say": "Makes a folder and all the folders on the way"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the option -p add to mkdir?",
+     "options": [
+      "It makes the missing folders on the way",
+      "It makes the folder private",
+      "It prints the path of the new folder",
+      "It replaces a folder that is there"
+     ],
+     "answer": 0,
+     "explain": "-p stands for parents. It never deletes or replaces anything.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Good names",
+     "html": "<p>Safe names use small letters, numbers, <code>-</code> and <code>_</code>. For example: <code>day-1</code> or <code>bird_photos</code>.</p><p>A space needs quotes every time, and <code>/</code> cannot be part of a name at all, because it separates folders. A dot at the start hides the folder.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You see: mkdir: cannot create directory 'logs': File exists. What is the problem?",
+     "options": [
+      "Something called logs is there already",
+      "The disk has no space left",
+      "You may not use the command mkdir",
+      "The name logs is too short"
+     ],
+     "answer": 0,
+     "explain": "Use ls to look. You may pick another name, or use the folder that is there.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You start in ~/station. What happens when you run this?",
+     "options": [
+      "An error: trips is not there",
+      "Three folders are made",
+      "Only the folder day2 is made",
+      "Only the folder trips is made"
+     ],
+     "answer": 0,
+     "explain": "Without -p, mkdir needs the folders on the way to exist already.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "mkdir trips/south/day2"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "error_ok": true
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: a chain of folders, and one folder called eggs.",
+     "code": [
+      "mkdir [[-p]] trips/north/day1",
+      "[[mkdir]] eggs",
+      "ls [[-R]] trips"
+     ],
+     "extra": [
+      "-r",
+      "touch"
+     ],
+     "explain": "-p makes the folders in between, mkdir makes a folder, and ls -R lists all folders inside."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: plan a trip",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Make the folder <code>maps</code>.</li><li>Make the chain <code>trips/north/day1</code> with one command.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "The folder maps is there",
+       "fail": "Use mkdir with the name maps.",
+       "path": "maps",
+       "is": "dir"
+      },
+      {
+       "type": "exists",
+       "label": "The chain trips/north/day1 is there",
+       "fail": "Use mkdir with the option for parent folders.",
+       "path": "trips/north/day1",
+       "is": "dir"
+      }
+     ],
+     "solution": [
+      "mkdir maps",
+      "mkdir -p trips/north/day1"
+     ],
+     "hint": "The second command needs -p, and the three names are joined with /."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can build a tidy set of folders. Next you will put files into them.</p>",
+     "remember": [
+      "<code>mkdir</code> makes folders, and no message means it worked.",
+      "<code>mkdir -p</code> makes the folders in between too.",
+      "Use small letters, numbers, <code>-</code> and <code>_</code> in names."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-empty-files",
+   "title": "Make Empty Files",
+   "summary": "Create new empty files and find out what the time on a file means.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A file from nothing",
+     "html": "<p>The command <code>touch</code> makes a new, empty file. Type <code>touch</code> and the name.</p>",
+     "cmd": {
+      "start": "~/station/sightings"
+     },
+     "code": [
+      "touch april.csv",
+      "ls -l"
+     ],
+     "after": "<p>The new file <code>april.csv</code> has the size 0. It is ready for data to go in. A CSV file holds a table as text, with commas between the parts.</p>",
+     "cheat": [
+      {
+       "code": "touch april.csv",
+       "say": "Makes an empty file"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The time on a file",
+     "html": "<p>Every file keeps the date and time when it last changed. This is its <strong>timestamp</strong>. <code>ls -l</code> shows it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Timestamp",
+       "say": "The date and time saved with a file. It tells when the file last changed.",
+       "eg": "Jun 14 10:24"
+      }
+     ],
+     "cmd": {
+      "start": "~/station/sightings"
+     },
+     "code": [
+      "ls -l january.csv",
+      "touch january.csv",
+      "ls -l january.csv"
+     ],
+     "after": "<p>If the file is there already, <code>touch</code> only sets its time to now. The text inside stays the same. The clock at Puffin Point says 14 June.</p>",
+     "cheat": [
+      {
+       "code": "touch january.csv",
+       "say": "On a file that exists: only its time changes"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You run touch on a file that has text in it. What happens?",
+     "options": [
+      "Only its time changes to now",
+      "The text is deleted",
+      "A second file is made",
+      "The file becomes hidden"
+     ],
+     "answer": 0,
+     "explain": "touch never changes what is inside a file.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Several at once",
+     "html": "<p>Give <code>touch</code> more than one name, with spaces between them. Each name becomes a file. This saves time when you need a set of files, one for each month of the year.</p>",
+     "cmd": {
+      "start": "~/station/sightings"
+     },
+     "code": [
+      "touch april.csv may.csv june.csv",
+      "ls"
+     ],
+     "after": "<p>A name with a space in it still needs quotes.</p>",
+     "cheat": [
+      {
+       "code": "touch a.txt b.txt",
+       "say": "Makes two files"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How big is a file that touch has made a moment ago?",
+     "options": [
+      "0 bytes",
+      "1 byte",
+      "4096 bytes",
+      "1 M"
+     ],
+     "answer": 0,
+     "explain": "The file is empty. 4096 is the size that ls -l often shows for a folder.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "The folder must be there",
+     "html": "<p><code>touch</code> makes files, not folders. If the folder in the path does not exist, it fails, and no file is made. The error names the path that it could not use.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: touch none/a.txt\"><code><span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>touch none/a.txt</b>\ntouch: cannot touch 'none/a.txt': No such file or directory</code></pre>",
+     "after": "<p>Make the folder first with <code>mkdir</code>, then touch the file.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does touch none/a.txt fail?",
+     "options": [
+      "The folder none does not exist",
+      "The file name is too short",
+      "touch cannot make .txt files",
+      "a.txt is a hidden file"
+     ],
+     "answer": 0,
+     "explain": "touch cannot make the folder on the way. mkdir none would solve it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You start in sightings, which holds three files. What is the size of april.csv here?",
+     "options": [
+      "0",
+      "118",
+      "140",
+      "4096"
+     ],
+     "answer": 0,
+     "explain": "touch made an empty file, so ls -l shows 0 for its size.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "touch april.csv",
+      "ls -l april.csv"
+     ],
+     "cmd": {
+      "start": "~/station/sightings"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: a new file, then a long list to check it.",
+     "code": [
+      "[[touch]] april.csv",
+      "ls [[-l]]"
+     ],
+     "extra": [
+      "mkdir",
+      "-a"
+     ],
+     "explain": "touch makes the file, and ls -l shows its size and time."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: next months",
+     "html": "<p>You start in <code>~/station/sightings</code>. The counts for April and May need their files.</p><ol><li>Make <code>april.csv</code> and <code>may.csv</code> with one command.</li><li>Check them with a long list.</li></ol>",
+     "cmd": {
+      "start": "~/station/sightings"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "april.csv is there",
+       "fail": "Use touch with the names april.csv and may.csv",
+       "path": "april.csv",
+       "is": "file"
+      },
+      {
+       "type": "exists",
+       "label": "may.csv is there",
+       "fail": "Give touch both names, with a space between them.",
+       "path": "may.csv",
+       "is": "file"
+      },
+      {
+       "type": "typed",
+       "label": "Lists the files with details",
+       "fail": "Use ls with the long list option.",
+       "pattern": "^ls( -\\w+)* -\\w*l\\w*( \\S+)*$"
+      }
+     ],
+     "solution": [
+      "touch april.csv may.csv",
+      "ls -l"
+     ],
+     "hint": "One touch command can take two names. Then use ls -l."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can make folders and files. Now it is time to read what is inside.</p>",
+     "remember": [
+      "<code>touch</code> makes empty files.",
+      "On a file that exists, <code>touch</code> only changes the time.",
+      "The folder must exist before you can make a file in it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "read-a-file",
+   "title": "Read a File",
+   "summary": "Show a short file at once, or read a long one page by page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Show a file",
+     "html": "<p>The command <code>cat</code> shows the text of a file in the terminal. It only reads, so the file stays as it was.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "code": [
+      "cat readme.txt"
+     ],
+     "image": {
+      "src": "linux-course/cat-and-less.svg",
+      "alt": "Two ways to read a file. cat prints the whole file at once, and it suits short files. less shows one page at a time and waits, and it suits long files. Press q to leave less.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p><code>cat</code> is short for concatenate, which means join: with two names, it shows one file after the other.</p>",
+     "cheat": [
+      {
+       "code": "cat readme.txt",
+       "say": "Shows the text of a file"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Number the lines",
+     "html": "<p>The option <code>-n</code> puts a number before each line. Numbers help when you talk about a file with someone else: \"look at line 3\". They appear on the screen only, not in the file itself.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "code": [
+      "cat -n readme.txt",
+      "cat -n sightings/march.csv"
+     ],
+     "cheat": [
+      {
+       "code": "cat -n readme.txt",
+       "say": "Shows the file with line numbers"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the option -n add to cat?",
+     "options": [
+      "A number before each line",
+      "A new line at the end",
+      "The name of the file",
+      "The size of the file"
+     ],
+     "answer": 0,
+     "explain": "-n stands for number. The file itself does not change.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "One page at a time",
+     "html": "<p>A long file rushes past with <code>cat</code>. The command <code>less</code> shows one page and waits for you. Such a program is called a <strong>pager</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Space</td><td>Next page</td></tr><tr><td>b</td><td>Page back</td></tr><tr><td>/ and a word, then Enter</td><td>Finds the word</td></tr><tr><td>q</td><td>Leaves less</td></tr></tbody></table></div><!--term-->",
+     "terms": [
+      {
+       "word": "Pager",
+       "say": "A program that shows a long text one page at a time.",
+       "eg": "less, man"
+      }
+     ],
+     "cmd": {
+      "start": "~/station/logs"
+     },
+     "code": [
+      "less monday.log",
+      "q"
+     ],
+     "after": "<p>You met these keys in the manual, because <code>man</code> uses <code>less</code>.</p>",
+     "cheat": [
+      {
+       "code": "less monday.log",
+       "say": "Reads a file page by page"
+      },
+      {
+       "code": "b",
+       "say": "Goes one page back in less"
+      },
+      {
+       "code": "/word",
+       "say": "Finds a word in less"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command fits a file with thousands of lines?",
+     "options": [
+      "less",
+      "cat",
+      "touch",
+      "cat -n"
+     ],
+     "answer": 0,
+     "explain": "less shows one page at a time, so nothing rushes past.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in less. How do you get your prompt back?",
+     "options": [
+      "Press q",
+      "Press Space",
+      "Press b",
+      "Press Enter"
+     ],
+     "answer": 0,
+     "explain": "q stands for quit.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Not everything is text",
+     "html": "<p>Photos and programs are not made of text. <code>cat</code> and <code>less</code> then show strange signs.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: file photos/seal-01.jpg\"><code><span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>file photos/seal-01.jpg</b>\nphotos/seal-01.jpg: JPEG image data, JFIF standard 1.01, baseline, precision 8, 3024x4032, components 3</code></pre><p>On a real computer, strange signs can leave the terminal looking odd. Close the window and open a new one. Use <code>file</code> first when you are not sure.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You start in ~/station. Which line appears first?",
+     "options": [
+      "Welcome to Puffin Point!",
+      "Please keep it tidy.",
+      "Ask before you delete.",
+      "readme.txt"
+     ],
+     "answer": 0,
+     "explain": "cat shows the file from the first line to the last. It does not print the name.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "cat readme.txt"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: line numbers, then page by page.",
+     "code": [
+      "cat [[-n]] readme.txt",
+      "[[less]] logs/monday.log",
+      "[[cat]] readme.txt"
+     ],
+     "extra": [
+      "-l",
+      "touch"
+     ],
+     "explain": "cat -n numbers the lines, less shows pages, and cat shows the whole file."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: read the news",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Show <code>readme.txt</code> with line numbers.</li><li>Read <code>logs/monday.log</code> page by page.</li><li>Leave the pager.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Shows readme.txt with numbers",
+       "fail": "Use cat with the option for line numbers.",
+       "text": [
+        "1 Welcome to Puffin Point!",
+        "4 Ask before you delete."
+       ]
+      },
+      {
+       "type": "typed",
+       "label": "Pages through monday.log",
+       "fail": "Use less with the path logs/monday.log",
+       "pattern": "^less( -\\w+)* (\\S*/)?monday\\.log$"
+      }
+     ],
+     "solution": [
+      "cat -n readme.txt",
+      "less logs/monday.log",
+      "q"
+     ],
+     "hint": "The log is in the folder logs, so put logs/ before its name. Press q to leave."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can read any text file. Often you need only a few lines of it, and that is next.</p>",
+     "remember": [
+      "<code>cat</code> shows a short file, and <code>-n</code> numbers the lines.",
+      "<code>less</code> shows a long file page by page. Press <code>q</code> to leave.",
+      "Photos and programs are not text."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-start-and-the-end",
+   "title": "The Start and the End",
+   "summary": "Read only the lines you need from the top or bottom of a file, and watch a log grow.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The first lines",
+     "html": "<p>The command <code>head</code> shows the start of a file: the first 10 lines, unless you say otherwise. It is a quick way to see what kind of things a big file holds.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "code": [
+      "head logs/monday.log"
+     ],
+     "image": {
+      "src": "linux-course/head-and-tail.svg",
+      "alt": "A file of twelve lines. head shows the lines at the top, and tail shows the lines at the bottom. Without a number, each shows 10 lines.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>The log has 12 lines, so the last two are missing here.</p>",
+     "cheat": [
+      {
+       "code": "head monday.log",
+       "say": "Shows the first 10 lines"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Choose how many",
+     "html": "<p>The option <code>-n</code> with a number sets how many lines you get. The top line of a CSV file often names the columns.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "code": [
+      "head -n 3 logs/monday.log",
+      "head -n 1 sightings/march.csv"
+     ],
+     "after": "<p>In <code>cat</code>, <code>-n</code> means number the lines. In <code>head</code> and <code>tail</code>, it means how many lines. The same letter can mean different things.</p>",
+     "cheat": [
+      {
+       "code": "head -n 3 file",
+       "say": "Shows the first 3 lines"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How many lines does head show when you give no number?",
+     "options": [
+      "10",
+      "1",
+      "5",
+      "All of them"
+     ],
+     "answer": 0,
+     "explain": "Ten is the standard number for head and for tail.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "The last lines",
+     "html": "<p>The command <code>tail</code> shows the end of a file. It takes the same <code>-n</code> option, so you choose how many lines you get. The lines keep their order.</p><p>Programs add new lines to a log at the bottom. So <code>tail</code> shows what happened last.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "code": [
+      "tail -n 3 logs/monday.log"
+     ],
+     "cheat": [
+      {
+       "code": "tail monday.log",
+       "say": "Shows the last 10 lines"
+      },
+      {
+       "code": "tail -n 3 file",
+       "say": "Shows the last 3 lines"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you find the newest entry in a log?",
+     "options": [
+      "At the end of the file",
+      "At the start of the file",
+      "In the middle of the file",
+      "In the name of the file"
+     ],
+     "answer": 0,
+     "explain": "Each new line is added at the bottom, so tail is the right tool.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Watch a log grow",
+     "html": "<p>With <code>-f</code> (follow), <code>tail</code> shows the last lines and then waits. When a program adds a line, it appears at once.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: tail -f tuesday.log; ^C\"><code><span class=\"lx-prompt\">robin@puffin:~/station/logs$ </span><b>tail -f tuesday.log</b>\n08:00 OK Gate camera on\n08:10 OK Nest camera on\n08:20 ERROR Gate battery empty\n09:00 OK Gate battery changed\n11:00 OK All quiet\n13:20 WARN Rain on the lens\n18:00 OK Gate camera off\ntail -f now waits for new lines. Press Ctrl + C to stop it.\n^C</code></pre>",
+     "after": "<p>Press <strong>Ctrl + C</strong> to stop. The practice computer adds no new lines, but on a real computer you would see them arrive.</p>",
+     "cheat": [
+      {
+       "code": "tail -f log",
+       "say": "Shows the end and waits for new lines. Ctrl + C stops"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You are watching a log with tail -f. How do you stop?",
+     "options": [
+      "Press Ctrl + C",
+      "Press q",
+      "Type stop",
+      "Press Enter"
+     ],
+     "answer": 0,
+     "explain": "tail -f waits until you stop it, and Ctrl + C does that. q is for less and man.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You start in ~/station. What does this show?",
+     "options": [
+      "The last two lines of the Tuesday log",
+      "The first two lines of the Tuesday log",
+      "Two copies of the whole Tuesday log",
+      "Line number 2 of the Tuesday log"
+     ],
+     "answer": 0,
+     "explain": "tail reads from the end, and -n 2 asks for two lines.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "tail -n 2 logs/tuesday.log"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the last 3 lines, the first line, and a log that you watch.",
+     "code": [
+      "tail [[-n]] 3 monday.log",
+      "[[head]] -n 1 march.csv",
+      "tail [[-f]] monday.log"
+     ],
+     "extra": [
+      "-a",
+      "cat"
+     ],
+     "explain": "-n sets the number of lines, head reads the start, and -f follows the file."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only what you need",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Show only the heading line (the first line) of <code>sightings/march.csv</code>.</li><li>Show only the last 3 lines of <code>logs/tuesday.log</code>.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Shows the heading line of march.csv",
+       "fail": "Use head and ask for 1 line.",
+       "pattern": "^head (-n ?1|--lines=1|-1) (\\S*/)?march\\.csv$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the last 3 lines of tuesday.log",
+       "fail": "Use tail and ask for 3 lines.",
+       "pattern": "^tail (-n ?3|--lines=3|-3) (\\S*/)?tuesday\\.log$"
+      }
+     ],
+     "solution": [
+      "head -n 1 sightings/march.csv",
+      "tail -n 3 logs/tuesday.log"
+     ],
+     "hint": "Both commands use -n with a number. Give the folder in front of the file name."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can read any part of a file. In the next lesson you will write one.</p>",
+     "remember": [
+      "<code>head</code> shows the start and <code>tail</code> shows the end, 10 lines each.",
+      "<code>-n</code> with a number chooses how many lines.",
+      "<code>tail -f</code> watches a log until you press Ctrl + C."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "write-with-nano",
+   "title": "Write with nano",
+   "summary": "Open, write, save and close a text file without leaving the terminal.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "An editor in the terminal",
+     "html": "<p>An <strong>editor</strong> is a program for writing and changing text. <code>nano</code> is a small one that works in the terminal. It needs no mouse.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Editor",
+       "say": "A program to write and change text files.",
+       "eg": "nano"
+      }
+     ],
+     "image": {
+      "src": "linux-course/nano-screen.svg",
+      "alt": "The nano editor. The top line shows the file name plan.txt. The middle is for your text. At the bottom are the keys: ^O save, ^X exit, ^W find and ^K cut a line.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Type <code>nano</code> and a file name. If the file does not exist yet, nano starts an empty page.</p>",
+     "cheat": [
+      {
+       "code": "nano plan.txt",
+       "say": "Opens a file to write in it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keys at the bottom",
+     "html": "<p>The bottom of the screen lists the keys. The sign <code>^</code> means the Ctrl key, so <code>^O</code> means <strong>Ctrl + O</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Keys</th><th scope=\"col\">What they do</th></tr></thead><tbody><tr><td>^O, then Enter</td><td>Saves the file</td></tr><tr><td>^X</td><td>Leaves nano</td></tr><tr><td>^W</td><td>Searches for a word</td></tr><tr><td>^K</td><td>Cuts the line you are on</td></tr><tr><td>^U</td><td>Pastes the cut line back</td></tr></tbody></table></div><p>On this page, use the buttons under the text, which also work on phones. In a web browser, Ctrl + W can close the whole tab, so use the <strong>Find</strong> button.</p>",
+     "cheat": [
+      {
+       "code": "^O",
+       "say": "Saves in nano"
+      },
+      {
+       "code": "^X",
+       "say": "Leaves nano"
+      },
+      {
+       "code": "^W",
+       "say": "Searches in nano"
+      },
+      {
+       "code": "^K",
+       "say": "Cuts one line in nano"
+      },
+      {
+       "code": "^U",
+       "say": "Pastes it in nano"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In nano, what does the sign ^ mean?",
+     "options": [
+      "Hold the Ctrl key",
+      "Hold the Shift key",
+      "Press the up arrow",
+      "Type the sign first"
+     ],
+     "answer": 0,
+     "explain": "^O means hold Ctrl and press O.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Save and leave",
+     "html": "<p><strong>Save</strong> with Ctrl + O, then press Enter to keep the name. <strong>Leave</strong> with Ctrl + X.</p><p>If you leave with changes that are not saved, nano asks: <code>Save modified buffer?</code> Press <strong>Y</strong> to save them or <strong>N</strong> to lose them. Buffer means the text that you are working on.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You changed a file and press Ctrl + X without saving. What happens?",
+     "options": [
+      "nano asks if you want to save",
+      "The changes are saved at once",
+      "The changes are lost at once",
+      "The file is deleted"
+     ],
+     "answer": 0,
+     "explain": "nano asks before it leaves. Y saves, and N throws the changes away.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Try it",
+     "html": "<p>Open a new file. Type two lines, then save with <strong>^O</strong> and Enter, and leave with <strong>^X</strong>. The buttons under the text do the same as the keys, so use either.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "code": [
+      "nano hello.txt"
+     ],
+     "after": "<p>Then run <code>cat hello.txt</code> to see your text.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Lost in another editor",
+     "html": "<p>Some computers open another editor, called <strong>vim</strong>. Its keys are very different, and many people get stuck in it.</p><p>To leave vim without saving: press <strong>Esc</strong>, type <code>:q!</code> and press <strong>Enter</strong>.</p><p>The practice computer has only nano.</p>",
+     "cheat": [
+      {
+       "code": "Esc, :q!, Enter",
+       "say": "Leaves vim without saving"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the difference between ^O and ^X in nano?",
+     "options": [
+      "^O saves, and ^X leaves",
+      "^O leaves, and ^X saves",
+      "Both keys save the file",
+      "Both keys leave nano"
+     ],
+     "answer": 0,
+     "explain": "O is for write Out, the nano name for saving. X is for exit.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A new file: you run this, type Hi, and leave without saving. What does ls show for it?",
+     "options": [
+      "The file is not there",
+      "An empty file called note.txt",
+      "A file called note.txt with Hi",
+      "A hidden file called .note.txt"
+     ],
+     "answer": 0,
+     "explain": "nano creates the file only when you save. If you answer N, nothing is written.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "nano note.txt"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: open the file, then read it.",
+     "code": [
+      "[[nano]] plan.txt",
+      "[[cat]] plan.txt"
+     ],
+     "extra": [
+      "vim",
+      "touch"
+     ],
+     "explain": "nano writes the file, and cat shows it."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write the plan",
+     "html": "<p>You start in <code>~/station</code>. Mei wants a plan for the day.</p><ol><li>Open <code>plan.txt</code> in nano.</li><li>Write two lines: <code>Check the nests</code> and <code>Charge the camera</code>.</li><li>Save, leave, and read the file.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "file_is",
+       "label": "plan.txt has the two lines",
+       "fail": "Write both lines exactly, save with Ctrl + O and press Enter.",
+       "path": "plan.txt",
+       "text": "Check the nests\nCharge the camera"
+      },
+      {
+       "type": "typed",
+       "label": "Reads the file",
+       "fail": "Use cat with the name plan.txt",
+       "pattern": "^(cat|less|head|tail)( -\\S+| \\d+)* (\\S*/)?plan\\.txt$"
+      }
+     ],
+     "solution": [
+      "nano plan.txt",
+      "» Check the nests",
+      "» Charge the camera",
+      "cat plan.txt"
+     ],
+     "hint": "After you type the lines, press ^O, Enter and then ^X."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can write files with your own words.</p>",
+     "remember": [
+      "<code>nano file</code> opens or starts a file.",
+      "Ctrl + O saves and Ctrl + X leaves.",
+      "In vim: Esc, <code>:q!</code>, Enter gets you out."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "summary": "Check what you know, then set up the folders and files for a new trip.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The tools of Section 3",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Job</th><th scope=\"col\">Command</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><td>Make a folder</td><td><code>mkdir</code></td><td><code>mkdir -p trips/south</code></td></tr><tr><td>Make an empty file</td><td><code>touch</code></td><td><code>touch april.csv</code></td></tr><tr><td>Show a file</td><td><code>cat</code></td><td><code>cat -n readme.txt</code></td></tr><tr><td>Read page by page</td><td><code>less</code></td><td><code>less monday.log</code></td></tr><tr><td>Start or end</td><td><code>head</code>, <code>tail</code></td><td><code>tail -n 3 monday.log</code></td></tr><tr><td>Write text</td><td><code>nano</code></td><td><code>nano plan.txt</code></td></tr></tbody></table></div><p>Now show what you know.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command makes the folder b inside the folder a, when neither exists?",
+     "options": [
+      "mkdir -p a/b",
+      "mkdir a/b",
+      "touch a/b",
+      "mkdir a b"
+     ],
+     "answer": 0,
+     "explain": "Only -p makes the folder a on the way. mkdir a b makes two folders side by side.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does touch report.txt do if report.txt is there already?",
+     "options": [
+      "It changes only the time of the file",
+      "It empties the file",
+      "It adds a line to the file",
+      "It shows the text of the file"
+     ],
+     "answer": 0,
+     "explain": "touch never changes what is inside.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command shows only the first line of a file?",
+     "options": [
+      "head -n 1 data.csv",
+      "tail -n 1 data.csv",
+      "cat -n data.csv",
+      "less data.csv"
+     ],
+     "answer": 0,
+     "explain": "head reads from the start, and -n 1 asks for one line.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to watch new lines as they reach a log. Which command do you use?",
+     "options": [
+      "tail -f app.log",
+      "head -f app.log",
+      "less app.log",
+      "cat -n app.log"
+     ],
+     "answer": 0,
+     "explain": "-f follows the file. Ctrl + C stops it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "In nano, how do you save the file?",
+     "options": [
+      "Ctrl + O, then Enter",
+      "Ctrl + S, then q",
+      "Press q",
+      "Ctrl + C"
+     ],
+     "answer": 0,
+     "explain": "nano calls it write Out, so the key is O.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You start in ~/station. What does this show?",
+     "options": [
+      "The number of the line and the line",
+      "Only the number of the lines",
+      "The first line of the file",
+      "An error about the option"
+     ],
+     "answer": 0,
+     "explain": "cat -n puts the number before each line of the file.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "cat -n sightings/january.csv"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the first 5 lines, and a new empty file.",
+     "code": [
+      "[[head]] -n 5 monday.log",
+      "[[touch]] notes.txt"
+     ],
+     "extra": [
+      "tail",
+      "mkdir"
+     ],
+     "explain": "head reads the start of a file, and touch makes an empty one."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: a folder chain, then a text file that you write.",
+     "code": [
+      "mkdir [[-p]] trips/south",
+      "[[nano]] readme.txt"
+     ],
+     "extra": [
+      "-r",
+      "cat"
+     ],
+     "explain": "-p makes the folders in between, and nano is the editor."
+    },
+    {
+     "type": "code",
+     "title": "Project: a new trip",
+     "html": "<p>The team is going south. You start in <code>~/station</code>. Build this:</p><ul><li><code>trips/south/photos</code> (a folder)</li><li><code>trips/south/notes</code> (a folder)</li><li><code>trips/south/notes/birds.txt</code> (an empty file)</li><li><code>trips/south/readme.txt</code> with the line <code>South trip</code></li></ul><p>At the end, check your work with a list of everything inside <code>trips</code>.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "The folder photos is there",
+       "fail": "Make trips/south/photos with mkdir -p",
+       "path": "trips/south/photos",
+       "is": "dir"
+      },
+      {
+       "type": "exists",
+       "label": "The folder notes is there",
+       "fail": "Make trips/south/notes too.",
+       "path": "trips/south/notes",
+       "is": "dir"
+      },
+      {
+       "type": "exists",
+       "label": "birds.txt is there",
+       "fail": "Use touch with the path trips/south/notes/birds.txt",
+       "path": "trips/south/notes/birds.txt",
+       "is": "file"
+      },
+      {
+       "type": "file_is",
+       "label": "readme.txt says South trip",
+       "fail": "Write the line South trip in trips/south/readme.txt with nano, and save.",
+       "path": "trips/south/readme.txt",
+       "text": "South trip"
+      },
+      {
+       "type": "output_has",
+       "label": "Lists everything inside trips",
+       "fail": "Use ls with the option that also lists the folders inside.",
+       "text": "birds.txt"
+      }
+     ],
+     "solution": [
+      "mkdir -p trips/south/photos trips/south/notes",
+      "touch trips/south/notes/birds.txt",
+      "nano trips/south/readme.txt",
+      "» South trip",
+      "ls -R trips"
+     ],
+     "hint": "Make the folders first, with -p. Then the empty file, then the text file, and last ls -R trips.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done, Robin",
+     "html": "<p>The south trip has its folders and files. Next, in Section 4, you will copy, rename and delete files. Deleting needs care, so you will learn the safe way first.</p>"
+    }
+   ]
+  }
+ ]
+}

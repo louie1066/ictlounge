@@ -570,7 +570,8 @@
         }
       }
       try { yield* this.runList(tree, this.termIo()); } catch (e) {
-        if (e && e.exit !== undefined) { this.sh.last = e.exit; yield* this.leave(); } else if (e && (e.brk || e.cont || e.ret !== undefined)) { /* nothing to leave */ } else { throw e; }
+        if (e && e.exit !== undefined) { this.sh.last = e.exit; if (e.stay) { this.current.ok = false; } else { yield* this.leave(); } }   // stay: a wrong sum stops the line, not the terminal
+        else if (e && (e.brk || e.cont || e.ret !== undefined)) { /* nothing to leave */ } else { throw e; }
       }
       this.jobNews();
     },
@@ -646,7 +647,7 @@
       let tree;
       try { tree = parse(text); } catch (e) {
         if (e && e.more) { io.err(name + ": line " + Math.max(1, text.split("\n").length - (/^['"`]$/.test(e.more) && /\n$/.test(text) ? 1 : 0)) + ": " + (/^['"`]$/.test(e.more) ? "unexpected EOF while looking for matching `" + e.more + "'" : "syntax error: unexpected end of file") + "\n"); this.tip = /^['"`]$/.test(e.more) ? "A quote mark is opened but never closed." : "The file ends too early. Something is still open: each if needs a fi, each do needs a done, each { needs a }."; return 2; }
-        if (e && (e.syntax || e.plainError)) { this.syntaxError(e, io, name); return 2; }
+        if (e && (e.syntax || e.plainError)) { this.syntaxError(e, io, name); if (e.syntax && e.syntax !== "newline") { io.err(name + ": line " + (e.line || 1) + ": `" + (text.split("\n")[(e.line || 1) - 1] || "") + "'\n"); } return 2; }
         throw e;
       }
       yield* this.runList(tree, io);
@@ -661,7 +662,7 @@
     },
     background: function* (n, io) {
       const cmd = n.src, m = /^(?:nohup\s+)?sleep\s+(\d+)/.exec(cmd);
-      if (m && n.k === "cmd") { const j = this.addJob(cmd, Number(m[1])); if (this.sh.interactive) { io.err("[" + j.n + "] " + j.pid + "\n"); } this.sh.bgpid = j.pid; return; }
+      if (m && n.k === "cmd") { const j = this.addJob(cmd, Number(m[1])); if (this.sh.interactive) { io.err("[" + j.n + "] " + j.pid + "\n"); } this.sh.bgpid = j.pid; if (/^nohup/.test(cmd) && io.tty) { io.err("nohup: ignoring input and appending output to 'nohup.out'\n"); this.write("nohup.out", "", true); } return; }
       const j = this.addJob(cmd, 3); if (this.sh.interactive) { io.err("[" + j.n + "] " + j.pid + "\n"); } this.sh.bgpid = j.pid;
       const code = yield* this.inSub(n, Object.assign({}, io, { in: { s: "", p: 0 } }));
       if (code) { j.st = "Exit " + code; }
@@ -982,7 +983,7 @@
     sum: function* (src, io) {   // $(( )): whole numbers only
       const filled = (yield* this.fillText(src, io)), t = filled.match(/\d+[A-Za-z_]\w*|\d+|[A-Za-z_]\w*|\*\*|<<|>>|\+\+|--|[-+*\/%]=|[<>=!]=|&&|\|\||[-+*\/%()<>=!?:,&|^~]|\S/g) || [];
       const self = this; let i = 0;
-      const fail = (w, tip) => { io.err(self.who() + filled.trim() + ": " + w + "\n"); self.tip = tip || "Bash sums use whole numbers, names and the signs + - * / % ( )."; throw { exit: 1 }; };
+      const fail = (w, tip) => { io.err(self.who() + filled.trim() + ": " + w + "\n"); self.tip = tip || "Bash sums use whole numbers, names and the signs + - * / % ( )."; throw { exit: 1, stay: true }; };
       const val = (n) => { const v = self.special(n); if (v === undefined && self.sh.opts.nounset) { self.unbound(n, io); } if (!v) { return 0; } if (/^-?\d+$/.test(v.trim())) { return Number(v); } if (/^[A-Za-z_]\w*$/.test(v) && v !== n) { return val(v); } return fail("syntax error: invalid arithmetic operator (error token is \"" + v + "\")", "The value \"" + v + "\" is not a whole number."); };
       const PREC = [["||"], ["&&"], ["|"], ["^"], ["&"], ["==", "!="], ["<", ">", "<=", ">="], ["<<", ">>"], ["+", "-"], ["*", "/", "%"]];
       function prim() {

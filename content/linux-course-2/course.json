@@ -26,31 +26,61 @@
    "number": 5,
    "title": "Many Files at Once",
    "summary": "Work on many files with one line, and find a lost one.",
-   "picture": null
+   "file": "section-5.json",
+   "picture": {
+    "src": "linux-course/section-5-many-files-at-once.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A terminal with the pattern star dot jpg, with arrows to four files"
+   }
   },
   {
    "number": 6,
    "title": "Search and Connect",
    "summary": "Find words in files, save results and join commands with the pipe.",
-   "picture": null
+   "file": "section-6.json",
+   "picture": {
+    "src": "linux-course/section-6-search-and-connect.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A magnifying glass beside a file with one line marked, and two boxes joined by a pipe and an arrow"
+   }
   },
   {
    "number": 7,
    "title": "Work on Text",
    "summary": "Cut, sort, count and change the lines of a file.",
-   "picture": null
+   "file": "section-7.json",
+   "picture": {
+    "src": "linux-course/section-7-work-on-text.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A page of text with one column marked, an arrow to a bar chart, and the command sort, uniq -c below"
+   }
   },
   {
    "number": 8,
    "title": "Permissions and Users",
    "summary": "Read and change who may do what, and use sudo with care.",
-   "picture": null
+   "file": "section-8.json",
+   "picture": {
+    "src": "linux-course/section-8-permissions-and-users.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A file, a padlock and three users: who may open it?"
+   }
   },
   {
    "number": 9,
    "title": "Archives and Disk Space",
    "summary": "Pack files, find what fills the disk, and make a backup you have tested.",
-   "picture": null
+   "file": "section-9.json",
+   "picture": {
+    "src": "linux-course/section-9-archives-and-disk-space.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Folders packed into one box, above a bar that shows how full a disk is"
+   }
   }
  ]
 }

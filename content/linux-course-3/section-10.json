@@ -1,0 +1,1130 @@
+{
+ "lessons": [
+  {
+   "id": "see-what-is-running",
+   "title": "See What Is Running",
+   "summary": "List the running programs, find the number of one, and check how busy the computer is.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Welcome to Linux Advanced",
+     "html": "<p>Welcome back to Puffin Point, Robin. In the Advanced course you look after the whole computer, not only its files.</p><p>You will watch programs and services, install software and use the network. Then you will shape your shell, write scripts and let the computer do jobs on time.</p><p>The dark windows are still a <strong>practice computer</strong>, so it is safe to try things here. On a real computer, these commands need more care.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "A program that runs is a process",
+     "html": "<p>A program is a file on the drive. When it runs, it is a <strong>process</strong>. Each process has an owner and a number, the <strong>PID</strong>.</p><!--term--><!--term--><p><code>ps</code> lists only the processes of your own terminal.</p>",
+     "terms": [
+      {
+       "word": "Process",
+       "say": "A program that is running now.",
+       "eg": "bash"
+      },
+      {
+       "word": "PID",
+       "say": "Process ID: the number of a process. No two running processes have the same one.",
+       "eg": "2415"
+      }
+     ],
+     "image": {
+      "src": "linux-course/processes-pid.svg",
+      "alt": "A table of three processes with their PID, owner and program: 801 belongs to nestcam, 2415 and 2731 belong to robin.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "ps"
+     ],
+     "cmd": {
+      "procs": [
+       "camera-sync",
+       "thumbnailer",
+       "photo-viewer",
+       "tidewatch"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "ps",
+       "say": "Lists the processes of this terminal"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Everything that runs",
+     "html": "<p><code>ps aux</code> lists <strong>every</strong> process, of every user. The list is long, so you can search it with <code>grep</code>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Column</th><th scope=\"col\">What it shows</th></tr></thead><tbody><tr><td>USER</td><td>The owner</td></tr><tr><td>PID</td><td>The number</td></tr><tr><td>%CPU</td><td>Work of the processor</td></tr><tr><td>%MEM</td><td>Share of the memory</td></tr><tr><td>COMMAND</td><td>What was started</td></tr></tbody></table></div>",
+     "code": [
+      "ps aux",
+      "ps aux | grep camera"
+     ],
+     "cmd": {
+      "procs": [
+       "camera-sync",
+       "thumbnailer",
+       "photo-viewer",
+       "tidewatch"
+      ]
+     },
+     "after": "<p>The letters <code>aux</code> have no dash here. In <code>ps</code>, this old style is normal.</p>",
+     "cheat": [
+      {
+       "code": "ps aux",
+       "say": "Lists all processes"
+      },
+      {
+       "code": "ps aux | grep camera",
+       "say": "Shows only the lines with the word camera"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "camera-sync is running in the background. What does a plain ps show?",
+     "options": [
+      "Only the shell and ps itself",
+      "Every process on the computer",
+      "Only camera-sync",
+      "A list of all users"
+     ],
+     "answer": 0,
+     "explain": "ps alone shows the processes of this terminal. camera-sync does not belong to a terminal, so you need ps aux.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "ps"
+     ],
+     "cmd": {
+      "procs": [
+       "camera-sync",
+       "thumbnailer",
+       "photo-viewer",
+       "tidewatch"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Find one number fast",
+     "html": "<p>When you know the name, <code>pgrep</code> gives you the PID and nothing else.</p>",
+     "code": [
+      "pgrep camera-sync"
+     ],
+     "cmd": {
+      "procs": [
+       "camera-sync",
+       "thumbnailer",
+       "photo-viewer",
+       "tidewatch"
+      ]
+     },
+     "after": "<p>If it shows nothing, no process with that name is running. A PID is not fixed: a program gets a new one each time it starts.</p>",
+     "cheat": [
+      {
+       "code": "pgrep camera-sync",
+       "say": "Shows the PID of camera-sync"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A live view: top",
+     "html": "<p><code>top</code> shows the processes and updates the screen every few seconds. The busiest ones are at the top. Press <strong>q</strong> to leave.</p>",
+     "code": [
+      "top"
+     ],
+     "cmd": {
+      "procs": [
+       "camera-sync",
+       "thumbnailer",
+       "photo-viewer",
+       "tidewatch"
+      ]
+     },
+     "after": "<p>The practice computer shows one still picture. A real one keeps moving. Many people also like <code>htop</code>, which you may have to install.</p>",
+     "cheat": [
+      {
+       "code": "top",
+       "say": "Shows a live list of processes"
+      },
+      {
+       "code": "q",
+       "say": "Leaves top"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How busy is the computer?",
+     "html": "<p><code>uptime</code> shows how long the computer has been on, and three <strong>load</strong> numbers: for the last 1, 5 and 15 minutes.</p><!--term--><p>A load of 1.00 means that about one processor core is busy or has work waiting. This computer has 4 cores, so a load of 1 is fine.</p><p><code>free -h</code> shows the memory. Read the column <strong>available</strong>: it is what programs can still use.</p>",
+     "terms": [
+      {
+       "word": "Load",
+       "say": "How many processes want to work at the same time, as an average.",
+       "eg": "load average: 1.10"
+      }
+     ],
+     "code": [
+      "uptime",
+      "free -h"
+     ],
+     "cmd": {
+      "procs": [
+       "camera-sync",
+       "thumbnailer",
+       "photo-viewer",
+       "tidewatch"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "uptime",
+       "say": "Shows how long the computer is on, and the load"
+      },
+      {
+       "code": "free -h",
+       "say": "Shows the memory in easy units"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "On a computer with 4 processor cores, uptime shows a load average of about 1. What does it mean?",
+     "options": [
+      "About one core of the four has work",
+      "The computer is 1 percent busy",
+      "Only one program is open",
+      "The computer was started 1 time"
+     ],
+     "answer": 0,
+     "explain": "Load counts the processes that want to work. With 4 cores, a load of 1 leaves plenty of room.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to know whose process has the PID 801. Which command helps most?",
+     "options": [
+      "ps aux",
+      "uptime",
+      "free -h",
+      "ps"
+     ],
+     "answer": 0,
+     "explain": "ps aux shows all processes with their owner in the column USER. A plain ps shows only your terminal.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: search all processes for camera, and show the memory.",
+     "code": [
+      "ps aux | [[grep]] camera",
+      "free [[-h]]"
+     ],
+     "extra": [
+      "find",
+      "-a"
+     ],
+     "explain": "grep keeps the lines that match. -h means human: sizes such as Gi."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what is the computer doing?",
+     "html": "<p>The computer feels slow. Look around.</p><ol><li>Open <code>top</code>. Read the name in the first line of the list: that process uses the most CPU. Press <strong>q</strong>.</li><li>Get the PID of <strong>camera-sync</strong> with one short command.</li></ol>",
+     "cmd": {
+      "procs": [
+       "camera-sync",
+       "thumbnailer",
+       "photo-viewer",
+       "tidewatch"
+      ]
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Opens the live list",
+       "fail": "Use the command top, then press q.",
+       "pattern": "^h?top$"
+      },
+      {
+       "type": "typed",
+       "label": "Gets the PID of camera-sync",
+       "fail": "Use pgrep with the name camera-sync.",
+       "pattern": "^pgrep (-[a-z] )*camera(-sync)?$"
+      }
+     ],
+     "solution": [
+      "top",
+      "q",
+      "pgrep camera-sync"
+     ],
+     "hint": "One command gives a PID from a name. It starts with the letter p."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can see what runs on a computer and how hard it works. Next, you will learn to stop a process.</p>",
+     "remember": [
+      "A process is a running program. It has a PID and an owner.",
+      "<code>ps aux</code> shows all processes, and <code>pgrep</code> finds a PID by name.",
+      "<code>top</code> is a live view, <code>uptime</code> shows the load and <code>free -h</code> the memory."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stop-a-program",
+   "title": "Stop a Program",
+   "summary": "Ask a program to stop in a polite way, and force it only when nothing else works.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "kill sends a message",
+     "html": "<p>The command <code>kill</code> sends a <strong>signal</strong> to a process. Without an option, it sends <strong>TERM</strong>: \"please stop\".</p><!--term--><p>A program that gets TERM can save its work, close its files and then leave. <code>kill</code> needs the PID, so look for it first.</p>",
+     "terms": [
+      {
+       "word": "Signal",
+       "say": "A short message from the system to a process.",
+       "eg": "TERM, KILL"
+      }
+     ],
+     "image": {
+      "src": "linux-course/term-or-kill.svg",
+      "alt": "Two signals. kill sends TERM: the program can save and then stop. kill -9 sends KILL: the system ends the program at once and nothing is saved.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Look before you stop",
+     "html": "<p>Follow these steps each time:</p><ol><li>Find the PID with <code>pgrep</code>.</li><li>Check with <code>ps aux</code> that this number is the process that you mean.</li><li>Send <code>kill</code> and the PID.</li><li>Look again with <code>pgrep</code>.</li></ol><div class=\"lx-danger\" role=\"note\"><strong>⚠ A wrong number stops something else</strong><p><code>kill</code> does not ask \"Are you sure?\". If you type the wrong PID, another program stops and its unsaved work can be lost. Read the line in <code>ps aux</code> first.</p></div><p>You may stop only your own processes. With <code>sudo</code> you can stop any, also those that other people and services need.</p>",
+     "code": [
+      "pgrep camera-sync",
+      "ps aux | grep camera"
+     ],
+     "cmd": {
+      "procs": [
+       "camera-sync"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "kill 2415",
+       "say": "Asks process 2415 to stop"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "camera-sync is frozen and does not react to TERM. What does the last command show?",
+     "options": [
+      "2415, because it is still running",
+      "Nothing, because it has stopped",
+      "An error about permission",
+      "A new and different number"
+     ],
+     "answer": 0,
+     "explain": "kill only asks. A frozen program may not answer, so you must look again.",
+     "pos": 3,
+     "predict": true,
+     "code": [
+      "kill 2415",
+      "pgrep camera-sync"
+     ],
+     "cmd": {
+      "procs": [
+       "camera-sync"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The last way: kill -9",
+     "html": "<p>The signal <strong>KILL</strong>, number 9, cannot be refused. The system ends the process at once.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Use -9 last</strong><p>With <code>kill -9</code>, the program <strong>cannot save anything</strong>. Unsaved work is lost, a file can be left half written and temporary files stay behind. Try a plain <code>kill</code> first and wait a few seconds.</p></div><p>A plain <code>kill</code> is enough almost every time.</p>",
+     "cheat": [
+      {
+       "code": "kill -9 2415",
+       "say": "Ends process 2415 by force, without saving"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Stop by name: pkill",
+     "html": "<p><code>pkill</code> sends the same signal, but you give it a name. It stops <strong>every</strong> process that matches.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ pkill can hit more than you mean</strong><p>The name is a pattern: <code>pkill sync</code> matches every process with <code>sync</code> in its name. All of them stop, and their unsaved work can be lost. Run <code>pgrep -l</code> with the same word first, and read the list.</p></div>",
+     "code": [
+      "pgrep -l photo",
+      "pkill photo-viewer",
+      "pgrep -l photo"
+     ],
+     "cmd": {
+      "procs": [
+       "camera-sync",
+       "thumbnailer",
+       "photo-viewer",
+       "tidewatch"
+      ]
+     },
+     "error_ok": true,
+     "after": "<p>The last command shows nothing, so the photo viewer is gone.</p>",
+     "cheat": [
+      {
+       "code": "pkill photo-viewer",
+       "say": "Asks every process with this name to stop"
+      },
+      {
+       "code": "pgrep -l photo",
+       "say": "Shows the PIDs and the names that match"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A program does not answer. What do you try first?",
+     "options": [
+      "kill with its PID",
+      "kill -9 with its PID",
+      "Switch the computer off",
+      "pkill with one letter"
+     ],
+     "answer": 0,
+     "explain": "A plain kill lets the program save and close. kill -9 is the last way, and one letter matches far too much.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You have no sudo. Which processes may you stop?",
+     "options": [
+      "Only your own",
+      "Any process",
+      "Only those of root",
+      "None at all"
+     ],
+     "answer": 0,
+     "explain": "A normal user may send signals only to processes that belong to that user.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: force process 2415 to end, and stop a program by its name.",
+     "code": [
+      "kill [[-9]] 2415",
+      "[[pkill]] photo-viewer"
+     ],
+     "extra": [
+      "-f",
+      "kill"
+     ],
+     "explain": "-9 is the KILL signal. pkill takes a name, and kill takes a number."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the frozen camera program",
+     "html": "<p>Your program <strong>camera-sync</strong> is frozen.</p><ol><li>Find its PID.</li><li>Ask it to stop.</li><li>Check if it is still there.</li><li>If it is, force it to stop.</li><li>Check once more.</li></ol>",
+     "cmd": {
+      "procs": [
+       "camera-sync"
+      ]
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Finds the PID",
+       "fail": "Use pgrep camera-sync.",
+       "pattern": "^pgrep (-[a-z] )*camera(-sync)?$"
+      },
+      {
+       "type": "typed",
+       "label": "Asks it to stop first",
+       "fail": "Send a plain kill with the PID before you use force.",
+       "pattern": "^(kill( -15| -TERM| -SIGTERM| -s TERM)? 2415|pkill( -15| -TERM)? camera-sync)$"
+      },
+      {
+       "type": "no_process",
+       "label": "camera-sync has stopped",
+       "fail": "It is still running. A plain kill was not enough.",
+       "name": "camera-sync"
+      }
+     ],
+     "solution": [
+      "pgrep camera-sync",
+      "kill 2415",
+      "pgrep camera-sync",
+      "kill -9 2415",
+      "pgrep camera-sync"
+     ],
+     "hint": "First ask with kill. Look again with pgrep. Only then use the option for force.",
+     "error_ok": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You stopped a program in a safe order. Next, you will run a long job and still use your terminal.</p>",
+     "remember": [
+      "Find the PID and check it before you stop a process.",
+      "<code>kill</code> asks politely. <code>kill -9</code> forces, and nothing is saved.",
+      "<code>pkill</code> stops every process that matches the name."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "work-in-the-background",
+   "title": "Work in the Background",
+   "summary": "Run a long job and keep your prompt, then pause, move and stop your jobs.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A command that takes long",
+     "html": "<p>While a command runs, you wait for the prompt. The command <code>sleep 60</code> only waits for 60 seconds, so it is good for practice.</p><p>Put <code>&amp;</code> at the end, and the command runs in the <strong>background</strong>. Your prompt comes back at once.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Background",
+       "say": "A command runs there while you type other commands.",
+       "eg": "sleep 60 &"
+      },
+      {
+       "word": "Job",
+       "say": "A command that this shell started and still looks after.",
+       "eg": "[1]"
+      }
+     ],
+     "code": [
+      "sleep 60 &",
+      "jobs"
+     ],
+     "after": "<p>In <code>[1] 4201</code>, 1 is the job number and the other number is the PID. Yours can differ.</p>",
+     "cheat": [
+      {
+       "code": "sleep 60",
+       "say": "Waits for 60 seconds"
+      },
+      {
+       "code": "sleep 60 &",
+       "say": "Runs it in the background"
+      },
+      {
+       "code": "jobs",
+       "say": "Lists the jobs of this shell"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does jobs show after this first command?",
+     "options": [
+      "Job 1 is Running",
+      "Job 1 is Done",
+      "Job 60 is Running",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "The job got the number 1, and 60 seconds have not passed yet.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "sleep 60 &",
+      "jobs"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Pause with Ctrl + Z",
+     "html": "<p>A command is already running in front of you? Press <strong>Ctrl + Z</strong>. It <strong>pauses</strong> the job. It does not end it.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: sleep 60; ^Z; bg; jobs\"><code><span class=\"lx-prompt\">robin@puffin:~$ </span><b>sleep 60</b>\n^Z\n[1]+  Stopped                 sleep 60\n<span class=\"lx-prompt\">robin@puffin:~$ </span><b>bg</b>\n[1]+ sleep 60 &amp;\n<span class=\"lx-prompt\">robin@puffin:~$ </span><b>jobs</b>\n[1]+  Running                 sleep 60 &amp;</code></pre><p><code>bg</code> lets the paused job go on in the background.</p>",
+     "image": {
+      "src": "linux-course/jobs-front-back.svg",
+      "alt": "A job can be in front, paused or in the background. Ctrl + Z pauses the job in front, bg lets it go on in the background, and fg brings it to the front.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + Z",
+       "say": "Pauses the command in front"
+      },
+      {
+       "code": "bg",
+       "say": "Lets a paused job go on in the background"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Bring it back, or wait",
+     "html": "<p><code>fg</code> brings a job to the front again. Then <strong>Ctrl + C</strong> can end it.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: sleep 60 &amp;; fg; ^C\"><code><span class=\"lx-prompt\">robin@puffin:~$ </span><b>sleep 60 &amp;</b>\n[1] 4201\n<span class=\"lx-prompt\">robin@puffin:~$ </span><b>fg</b>\nsleep 60\n^C</code></pre><p>A job number starts with <code>%</code>: <code>fg %2</code> brings back job 2. The command <code>wait</code> holds the prompt until the background jobs finish.</p>",
+     "code": [
+      "sleep 5 &",
+      "wait"
+     ],
+     "cheat": [
+      {
+       "code": "fg",
+       "say": "Brings a job to the front"
+      },
+      {
+       "code": "fg %2",
+       "say": "Brings job 2 to the front"
+      },
+      {
+       "code": "wait",
+       "say": "Waits for the background jobs"
+      },
+      {
+       "code": "Ctrl + C",
+       "say": "Ends the command in front"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A command runs in front. You want to pause it and go on with it later. Which keys do you press?",
+     "options": [
+      "Ctrl + Z",
+      "Ctrl + C",
+      "Ctrl + D",
+      "Ctrl + L"
+     ],
+     "answer": 0,
+     "explain": "Ctrl + Z pauses the job. Ctrl + C ends it, so it cannot go on.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Keep it going after you leave",
+     "html": "<p>When you close the terminal, its jobs usually stop. Start a long job with <code>nohup</code>, and it ignores that signal.</p>",
+     "code": [
+      "nohup sleep 300 &",
+      "jobs"
+     ],
+     "after": "<p>On a real computer, text that the job would print goes into a file called <code>nohup.out</code>.</p><p><code>kill %1</code> ends job 1 by its job number.</p>",
+     "cheat": [
+      {
+       "code": "nohup sleep 300 &",
+       "say": "Keeps a job running after the terminal closes"
+      },
+      {
+       "code": "kill %1",
+       "say": "Stops job 1"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is nohup for?",
+     "options": [
+      "A job goes on after you close the terminal",
+      "A job runs twice as fast",
+      "A job starts at a later time",
+      "A job prints nothing at all"
+     ],
+     "answer": 0,
+     "explain": "nohup makes the command ignore the signal that comes when the terminal closes. It does not set a time.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: a sleep in the background, then bring it to the front.",
+     "code": [
+      "sleep 60 [[&]]",
+      "[[fg]] %1"
+     ],
+     "extra": [
+      "|",
+      "bg"
+     ],
+     "explain": "& starts a job in the background. fg means foreground, the front."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: manage a job",
+     "html": "<ol><li>Start a sleep of <strong>60</strong> seconds in the background.</li><li>List your jobs.</li><li>Stop that job by its job number.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Starts the sleep in the background",
+       "fail": "Write sleep 60 with the sign for the background at the end.",
+       "pattern": "^(nohup )?sleep 60 ?&$"
+      },
+      {
+       "type": "typed",
+       "label": "Lists the jobs",
+       "fail": "Use the command jobs.",
+       "pattern": "^jobs( -l)?$"
+      },
+      {
+       "type": "typed",
+       "label": "Stops the job by its number",
+       "fail": "Use kill with the percent sign and the job number.",
+       "pattern": "^kill (-15 |-TERM |-9 )?%(1|%|\\+|sleep)?$"
+      },
+      {
+       "type": "no_process",
+       "label": "No sleep is left",
+       "fail": "The sleep is still running. Look with jobs.",
+       "name": "sleep",
+       "given": true
+      }
+     ],
+     "solution": [
+      "sleep 60 &",
+      "jobs",
+      "kill %1"
+     ],
+     "hint": "The job list shows the number in square brackets. Write it after a percent sign."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>One terminal can now do more than one job. Next, you will meet programs that run all the time: services.</p>",
+     "remember": [
+      "<code>&amp;</code> at the end runs a command in the background.",
+      "<strong>Ctrl + Z</strong> pauses, <code>bg</code> goes on, <code>fg</code> brings a job back.",
+      "<code>nohup</code> keeps a job going after you close the terminal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "services-and-their-logs",
+   "title": "Services and Their Logs",
+   "summary": "Check a service, read its log, start it again and make it start with the computer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Programs with no window",
+     "html": "<p>A <strong>service</strong> is a program that runs without a window and waits to do its work, such as a web server. Puffin Point has a service called <code>nestcam</code> for the camera at the nests.</p><!--term--><!--term--><p>Ubuntu looks after services with a system called <strong>systemd</strong>. You talk to it with <code>systemctl</code>.</p>",
+     "terms": [
+      {
+       "word": "Service",
+       "say": "A program that runs in the background for the computer or for other people.",
+       "eg": "nestcam, ssh"
+      },
+      {
+       "word": "Log",
+       "say": "A list of messages that a program writes, with the time of each one.",
+       "eg": "ERROR: lost the camera"
+      }
+     ],
+     "after": "<p><strong>On other systems:</strong> Ubuntu, Fedora and Debian all use systemd. Alpine Linux does not: it has other commands.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Ask for the status",
+     "html": "<p><code>systemctl status</code> tells you how a service is. You do not need <code>sudo</code> to look.</p>",
+     "code": [
+      "systemctl status nestcam"
+     ],
+     "cmd": {
+      "services": {
+       "nestcam": {
+        "st": "failed",
+        "enabled": false
+       }
+      }
+     },
+     "error_ok": true,
+     "after": "<ul><li><strong>Active:</strong> is it running <em>now</em>? Here it has failed.</li><li><strong>enabled</strong> or <strong>disabled:</strong> does it start when the computer starts?</li><li>The last lines of its log are at the bottom.</li></ul><p>On a real computer you may need <strong>q</strong> to leave.</p>",
+     "cheat": [
+      {
+       "code": "systemctl status nestcam",
+       "say": "Shows how the service is"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Read the log",
+     "html": "<p>The log often says why something failed. <code>journalctl</code> reads the logs of systemd.</p>",
+     "code": [
+      "journalctl -u nestcam -n 5"
+     ],
+     "cmd": {
+      "services": {
+       "nestcam": {
+        "st": "failed",
+        "enabled": false
+       }
+      }
+     },
+     "after": "<ul><li><code>-u nestcam</code>: only this <strong>unit</strong>, here the service.</li><li><code>-n 5</code>: only the last 5 lines.</li></ul><p>Without <code>sudo</code>, a user who is not an administrator may see only their own messages.</p>",
+     "cheat": [
+      {
+       "code": "journalctl",
+       "say": "Shows the whole log"
+      },
+      {
+       "code": "journalctl -u nestcam",
+       "say": "Shows the log of one service"
+      },
+      {
+       "code": "journalctl -n 5",
+       "say": "Shows the last 5 lines"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A service does not work. Where do you look first?",
+     "options": [
+      "In its status and its log",
+      "In your home folder",
+      "In the list of old commands",
+      "At the load numbers"
+     ],
+     "answer": 0,
+     "explain": "Status shows if it runs, and the log often gives the reason. Restart only after you have read it.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Change a service",
+     "html": "<p>To change a service you need <code>sudo</code>. The words are <code>start</code>, <code>stop</code> and <code>restart</code>, which means stop and start again.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Others may be using it</strong><p>On a shared computer, <code>stop</code> stops a service <strong>for everyone</strong>, and <code>restart</code> cuts their work for a moment. Restarting the whole computer (<code>reboot</code>) does this to all services, and unsaved work is lost. Ask first. Never stop <code>ssh</code> on a far computer that you reach only through it.</p></div>",
+     "code": [
+      "sudo systemctl stop nginx",
+      "sudo systemctl start nginx",
+      "sudo systemctl restart nginx"
+     ],
+     "after": "<p><code>nginx</code> is a web server. No news means that it worked.</p>",
+     "cheat": [
+      {
+       "code": "sudo systemctl start nginx",
+       "say": "Starts a service"
+      },
+      {
+       "code": "sudo systemctl stop nginx",
+       "say": "Stops a service"
+      },
+      {
+       "code": "sudo systemctl restart nginx",
+       "say": "Stops it and starts it again"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now, or at every start?",
+     "html": "<p>A service has two separate settings:</p><ul><li><strong>active:</strong> it runs now.</li><li><strong>enabled:</strong> it starts by itself when the computer starts.</li></ul><p><code>sudo systemctl enable</code> changes only the second one. To start a service now, use <code>start</code> as well.</p>",
+     "image": {
+      "src": "linux-course/service-now-or-boot.svg",
+      "alt": "Two switches for a service. Active means it runs now, and start or stop changes it. Enabled means it starts with the computer, and enable or disable changes it.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "sudo systemctl enable nestcam",
+       "say": "Starts the service at every start of the computer"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "nestcam has failed. What does the status say after enable?",
+     "options": [
+      "It is enabled, and still failed",
+      "It is enabled, and now running",
+      "It is disabled, and now running",
+      "It is gone from the computer"
+     ],
+     "answer": 0,
+     "explain": "enable only says what happens at the next start of the computer. It does not start the service now.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "sudo systemctl enable nestcam",
+      "systemctl status nestcam"
+     ],
+     "cmd": {
+      "services": {
+       "nestcam": {
+        "st": "failed",
+        "enabled": false
+       }
+      }
+     },
+     "error_ok": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command needs sudo for a normal user?",
+     "options": [
+      "systemctl restart nestcam",
+      "systemctl status nestcam",
+      "ps aux",
+      "uptime"
+     ],
+     "answer": 0,
+     "explain": "Looking is open to users. Changing a service needs the administrator.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: stop and start nestcam again, and read the log of one service.",
+     "code": [
+      "sudo systemctl [[restart]] nestcam",
+      "journalctl [[-u]] nestcam"
+     ],
+     "extra": [
+      "status",
+      "-n"
+     ],
+     "explain": "restart stops and starts. -u picks the unit, and -n picks the number of lines."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: rescue the nest camera",
+     "html": "<p>The service <strong>nestcam</strong> has failed, and it does not start with the computer.</p><ol><li>Look at its status.</li><li>Read its last 5 log lines.</li><li>Start it again.</li><li>Make it start with the computer.</li></ol>",
+     "cmd": {
+      "services": {
+       "nestcam": {
+        "st": "failed",
+        "enabled": false
+       }
+      }
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Reads the status",
+       "fail": "Use systemctl status with the name of the service.",
+       "pattern": "^(sudo )?systemctl status nestcam(\\.service)?$",
+       "any": true
+      },
+      {
+       "type": "typed",
+       "label": "Reads the last 5 log lines",
+       "fail": "Use journalctl with the options for the unit and for 5 lines.",
+       "pattern": "^(sudo )?journalctl (-u ?nestcam(\\.service)? -n ?5|-n ?5 -u ?nestcam(\\.service)?)$"
+      },
+      {
+       "type": "service",
+       "label": "nestcam runs",
+       "fail": "Start or restart the service with sudo.",
+       "name": "nestcam",
+       "is": "running"
+      },
+      {
+       "type": "service",
+       "label": "nestcam starts with the computer",
+       "fail": "One more word: enable.",
+       "name": "nestcam",
+       "enabled": true
+      }
+     ],
+     "solution": [
+      "systemctl status nestcam",
+      "journalctl -u nestcam -n 5",
+      "sudo systemctl restart nestcam",
+      "sudo systemctl enable nestcam"
+     ],
+     "hint": "Look first, then change. The two changes need sudo.",
+     "error_ok": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You found a broken service, read why, and brought it back. Next comes the section quiz and a slow computer to fix.</p>",
+     "remember": [
+      "<code>systemctl status</code> and <code>journalctl -u</code> show what happened.",
+      "active means running now. enabled means starting with the computer.",
+      "Changes need <code>sudo</code>, and on a shared computer they affect everyone."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-10-quiz-and-project",
+   "title": "Section 10 Quiz and Project",
+   "summary": "Check what you know, then bring a slow computer back to health.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look, understand, act, check",
+     "html": "<p>Use these four steps for each problem:</p><ol><li><strong>Look:</strong> <code>uptime</code>, <code>free -h</code>, <code>ps aux</code>, <code>systemctl status</code>.</li><li><strong>Understand:</strong> whose process is it, and what does the log say?</li><li><strong>Act:</strong> the gentlest way first.</li><li><strong>Check:</strong> look again.</li></ol><p>Stop only what you know. A strange name is not a reason to stop a process: it may do an important job.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a PID?",
+     "options": [
+      "The number of a running process",
+      "The password of a user",
+      "The name of a service",
+      "The size of the memory"
+     ],
+     "answer": 0,
+     "explain": "Each running process has its own number. Commands such as kill use it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command shows the processes of all users?",
+     "options": [
+      "ps aux",
+      "ps",
+      "jobs",
+      "uptime"
+     ],
+     "answer": 0,
+     "explain": "ps shows your terminal only, and jobs shows only the jobs of your shell.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is special about kill -9?",
+     "options": [
+      "The program cannot save before it ends",
+      "The program gets 9 seconds to save",
+      "It stops 9 programs at the same time",
+      "It asks you 9 times if you are sure"
+     ],
+     "answer": 0,
+     "explain": "Signal 9 is KILL. The process cannot catch it, so it cannot save anything.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "jobs shows: [2]+ Stopped sleep 60. What lets it go on in the background?",
+     "options": [
+      "bg %2",
+      "fg %1",
+      "kill %2",
+      "wait"
+     ],
+     "answer": 0,
+     "explain": "bg lets a paused job run in the background. The number in brackets goes after the percent sign.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A service is active but disabled. What happens at the next start of the computer?",
+     "options": [
+      "It does not start by itself",
+      "It starts by itself",
+      "It is removed",
+      "It starts two times"
+     ],
+     "answer": 0,
+     "explain": "Disabled means that it does not start with the computer, although it runs now.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the last 20 log lines of ssh. Which command?",
+     "options": [
+      "journalctl -u ssh -n 20",
+      "journalctl -n ssh -u 20",
+      "systemctl status -20 ssh",
+      "ps aux | grep 20"
+     ],
+     "answer": 0,
+     "explain": "-u takes the name of the unit and -n takes the number of lines.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the log of nestcam, and the PID of nginx.",
+     "code": [
+      "journalctl [[-u]] nestcam",
+      "[[pgrep]] nginx"
+     ],
+     "extra": [
+      "-n",
+      "jobs"
+     ],
+     "explain": "-u chooses the unit. pgrep finds PIDs by name."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: ask process 2731 to stop, and check the service.",
+     "code": [
+      "[[kill]] 2731",
+      "systemctl [[status]] nestcam"
+     ],
+     "extra": [
+      "pgrep",
+      "start"
+     ],
+     "explain": "kill sends TERM to a PID. status only looks and changes nothing."
+    },
+    {
+     "type": "code",
+     "title": "Project: the slow computer",
+     "html": "<p>Mei says that the computer is slow.</p><ol><li>Check the load.</li><li>Check the memory in easy units.</li><li>List all processes. Find the process of <strong>robin</strong> that uses almost all of one processor core.</li><li>Stop it in the polite way.</li><li>Check that the service <strong>nestcam</strong> still runs.</li></ol>",
+     "cmd": {
+      "procs": [
+       "camera-sync",
+       "thumbnailer"
+      ]
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Checks the load",
+       "fail": "Use uptime.",
+       "pattern": "^uptime$"
+      },
+      {
+       "type": "typed",
+       "label": "Checks the memory",
+       "fail": "Use free with the option for easy units.",
+       "pattern": "^free (-h|--human)$"
+      },
+      {
+       "type": "typed",
+       "label": "Lists all processes",
+       "fail": "Use ps aux.",
+       "pattern": "^(ps (aux|-ef)|h?top)$"
+      },
+      {
+       "type": "typed",
+       "label": "Stops it in the polite way",
+       "fail": "Use pkill with its name, or kill with its PID, without -9.",
+       "pattern": "^(pkill( -15| -TERM)? thumbnailer|kill( -15| -TERM| -SIGTERM)? 2731)$"
+      },
+      {
+       "type": "no_process",
+       "label": "The busy process has stopped",
+       "fail": "Look at the column %CPU. Which process has the big number?",
+       "name": "thumbnailer"
+      },
+      {
+       "type": "typed",
+       "label": "Looks at nestcam",
+       "fail": "Use systemctl status with nestcam.",
+       "pattern": "^(systemctl (status|is-active) nestcam(\\.service)?)$"
+      },
+      {
+       "type": "service",
+       "label": "nestcam still runs",
+       "fail": "nestcam must keep running. Start it again with sudo.",
+       "name": "nestcam",
+       "given": true,
+       "is": "running"
+      }
+     ],
+     "solution": [
+      "uptime",
+      "free -h",
+      "ps aux",
+      "pkill thumbnailer",
+      "systemctl status nestcam"
+     ],
+     "hint": "The column %CPU shows who works hardest. The name is at the end of the line.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done, Robin",
+     "html": "<p>The computer is calm again. On a real computer, the load numbers fall slowly, because they are averages.</p><p>In Section 11 you will add new software, test the network and work on a second computer, called lighthouse.</p>"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One space makes two targets for rm</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab91c1c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="60" y="26" width="520" height="82" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="74" y="68" font-size="32" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="112.56" y="68" font-size="32" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rm -rf station /old</text>
+  <path d="M300 118L190 190" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ab91c1c)"/>
+  <path d="M440 118L460 190" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ab91c1c)"/>
+  <path d="M100 330V204Q100 200 104 200H164.8L179.2 211H276Q280 211 280 215V330Z" fill="#fee2e2" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="190.0" y="280.58" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">station</text>
+  <path d="M370 330V204Q370 200 374 200H434.8L449.2 211H546Q550 211 550 215V330Z" fill="#e2e8f0" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+  <text x="460.0" y="280.58" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">/old</text>
+  <text x="190" y="370" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">all your work</text>
+  <text x="190" y="402" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700">is deleted</text>
+  <text x="460" y="370" font-size="23" text-anchor="middle" fill="#1e293b">does not exist,</text>
+  <text x="460" y="402" font-size="23" text-anchor="middle" fill="#1e293b">and -f is silent</text>
+  <text x="320" y="456" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700">You meant station/old, with no space</text>
+</svg>

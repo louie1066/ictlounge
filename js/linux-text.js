@@ -80,6 +80,7 @@
       const l = this.look(f);
       if (l.error) { code = 2; if (!o.s) { this.fail(io, "grep: " + f + ": " + l.error, p.args.length > 1 && list.indexOf(f) < list.length - 1 && !this.node(pats) && !/["']/.test(this.current ? this.current.line : "'") ? "If you look for more than one word, put quotes round the words: grep \"" + pats + " " + f + "\" file" : this.node(pats) ? "First the word to find, then the file." : this.pathTip(f, l.error)); } continue; }
       if (l.n.t === "d") { if (o.r || o.R) { yield* walk(f, l.n); } else { code = 2; if (!o.s) { this.fail(io, "grep: " + f + ": Is a directory", f + " is a folder. Use grep -r to search in all its files."); } } continue; }
+      if (io.toFile === l.n && !o.q && !o.l) { code = 2; this.fail(io, "grep: " + f + ": input file is also the output", "The > sign empties the file before grep can read it. Save the result in another file."); continue; }
       yield* walk(f, l.n);
     }
     if (!hit && !code && io.tty && !o.q && !o.c && !this.tip) { this.tip = "Nothing was found, so grep shows nothing. " + (o.i ? "" : "Capital letters matter: -i ignores them."); }

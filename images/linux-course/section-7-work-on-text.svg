@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A page of text with one column marked, an arrow to a bar chart, and the command sort, uniq -c below</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <path d="M40 26H169.6L220 76.4V262H40Z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M169.6 26V76.4H220" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 86H211" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 143H211" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 199H211" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="60" y="66" width="46" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="116" y="66" width="34" height="12" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="160" y="66" width="36" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="60" y="94" width="46" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="116" y="94" width="34" height="12" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="160" y="94" width="36" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="60" y="122" width="46" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="116" y="122" width="34" height="12" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="160" y="122" width="36" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="60" y="150" width="46" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="116" y="150" width="34" height="12" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="160" y="150" width="36" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="60" y="178" width="46" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="116" y="178" width="34" height="12" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="160" y="178" width="36" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="60" y="206" width="46" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="116" y="206" width="34" height="12" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="160" y="206" width="36" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <path d="M232 144H268" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="282" y="72" width="34" height="190" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="328" y="122" width="34" height="140" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="374" y="166" width="34" height="96" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="420" y="210" width="34" height="52" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M270 264H462" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <rect x="40" y="280" width="420" height="48" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="54" y="312" font-size="22" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="80.51" y="312" font-size="22" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">sort | uniq -c</text>
+</svg>

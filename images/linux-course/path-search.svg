@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Bash searches the folders of PATH from left to right</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <text x="320" y="50" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">You type: ls</text>
+  <text x="320" y="96" font-size="24" text-anchor="middle" fill="#1e293b">Bash looks in the PATH folders, in order</text>
+  <text x="110" y="140" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">1</text>
+  <path d="M20 254V158Q20 154 24 154H84.8L99.2 165H196Q200 165 200 169V254Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="110.0" y="216.7" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">/usr/local/bin</text>
+  <text x="320" y="140" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">2</text>
+  <path d="M230 254V158Q230 154 234 154H294.8L309.2 165H406Q410 165 410 169V254Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="320.0" y="216.7" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">/usr/bin</text>
+  <text x="530" y="140" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">3</text>
+  <path d="M440 254V158Q440 154 444 154H504.8L519.2 165H616Q620 165 620 169V254Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="530.0" y="216.7" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">/bin</text>
+  <path d="M110 264V300" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="110" y="334" font-size="22" text-anchor="middle" fill="#1e293b">no ls here</text>
+  <path d="M320 264V300" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a15803d)"/>
+  <text x="320" y="334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">ls is here: run it</text>
+  <text x="530" y="334" font-size="22" text-anchor="middle" fill="#1e293b">not needed</text>
+  <rect x="60" y="366" width="520" height="90" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="402" font-size="22" text-anchor="middle" fill="#1e293b">The folder you are in is not on the list.</text>
+  <text x="320" y="436" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">So you write ./hello.sh</text>
+</svg>

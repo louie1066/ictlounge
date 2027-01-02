@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>An alias in .bashrc comes back in each new terminal</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <text x="320" y="44" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Typed in the terminal</text>
+  <rect x="20" y="64" width="270" height="110" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <path d="M21.5 94V72a6.5 6.5 0 0 1 6.5 -6.5H282a6.5 6.5 0 0 1 6.5 6.5V94Z" fill="#332a38"/>
+  <text x="32" y="86" font-size="17" text-anchor="start" fill="#f2f2f2">Terminal</text>
+  <text x="34" y="126" font-size="22" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="60.510000000000005" y="126" font-size="22" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">alias h=...</text>
+  <path d="M300 119H350" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="360" y="64" width="260" height="110" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="490" y="112" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">close it:</text>
+  <text x="490" y="146" font-size="24" text-anchor="middle" fill="#1e293b">the alias is gone</text>
+  <text x="320" y="236" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Written in ~/.bashrc</text>
+  <path d="M40 266H148.0L190 308.0V436H40Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M148.0 266V308.0H190" fill="none" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 318H181" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 355H181" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 393H181" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="115" y="462" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">.bashrc</text>
+  <path d="M200 350H250" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a15803d)"/>
+  <rect x="260" y="262" width="360" height="92" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <path d="M261.5 292V270a6.5 6.5 0 0 1 6.5 -6.5H612a6.5 6.5 0 0 1 6.5 6.5V292Z" fill="#332a38"/>
+  <text x="272" y="284" font-size="17" text-anchor="start" fill="#f2f2f2">New terminal</text>
+  <text x="274" y="326" font-size="24" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="302.92" y="326" font-size="24" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">h</text>
+  <circle cx="580" cy="324" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M571.9 324.9L578.2 332.1L589.0 316.8" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="260" y="368" width="360" height="92" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <path d="M261.5 398V376a6.5 6.5 0 0 1 6.5 -6.5H612a6.5 6.5 0 0 1 6.5 6.5V398Z" fill="#332a38"/>
+  <text x="272" y="390" font-size="17" text-anchor="start" fill="#f2f2f2">New terminal</text>
+  <text x="274" y="432" font-size="24" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="302.92" y="432" font-size="24" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">h</text>
+  <circle cx="580" cy="430" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M571.9 430.9L578.2 438.1L589.0 422.8" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

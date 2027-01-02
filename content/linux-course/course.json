@@ -38,19 +38,37 @@
    "number": 2,
    "title": "Find Your Way Around",
    "summary": "See where you are, list folders and move between them.",
-   "picture": null
+   "file": "section-2.json",
+   "picture": {
+    "src": "linux-course/section-2-find-your-way-around.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A tree of folders, from / at the top down to station, with the command pwd"
+   }
   },
   {
    "number": 3,
    "title": "Make and Read Files",
    "summary": "Make folders and files, read them, and write in them with nano.",
-   "picture": null
+   "file": "section-3.json",
+   "picture": {
+    "src": "linux-course/section-3-make-and-read-files.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A folder, a text file and a pencil, with the command nano plan.txt"
+   }
   },
   {
    "number": 4,
    "title": "Copy, Move and Delete",
    "summary": "Put files in order, delete with care, and pass the Basic challenge.",
-   "picture": null
+   "file": "section-4.json",
+   "picture": {
+    "src": "linux-course/section-4-copy-move-and-delete.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A file being copied into a folder, a terminal with the command cp, and a crossed out bin"
+   }
   }
  ]
 }

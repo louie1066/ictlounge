@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>kill asks a program to stop, and kill -9 forces it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="20" y="30" width="290" height="74" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="34" y="64" font-size="24" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="62.92" y="64" font-size="24" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">kill 2415</text>
+  <path d="M165 112V160" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="20" y="168" width="290" height="66" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="210" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">TERM: please stop</text>
+  <path d="M165 242V290" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="20" y="298" width="290" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="332" font-size="23" text-anchor="middle" fill="#1e293b">The program</text>
+  <text x="165" y="365" font-size="23" text-anchor="middle" fill="#1e293b">can save,</text>
+  <text x="165" y="398" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">then it stops</text>
+  <rect x="330" y="30" width="290" height="74" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="344" y="64" font-size="24" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="372.92" y="64" font-size="24" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">kill -9 2415</text>
+  <path d="M475 112V160" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="330" y="168" width="290" height="66" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475" y="210" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">KILL: stop now</text>
+  <path d="M475 242V290" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="330" y="298" width="290" height="120" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475" y="332" font-size="23" text-anchor="middle" fill="#1e293b">The system ends</text>
+  <text x="475" y="365" font-size="23" text-anchor="middle" fill="#1e293b">it at once.</text>
+  <text x="475" y="398" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Nothing is saved</text>
+  <text x="320" y="458" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700">Try the gentle way first</text>
+</svg>

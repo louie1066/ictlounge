@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Deleting with the mouse and with rm</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ab91c1c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Delete with the mouse</text>
+  <path d="M90 72H140.4L160 91.6V162H90Z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M140.4 72V91.6H160" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M99 102H151" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M99 120H151" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M99 138H151" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M190 116H410" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <polygon points="455.0,92.0 509.0,92.0 503.0,154.0 461.0,154.0" fill="#e2e8f0" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="450" y="83" width="64" height="9" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="471.12" y="75" width="21.76" height="8" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <path d="M471.76 103V144" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M482.0 103V144" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M492.24 103V144" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M440 166Q300 230 170 172" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a15803d)"/>
+  <text x="310" y="236" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700">can come back</text>
+  <text x="482" y="188" font-size="22" text-anchor="middle" fill="#1e293b">Trash</text>
+  <path d="M30 260H610" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+  <text x="320" y="300" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Delete with rm</text>
+  <path d="M90 328H140.4L160 347.6V418H90Z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M140.4 328V347.6H160" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M99 358H151" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M99 376H151" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M99 394H151" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M190 372H410" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ab91c1c)"/>
+  <path d="M450 328H500.4L520 347.6V418H450Z" fill="#ffffff" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+  <path d="M500.4 328V347.6H520" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+  <circle cx="485" cy="373" r="22" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+  <path d="M476.2 364.2L493.8 381.8M493.8 364.2L476.2 381.8" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="485" y="450" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700">gone for good</text>
+  <text x="190" y="450" font-size="23" text-anchor="middle" fill="#1e293b">no Trash, no undo</text>
+</svg>

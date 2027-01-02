@@ -1,0 +1,1131 @@
+{
+ "lessons": [
+  {
+   "id": "wildcards",
+   "title": "Wildcards",
+   "summary": "Choose many files with one short pattern, and test the pattern before you use it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Welcome to Linux Intermediate",
+     "html": "<p>Welcome back, Robin. Puffin Point has more photos and records every week. To type each name takes too long.</p><p>In this course you work with many files in one line, search inside them and protect them. The dark windows are still a safe practice computer, so try things out.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "The star",
+     "html": "<p>A <strong>wildcard</strong> is a sign in a name that stands for other characters. A name with wildcards is a <strong>pattern</strong>.</p><!--term--><!--term--><p>The star <code>*</code> stands for any number of characters, even none. So <code>puffin*</code> means every name that starts with puffin.</p>",
+     "terms": [
+      {
+       "word": "Wildcard",
+       "say": "A sign that stands for other characters in a file name.",
+       "eg": "*"
+      },
+      {
+       "word": "Pattern",
+       "say": "A name with wildcards. It can match many files.",
+       "eg": "*.jpg"
+      }
+     ],
+     "image": {
+      "src": "linux-course/wildcard-match-linux.svg",
+      "alt": "The pattern puffin*.jpg is tested on four names. puffin-01.jpg and puffin-02.jpg match. gull-01.jpg and seal-01.jpg do not match.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "ls *.jpg",
+      "ls puffin*",
+      "ls *-01.jpg"
+     ],
+     "cmd": {
+      "start": "~/station/photos"
+     },
+     "cheat": [
+      {
+       "code": "*",
+       "say": "Any number of characters, even none"
+      },
+      {
+       "code": "ls *.jpg",
+       "say": "Lists every name that ends in .jpg"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The shell does the work",
+     "html": "<p>First the shell finds all names that match your pattern, and puts them in your line. Then the command starts. So when names match, the command never sees your star.</p><p><code>echo</code> shows you what the command would receive.</p>",
+     "image": {
+      "src": "linux-course/shell-fills-in-names.svg",
+      "alt": "You type ls puffin-*.jpg. The shell changes the pattern into the three matching names. ls receives puffin-01.jpg puffin-02.jpg puffin-03.jpg.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "echo puffin-*.jpg",
+      "echo *.png"
+     ],
+     "cmd": {
+      "start": "~/station/photos"
+     },
+     "after": "<p>If nothing matches, Bash leaves the pattern as you typed it. That is why you see <code>*.png</code>.</p><p><strong>On other systems:</strong> the Mac shell zsh stops with the message <code>no matches found</code> instead.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You type ls *.jpg in a folder with a.jpg, b.jpg and c.txt. What does ls receive?",
+     "options": [
+      "a.jpg and b.jpg",
+      "*.jpg",
+      "a.jpg, b.jpg and c.txt",
+      "Only the letters jpg"
+     ],
+     "answer": 0,
+     "explain": "The shell puts the matching names in the line before ls starts. c.txt does not end in .jpg.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "One character, or one of a list",
+     "html": "<p><code>?</code> stands for exactly <strong>one</strong> character.</p><p>Square brackets <code>[ ]</code> stand for one character out of the ones inside them. <code>[12]</code> means 1 or 2, and <code>[1-3]</code> means any number from 1 to 3.</p><p>These signs are useful when names differ in one place only.</p>",
+     "code": [
+      "ls puffin-0?.jpg",
+      "ls puffin-0[12].jpg",
+      "ls [gs]*"
+     ],
+     "cmd": {
+      "start": "~/station/photos"
+     },
+     "cheat": [
+      {
+       "code": "?",
+       "say": "Exactly one character"
+      },
+      {
+       "code": "[12]",
+       "say": "One of these characters: 1 or 2"
+      },
+      {
+       "code": "[1-3]",
+       "say": "One character from 1 to 3"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "notes.txt station",
+      ".bashrc notes.txt station",
+      "Only .bashrc",
+      "All files in every folder"
+     ],
+     "answer": 0,
+     "explain": "The star does not match names that start with a dot, so hidden files stay out.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "cd ~",
+      "echo *"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Test before you delete",
+     "html": "<div class=\"lx-danger\" role=\"note\"><strong>⚠ A pattern with rm can take much more than you think</strong><p><code>rm *</code> deletes <strong>every file</strong> in the folder where you are, except hidden ones. It does not ask. There is no Trash and no undo. Folders stay, unless you add <code>-r</code>: then they go too.</p><p>A stray space is worse than it looks. <code>rm * .jpg</code> means: delete <code>*</code>, then delete <code>.jpg</code>. All those files are lost, and only then <code>rm</code> says that there is no file <code>.jpg</code>.</p><p>First run <code>pwd</code>. Then run <code>ls -d</code> with exactly the same pattern and read the list. Only then change <code>ls -d</code> to <code>rm</code>, or use <code>rm -i</code>.</p></div><p><code>ls -d</code> shows the names that match, and does not open folders.</p>",
+     "code": [
+      "ls -d puffin*"
+     ],
+     "cmd": {
+      "start": "~/station/photos"
+     },
+     "cheat": [
+      {
+       "code": "ls -d pattern",
+       "say": "Tests a pattern: shows what it matches"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You meant rm *.tmp but typed rm * .tmp. What happens?",
+     "options": [
+      "Every file that is not hidden is deleted",
+      "Only the .tmp files are deleted",
+      "rm shows an error and deletes nothing",
+      "rm asks about each file first"
+     ],
+     "answer": 0,
+     "explain": "The space makes * a target of its own. The error about .tmp comes after the damage.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the patterns: every .jpg file, puffin-0 with one more character, and names that start with g or s.",
+     "code": [
+      "ls [[*.jpg]]",
+      "ls puffin-0[[?]].jpg",
+      "ls [gs][[*]]"
+     ],
+     "extra": [
+      "*jpg.",
+      "!"
+     ],
+     "explain": "* stands for any number of characters, ? for one, and [gs] for one letter: g or s."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: pick the best photos",
+     "html": "<p>You start in <code>~/station/photos</code>.</p><ol><li>List only the puffin photos, with one pattern.</li><li>Make a folder called <code>best</code>.</li><li>Copy every photo whose name ends in <code>01.jpg</code> into <code>best</code>, with one pattern.</li></ol>",
+     "cmd": {
+      "start": "~/station/photos"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Lists the puffin photos with a pattern",
+       "fail": "Use ls with a pattern that starts with puffin and has a wildcard.",
+       "pattern": "^ls( -\\w+)* (\\./)?(\\*?pu|p)[^ ]*[*?\\[{][^ ]*$"
+      },
+      {
+       "type": "exists",
+       "label": "best has the gull photo 01",
+       "fail": "One pattern can pick all names that end in 01.jpg. Copy them to best.",
+       "path": "best/gull-01.jpg"
+      },
+      {
+       "type": "exists",
+       "label": "best has the puffin photo 01",
+       "fail": "Copy every photo that ends in 01.jpg into best.",
+       "path": "best/puffin-01.jpg"
+      },
+      {
+       "type": "exists",
+       "label": "best has the seal photo",
+       "fail": "Copy every photo that ends in 01.jpg into best.",
+       "path": "best/seal-01.jpg"
+      },
+      {
+       "type": "gone",
+       "label": "best has only the photos that end in 01",
+       "fail": "Your pattern matched too much. Press Start again.",
+       "path": "best/puffin-02.jpg",
+       "given": true
+      },
+      {
+       "type": "exists",
+       "label": "The first photos are still there",
+       "fail": "Copy the photos, do not move them.",
+       "path": "seal-01.jpg",
+       "given": true
+      }
+     ],
+     "solution": [
+      "ls puffin-*.jpg",
+      "mkdir best",
+      "cp *-01.jpg best"
+     ],
+     "hint": "A star at the start means: any beginning. Make the folder before you copy."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>One pattern can stand for hundreds of names. Next, you will make many new names at once with braces.</p>",
+     "remember": [
+      "The shell fills in the matching names before the command runs.",
+      "<code>*</code> is any number of characters, <code>?</code> is one, <code>[ ]</code> is one from a list.",
+      "Test a pattern with <code>ls -d</code> before you use it with <code>rm</code>."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lists-in-braces",
+   "title": "Lists in Braces",
+   "summary": "Make many names from one short text, and know how braces differ from wildcards.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A list in curly brackets",
+     "html": "<p>Braces <code>{ }</code> hold a list. The shell writes the word once for each item. This is called <strong>brace expansion</strong>.</p><!--term--><p>Put commas between the items, and <strong>no spaces</strong>. Text in front of the braces or after them is added to every word.</p>",
+     "terms": [
+      {
+       "word": "Brace expansion",
+       "say": "The shell makes one word for each item in { }.",
+       "eg": "{north,south}.txt"
+      }
+     ],
+     "code": [
+      "echo {north,south}.txt",
+      "echo camera-{gate,nest,cliff}"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "{a,b}",
+       "say": "Makes one name with a and one with b"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ranges",
+     "html": "<p>Two dots make a <strong>range</strong>: a run of numbers or letters from the first to the last.</p><!--term--><p>Write a zero in front, as in <code>01</code>, and all the numbers get two digits. Then the names sort in the right order.</p>",
+     "terms": [
+      {
+       "word": "Range",
+       "say": "All the numbers or letters from one to another.",
+       "eg": "{1..4}"
+      }
+     ],
+     "code": [
+      "echo {1..4}",
+      "echo {01..12}",
+      "echo {a..e}"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "{1..4}",
+       "say": "The numbers 1 to 4"
+      },
+      {
+       "code": "{01..12}",
+       "say": "01 to 12, always with two digits"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Make many things at once",
+     "html": "<p>Braces work with any command. One line can now make a folder for each week.</p><p>Add <code>-p</code> when a folder in front of the braces does not exist yet. Check the new names with <code>ls</code>.</p>",
+     "image": {
+      "src": "linux-course/braces-make-names.svg",
+      "alt": "The command mkdir week-{1..3} becomes mkdir week-1 week-2 week-3, and three folders with those names are made.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "mkdir week-{1..4}",
+      "touch week-1/{notes,birds}.txt",
+      "ls -R week-1"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "mkdir week-{1..4}",
+       "say": "Makes four folders at once"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Braces or wildcard?",
+     "html": "<p>They look alike, but they do different jobs.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\"></th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Wildcard <code>*</code></td><td>Finds names of files that <strong>exist</strong></td></tr><tr><td>Braces <code>{ }</code></td><td>Makes names, whether files exist or not</td></tr></tbody></table></div><p>So use braces to <strong>make</strong> new things, and wildcards to <strong>choose</strong> things that are there.</p>",
+     "code": [
+      "echo {gull,tern}.jpg",
+      "echo *.mp3"
+     ],
+     "cmd": {
+      "start": "~/station/photos"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to make 20 new folders, site-1 to site-20. What do you type?",
+     "options": [
+      "mkdir site-{1..20}",
+      "mkdir site-*",
+      "mkdir site-??",
+      "mkdir site-[1-20]"
+     ],
+     "answer": 0,
+     "explain": "The folders do not exist yet, so a wildcard cannot find them. Braces make the names.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "{east, west}",
+      "east west",
+      "east, west",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "The space breaks the braces into two words, so the shell leaves them as they are.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "echo {east, west}"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Spot the bug: mkdir day-{1...3} should make three folders. What is wrong?",
+     "options": [
+      "A range needs two dots, not three",
+      "Braces cannot hold numbers",
+      "mkdir cannot make three folders",
+      "The word day needs quotes"
+     ],
+     "answer": 0,
+     "explain": "A range is written with exactly two dots: {1..3}.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: four week folders, two report files, and a folder for each month.",
+     "code": [
+      "mkdir week-[[{1..4}]]",
+      "touch reports/[[{east,west}]].txt",
+      "mkdir [[-p]] 2028/{01..12}"
+     ],
+     "extra": [
+      "[1..4]",
+      "{east west}"
+     ],
+     "explain": "A range uses two dots, and a list uses commas with no spaces. -p makes the folder 2028 first."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: prepare the year",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>With <strong>one</strong> command, make the folder <code>2027</code> with the folders <code>01</code> to <code>12</code> in it.</li><li>With <strong>one</strong> command, make the files <code>north.txt</code> and <code>south.txt</code> in <code>reports</code>.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "2027 has the folder 01",
+       "fail": "Use mkdir -p with a range from 01 to 12.",
+       "path": "2027/01",
+       "is": "dir"
+      },
+      {
+       "type": "exists",
+       "label": "2027 has the folder 07",
+       "fail": "Make all twelve folders, each with two digits.",
+       "path": "2027/07",
+       "is": "dir"
+      },
+      {
+       "type": "exists",
+       "label": "2027 has the folder 12",
+       "fail": "Make all twelve folders, each with two digits.",
+       "path": "2027/12",
+       "is": "dir"
+      },
+      {
+       "type": "exists",
+       "label": "north.txt is in reports",
+       "fail": "Use touch with the folder reports in front.",
+       "path": "reports/north.txt",
+       "is": "file"
+      },
+      {
+       "type": "exists",
+       "label": "south.txt is in reports",
+       "fail": "Use touch with the folder reports in front.",
+       "path": "reports/south.txt",
+       "is": "file"
+      },
+      {
+       "type": "typed",
+       "label": "Makes the months with braces",
+       "fail": "Put a range in braces: {01..12}",
+       "pattern": "^mkdir .*\\{0?1\\.\\.12\\}"
+      },
+      {
+       "type": "typed",
+       "label": "Makes both files with braces",
+       "fail": "Put a list in braces in your touch command.",
+       "pattern": "^touch .*\\{(north,south|south,north)\\}"
+      }
+     ],
+     "solution": [
+      "mkdir -p 2027/{01..12}",
+      "touch reports/{north,south}.txt"
+     ],
+     "hint": "2027 does not exist yet, so mkdir needs -p. The braces go after the slash."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Braces save you a lot of typing when you make things. Next, you will search for files that are hiding in folders.</p>",
+     "remember": [
+      "<code>{a,b}</code> makes a list and <code>{01..12}</code> makes a range.",
+      "Write no spaces inside braces.",
+      "Braces make names. Wildcards only find files that exist."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-files",
+   "title": "Find Files",
+   "summary": "Search a folder and everything below it by name, kind, size and age.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Search the whole tree",
+     "html": "<p>A wildcard looks in one folder. The command <code>find</code> looks in a folder and in <strong>every folder below it</strong>.</p><p>First you say where to start. A dot means the folder where you are. With nothing else, <code>find</code> lists everything, hidden files too.</p>",
+     "code": [
+      "find logs",
+      "find ."
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>On a real computer, the lines can come in another order.</p>",
+     "cheat": [
+      {
+       "code": "find .",
+       "say": "Lists everything here and below"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Where, then what",
+     "html": "<p>After the start folder you add a <strong>test</strong>. Only the things that pass the test are shown.</p><!--term--><p><code>-name</code> tests the name. Put a pattern in <strong>quotes</strong>. Then the shell leaves it alone, and <code>find</code> gets the star.</p><p>The pattern is tested on each name, in every folder.</p>",
+     "terms": [
+      {
+       "word": "Test",
+       "say": "A part of find that each file must pass to be shown.",
+       "eg": "-name \"*.csv\""
+      }
+     ],
+     "image": {
+      "src": "linux-course/find-command-parts.svg",
+      "alt": "The command find . -name \"*.csv\" in parts: find is the command, the dot is where to start, -name is the test and *.csv is the pattern.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "find . -name \"*.csv\"",
+      "find . -name \"ladder.txt\""
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "find . -name \"*.csv\"",
+       "say": "Finds names that end in .csv, here and below"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In find logs -name \"*.log\", what is logs?",
+     "options": [
+      "The folder where the search starts",
+      "The pattern to look for",
+      "The file that stores the result",
+      "The name of the test"
+     ],
+     "answer": 0,
+     "explain": "The start folder comes right after find. The tests follow it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in the folder logs, and it has three .log files. What happens?",
+     "options": [
+      "find shows an error",
+      "find lists all three files",
+      "find lists only monday.log",
+      "find lists nothing"
+     ],
+     "answer": 0,
+     "explain": "Without quotes, the shell changes *.log into three names before find starts. find cannot understand the extra names.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "find . -name *.log"
+     ],
+     "cmd": {
+      "start": "~/station/logs"
+     },
+     "error_ok": true
+    },
+    {
+     "type": "learn",
+     "title": "Capitals, files and folders",
+     "html": "<p><code>-iname</code> is like <code>-name</code>, but it does not care about capital letters.</p><p><code>-type</code> tests the kind of thing: <code>f</code> is a file and <code>d</code> is a directory (folder).</p><p>Use them when you search for a README, or want to see only the shape of the tree.</p>",
+     "code": [
+      "find . -iname \"README*\"",
+      "find . -type d"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "-iname",
+       "say": "Name test that ignores capitals"
+      },
+      {
+       "code": "-type f",
+       "say": "Only files"
+      },
+      {
+       "code": "-type d",
+       "say": "Only folders"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Size and age",
+     "html": "<p><code>-size +1M</code> means bigger than 1 MB.</p><p><code>-mtime</code> tests when a file was last changed, counted in days. <code>-7</code> means less than 7 days ago, and <code>+30</code> means more than 30 days ago.</p><p>You can put several tests in one line. A file must pass all of them.</p>",
+     "code": [
+      "find . -type f -size +1M",
+      "find . -type f -mtime -7",
+      "find . -type f -mtime +30"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "-size +1M",
+       "say": "Bigger than 1 MB"
+      },
+      {
+       "code": "-mtime -7",
+       "say": "Changed less than 7 days ago"
+      },
+      {
+       "code": "-mtime +30",
+       "say": "Changed more than 30 days ago"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the files that have not changed for more than 30 days. Which test do you use?",
+     "options": [
+      "-mtime +30",
+      "-mtime -30",
+      "-size +30",
+      "-type 30"
+     ],
+     "answer": 0,
+     "explain": "Plus means more than, so +30 is older than 30 days. Minus means less than.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: search by name, only folders, and big files.",
+     "code": [
+      "find . [[-name]] \"*.csv\"",
+      "find . -type [[d]]",
+      "find . -size [[+1M]]"
+     ],
+     "extra": [
+      "-1M",
+      "x"
+     ],
+     "explain": "-name tests the name, d means folder, and +1M means more than 1 MB."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: search the station",
+     "html": "<p>You start in <code>~/station</code>. Use <code>find</code> three times:</p><ol><li>Find every file whose name ends in <code>.log</code>.</li><li>Find every folder.</li><li>Find every file bigger than 1 MB. These are photos.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Finds the log files",
+       "fail": "Use -name with the pattern *.log in quotes.",
+       "pattern": "^find( [^-][^ ]*)?( -type f)? -i?name [\\\"']?\\*\\.log[\\\"']?( -type f)?$"
+      },
+      {
+       "type": "typed",
+       "label": "Finds the folders",
+       "fail": "Use -type with the letter for a folder.",
+       "pattern": "^find( [^-][^ ]*)? -type d$"
+      },
+      {
+       "type": "typed",
+       "label": "Finds the big photos",
+       "fail": "Use -size +1M",
+       "pattern": "^find .*-size \\+1M( .*)?$"
+      }
+     ],
+     "solution": [
+      "find . -name \"*.log\"",
+      "find . -type d",
+      "find . -type f -size +1M"
+     ],
+     "hint": "Each command starts with find and a dot. Then comes one test, or two."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now find a lost file, even when you do not know its folder. Next, you will make <code>find</code> do a job with each file.</p>",
+     "remember": [
+      "<code>find</code> takes the start folder first, then the tests.",
+      "Put patterns in quotes.",
+      "<code>-type</code>, <code>-size</code> and <code>-mtime</code> test the kind, the size and the age."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-and-do",
+   "title": "Find and Do",
+   "summary": "Run a command on everything that find finds, and delete safely.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Do something with each result",
+     "html": "<p><code>find</code> can run a command for each thing that it finds. This is an <strong>action</strong>, and you write it with <code>-exec</code>.</p><!--term--><!--term--><p><code>{}</code> stands for the file that was found. <code>\\;</code> shows where your command ends.</p>",
+     "terms": [
+      {
+       "word": "Action",
+       "say": "A part of find that does something with what it found.",
+       "eg": "-exec"
+      },
+      {
+       "word": "Placeholder",
+       "say": "A sign that holds the place of a real value.",
+       "eg": "{}"
+      }
+     ],
+     "image": {
+      "src": "linux-course/find-exec-linux.svg",
+      "alt": "find . -name \"*.csv\" -exec ls -l {} \\; runs ls -l once for each of three files. Each time, {} is replaced by one file name.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "find . -name \"*.csv\" -exec ls -l {} \\;"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "-exec command {} \\;",
+       "say": "Runs the command once for each file"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One run for all the files",
+     "html": "<p>End with <code>+</code> instead of <code>\\;</code>, and <code>find</code> puts all the names after one command.</p><p>Write a space before <code>\\;</code> and before <code>+</code>. The backslash stops the shell from reading <code>;</code> for itself.</p>",
+     "code": [
+      "find . -name \"*.log\" -exec echo Found {} \\;",
+      "find . -name \"*.log\" -exec echo Found {} +"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>The first line runs <code>echo</code> three times. The second runs it once.</p>",
+     "cheat": [
+      {
+       "code": "-exec command {} +",
+       "say": "Runs the command once, with all the files"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does {} stand for in find -exec?",
+     "options": [
+      "The file that find has found",
+      "An empty list of files",
+      "The folder where you started",
+      "The end of the command"
+     ],
+     "answer": 0,
+     "explain": "find puts the name of each result where you write {}.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Look first, act second",
+     "html": "<p>Run <code>find</code> <strong>without</strong> the action first, and read the list. Then bring the line back with the up arrow and add the action.</p><p>One trap when you copy: two files with the same name in different folders land on each other in the destination, and only the last one stays.</p>",
+     "code": [
+      "find . -name \"*.csv\"",
+      "mkdir ~/csv-copy",
+      "find . -name \"*.csv\" -exec cp {} ~/csv-copy \\;",
+      "ls ~/csv-copy"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "-exec cp {} folder \\;",
+       "say": "Copies each file found into a folder"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Delete what you find",
+     "html": "<p>The action <code>-delete</code> removes each thing that passes the tests.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ find -delete has no question and no undo</strong><p>It removes every match at once, in the start folder and in all folders below it, hidden files too. It prints nothing, and there is no Trash.</p><p><code>-delete</code> must come <strong>last</strong>, because <code>find</code> reads from left to right. <code>find . -delete -name \"*.tmp\"</code> deletes before it looks at the name: <strong>everything</strong> below the start folder is lost.</p><p>First run <code>pwd</code>. Then run the same <code>find</code> without <code>-delete</code> and read every line. Only then add <code>-delete</code> at the end.</p></div>",
+     "code": [
+      "find . -name \"*.tmp\"",
+      "find . -name \"*.tmp\" -delete",
+      "find . -name \"*.tmp\""
+     ],
+     "cmd": {
+      "start": "~/station",
+      "add": {
+       "/home/robin/station/test.tmp": "x\n",
+       "/home/robin/station/logs/old.tmp": "x\n"
+      }
+     },
+     "cheat": [
+      {
+       "code": "-delete",
+       "say": "Deletes what was found. Put it last"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Spot the bug: find . -delete -name \"*.bak\". What is wrong?",
+     "options": [
+      "It deletes everything, because -delete comes first",
+      "It deletes nothing, because of the quotes",
+      "It only lists the .bak files",
+      "It asks before each file"
+     ],
+     "answer": 0,
+     "explain": "find works from left to right. -delete must come after all the tests.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What should you do before you use -delete?",
+     "options": [
+      "Run the same find without -delete",
+      "Run the find with -delete twice",
+      "Add a dot after -delete",
+      "Move -delete to the front"
+     ],
+     "answer": 0,
+     "explain": "Without the action, find only lists. You see what would be lost.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: show details of each csv file, and delete the .tmp files.",
+     "code": [
+      "find . -name \"*.csv\" [[-exec]] ls -l {} \\;",
+      "find . -name \"*.csv\" -exec ls -l [[{}]] +",
+      "find . -name \"*.tmp\" [[-delete]]"
+     ],
+     "extra": [
+      "[]",
+      "-remove"
+     ],
+     "explain": "-exec runs a command, {} is the place of each file, and -delete goes at the end."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: collect and clean",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Make the folder <code>csv-copy</code> in your home folder.</li><li>Use <code>find</code> to copy every <code>.csv</code> file into it.</li><li>Find <code>ladder.txt</code> with <code>find</code>. Check the result, then delete that file with <code>find</code>.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "csv-copy has january.csv",
+       "fail": "Make ~/csv-copy, then use find with -exec cp.",
+       "path": "~/csv-copy/january.csv"
+      },
+      {
+       "type": "exists",
+       "label": "csv-copy has february.csv",
+       "fail": "Copy every .csv file into ~/csv-copy.",
+       "path": "~/csv-copy/february.csv"
+      },
+      {
+       "type": "exists",
+       "label": "csv-copy has march.csv",
+       "fail": "Copy every .csv file into ~/csv-copy.",
+       "path": "~/csv-copy/march.csv"
+      },
+      {
+       "type": "typed",
+       "label": "Copies with find",
+       "fail": "Use find with -name \"*.csv\" and -exec cp.",
+       "pattern": "^find .*-exec cp .*\\{\\}"
+      },
+      {
+       "type": "typed",
+       "label": "Deletes with find",
+       "fail": "Use find with the name ladder.txt and put -delete last.",
+       "pattern": "^find .*-i?name [\\\"']?ladder\\.txt[\\\"']?.* -delete$"
+      },
+      {
+       "type": "gone",
+       "label": "ladder.txt is deleted",
+       "fail": "Find ladder.txt by name, then add -delete at the end.",
+       "path": "old notes/ladder.txt"
+      },
+      {
+       "type": "exists",
+       "label": "ideas.txt is still there",
+       "fail": "You deleted too much. Press Start again.",
+       "path": "old notes/ideas.txt",
+       "given": true
+      },
+      {
+       "type": "exists",
+       "label": "The sightings are still there",
+       "fail": "Copy the csv files, do not move them.",
+       "path": "sightings/march.csv",
+       "given": true
+      }
+     ],
+     "solution": [
+      "mkdir ~/csv-copy",
+      "find . -name \"*.csv\" -exec cp {} ~/csv-copy \\;",
+      "find . -name \"ladder.txt\"",
+      "find . -name \"ladder.txt\" -delete"
+     ],
+     "hint": "The copy command inside find is cp {} ~/csv-copy. End it with a space and \\;"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now do one job on many files, wherever they are. Next, use wildcards, braces and find together.</p>",
+     "remember": [
+      "<code>-exec</code> runs a command, and <code>{}</code> stands for the file.",
+      "Look at the list first, then add the action.",
+      "<code>-delete</code> has no undo, and it goes last."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-project",
+   "title": "Section 5 Quiz and Project",
+   "summary": "Check what you know, then sort the photos from a camera card.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which tool?",
+     "html": "<p>You have three ways to name many files.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">You want to</th><th scope=\"col\">Use</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><td>Choose files in one folder</td><td>Wildcard</td><td><code>*.jpg</code></td></tr><tr><td>Make new names</td><td>Braces</td><td><code>day-{1..7}</code></td></tr><tr><td>Search folders below too</td><td><code>find</code></td><td><code>find . -name \"*.jpg\"</code></td></tr></tbody></table></div><p>Before anything that deletes: <code>pwd</code>, then look, then act.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which name does the pattern log-?.txt match?",
+     "options": [
+      "log-3.txt",
+      "log-12.txt",
+      "log.txt",
+      "log-3.csv"
+     ],
+     "answer": 0,
+     "explain": "? stands for exactly one character, and the ending must be .txt.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these makes names for files that do not exist yet?",
+     "options": [
+      "{ }",
+      "*",
+      "?",
+      "[ ]"
+     ],
+     "answer": 0,
+     "explain": "Braces make names. The other three only match files that exist.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What is in the quotes of find . -name \"*.jpg\" for?",
+     "options": [
+      "So find gets the star, not the shell",
+      "So the search ignores capitals",
+      "So only folders are shown",
+      "So the search stays in one folder"
+     ],
+     "answer": 0,
+     "explain": "Quotes stop the shell from filling in names before find starts.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line is safe to run first, before you delete old .log files?",
+     "options": [
+      "find . -name \"*.log\" -mtime +30",
+      "find . -delete -name \"*.log\"",
+      "find . -name \"*.log\" -delete",
+      "rm * .log"
+     ],
+     "answer": 0,
+     "explain": "It only lists the files. The other three delete at once.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "sightings/january.csv sightings/march.csv",
+      "sightings/{january,march}.csv",
+      "All three csv files",
+      "january march"
+     ],
+     "answer": 0,
+     "explain": "The braces make two names, and the folder and the ending are written in both.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "echo sightings/{january,march}.csv"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You are not sure what rm photos/*-0[12].jpg will delete. What do you run?",
+     "options": [
+      "ls -d photos/*-0[12].jpg",
+      "rm -f photos/*-0[12].jpg",
+      "ls -d photos",
+      "clear"
+     ],
+     "answer": 0,
+     "explain": "Use exactly the same pattern with ls -d, and read the names.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks (1)",
+     "ask": "Complete the commands: only files, and every puffin photo.",
+     "code": [
+      "find . -type [[f]]",
+      "ls photos/puffin-[[*]].jpg"
+     ],
+     "extra": [
+      "d",
+      "{}"
+     ],
+     "explain": "f means file. The star stands for the rest of the name."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks (2)",
+     "ask": "Complete the commands: the numbers 1 to 5, and a run of echo for each file.",
+     "code": [
+      "mkdir box-[[{1..5}]]",
+      "find . -name \"*.csv\" [[-exec]] echo {} \\;"
+     ],
+     "extra": [
+      "[1-5]",
+      "-run"
+     ],
+     "explain": "A range goes in braces. -exec runs a command for each result."
+    },
+    {
+     "type": "code",
+     "title": "Project: camera card",
+     "html": "<p>The photos from the camera card need their own place. You start in <code>~/station</code>.</p><ol><li>With <strong>one</strong> command, make the folders <code>photos/2027/puffin</code>, <code>photos/2027/gull</code> and <code>photos/2027/seal</code>.</li><li>Move each photo from <code>photos</code> into the folder of its animal. Use patterns.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "puffin-01.jpg is in the puffin folder",
+       "fail": "Move photos/puffin-*.jpg into photos/2027/puffin.",
+       "path": "photos/2027/puffin/puffin-01.jpg"
+      },
+      {
+       "type": "exists",
+       "label": "puffin-02.jpg is in the puffin folder",
+       "fail": "One pattern can move all the puffin photos.",
+       "path": "photos/2027/puffin/puffin-02.jpg"
+      },
+      {
+       "type": "exists",
+       "label": "puffin-03.jpg is in the puffin folder",
+       "fail": "One pattern can move all the puffin photos.",
+       "path": "photos/2027/puffin/puffin-03.jpg"
+      },
+      {
+       "type": "exists",
+       "label": "The gull photo is in the gull folder",
+       "fail": "Move the gull photos into photos/2027/gull.",
+       "path": "photos/2027/gull/gull-01.jpg"
+      },
+      {
+       "type": "exists",
+       "label": "The seal photo is in the seal folder",
+       "fail": "Move the seal photos into photos/2027/seal.",
+       "path": "photos/2027/seal/seal-01.jpg"
+      },
+      {
+       "type": "gone",
+       "label": "No puffin photo is left loose",
+       "fail": "Move the photos with mv, do not copy them.",
+       "path": "photos/puffin-01.jpg"
+      },
+      {
+       "type": "gone",
+       "label": "The gull photo has moved",
+       "fail": "Use mv for the gull photo.",
+       "path": "photos/gull-01.jpg"
+      },
+      {
+       "type": "gone",
+       "label": "The seal photo has moved",
+       "fail": "Use mv for the seal photo.",
+       "path": "photos/seal-01.jpg"
+      },
+      {
+       "type": "typed",
+       "label": "Makes the folders with braces",
+       "fail": "Put the three animal names in braces after photos/2027/",
+       "pattern": "^mkdir .*\\{[a-z]+,[a-z]+,[a-z]+\\}"
+      }
+     ],
+     "solution": [
+      "mkdir -p photos/2027/{puffin,gull,seal}",
+      "mv photos/puffin-*.jpg photos/2027/puffin",
+      "mv photos/gull-*.jpg photos/2027/gull",
+      "mv photos/seal-*.jpg photos/2027/seal"
+     ],
+     "hint": "mkdir needs -p and a list in braces. Then use mv three times, once for each animal.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "The card is sorted",
+     "html": "<p>Well done, Robin. A few short lines did the work of many.</p><p>So far you have chosen files by their names. In Section 6, you look <strong>inside</strong> them: search for words, save results and join commands together.</p>"
+    }
+   ]
+  }
+ ]
+}

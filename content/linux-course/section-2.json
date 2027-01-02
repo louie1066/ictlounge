@@ -1,0 +1,1300 @@
+{
+ "lessons": [
+  {
+   "id": "folders-and-paths",
+   "title": "Folders and Paths",
+   "summary": "Find out where you are, see what is in a folder, and read a path.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Folders hold files",
+     "html": "<p>A computer keeps its information in <strong>files</strong>, such as a photo or a list. Files are grouped in <strong>folders</strong>, and a folder can hold more folders.</p><p>In Linux, a folder is also called a <strong>directory</strong>. Both words mean the same thing.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Directory",
+       "say": "A folder. It holds files and other folders.",
+       "eg": "station"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One big tree",
+     "html": "<p>All folders in Linux belong to one tree. It starts at a folder called <code>/</code>, said \"root\" or \"slash\".</p><p>Linux has no drive letters such as C: in Windows. Every file is somewhere below <code>/</code>. An upside down tree is a good picture: the top folder splits into branches.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Root folder",
+       "say": "The folder at the top of the tree. All other folders are inside it.",
+       "eg": "/"
+      }
+     ],
+     "image": {
+      "src": "linux-course/folder-tree.svg",
+      "alt": "A tree of folders. The folder / is at the top, with etc, home, tmp and var below it. Inside home is robin, the home folder, which holds station and notes.txt. Three of the folders inside station are shown: logs, photos and sightings.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "/",
+       "say": "The folder at the top of the tree"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the folder / in Linux?",
+     "options": [
+      "The top folder, which holds all the others",
+      "Your own folder for your own files",
+      "A folder that holds only deleted files",
+      "The drive letter of the first disk"
+     ],
+     "answer": 0,
+     "explain": "The tree of folders starts at /. It is called the root folder.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Where am I?",
+     "html": "<p>You are always in one folder. It is called the <strong>working folder</strong>. The command <code>pwd</code> (print working directory) shows it.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Working folder",
+       "say": "The folder where you are now. Commands look here first.",
+       "eg": "pwd shows it"
+      },
+      {
+       "word": "Home folder",
+       "say": "Your own folder. The short name for it is ~.",
+       "eg": "/home/robin"
+      }
+     ],
+     "code": [
+      "pwd",
+      "echo ~"
+     ],
+     "after": "<p>The sign <code>~</code> in your prompt means that you are in your <strong>home folder</strong>. For Robin, <code>~</code> stands for <code>/home/robin</code>.</p>",
+     "cheat": [
+      {
+       "code": "pwd",
+       "say": "Shows the folder you are in"
+      },
+      {
+       "code": "~",
+       "say": "Short name for your home folder"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the sign ~ mean?",
+     "options": [
+      "Your home folder",
+      "The top folder of the tree",
+      "The folder that was used last",
+      "A file that is hidden"
+     ],
+     "answer": 0,
+     "explain": "~ is short for your home folder. For Robin it is /home/robin.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "How to read a path",
+     "html": "<p>A <strong>path</strong> is the way to a file or folder. It lists the folders, with <code>/</code> between the names.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Script\"><code>/home/robin/station</code></pre><p>Read it like this: start at the top, go into <strong>home</strong>, then <strong>robin</strong>, then <strong>station</strong>. Windows uses <code>\\</code> between names. Linux uses <code>/</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Path",
+       "say": "The way to a file or folder: the names in order, with / between them.",
+       "eg": "/home/robin/notes.txt"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What is in here?",
+     "html": "<p>The command <code>ls</code> (list) shows the names of the files and folders in the folder where you are.</p>",
+     "code": [
+      "pwd",
+      "ls"
+     ],
+     "after": "<p>In your home folder there is a file, <code>notes.txt</code>, and a folder, <code>station</code>. Real terminals often use colours to tell them apart.</p>",
+     "cheat": [
+      {
+       "code": "ls",
+       "say": "Lists what is in this folder"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the path /home/robin/station tell you?",
+     "options": [
+      "station is inside robin, and robin is inside home",
+      "home is inside robin, and robin is inside station",
+      "All three folders are side by side in the top folder",
+      "station is a file that holds home and robin"
+     ],
+     "answer": 0,
+     "explain": "Read a path from left to right. Each name is inside the one before it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in your home folder. What does ls show?",
+     "options": [
+      "notes.txt and station",
+      "/home/robin",
+      "puffin",
+      "robin"
+     ],
+     "answer": 0,
+     "explain": "ls lists what is inside the folder. The path of the folder itself is what pwd shows.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "ls"
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: show where you are, then list what is there.",
+     "code": [
+      "[[pwd]]",
+      "[[ls]]"
+     ],
+     "extra": [
+      "cd",
+      "dir"
+     ],
+     "explain": "pwd prints the working directory. ls lists the names in it."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: look around",
+     "html": "<p>Mei wants to know where you are and what is there.</p><ol><li>Show the folder that you are in.</li><li>List what is in it.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Shows the folder you are in",
+       "fail": "Use the command that prints the working directory. It has three letters.",
+       "text": "/home/robin"
+      },
+      {
+       "type": "output_has",
+       "label": "Lists the folder",
+       "fail": "Use the command that lists names. It has two letters.",
+       "text": "notes.txt station"
+      }
+     ],
+     "solution": [
+      "pwd",
+      "ls"
+     ],
+     "hint": "One command has three letters, and the other one has two."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find out where you are and see what is there. Next, <code>ls</code> will tell you much more than names.</p>",
+     "remember": [
+      "All folders are in one tree that starts at <code>/</code>.",
+      "<code>pwd</code> shows where you are, and <code>ls</code> shows what is there.",
+      "<code>~</code> is your home folder, and <code>/</code> goes between the names of a path."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look-closer-with-ls",
+   "title": "Look Closer with ls",
+   "summary": "Show details, hidden files and sizes, and sort files by time.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The long list",
+     "html": "<p>With the option <code>-l</code> (a small L, for long), <code>ls</code> shows one line of details for each name.</p>",
+     "code": [
+      "cd station/photos",
+      "ls -l"
+     ],
+     "after": "<p>The command <code>cd station/photos</code> takes you into the photos folder. You will learn <code>cd</code> in the next lesson. The first line, <code>total</code>, tells how much disk space the files use.</p>",
+     "cheat": [
+      {
+       "code": "ls -l",
+       "say": "Long list: one line of details for each name"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What each part of a line says",
+     "html": "<p>Every line has the same parts in the same order. Look at the picture.</p>",
+     "image": {
+      "src": "linux-course/ls-long-line.svg",
+      "alt": "One line of ls -l in six parts: -rw-rw-r-- is the type and permissions. 1 is a count of links. robin robin is the owner and group. 30 is the size in bytes. Jun 9 09:42 is when it last changed. ladder.txt is the name.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>A line that starts with <code>d</code> is a folder, and one that starts with <code>-</code> is a normal file. The other letters are <strong>permissions</strong>, which you will meet in Section 8.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Byte",
+       "say": "The unit for the size of a file. One letter of plain English text takes one byte.",
+       "eg": "30 bytes"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In this line, what is the size of the file? -rw-rw-r-- 1 robin robin 124 Jun 2 09:10 readme.txt",
+     "options": [
+      "124 bytes",
+      "1 byte",
+      "2 bytes",
+      "910 bytes"
+     ],
+     "answer": 0,
+     "explain": "The size stands before the date. 1 is a count of links, and 2 is the day of the month.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Sizes you can read",
+     "html": "<p>Big numbers of bytes are hard to read. The option <code>-h</code> (for human readable) shows K, M and G. Use it with <code>-l</code>.</p><p>You can write two options one by one, or join them after one dash.</p>",
+     "cmd": {
+      "start": "~/station/photos"
+     },
+     "code": [
+      "ls -l -h",
+      "ls -lh"
+     ],
+     "after": "<p><code>1K</code> is 1024 bytes, <code>1M</code> is 1024 K and <code>1G</code> is 1024 M. The total changes to <code>8.3M</code>.</p>",
+     "cheat": [
+      {
+       "code": "ls -lh",
+       "say": "Long list with sizes such as 685K and 2.1M"
+      },
+      {
+       "code": "-lh",
+       "say": "Two options joined after one dash"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Hidden files",
+     "html": "<p>Go back to your home folder for this one. A name that starts with a dot is <strong>hidden</strong>. <code>ls</code> leaves it out, so that settings files do not get in your way. The option <code>-a</code> (for all) shows them.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Hidden file",
+       "say": "A file or folder with a name that starts with a dot. A plain ls does not show it.",
+       "eg": ".bashrc"
+      }
+     ],
+     "code": [
+      "ls",
+      "ls -a"
+     ],
+     "after": "<p>Files such as <code>.bashrc</code> hold settings. The single dot <code>.</code> means this folder, and <code>..</code> means the folder above it. Hidden does not mean protected or secret.</p>",
+     "cheat": [
+      {
+       "code": "ls -a",
+       "say": "Shows all names, hidden ones too"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which option makes ls show hidden files?",
+     "options": [
+      "-a",
+      "-h",
+      "-l",
+      "-t"
+     ],
+     "answer": 0,
+     "explain": "-a stands for all. Names that start with a dot appear only with this option.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Newest first",
+     "html": "<p>The option <code>-t</code> sorts by time, with the newest file first. The option <code>-r</code> turns the order round (reverse).</p>",
+     "cmd": {
+      "start": "~/station/photos"
+     },
+     "code": [
+      "ls -lt",
+      "ls -ltr"
+     ],
+     "after": "<p>Here <code>gull-01.jpg</code> is the newest photo, and <code>puffin-01.jpg</code> is the oldest. With <code>-ltr</code>, the newest file is at the bottom, next to your prompt.</p>",
+     "cheat": [
+      {
+       "code": "ls -t",
+       "say": "Sorts by time, newest first"
+      },
+      {
+       "code": "ls -r",
+       "say": "Turns the order round"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does ls -lt do?",
+     "options": [
+      "Long list with the newest file first",
+      "Long list with the biggest file first",
+      "Long list with the oldest file first",
+      "Short list with the hidden files too"
+     ],
+     "answer": 0,
+     "explain": "-l is the long list and -t sorts by time. To see the oldest first, add -r.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in the sightings folder. Which name does ls -t show first?",
+     "options": [
+      "march.csv",
+      "february.csv",
+      "january.csv"
+     ],
+     "answer": 0,
+     "explain": "-t puts the file that changed last at the front. The March counts are the newest.",
+     "predict": true,
+     "code": [
+      "ls -t"
+     ],
+     "cmd": {
+      "start": "~/station/sightings"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: show hidden names, readable sizes, and the newest first.",
+     "code": [
+      "ls [[-a]]",
+      "ls -l [[-h]]",
+      "ls -l [[-t]]"
+     ],
+     "extra": [
+      "-d",
+      "-z"
+     ],
+     "explain": "-a shows all names, -h makes sizes readable, and -t sorts by time."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: check the photos",
+     "html": "<p>You start in <code>~/station/photos</code>. The camera team wants to see the photos with their sizes.</p><ol><li>Show a long list with readable sizes, <strong>newest first</strong>.</li><li>Show the same list again with the <strong>oldest first</strong>.</li></ol>",
+     "cmd": {
+      "start": "~/station/photos"
+     },
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Lists newest first with readable sizes",
+       "fail": "Use ls with three options: long list, readable sizes and sort by time.",
+       "text": [
+        "1.4M Jun 11 10:21 gull-01.jpg",
+        "2.1M Jun 10 09:45 puffin-02.jpg",
+        "2.8M Jun 6 09:44 seal-01.jpg",
+        "685K",
+        "puffin-01.jpg"
+       ]
+      },
+      {
+       "type": "output_has",
+       "label": "Lists oldest first with readable sizes",
+       "fail": "Add the option that turns the order round.",
+       "text": [
+        "1.4M Jun 4 10:22 puffin-01.jpg",
+        "685K",
+        "2.8M Jun 6",
+        "2.1M Jun 10",
+        "1.4M Jun 11 10:21 gull-01.jpg"
+       ]
+      }
+     ],
+     "solution": [
+      "ls -lht",
+      "ls -lhtr"
+     ],
+     "hint": "You need the letters l, h and t. For the second list, add r."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>One command, many views. Options can be joined, such as <code>-lha</code>.</p>",
+     "remember": [
+      "<code>ls -l</code> shows details, and <code>-h</code> makes the sizes readable.",
+      "<code>ls -a</code> also shows hidden names, which start with a dot.",
+      "<code>-t</code> sorts by time, and <code>-r</code> turns the order round."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-around-with-cd",
+   "title": "Move Around with cd",
+   "summary": "Go into folders, go up, go home and jump back to where you were.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Go into a folder",
+     "html": "<p>The command <code>cd</code> (change directory) moves you to another folder. Type <code>cd</code>, a space and the name of the folder. Use <code>ls</code> first to see which names you can choose.</p>",
+     "code": [
+      "cd station",
+      "ls",
+      "cd logs",
+      "pwd"
+     ],
+     "after": "<p>Watch the prompt. It changes from <code>~</code> to <code>~/station</code> and then to <code>~/station/logs</code>. <code>cd</code> prints nothing when it works.</p>",
+     "cheat": [
+      {
+       "code": "cd logs",
+       "say": "Goes into the folder logs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Go up, and go home",
+     "html": "<p>Two dots, <code>..</code>, mean the folder above. It is also called the <strong>parent folder</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Parent folder",
+       "say": "The folder that holds the folder you are in.",
+       "eg": ".."
+      }
+     ],
+     "image": {
+      "src": "linux-course/cd-moves.svg",
+      "alt": "How cd moves between folders. cd .. goes up from photos to station. cd logs goes down into logs. cd - jumps back from logs to photos. cd alone goes home to robin.",
+      "width": 640,
+      "height": 480
+     },
+     "cmd": {
+      "start": "~/station/logs"
+     },
+     "code": [
+      "cd ..",
+      "cd",
+      "pwd"
+     ],
+     "after": "<p><code>cd</code> with no name takes you home from anywhere. There is a space between <code>cd</code> and <code>..</code>.</p><p>You can also go up and in with one command: <code>cd ../logs</code>.</p>",
+     "cheat": [
+      {
+       "code": "cd ..",
+       "say": "Goes up one folder"
+      },
+      {
+       "code": "cd ../logs",
+       "say": "Goes up one folder, then into logs"
+      },
+      {
+       "code": "cd",
+       "say": "Goes to your home folder"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in ~/station/logs. Where are you after cd .. ?",
+     "options": [
+      "~/station",
+      "~/station/logs",
+      "~",
+      "/"
+     ],
+     "answer": 0,
+     "explain": "cd .. goes up one folder, from logs to station.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Jump back",
+     "html": "<p><code>cd -</code> takes you to the folder where you were before. It prints the name of that folder, so you know where you landed. It remembers only one step.</p>",
+     "cmd": {
+      "start": "~/station/photos"
+     },
+     "code": [
+      "cd /etc",
+      "cd -"
+     ],
+     "after": "<p>Use it again, and you jump back again. It is handy when you work in two folders.</p>",
+     "cheat": [
+      {
+       "code": "cd -",
+       "say": "Goes back to the folder before"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does cd do when you type it with no folder name?",
+     "options": [
+      "It takes you to your home folder",
+      "It takes you to the folder above",
+      "It shows the folder you are in",
+      "It does nothing and shows an error"
+     ],
+     "answer": 0,
+     "explain": "Alone, cd always goes home. This works from any folder.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "When cd fails",
+     "html": "<p>A wrong name gives an error, and you stay where you are. So does a name that belongs to a file, because you cannot go into a file.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: cd phtos; cd readme.txt; cd /home/robin/notes.txt\"><code><span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>cd phtos</b>\nbash: cd: phtos: No such file or directory\n<span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>cd readme.txt</b>\nbash: cd: readme.txt: Not a directory\n<span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>cd /home/robin/notes.txt</b>\nbash: cd: /home/robin/notes.txt: Not a directory</code></pre>",
+     "after": "<p><code>No such file or directory</code> means that the name was not found here. Check the spelling with <code>ls</code>. <code>Not a directory</code> means that the name is a file.</p>",
+     "cheat": [
+      {
+       "code": "No such file or directory",
+       "say": "The name was not found. Check it with ls"
+      },
+      {
+       "code": "Not a directory",
+       "say": "That name is a file, not a folder"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in your home folder. Why does cd notes.txt fail?",
+     "options": [
+      "notes.txt is a file, not a folder",
+      "The name has a dot in the middle",
+      "cd works only with full paths",
+      "You may not open your own notes"
+     ],
+     "answer": 0,
+     "explain": "cd changes the folder. A file holds text or data, so you cannot go into it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You start in ~/station. Where are you after these four commands?",
+     "options": [
+      "~/station",
+      "~/station/logs",
+      "~/station/photos",
+      "~"
+     ],
+     "answer": 0,
+     "explain": "cd photos goes in and cd .. comes back to station. cd logs goes in, and the last cd .. comes back again.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "cd photos",
+      "cd ..",
+      "cd logs",
+      "cd .."
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: go up one folder, then back to the folder before.",
+     "code": [
+      "cd [[..]]",
+      "cd [[-]]",
+      "[[cd]] station"
+     ],
+     "extra": [
+      "...",
+      "go"
+     ],
+     "explain": "cd .. goes up, cd - goes back, and cd with a name goes into that folder."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: visit next door",
+     "html": "<p>You start in <code>~/station/photos</code>. The folder <code>logs</code> is next door: both are inside <code>station</code>.</p><ol><li>Go to <code>logs</code> with <strong>one</strong> <code>cd</code> command: up one folder, then in.</li><li>List what is in it.</li><li>Jump back to <code>photos</code> with the shortest command.</li></ol>",
+     "cmd": {
+      "start": "~/station/photos"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Goes to logs in one move",
+       "fail": "Use cd with two dots, a slash and the name logs.",
+       "pattern": "^cd (\\.\\./|~/station/|/home/robin/station/)logs/?$"
+      },
+      {
+       "type": "output_has",
+       "label": "Lists the logs",
+       "fail": "Use ls when you are in logs.",
+       "text": "monday.log tuesday.log wednesday.log"
+      },
+      {
+       "type": "typed",
+       "label": "Jumps back",
+       "fail": "Use cd with one dash.",
+       "pattern": "^cd -$"
+      },
+      {
+       "type": "cwd",
+       "label": "Ends in photos",
+       "fail": "Finish in the photos folder. cd - goes back only one move, so reach logs with one cd.",
+       "path": "~/station/photos",
+       "given": true
+      }
+     ],
+     "solution": [
+      "cd ../logs",
+      "ls",
+      "cd -"
+     ],
+     "hint": "Join the two dots and the name with a slash. The last command is cd with a dash."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can walk all over the tree. In the next lesson you will also look into a folder without moving there.</p>",
+     "remember": [
+      "<code>cd name</code> goes in, and <code>cd ..</code> goes up.",
+      "<code>cd</code> alone goes home, and <code>cd -</code> goes back.",
+      "Read the prompt: it shows where you are."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "full-paths-and-short-paths",
+   "title": "Full Paths and Short Paths",
+   "summary": "Tell the two kinds of path apart, and look into any folder without moving.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two ways to name a place",
+     "html": "<p>A <strong>full path</strong> starts at <code>/</code>. It works from anywhere. A <strong>short path</strong> starts from the folder where you are, so it is often quicker to type.</p><p>It is like giving directions: from the town centre, or from where you stand.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Absolute path",
+       "say": "A full path. It starts with /.",
+       "eg": "/home/robin/station"
+      },
+      {
+       "word": "Relative path",
+       "say": "A path that starts from the folder where you are.",
+       "eg": "station/logs"
+      }
+     ],
+     "image": {
+      "src": "linux-course/full-and-short-paths.svg",
+      "alt": "You are in reports and want sightings, which is next to it in station. The full path starts at the top: /home/robin/station/sightings. The short path starts where you are: ../sightings, which means up one folder, then into sightings.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is a full (absolute) path?",
+     "options": [
+      "/var/log",
+      "station/logs",
+      "../photos",
+      "notes.txt"
+     ],
+     "answer": 0,
+     "explain": "A full path starts with /. The other three start from the folder where you are.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Look without moving",
+     "html": "<p>Give <code>ls</code> a path, and it lists that folder. You stay where you are, and your prompt does not change. Full paths and short paths both work.</p>",
+     "cmd": {
+      "start": "~/station/reports"
+     },
+     "code": [
+      "ls ../sightings",
+      "ls /home/robin/station/logs",
+      "pwd"
+     ],
+     "after": "<p><code>../sightings</code> means: go up one folder, then into sightings. You may chain it: <code>../..</code> goes up two folders.</p>",
+     "cheat": [
+      {
+       "code": "ls ../sightings",
+       "say": "Lists a folder without going there"
+      },
+      {
+       "code": "../..",
+       "say": "Two folders up"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The main system folders",
+     "html": "<p>Linux keeps its own things in folders under <code>/</code>. Here are five that you will meet. You may look into them, but leave their files as they are.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Folder</th><th scope=\"col\">What is in it</th></tr></thead><tbody><tr><td><code>/home</code></td><td>The home folders of the users</td></tr><tr><td><code>/etc</code></td><td>Settings of the computer</td></tr><tr><td><code>/var/log</code></td><td>Logs: notes that programs write about what happened</td></tr><tr><td><code>/tmp</code></td><td>Files needed for a short time only</td></tr><tr><td><code>/usr/bin</code></td><td>Programs, such as <code>ls</code></td></tr></tbody></table></div><!--term-->",
+     "terms": [
+      {
+       "word": "Log",
+       "say": "A file where a program notes what happened, and when.",
+       "eg": "/var/log/syslog"
+      }
+     ],
+     "code": [
+      "ls /",
+      "ls /etc"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is kept in the folder /etc?",
+     "options": [
+      "Settings of the computer",
+      "Photos of the users",
+      "Deleted files",
+      "Programs that you write"
+     ],
+     "answer": 0,
+     "explain": "/etc holds settings, for example the name of the computer.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "The folder itself",
+     "html": "<p>Normally <code>ls</code> with a folder shows what is <strong>inside</strong>. The option <code>-d</code> (for directory) shows the folder <strong>itself</strong>. With <code>-l</code> you get its details. This helps when you want facts about a folder, such as who owns it.</p>",
+     "cmd": {
+      "start": "~/station/reports"
+     },
+     "code": [
+      "ls ../photos",
+      "ls -d ../photos",
+      "ls -ld ../photos"
+     ],
+     "cheat": [
+      {
+       "code": "ls -d",
+       "say": "Shows the folder itself, not what is inside"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a single dot (.) mean in a path?",
+     "options": [
+      "The folder where you are",
+      "The folder above you",
+      "The top folder",
+      "A hidden folder"
+     ],
+     "answer": 0,
+     "explain": "One dot is this folder. Two dots are the folder above.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in ~/station/reports. What does this command list?",
+     "options": [
+      "The three sightings files",
+      "The three log files",
+      "The file draft.txt",
+      "The folders in station"
+     ],
+     "answer": 0,
+     "explain": ".. goes up to station, and sightings is a folder there.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "ls ../sightings"
+     ],
+     "cmd": {
+      "start": "~/station/reports"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: list station in your home folder, the folder above and the settings folder.",
+     "code": [
+      "ls [[~]]/station",
+      "ls [[..]]",
+      "ls [[/etc]]"
+     ],
+     "extra": [
+      "/~",
+      "etc"
+     ],
+     "explain": "~ is your home folder, .. is the folder above, and a full path starts with /."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: look, but stay",
+     "html": "<p>You start in <code>~/station/reports</code>. <strong>Do not move.</strong></p><ol><li>List the <code>sightings</code> folder with a short (relative) path.</li><li>List the <code>etc</code> folder with a full (absolute) path.</li></ol>",
+     "cmd": {
+      "start": "~/station/reports"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Lists sightings with a short path",
+       "fail": "Start the path with two dots to go up, then name sightings.",
+       "pattern": "^ls( -\\w+)* \\.\\./sightings/?$"
+      },
+      {
+       "type": "typed",
+       "label": "Lists etc with a full path",
+       "fail": "A full path starts with a slash.",
+       "pattern": "^ls( -\\w+)* /etc/?$"
+      },
+      {
+       "type": "cwd",
+       "label": "Stays in reports",
+       "fail": "Go back to reports with cd -",
+       "path": "~/station/reports",
+       "given": true
+      }
+     ],
+     "solution": [
+      "ls ../sightings",
+      "ls /etc"
+     ],
+     "hint": "For sightings, start with .. and a slash. For etc, start with a slash."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can point at any folder from anywhere. Next you will meet names that cause trouble, and the key that saves you typing.</p>",
+     "remember": [
+      "A full path starts with <code>/</code>. A short path starts where you are.",
+      "<code>.</code> is this folder, and <code>..</code> is the folder above.",
+      "<code>ls</code> with a path looks into a folder, and you do not move."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "names-spaces-and-tab",
+   "title": "Names, Spaces and Tab",
+   "summary": "Work with names that have spaces, let Tab do the typing, and find out what a file holds.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A space splits a name",
+     "html": "<p>The shell reads a space as the gap between two things. So a folder called <code>old notes</code> looks like two names to it: <code>old</code> and <code>notes</code>. Watch what happens when you try it.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: cd old notes\"><code><span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>cd old notes</b>\nbash: cd: too many arguments</code></pre>",
+     "image": {
+      "src": "linux-course/names-with-spaces.svg",
+      "alt": "Without quotes, cd old notes gives cd two names, old and notes, and fails. With quotes, cd \"old notes\" gives cd one name, old notes, and works.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p><code>cd</code> wants one folder, and it was given two.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Keep the name together",
+     "html": "<p>Put the name in <strong>quotes</strong>, or put a backslash <code>\\</code> before the space. Both tell the shell that the space is part of the name.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "code": [
+      "cd \"old notes\"",
+      "cd ..",
+      "cd old\\ notes"
+     ],
+     "after": "<p>When you make names, avoid spaces. Use <code>-</code> or <code>_</code> instead, such as <code>old-notes</code>.</p>",
+     "cheat": [
+      {
+       "code": "\"old notes\"",
+       "say": "Quotes keep a name with spaces together"
+      },
+      {
+       "code": "old\\ notes",
+       "say": "A backslash keeps one space in the name"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does cd old notes fail?",
+     "options": [
+      "The shell reads old and notes as two names",
+      "The folder notes is older than old",
+      "The shell does not allow two words",
+      "cd needs a full path for this folder"
+     ],
+     "answer": 0,
+     "explain": "A space separates the parts of a command. Quotes keep the two words together.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Let Tab finish the name",
+     "html": "<p>Type the first letters of a name and press <strong>Tab</strong>. The shell finishes the name for you, and it adds a backslash before spaces.</p><p>If more than one name fits, the shell fills in only the letters that they share. Press <strong>Tab</strong> again to see all the choices.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Tab completion",
+       "say": "The shell finishes a command or a name when you press Tab.",
+       "eg": "cd ol + Tab"
+      }
+     ],
+     "after": "<p>Try it: type <code>cd st</code> and press Tab. On a phone, use the Tab button under the window.</p>",
+     "cheat": [
+      {
+       "code": "Tab",
+       "say": "Finishes a name"
+      },
+      {
+       "code": "Tab Tab",
+       "say": "Shows all names that fit"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "More than one name fits what you typed. What does pressing Tab twice do?",
+     "options": [
+      "It shows the names that fit",
+      "It runs the command twice",
+      "It deletes what you typed",
+      "It picks the first name"
+     ],
+     "answer": 0,
+     "explain": "One Tab finishes as far as it can. A second Tab lists the choices, and you type one more letter.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Capitals make different names",
+     "html": "<p>In Linux, <code>Photos</code> and <code>photos</code> are two different names. Both can be in the same folder, with different things in them. Commands follow the same rule: small letters only.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: ls Photos; ls photos\"><code><span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>ls Photos</b>\nls: cannot access 'Photos': No such file or directory\n<span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>ls photos</b>\ngull-01.jpg  puffin-01.jpg  puffin-02.jpg  puffin-03.jpg  seal-01.jpg</code></pre>",
+     "after": "<p>So type names exactly as <code>ls</code> shows them. Tab helps with this too.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Are A.txt and a.txt the same file in Linux?",
+     "options": [
+      "No, capital letters make different names",
+      "Yes, capital letters do not matter",
+      "Yes, if both are in one folder",
+      "Only files without .txt differ"
+     ],
+     "answer": 0,
+     "explain": "Linux keeps A.txt and a.txt as two separate files.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What is inside?",
+     "html": "<p>Linux does not need endings such as <code>.txt</code> to know what a file holds. The command <code>file</code> looks inside and tells you. That is useful before you open an unknown file.</p><!--term-->",
+     "terms": [
+      {
+       "word": "File ending",
+       "say": "The part of a name after the last dot. It is a hint for people and programs. Also called an extension.",
+       "eg": ".jpg"
+      }
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "code": [
+      "file readme.txt",
+      "file photos/gull-01.jpg",
+      "file photos"
+     ],
+     "after": "<p><code>ASCII text</code> means plain letters, numbers and signs. JPEG is a kind of photo.</p>",
+     "cheat": [
+      {
+       "code": "file readme.txt",
+       "say": "Says what kind of file it is"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Folders in folders",
+     "html": "<p>The option <code>-R</code> (capital R, for recursive) lists a folder and every folder inside it. Small <code>-r</code> is a different option: it reverses the order.</p><p>In the list, the dot in <code>./logs</code> means the folder where you started, so <code>logs</code> is inside it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Recursive",
+       "say": "Also doing the job in every folder inside, and in the folders inside those.",
+       "eg": "ls -R"
+      }
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "code": [
+      "ls -R"
+     ],
+     "cheat": [
+      {
+       "code": "ls -R",
+       "say": "Lists the folders inside too"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You start in ~/station. What does this command say?",
+     "options": [
+      "ideas.txt: ASCII text",
+      "ideas.txt: directory",
+      "old notes: ASCII text",
+      "No such file or directory"
+     ],
+     "answer": 0,
+     "explain": "The path goes into the quoted folder name, and ideas.txt holds plain text.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "file \"old notes/ideas.txt\""
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: go into the folder with a space, check a file, and list all folders inside.",
+     "code": [
+      "cd [[\"old notes\"]]",
+      "[[file]] ideas.txt",
+      "ls [[-R]] .."
+     ],
+     "extra": [
+      "old notes",
+      "-a"
+     ],
+     "explain": "Quotes keep the name together, file looks inside, and -R goes into every folder."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the old notes",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Go into the folder <code>old notes</code>.</li><li>Check what kind of file <code>ideas.txt</code> is.</li><li>List the folder.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "cwd",
+       "label": "Is in old notes",
+       "fail": "The folder name has a space. Put the name in quotes, or press Tab.",
+       "path": "~/station/old notes"
+      },
+      {
+       "type": "output_has",
+       "label": "Checks the kind of file",
+       "fail": "Use the command file with the name ideas.txt",
+       "text": "ideas.txt: ASCII text"
+      },
+      {
+       "type": "output_has",
+       "label": "Lists the folder",
+       "fail": "Use ls.",
+       "text": "ideas.txt ladder.txt"
+      }
+     ],
+     "solution": [
+      "cd \"old notes\"",
+      "file ideas.txt",
+      "ls"
+     ],
+     "hint": "Type cd and a quote before the name, or type cd old and press Tab."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Strange names are no problem now.</p>",
+     "remember": [
+      "Put a name with spaces in quotes, or press Tab.",
+      "Capital letters matter in names.",
+      "<code>file</code> tells what is inside, and <code>ls -R</code> lists all folders inside."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Check what you know, then find a lost list somewhere in the station folders.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The map and the moves",
+     "html": "<p>Here is a part of the station map once more, with the ways to move on it. Follow each arrow with your finger:</p>",
+     "image": {
+      "src": "linux-course/cd-moves.svg",
+      "alt": "How cd moves between folders. cd .. goes up from photos to station. cd logs goes down into logs. cd - jumps back from logs to photos. cd alone goes home to robin.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p><code>pwd</code> tells you where you are, <code>ls</code> shows what is around you, and <code>cd</code> moves you. Now show what you know.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in ~/station/photos. Which command takes you to ~/station/logs?",
+     "options": [
+      "cd ../logs",
+      "cd logs",
+      "cd /logs",
+      "cd ~/logs"
+     ],
+     "answer": 0,
+     "explain": "logs is next to photos. Go up with .. and then into logs.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command shows hidden files with all their details?",
+     "options": [
+      "ls -la",
+      "ls -R",
+      "ls -ht",
+      "ls -d"
+     ],
+     "answer": 0,
+     "explain": "-l gives the details and -a adds the names that start with a dot.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does ls -lhtr show?",
+     "options": [
+      "A long list with the oldest file first",
+      "A long list with the newest file first",
+      "Only the hidden files, with sizes",
+      "All folders inside, with sizes"
+     ],
+     "answer": 0,
+     "explain": "-t sorts newest first, and -r turns that round.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command goes into the folder called bird counts?",
+     "options": [
+      "cd \"bird counts\"",
+      "cd bird counts",
+      "cd bird-counts",
+      "cd Bird Counts"
+     ],
+     "answer": 0,
+     "explain": "The name has a space, so it needs quotes. bird-counts would be a different name.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in ~/station/logs. Where does cd take you?",
+     "options": [
+      "To your home folder",
+      "To the station folder",
+      "To the top folder /",
+      "Back to the folder before"
+     ],
+     "answer": 0,
+     "explain": "cd alone goes home. cd - goes back, and cd .. goes up.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict the prompt. You start in ~/station and type these commands.",
+     "options": [
+      "robin@puffin:~$",
+      "robin@puffin:~/station$",
+      "robin@puffin:~/station/logs$",
+      "robin@puffin:/$"
+     ],
+     "answer": 0,
+     "explain": "cd logs goes in, and cd .. goes back to station. Another cd .. goes up to home, shown as ~.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "cd logs",
+      "cd ..",
+      "cd .."
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: list all folders inside station, and show where you are.",
+     "code": [
+      "ls [[-R]] station",
+      "[[pwd]]"
+     ],
+     "extra": [
+      "-d",
+      "cd"
+     ],
+     "explain": "-R lists the folders inside too. pwd prints the working directory."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: go up one folder, then list this folder with readable sizes.",
+     "code": [
+      "cd [[..]]",
+      "ls -l[[h]]"
+     ],
+     "extra": [
+      "-",
+      "R"
+     ],
+     "explain": ".. is the folder above, and h stands for human readable."
+    },
+    {
+     "type": "code",
+     "title": "Project: lost and found",
+     "html": "<p>Tom needs the note about the long ladder. He knows only that it is somewhere inside <code>station</code>. You start in <code>~</code>.</p><ol><li>Look through <strong>all</strong> of <code>station</code> with one command, and find the ladder list.</li><li>Go into its folder.</li><li>Show the full path of that folder.</li><li>List the files there with their details.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Looks through all of station",
+       "fail": "Use ls with the option that also lists the folders inside.",
+       "pattern": "^ls(?=.* -\\w*R)( -\\w+)+( (~/|/home/robin/)?station/?)?$"
+      },
+      {
+       "type": "cwd",
+       "label": "Goes to the folder of the list",
+       "fail": "Go into the folder that holds ladder.txt. Its name has a space.",
+       "path": "~/station/old notes"
+      },
+      {
+       "type": "output_has",
+       "label": "Shows the full path",
+       "fail": "Use the command that prints the working directory.",
+       "text": "/home/robin/station/old notes"
+      },
+      {
+       "type": "output_has",
+       "label": "Lists the details",
+       "fail": "Use ls with the long list option.",
+       "text": "30 Jun 9 09:42 ladder.txt"
+      }
+     ],
+     "solution": [
+      "ls -R station",
+      "cd \"station/old notes\"",
+      "pwd",
+      "ls -l"
+     ],
+     "hint": "Start with ls and the capital R. The folder you want has a space in its name.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done, Robin",
+     "html": "<p>You can find your way in any folder tree. So far you only looked. In Section 3 you will make folders and files of your own, and read what is in them.</p>"
+    }
+   ]
+  }
+ ]
+}

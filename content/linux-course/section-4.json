@@ -1,0 +1,1304 @@
+{
+ "lessons": [
+  {
+   "id": "copy-files-and-folders",
+   "title": "Copy Files and Folders",
+   "summary": "Copy one file or a whole folder, without losing a file by accident.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A second one of the same",
+     "html": "<p>The command <code>cp</code> (copy) makes a second file with the same content. You give two names: first the <strong>source</strong>, then the <strong>destination</strong>. If the destination is a folder, the copy goes into it.</p><!--term--><!--term--><div class=\"lx-danger\" role=\"note\"><strong>⚠ cp replaces files without asking</strong><p>If a file with the destination name is already there, <code>cp</code> writes over it. The old content of that file is <strong>lost</strong>. There is no question, no message and no undo.</p><p>Before you copy, check the destination with <code>ls</code>.</p></div>",
+     "terms": [
+      {
+       "word": "Source",
+       "say": "What you copy or move from. It is named first.",
+       "eg": "notes.txt"
+      },
+      {
+       "word": "Destination",
+       "say": "Where the copy or the file goes. It is named last.",
+       "eg": "backup.txt"
+      }
+     ],
+     "image": {
+      "src": "linux-course/copy-with-cp.svg",
+      "alt": "The command cp notes.txt backup.txt. The first name, notes.txt, is the source and stays where it is. The second name, backup.txt, is the destination: a new file with the same text.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "cp readme.txt welcome.txt",
+      "cp readme.txt reports",
+      "ls reports"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "cp a.txt b.txt",
+       "say": "Copies a.txt to b.txt, and replaces an old b.txt"
+      },
+      {
+       "code": "cp a.txt folder",
+       "say": "Copies a.txt into a folder"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Make cp ask first",
+     "html": "<p>The option <code>-i</code> (interactive) makes <code>cp</code> ask before it writes over a file. Answer <strong>y</strong> for yes or <strong>n</strong> for no, then press Enter.</p><p>With <code>n</code>, the old file stays as it was. When you are not sure, use <code>-i</code>.</p>",
+     "code": [
+      "cp -i notes.txt station/readme.txt",
+      "n",
+      "cat station/readme.txt"
+     ],
+     "cmd": {
+      "start": "~"
+     },
+     "after": "<p><strong>On other systems:</strong> some Linux systems set up <code>cp</code> to ask every time. Ubuntu does not, so do not count on a question.</p>",
+     "cheat": [
+      {
+       "code": "cp -i a.txt b.txt",
+       "say": "Asks before it replaces a file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In the command cp plan.txt old.txt, which file is the new copy?",
+     "options": [
+      "old.txt",
+      "plan.txt",
+      "Both are new",
+      "Neither is new"
+     ],
+     "answer": 0,
+     "explain": "The source comes first and the destination comes last. plan.txt stays as it was, and old.txt gets the same content.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What is in readme.txt after this command?",
+     "options": [
+      "The text of notes.txt",
+      "The old text, then the text of notes.txt",
+      "The old text of readme.txt",
+      "Nothing, the file is empty"
+     ],
+     "answer": 0,
+     "explain": "cp writes over the file. The old text is lost, and cp says nothing about it.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "cp notes.txt station/readme.txt",
+      "cat station/readme.txt"
+     ],
+     "cmd": {
+      "start": "~"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What did it do?",
+     "html": "<p><code>cp</code> is silent when it works. Add <code>-v</code> (verbose, which means \"tell me more\") and it shows each copy that it makes.</p><p>An arrow in the answer points from the source to the new copy. This helps you check that the file went to the right place.</p>",
+     "code": [
+      "cp -v readme.txt reports"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "cp -v a.txt folder",
+       "say": "Copies and shows what it did"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Copy a whole folder",
+     "html": "<p><code>cp</code> alone does not copy folders. It says <code>-r not specified</code> and leaves the folder out.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: cp photos backup\"><code><span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>cp photos backup</b>\ncp: -r not specified; omitting directory 'photos'</code></pre><p>The option <code>-r</code> (recursive) means: the folder and everything inside it.</p><!--term--><p>If the destination folder already exists, the copy goes <strong>inside</strong> it.</p>",
+     "terms": [
+      {
+       "word": "Recursive",
+       "say": "Working through a folder, the folders in it, and so on, to the bottom.",
+       "eg": "cp -r"
+      }
+     ],
+     "code": [
+      "cp -r photos photos-backup",
+      "ls photos-backup"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "cp -r folder newfolder",
+       "say": "Copies a folder with everything in it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "cp says: -r not specified. What does it mean?",
+     "options": [
+      "You tried to copy a folder without -r",
+      "The file you named does not exist",
+      "The destination is already full",
+      "You may not read the source"
+     ],
+     "answer": 0,
+     "explain": "A folder needs the option -r. Without it, cp leaves the folder out.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: a copy of a whole folder, a copy that asks first, and a copy that shows what it did.",
+     "code": [
+      "cp [[-r]] photos photos-backup",
+      "cp [[-i]] notes.txt todo.txt",
+      "cp [[-v]] notes.txt todo.txt"
+     ],
+     "extra": [
+      "-a",
+      "-n"
+     ],
+     "explain": "-r is for folders, -i asks before it replaces a file, and -v tells you what happened."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make safe copies",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Copy <code>readme.txt</code> into the folder <code>reports</code>.</li><li>Make a full copy of the folder <code>sightings</code> and call it <code>sightings-backup</code>.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "same_as",
+       "label": "reports has a copy of readme.txt",
+       "fail": "Use cp with the file name first and the folder reports last.",
+       "path": "reports/readme.txt",
+       "to": "readme.txt"
+      },
+      {
+       "type": "same_as",
+       "label": "sightings-backup is a full copy of sightings",
+       "fail": "A folder needs an option. The new name comes last. If a wrong copy is there, press Start again.",
+       "path": "sightings-backup",
+       "to": "sightings"
+      },
+      {
+       "type": "exists",
+       "label": "The first readme.txt is still there",
+       "fail": "Copy the file, do not move it.",
+       "path": "readme.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "cp readme.txt reports",
+      "cp -r sightings sightings-backup"
+     ],
+     "hint": "Both commands are cp. One of them needs -r."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now keep a second copy of your work before you change it. Next, you will move files and give them new names.</p>",
+     "remember": [
+      "<code>cp</code> takes the source first and the destination last.",
+      "<code>cp</code> replaces a file without asking. <code>-i</code> makes it ask.",
+      "A folder needs <code>cp -r</code>."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-and-rename",
+   "title": "Move and Rename",
+   "summary": "Move files to new places and give them new names with one command.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One command, two jobs",
+     "html": "<p>The command <code>mv</code> (move) takes a file away from one place and puts it in another. Source first, destination last, as for <code>cp</code>. There is still only <strong>one</strong> file afterwards.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ mv replaces files without asking</strong><p>If a file with the destination name is already there, <code>mv</code> puts your file in its place. The file that was there is <strong>lost</strong>. There is no question and no undo.</p><p>Check the destination with <code>ls</code> first.</p></div>",
+     "code": [
+      "mv reports/draft.txt sightings",
+      "ls reports sightings"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "mv a.txt folder",
+       "say": "Moves a.txt into a folder"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A new name",
+     "html": "<p>You also use <code>mv</code> to change a name. Move a file to a new name in the same folder, and you have <strong>renamed</strong> it.</p><!--term--><p>You can move and rename at once: <code>mv reports/draft.txt sightings/old.txt</code>.</p><p>Folders can be moved and renamed too, and they need no <code>-r</code>.</p>",
+     "terms": [
+      {
+       "word": "Rename",
+       "say": "To give a file or a folder a new name. The content stays the same.",
+       "eg": "mv draft.txt final.txt"
+      }
+     ],
+     "image": {
+      "src": "linux-course/move-and-rename.svg",
+      "alt": "Two jobs of mv. Rename: draft.txt becomes final.txt in the same folder. Move: ladder.txt leaves the folder old notes and goes into the folder reports.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "mv notes.txt todo.txt",
+      "mv station/logs station/records",
+      "ls station"
+     ],
+     "cmd": {
+      "start": "~"
+     },
+     "cheat": [
+      {
+       "code": "mv old.txt new.txt",
+       "say": "Renames a file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You run: mv a.txt b.txt. What is left in the folder?",
+     "options": [
+      "Only b.txt",
+      "a.txt and b.txt",
+      "Only a.txt",
+      "A folder called b.txt"
+     ],
+     "answer": 0,
+     "explain": "mv does not make a copy. The file has a new name, and the old name is gone.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Stay safe with mv",
+     "html": "<p>Two options protect the file that is already there. <code>mv -i</code> asks you before it replaces it.</p><p><code>mv -n</code> (no clobber) never replaces: both files stay as they are, and it says nothing. To <strong>clobber</strong> a file means to write over it.</p>",
+     "code": [
+      "mv -i notes.txt station/readme.txt",
+      "n",
+      "mv -n notes.txt station/readme.txt",
+      "ls"
+     ],
+     "cmd": {
+      "start": "~"
+     },
+     "cheat": [
+      {
+       "code": "mv -i a.txt b.txt",
+       "say": "Asks before it replaces a file"
+      },
+      {
+       "code": "mv -n a.txt b.txt",
+       "say": "Never replaces a file"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A typing mistake",
+     "html": "<p>You want to move a file into the folder <code>reports</code>, but you type <code>reprots</code>. There is no folder with that name, so <code>mv</code> thinks it is a new name for your file.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: mv readme.txt reprots; ls\"><code><span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>mv readme.txt reprots</b>\n<span class=\"lx-prompt\">robin@puffin:~/station$ </span><b>ls</b>\n logs  'old notes'   photos   reports   reprots   sightings</code></pre><p>No error appears. Check with <code>ls</code> after you move. Rename the file back to repair the mistake.</p>",
+     "cheat": [
+      {
+       "code": "mv reprots readme.txt",
+       "say": "Gives a wrongly renamed file its name back"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "There is no folder called sightigns here. What will ls show?",
+     "options": [
+      "sightings and sightigns",
+      "Only sightings, with notes inside",
+      "An error message",
+      "Only sightigns"
+     ],
+     "answer": 0,
+     "explain": "sightigns is not a folder, so mv renames the file to sightigns. The real folder sightings is still there.",
+     "pos": 3,
+     "predict": true,
+     "code": [
+      "mv readme.txt sightigns",
+      "ls -d sight*"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You must not lose any file. Which command asks before it replaces one?",
+     "options": [
+      "mv -i new.txt plan.txt",
+      "mv new.txt plan.txt",
+      "mv -v new.txt plan.txt",
+      "mv -r new.txt plan.txt"
+     ],
+     "answer": 0,
+     "explain": "-i asks first. -v only reports what happened, after it is done. mv has no -r option.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: rename a file, move it without ever replacing another, and move one with a question first.",
+     "code": [
+      "[[mv]] draft.txt final.txt",
+      "mv [[-n]] final.txt reports",
+      "mv [[-i]] notes.txt reports"
+     ],
+     "extra": [
+      "cp",
+      "-r"
+     ],
+     "explain": "mv renames and moves. -n never replaces a file, and -i asks first."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy the reports",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Rename <code>reports/draft.txt</code> to <code>reports/january.txt</code>.</li><li>Move <code>ladder.txt</code> from the folder <code>old notes</code> into the folder <code>reports</code>.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "reports has january.txt with the report in it",
+       "fail": "Use mv. Give both names with their folder: reports/...",
+       "path": "reports/january.txt",
+       "text": "January report"
+      },
+      {
+       "type": "gone",
+       "label": "The name draft.txt is gone",
+       "fail": "Rename the file with mv. Do not copy it.",
+       "path": "reports/draft.txt"
+      },
+      {
+       "type": "file_has",
+       "label": "ladder.txt is in reports",
+       "fail": "Move the file from old notes into reports. A name with a space needs quotes.",
+       "path": "reports/ladder.txt",
+       "text": "ladder"
+      },
+      {
+       "type": "gone",
+       "label": "ladder.txt has left old notes",
+       "fail": "Use mv, not cp.",
+       "path": "old notes/ladder.txt"
+      }
+     ],
+     "solution": [
+      "mv reports/draft.txt reports/january.txt",
+      "mv \"old notes/ladder.txt\" reports"
+     ],
+     "hint": "Both jobs use mv. Put quotes round a path that has a space in it."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Moving and renaming are one job in Linux. Next, you will learn to delete, and why you must take care.</p>",
+     "remember": [
+      "<code>mv</code> moves and renames. Only one file is left.",
+      "<code>mv -i</code> asks before it replaces a file, and <code>mv -n</code> never replaces one.",
+      "A wrong folder name renames your file. Check with <code>ls</code>."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "delete-files-with-care",
+   "title": "Delete Files with Care",
+   "summary": "Delete a file or an empty folder, and understand that there is no way back.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "There is no way back",
+     "html": "<p>When you delete a file with the mouse, it usually goes to the Recycle Bin or Trash. You can take it out again.</p><!--term--><p>The command <code>rm</code> (remove) does not do that.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ rm deletes for good</strong><p>A file that you delete with <code>rm</code> does <strong>not</strong> go to the Trash. It is removed at once, and there is no undo command. Only a <strong>backup</strong> that you made before can bring it back.</p><p>Before you delete, read the name with <code>ls</code>. If you are not sure, keep the file, or copy it somewhere safe first.</p></div><!--term-->",
+     "terms": [
+      {
+       "word": "Trash",
+       "say": "A place where deleted files wait, so you can get them back. Windows calls it the Recycle Bin. rm does not use it."
+      },
+      {
+       "word": "Backup",
+       "say": "A second copy that you keep in case the first one is lost.",
+       "eg": "cp -r photos photos-backup"
+      }
+     ],
+     "image": {
+      "src": "linux-course/rm-no-trash.svg",
+      "alt": "Two ways to delete a file. With the mouse, the file goes to the Trash and can come back. With rm, the file is gone, with no Trash and no undo.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Look, then delete",
+     "html": "<p>Work in two steps. First list the file that you mean. Then use the up arrow, and change <code>ls</code> to <code>rm</code>.</p><p>This catches a wrong name or a wrong folder before it costs you a file.</p><p><code>rm</code> says nothing when it works.</p>",
+     "code": [
+      "ls photos/gull-01.jpg",
+      "rm photos/gull-01.jpg",
+      "ls photos"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "rm a.txt",
+       "say": "Deletes the file a.txt for good"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ask me first",
+     "html": "<p>The option <code>-i</code> makes <code>rm</code> ask a question before it deletes. Type <strong>y</strong> to delete or <strong>n</strong> to keep the file, and press Enter.</p><p>Read the whole question. It shows which file you are about to lose. Nothing happens until you answer.</p>",
+     "code": [
+      "rm -i \"old notes/ideas.txt\"",
+      "n",
+      "ls \"old notes\""
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "rm -i a.txt",
+       "say": "Asks before it deletes"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does a file go when you delete it with rm?",
+     "options": [
+      "It is removed, with no Trash",
+      "It goes to the Trash",
+      "It moves to your home folder",
+      "It waits until you restart"
+     ],
+     "answer": 0,
+     "explain": "rm does not use the Trash. Only a backup can bring the file back.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "The safe remover for folders",
+     "html": "<p><code>rm</code> alone does not delete a folder. It says <code>Is a directory</code>. The command <code>rmdir</code> (remove directory) deletes a folder, but only if it is <strong>empty</strong>.</p><p>That makes it safe: it can never delete a file. A hidden file counts too, so check with <code>ls -a</code>.</p>",
+     "code": [
+      "mkdir temp",
+      "rmdir temp",
+      "ls"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "rmdir folder",
+       "say": "Deletes a folder, only when it is empty"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this command answer?",
+     "options": [
+      "rmdir: failed to remove 'photos': Directory not empty",
+      "Nothing, and the folder is deleted",
+      "rmdir: remove directory 'photos'?",
+      "rmdir: command not found"
+     ],
+     "answer": 0,
+     "explain": "The folder photos has pictures in it, so rmdir refuses. Nothing is lost.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "rmdir photos"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "error_ok": true
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the safest order when you want to delete a file?",
+     "options": [
+      "Check with ls, then use rm",
+      "Use rm, then check with ls",
+      "Use rm twice to be sure",
+      "Use clear, then use rm"
+     ],
+     "answer": 0,
+     "explain": "Look first, because you cannot take a delete back.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: look first, delete with a question, and remove an empty folder.",
+     "code": [
+      "[[ls]] ideas.txt",
+      "rm [[-i]] ideas.txt",
+      "[[rmdir]] temp"
+     ],
+     "extra": [
+      "-v",
+      "mkdir"
+     ],
+     "explain": "ls shows that the file is there. -i asks before it deletes. rmdir removes only an empty folder."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: remove the blurred photo",
+     "html": "<p>You start in <code>~/station</code>. The gull photo is blurred.</p><ol><li>List the folder <code>photos</code>.</li><li>Delete <code>photos/gull-01.jpg</code> with an option that asks first. Answer <strong>y</strong>.</li><li>Make a folder called <code>temp</code>.</li><li>Remove <code>temp</code> with the command that only removes empty folders.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Lists the photos first",
+       "fail": "Type ls photos before you delete anything.",
+       "pattern": "^ls( -\\w+)* (\\./)?photos/?$"
+      },
+      {
+       "type": "typed",
+       "label": "Deletes with a question first",
+       "fail": "Use rm with the option -i, then the path of the gull photo.",
+       "pattern": "^rm (-i|--interactive) .*gull-01\\.jpg$"
+      },
+      {
+       "type": "gone",
+       "label": "The gull photo is gone",
+       "fail": "Delete photos/gull-01.jpg, and answer y to the question.",
+       "path": "photos/gull-01.jpg"
+      },
+      {
+       "type": "typed",
+       "label": "Removes the empty folder temp safely",
+       "fail": "Make temp with mkdir, then remove it with rmdir.",
+       "pattern": "^rmdir (\\./)?temp/?$"
+      },
+      {
+       "type": "exists",
+       "label": "The puffin photos are still there",
+       "fail": "A photo that you need is gone. Press Start again.",
+       "path": "photos/puffin-01.jpg",
+       "given": true
+      }
+     ],
+     "solution": [
+      "ls photos",
+      "rm -i photos/gull-01.jpg",
+      "y",
+      "mkdir temp",
+      "rmdir temp"
+     ],
+     "hint": "The four commands are ls, rm -i, mkdir and rmdir."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can delete one file and one empty folder. Next, you will learn to delete a folder with everything in it, which needs even more care.</p>",
+     "remember": [
+      "<code>rm</code> has no Trash and no undo.",
+      "List a file with <code>ls</code> before you delete it. <code>rm -i</code> asks first.",
+      "<code>rmdir</code> removes only empty folders."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "delete-a-folder",
+   "title": "Delete a Folder",
+   "summary": "Delete a folder with everything in it, after you check, and see why rm -rf is dangerous.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Everything inside",
+     "html": "<p>To delete a folder that is not empty, <code>rm</code> needs the option <code>-r</code> (recursive).</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ rm -r deletes everything inside</strong><p>It deletes the folder, every file in it, hidden files too, and every folder inside with all of their files. It does not ask. There is <strong>no Trash and no undo</strong>.</p><p>First run <code>pwd</code> to check where you are. Then run <code>ls -aR</code> with the same path, to see all that you will lose. If anything matters, copy the folder with <code>cp -r</code>.</p></div><p><code>rm -r</code> works on the practice files here, so you can try it safely.</p>",
+     "code": [
+      "pwd",
+      "ls -aR \"old notes\"",
+      "rm -r \"old notes\"",
+      "ls"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "rm -r folder",
+       "say": "Deletes a folder and everything in it, for good"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ask about every file",
+     "html": "<p>You can join two options. <code>rm -ri</code> deletes a folder and asks about each thing in it.</p><p>First it asks to <strong>descend</strong> into the folder, which means to go down into it. Answer <strong>n</strong> to anything that you want to keep.</p>",
+     "code": [
+      "rm -ri \"old notes\"",
+      "y",
+      "n",
+      "y",
+      "ls \"old notes\""
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>Here only <code>ladder.txt</code> is deleted. The folder stays, because it still has a file in it.</p>",
+     "cheat": [
+      {
+       "code": "rm -ri folder",
+       "say": "Deletes a folder, and asks about each item"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The option that stops the questions",
+     "html": "<p>The option <code>-f</code> (force) is often typed together with <code>-r</code>, as <code>rm -rf</code>.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ rm -f switches off the safety net</strong><p>With <code>-f</code>, <code>rm</code> never asks, even when Linux would ask you first. It also says nothing about a name that does not exist, so a typing mistake gives no warning.</p><p><code>-f</code> also cancels an <code>-i</code> that comes before it. Do not add <code>-f</code> by habit. Check with <code>pwd</code> and <code>ls</code> first.</p></div>",
+     "cheat": [
+      {
+       "code": "rm -f a.txt",
+       "say": "Deletes without asking, and ignores missing names"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the option -r add to rm?",
+     "options": [
+      "It deletes a folder and all that is in it",
+      "It asks before each file",
+      "It moves the files to the Trash",
+      "It only deletes empty folders"
+     ],
+     "answer": 0,
+     "explain": "-r means recursive: everything inside goes too. There is no Trash.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "One space too many",
+     "html": "<div class=\"lx-danger\" role=\"note\"><strong>⚠ A stray space makes two targets</strong><p><code>rm -rf station /old</code> does not delete <code>station/old</code>. The space makes two <strong>targets</strong>: the folder <code>station</code> where you are, and <code>/old</code> at the top of the computer. All of <code>station</code> is lost, and <code>-f</code> hides that there is no <code>/old</code>.</p><p>Run <code>ls</code> with exactly the same path first. Here <code>ls station /old</code> would show the mistake.</p></div><!--term-->",
+     "terms": [
+      {
+       "word": "Target",
+       "say": "A file or folder that a command works on. rm can take many targets in one line.",
+       "eg": "rm a.txt b.txt"
+      }
+     ],
+     "image": {
+      "src": "linux-course/rm-stray-space.svg",
+      "alt": "In rm -rf station /old the space splits the line into two targets. The folder station, with all your work, is deleted. /old does not exist, and rm says nothing.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Spot the bug: which line has a dangerous space?",
+     "options": [
+      "rm -r photos /2027",
+      "rm -r photos/2027",
+      "rm -r \"old notes\"",
+      "rm -r ./photos/2027"
+     ],
+     "answer": 0,
+     "explain": "photos /2027 is two targets: all of photos, and a folder at the top of the computer. Quotes keep old notes as one name.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What stops you, and what does not",
+     "html": "<p>The practice computer stops the very worst commands, such as one that would delete your whole home folder, and explains why. It does <strong>not</strong> stop the stray space that you saw.</p><p>A real Ubuntu computer refuses <code>rm -rf /</code>, the whole computer. It does not refuse <code>rm -rf ~</code>, which deletes everything in your home folder. You are the safety check.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to delete the folder old-maps. What do you run first?",
+     "options": [
+      "pwd, and then ls old-maps",
+      "rm -rf old-maps",
+      "clear, and then history",
+      "rmdir -f old-maps"
+     ],
+     "answer": 0,
+     "explain": "Check where you are and what is inside. Only then delete.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: check where you are, look at all of the folder, then delete it.",
+     "code": [
+      "[[pwd]]",
+      "ls [[-aR]] sightings-backup",
+      "rm [[-r]] sightings-backup"
+     ],
+     "extra": [
+      "-f",
+      "-d"
+     ],
+     "explain": "pwd shows where you are. ls -aR shows every file, hidden ones too. rm -r then deletes the folder."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: delete the old notes",
+     "html": "<p>You start in <code>~/station</code>. The folder <code>old notes</code> is not needed any more.</p><ol><li>Show where you are.</li><li>Check what is in <code>old notes</code>.</li><li>Delete the whole folder <code>old notes</code>. Nothing else may go.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Checks where you are",
+       "fail": "Use pwd.",
+       "pattern": "^pwd$"
+      },
+      {
+       "type": "typed",
+       "label": "Looks inside old notes",
+       "fail": "Use ls with the folder name. The space needs quotes.",
+       "pattern": "^ls( -\\w+)* (\\./)?([\\\"']old notes/?[\\\"']|old\\\\ notes/?)$"
+      },
+      {
+       "type": "gone",
+       "label": "old notes is gone",
+       "fail": "Use rm -r with the folder name in quotes.",
+       "path": "old notes"
+      },
+      {
+       "type": "exists",
+       "label": "The sightings are still there",
+       "fail": "Something else is gone. Press Start again.",
+       "path": "sightings/january.csv",
+       "given": true
+      },
+      {
+       "type": "exists",
+       "label": "The photos are still there",
+       "fail": "Something else is gone. Press Start again.",
+       "path": "photos/puffin-01.jpg",
+       "given": true
+      },
+      {
+       "type": "exists",
+       "label": "readme.txt is still there",
+       "fail": "Something else is gone. Press Start again.",
+       "path": "readme.txt",
+       "given": true
+      },
+      {
+       "type": "exists",
+       "label": "The reports are still there",
+       "fail": "Something else is gone. Press Start again.",
+       "path": "reports/draft.txt",
+       "given": true
+      },
+      {
+       "type": "exists",
+       "label": "The logs are still there",
+       "fail": "Something else is gone. Press Start again.",
+       "path": "logs/monday.log",
+       "given": true
+      }
+     ],
+     "solution": [
+      "pwd",
+      "ls \"old notes\"",
+      "rm -r \"old notes\""
+     ],
+     "hint": "Put quotes round old notes both times."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You now know the most dangerous command of this course. Treat it with respect. Next, use all of Section 4 in one project.</p>",
+     "remember": [
+      "<code>rm -r</code> deletes a folder and everything in it, for good.",
+      "<code>-f</code> stops questions. A stray space makes a second target.",
+      "First <code>pwd</code>, then <code>ls</code> with the same path, then <code>rm</code>."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Check what you know, then sort the photos of Puffin Point without losing any.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you press Enter",
+     "html": "<p>Commands that copy, move or delete can destroy files. Ask yourself:</p><ul><li><strong>Where am I?</strong> Check with <code>pwd</code>.</li><li><strong>Which files do I mean?</strong> List them with <code>ls</code>.</li><li><strong>Is the destination already there?</strong> <code>cp</code> and <code>mv</code> would replace it. Add <code>-i</code>.</li><li><strong>Is there a stray space?</strong> It makes a second target.</li><li><strong>Could I lose something?</strong> <code>rm</code> has no undo. Keep a backup.</li><li><strong>Was it right?</strong> Check again with <code>ls</code>.</li></ul>",
+     "image": {
+      "src": "linux-course/check-before-you-delete.svg",
+      "alt": "Three steps in order before you delete: pwd shows where you are, ls shows what is there, and only then rm deletes it.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command leaves you with two files?",
+     "options": [
+      "cp a.txt b.txt",
+      "mv a.txt b.txt",
+      "rm a.txt",
+      "rmdir a.txt"
+     ],
+     "answer": 0,
+     "explain": "cp makes a second file. mv leaves one file with a new name, and rm leaves none.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "plan.txt holds your work. What does cp empty.txt plan.txt do?",
+     "options": [
+      "Replaces your work with no question",
+      "Adds the empty file to the end",
+      "Asks before it replaces your work",
+      "Makes a third file with both"
+     ],
+     "answer": 0,
+     "explain": "cp writes over the destination without asking. Only -i makes it ask.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command can never delete a file?",
+     "options": [
+      "rmdir",
+      "rm -r",
+      "rm -f",
+      "mv"
+     ],
+     "answer": 0,
+     "explain": "rmdir only removes empty folders. mv can destroy a file by replacing it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You type mv seal.jpg seals, but there is no folder seals. What happens?",
+     "options": [
+      "The photo is renamed to seals",
+      "mv makes the folder seals",
+      "mv shows an error and stops",
+      "The photo is deleted"
+     ],
+     "answer": 0,
+     "explain": "Without that folder, mv takes seals as a new name. The photo is still there.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What is left in the folder photos after these commands?",
+     "options": [
+      "best and the other four photos",
+      "best and all five photos",
+      "Only the folder best",
+      "Only the five photos"
+     ],
+     "answer": 0,
+     "explain": "mv moves the file, so it is no longer directly in photos. The folder best holds it.",
+     "pos": 3,
+     "predict": true,
+     "code": [
+      "mkdir best",
+      "mv puffin-02.jpg best",
+      "ls"
+     ],
+     "cmd": {
+      "start": "~/station/photos"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "rm asks: remove regular file 'plan.txt'? You are not sure. What do you type?",
+     "options": [
+      "n",
+      "y",
+      "rm",
+      "-f"
+     ],
+     "answer": 0,
+     "explain": "n keeps the file. You can look at it and decide later.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks (1)",
+     "ask": "Complete the commands: a copy that asks first, and a move that never replaces.",
+     "code": [
+      "cp [[-i]] notes.txt backup",
+      "mv [[-n]] notes.txt backup"
+     ],
+     "extra": [
+      "-r",
+      "-f"
+     ],
+     "explain": "-i asks before it replaces. -n never replaces."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks (2)",
+     "ask": "Complete the commands: copy a folder, and remove an empty one.",
+     "code": [
+      "cp [[-r]] reports reports-backup",
+      "[[rmdir]] temp"
+     ],
+     "extra": [
+      "-i",
+      "mkdir"
+     ],
+     "explain": "A folder needs cp -r. rmdir removes a folder only when it is empty."
+    },
+    {
+     "type": "code",
+     "title": "Project: sort the photos",
+     "html": "<p>You start in <code>~/station/photos</code>. Sort the photos by animal:</p><ol><li>Make the folders <code>puffins</code> and <code>seals</code>.</li><li>Move the three puffin photos into <code>puffins</code>.</li><li>Move the seal photo into <code>seals</code>.</li><li>The gull photo, <code>gull-01.jpg</code>, is blurred. Delete it.</li></ol>",
+     "cmd": {
+      "start": "~/station/photos"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "puffin-01.jpg is in puffins",
+       "fail": "Move it into the folder puffins.",
+       "path": "puffins/puffin-01.jpg"
+      },
+      {
+       "type": "exists",
+       "label": "puffin-02.jpg is in puffins",
+       "fail": "Move it into the folder puffins.",
+       "path": "puffins/puffin-02.jpg"
+      },
+      {
+       "type": "exists",
+       "label": "puffin-03.jpg is in puffins",
+       "fail": "Move it into the folder puffins.",
+       "path": "puffins/puffin-03.jpg"
+      },
+      {
+       "type": "exists",
+       "label": "seal-01.jpg is in seals",
+       "fail": "Move it into the folder seals.",
+       "path": "seals/seal-01.jpg"
+      },
+      {
+       "type": "gone",
+       "label": "No puffin photo is left loose",
+       "fail": "Move the photos with mv. cp leaves the old ones behind.",
+       "path": "puffin-01.jpg"
+      },
+      {
+       "type": "gone",
+       "label": "The second puffin photo has moved",
+       "fail": "Move puffin-02.jpg with mv.",
+       "path": "puffin-02.jpg"
+      },
+      {
+       "type": "gone",
+       "label": "The third puffin photo has moved",
+       "fail": "Move puffin-03.jpg with mv.",
+       "path": "puffin-03.jpg"
+      },
+      {
+       "type": "gone",
+       "label": "The seal photo has moved",
+       "fail": "Move seal-01.jpg with mv.",
+       "path": "seal-01.jpg"
+      },
+      {
+       "type": "gone",
+       "label": "The gull photo is deleted",
+       "fail": "Delete gull-01.jpg with rm.",
+       "path": "gull-01.jpg"
+      }
+     ],
+     "solution": [
+      "mkdir puffins seals",
+      "mv puffin-01.jpg puffin-02.jpg puffin-03.jpg puffins",
+      "mv seal-01.jpg seals",
+      "rm gull-01.jpg"
+     ],
+     "hint": "mv can take several files at once. Name all the photos first and the folder last. Make the folders before you move.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "The photos are sorted",
+     "html": "<p>Well done, Robin. You moved and deleted files, and you did not lose one that mattered.</p><p>One job is left in Linux Basic: a challenge. You get a request from Mei, with no commands given. It is next.</p>"
+    }
+   ]
+  },
+  {
+   "id": "basic-challenge-tidy-the-station",
+   "title": "Basic Challenge: Tidy the Station",
+   "summary": "Do a real tidying job from a written request, and finish Linux Basic.",
+   "certificate": true,
+   "certificate_text": "and finished Linux Basic by tidying the folders of a wildlife station with typed commands.",
+   "certificate_note": "This is a certificate of Compute Lounge. It is not an exam certificate, and it is not from Canonical or the Linux Foundation.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A message from Mei",
+     "html": "<p><strong>From:</strong> Mei<br><strong>Subject:</strong> Please tidy the station</p><p>Hi Robin, the computer is a mess. Before you touch anything, keep a backup of the sightings. The old records go into an <strong>archive</strong>, and the notes that nobody reads can go. Write me a short note when you finish. Thank you! Mei</p><!--term-->",
+     "terms": [
+      {
+       "word": "Archive",
+       "say": "A place for older files that you want to keep.",
+       "eg": "archive/logs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to work on a big job",
+     "html": "<p>No steps are given this time, so make your own plan.</p><ul><li><strong>Back up first.</strong> Then a mistake cannot cost you the records.</li><li><strong>Work in small steps.</strong> One command, one change.</li><li><strong>Check each step</strong> with <code>ls</code> before the next one.</li></ul><p>If something goes wrong, press <strong>Start again</strong> for fresh files. A real computer has no such button.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Your job is to keep a copy of a whole folder. Which command do you use?",
+     "options": [
+      "cp -r",
+      "mv",
+      "cp",
+      "mkdir -p"
+     ],
+     "answer": 0,
+     "explain": "cp -r copies a folder with all that is in it. mv would leave only one.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Your job is to put a log into the archive, with no second copy. Which command do you use?",
+     "options": [
+      "mv",
+      "cp",
+      "rm",
+      "touch"
+     ],
+     "answer": 0,
+     "explain": "mv moves the file, so only one is left, in its new place.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Your job is to make archive and, inside it, logs, with one command. Which one do you use?",
+     "options": [
+      "mkdir -p archive/logs",
+      "mkdir archive/logs",
+      "touch archive/logs",
+      "cp -r archive logs"
+     ],
+     "answer": 0,
+     "explain": "-p makes the folders in between, here archive itself.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this command show?",
+     "options": [
+      "february.csv and january.csv",
+      "march.csv",
+      "All three files",
+      "An error about the folder 2027"
+     ],
+     "answer": 0,
+     "explain": "The two files were moved into 2027, and ls lists that folder. march.csv did not move.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "mkdir -p old/2027",
+      "mv sightings/january.csv sightings/february.csv old/2027",
+      "ls old/2027"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the command that makes the whole chain of folders for the records.",
+     "code": [
+      "mkdir [[-p]] archive/[[2027]]"
+     ],
+     "extra": [
+      "-r",
+      "2027.csv"
+     ],
+     "explain": "-p makes archive first, and then 2027 inside it."
+    },
+    {
+     "type": "code",
+     "title": "Challenge: tidy the station",
+     "html": "<p>You start in <code>~/station</code>. Do all of Mei's jobs:</p><ol><li>Make a copy of the folder <code>sightings</code> called <code>sightings-backup</code>.</li><li>Put <code>january.csv</code> and <code>february.csv</code> in the folder <code>archive/2027</code>.</li><li>Move the three log files into <code>archive/logs</code>.</li><li>Delete the folder <code>old notes</code>.</li><li>Write a file <code>done.txt</code> in <code>~/station</code> with the line <strong>Tidy finished</strong>.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "The backup has january.csv",
+       "fail": "Copy the whole folder sightings before you move anything.",
+       "path": "sightings-backup/january.csv"
+      },
+      {
+       "type": "exists",
+       "label": "The backup has february.csv",
+       "fail": "Copy the whole folder sightings before you move anything.",
+       "path": "sightings-backup/february.csv"
+      },
+      {
+       "type": "exists",
+       "label": "The backup has march.csv",
+       "fail": "Copy the whole folder sightings to sightings-backup.",
+       "path": "sightings-backup/march.csv"
+      },
+      {
+       "type": "exists",
+       "label": "january.csv is in archive/2027",
+       "fail": "Make the folder, then move january.csv into it.",
+       "path": "archive/2027/january.csv"
+      },
+      {
+       "type": "exists",
+       "label": "february.csv is in archive/2027",
+       "fail": "Move february.csv into archive/2027.",
+       "path": "archive/2027/february.csv"
+      },
+      {
+       "type": "gone",
+       "label": "january.csv has left sightings",
+       "fail": "Move the file. The copy stays in the backup.",
+       "path": "sightings/january.csv"
+      },
+      {
+       "type": "gone",
+       "label": "february.csv has left sightings",
+       "fail": "Move the file. The copy stays in the backup.",
+       "path": "sightings/february.csv"
+      },
+      {
+       "type": "exists",
+       "label": "march.csv is still in sightings",
+       "fail": "March is new. Leave it where it is.",
+       "path": "sightings/march.csv",
+       "given": true
+      },
+      {
+       "type": "exists",
+       "label": "monday.log is in archive/logs",
+       "fail": "Move the log into archive/logs.",
+       "path": "archive/logs/monday.log"
+      },
+      {
+       "type": "exists",
+       "label": "tuesday.log is in archive/logs",
+       "fail": "Move the log into archive/logs.",
+       "path": "archive/logs/tuesday.log"
+      },
+      {
+       "type": "exists",
+       "label": "wednesday.log is in archive/logs",
+       "fail": "Move the log into archive/logs.",
+       "path": "archive/logs/wednesday.log"
+      },
+      {
+       "type": "gone",
+       "label": "monday.log has left logs",
+       "fail": "Use mv, not cp.",
+       "path": "logs/monday.log"
+      },
+      {
+       "type": "gone",
+       "label": "tuesday.log has left logs",
+       "fail": "Use mv, not cp.",
+       "path": "logs/tuesday.log"
+      },
+      {
+       "type": "gone",
+       "label": "wednesday.log has left logs",
+       "fail": "Use mv, not cp.",
+       "path": "logs/wednesday.log"
+      },
+      {
+       "type": "gone",
+       "label": "old notes is deleted",
+       "fail": "The folder is not empty, so you need rm with an option.",
+       "path": "old notes"
+      },
+      {
+       "type": "file_is",
+       "label": "done.txt says Tidy finished",
+       "fail": "Write the one line in done.txt with nano, then save.",
+       "path": "done.txt",
+       "text": "Tidy finished"
+      },
+      {
+       "type": "exists",
+       "label": "The photos are still there",
+       "fail": "Something else is gone. Press Start again.",
+       "path": "photos/puffin-01.jpg",
+       "given": true
+      },
+      {
+       "type": "exists",
+       "label": "readme.txt is still there",
+       "fail": "Something else is gone. Press Start again.",
+       "path": "readme.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "cp -r sightings sightings-backup",
+      "mkdir -p archive/2027 archive/logs",
+      "mv sightings/january.csv sightings/february.csv archive/2027",
+      "mv logs/monday.log logs/tuesday.log logs/wednesday.log archive/logs",
+      "rm -r \"old notes\"",
+      "nano done.txt",
+      "» Tidy finished"
+     ],
+     "hint": "Work in this order: back up, make folders, move, delete, write. You need cp -r, mkdir -p, mv, rm -r and nano.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "You finished Linux Basic!",
+     "html": "<p><strong>Congratulations, Robin.</strong> You can find your way around, make and read files, and copy, move and delete them with care.</p><p>Type your name for your certificate on this lesson page.</p><p>Then go on to <strong>Linux Intermediate</strong>. There, one line handles many files at once, and you search inside them.</p>",
+     "remember": [
+      "Back up first, then work in small steps.",
+      "<code>cp</code> copies, <code>mv</code> moves, and <code>rm</code> deletes for good.",
+      "Check with <code>pwd</code> and <code>ls</code> before and after each change."
+     ]
+    }
+   ]
+  }
+ ]
+}

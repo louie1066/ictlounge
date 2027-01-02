@@ -458,3 +458,7 @@ mkdir -p trips/south/{photos,notes}; touch trips/south/notes/birds.txt; ls -R tr
 cp -r station nope2
 chmod 750 reports; chmod 640 reports/*; ls -l reports
 sort -t, -k3 -n sightings/march.csv | tail -n 1
+rm -rv sightings
+chmod -R 600 reports; echo $?; chmod u+x reports; ls -l reports | cut -c1-10
+grep Welcome readme.txt > readme.txt; echo $?; wc -c readme.txt
+printf 'case $1 in\n  a) echo A\n  gull) echo B ;;\nesac\n' > bug.sh; bash bug.sh gull; echo $?

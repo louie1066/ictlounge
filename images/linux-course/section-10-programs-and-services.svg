@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A terminal with a list of processes, and two gears that stand for services</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="36" y="24" width="300" height="200" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <path d="M37.5 56V32a6.5 6.5 0 0 1 6.5 -6.5H328a6.5 6.5 0 0 1 6.5 6.5V56Z" fill="#332a38"/>
+  <text x="48" y="48" font-size="17" text-anchor="start" fill="#f2f2f2">Terminal</text>
+  <text x="50" y="87" font-size="21" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="75.305" y="87" font-size="21" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pgrep -l cam</text>
+  <text x="50" y="129" font-size="21" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">801 nestcam</text>
+  <text x="50" y="171" font-size="21" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2415 camera-sync</text>
+  <rect x="371" y="140" width="18" height="22" rx="4" fill="#15803d" transform="rotate(0 380 210)"/>
+  <rect x="371" y="140" width="18" height="22" rx="4" fill="#15803d" transform="rotate(45 380 210)"/>
+  <rect x="371" y="140" width="18" height="22" rx="4" fill="#15803d" transform="rotate(90 380 210)"/>
+  <rect x="371" y="140" width="18" height="22" rx="4" fill="#15803d" transform="rotate(135 380 210)"/>
+  <rect x="371" y="140" width="18" height="22" rx="4" fill="#15803d" transform="rotate(180 380 210)"/>
+  <rect x="371" y="140" width="18" height="22" rx="4" fill="#15803d" transform="rotate(225 380 210)"/>
+  <rect x="371" y="140" width="18" height="22" rx="4" fill="#15803d" transform="rotate(270 380 210)"/>
+  <rect x="371" y="140" width="18" height="22" rx="4" fill="#15803d" transform="rotate(315 380 210)"/>
+  <circle cx="380" cy="210" r="56" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="361.3333333333333" y="191.33333333333334" width="37.333333333333336" height="37.333333333333336" rx="18.666666666666668" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="291" y="218" width="18" height="22" rx="4" fill="#b45309" transform="rotate(0 300 270)"/>
+  <rect x="291" y="218" width="18" height="22" rx="4" fill="#b45309" transform="rotate(45 300 270)"/>
+  <rect x="291" y="218" width="18" height="22" rx="4" fill="#b45309" transform="rotate(90 300 270)"/>
+  <rect x="291" y="218" width="18" height="22" rx="4" fill="#b45309" transform="rotate(135 300 270)"/>
+  <rect x="291" y="218" width="18" height="22" rx="4" fill="#b45309" transform="rotate(180 300 270)"/>
+  <rect x="291" y="218" width="18" height="22" rx="4" fill="#b45309" transform="rotate(225 300 270)"/>
+  <rect x="291" y="218" width="18" height="22" rx="4" fill="#b45309" transform="rotate(270 300 270)"/>
+  <rect x="291" y="218" width="18" height="22" rx="4" fill="#b45309" transform="rotate(315 300 270)"/>
+  <circle cx="300" cy="270" r="38" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="287.3333333333333" y="257.3333333333333" width="25.333333333333332" height="25.333333333333332" rx="12.666666666666666" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+</svg>
