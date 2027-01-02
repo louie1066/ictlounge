@@ -26,6 +26,16 @@ window.ArcheryArt = function (E) {
     }
     return true;
   };
+  // A phone that runs short of graphics memory can empty the pictures that are kept here. whole() looks at one solid dot in each of them, and
+  // A.check() draws them all again if one is empty. Without this the old frames would show through and smear.
+  let probe = null, looked = 0;
+  const whole = () => {
+    if (!probe) { const e = document.createElement("canvas"); e.width = 5; e.height = 1; probe = e.getContext("2d", { willReadFrequently: true }); }
+    const all = [[scene, 0.5, 0.9], [flat, 0.5, 0.9], [sheet, 0.5 / PEOPLE, 0.21], [butts[0], 0.5, 0.3], [butts[1], 0.5, 0.3]].filter((k) => k[0]); probe.clearRect(0, 0, 5, 1);
+    all.forEach((k, i) => probe.drawImage(k[0], Math.floor(k[0].width * k[1]), Math.floor(k[0].height * k[2]), 1, 1, i, 0, 1, 1));
+    const d = probe.getImageData(0, 0, 5, 1).data; return all.every((k, i) => d[i * 4 + 3] > 200);
+  };
+  A.check = (now) => { if (!flat || now - looked < 1000 && now >= looked) return; looked = now; if (!whole()) { sheet = null; if (mark) stamp(); A.reset(); } };
   const copy = () => { const e = document.createElement("canvas"); e.width = Math.round(W * D); e.height = Math.round(H * D); return e; };
   const ARROW = 0.74, REST = 0.33; A.PUSH = 0.38;   // ARROW: its length. REST: how far along the bow arm its tail is when the string is straight. PUSH: how far the string pushes it
   A.hand = (aim) => { const n = A.tilt(aim), r = REST + ARROW; return { x: (stand + (0.12 + r * Math.cos(n)) * near - CX) / near, y: GROUND + 1.41 + r * Math.sin(n) }; };   // where the tip is when it leaves the string
@@ -73,7 +83,7 @@ window.ArcheryArt = function (E) {
   const curve = (a, b, d, e, n) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [0, 1].map((j) => u * u * u * a[j] + 3 * u * u * t * b[j] + 3 * u * t * t * d[j] + t * t * t * e[j]); });
 
   // The ComputeLounge logo, on the roof of the grandstand. Plain letters stand in for it until it has loaded.
-  const LOGO = new Image(); let mark = null; LOGO.onload = () => { mark = document.createElement("canvas"); mark.width = 1320; mark.height = 330; mark.getContext("2d").drawImage(LOGO, 0, 0, 1320, 330); A.reset(); if (A.changed) A.changed(); }; LOGO.src = "../images/brand/computelounge-logo-dark.svg";
+  const LOGO = new Image(); let mark = null; const stamp = () => { mark = document.createElement("canvas"); mark.width = 1320; mark.height = 330; mark.getContext("2d").drawImage(LOGO, 0, 0, 1320, 330); }; LOGO.onload = () => { stamp(); A.reset(); if (A.changed) A.changed(); }; LOGO.src = "../images/brand/computelounge-logo-dark.svg";
   const logo = (g, x, y, w) => { if (mark && LOGO.naturalWidth) return g.drawImage(mark, x - w / 2, y - w / 8, w, w / 4); g.font = "800 " + w * 0.13 + FONT; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff"; g.fillText("ComputeLounge", x, y); };
 
   /* ---------- 3. The backdrop ---------- */
@@ -143,13 +153,14 @@ window.ArcheryArt = function (E) {
     const v = g.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.45, W / 2, H * 0.5, Math.hypot(W, H) * 0.62); v.addColorStop(0, "rgba(10,16,50,0)"); v.addColorStop(1, "rgba(10,16,50,.3)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
     return el;
   }
-  A.background = () => { c.drawImage(scale > 1.02 ? scene : flat, 0, 0, W, H); };
+  const under = () => { c.fillStyle = "#7fbdec"; c.fillRect(0, 0, W, hor); c.fillStyle = "#57a543"; c.fillRect(0, hor, W, H - hor); };   // plain sky and grass first, so an old frame can never show through
+  A.background = () => { under(); c.drawImage(scale > 1.02 ? scene : flat, 0, 0, W, H); };
   // While the player aims, nothing behind moves fast. The backdrop and the crowd are kept as one picture, drawn again 10 times a second.
   A.waiting = (t) => {
     if (!held || t - heldAt >= 0.1 || t < heldAt) {
       const real = c; held = held || copy(); heldAt = t; c = held.getContext("2d"); c.setTransform(D, 0, 0, D, 0, 0); c.drawImage(flat, 0, 0, W, H); A.crowd(t, "idle", 0); c = real;
     }
-    c.drawImage(held, 0, 0, W, H);
+    under(); c.drawImage(held, 0, 0, W, H);
   };
 
   /* ---------- 4. The crowd, flag and breeze ---------- */
