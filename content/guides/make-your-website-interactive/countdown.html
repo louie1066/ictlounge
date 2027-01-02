@@ -4,11 +4,11 @@
 <aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photos are missing, press <strong>Open ZIP</strong> and choose your last ZIP.</p></aside>
 <h2>Find the next garden day</h2>
 <ol class="sg-steps sg-steps--code" start="1">
-<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Under the line with <code>id="open-today"</code>, type another empty paragraph.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="75">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
-</span><span class="ln" data-n="76">&lt;p id="open-today"&gt;&lt;/p&gt;
-</span><mark class="ln" data-n="77">&lt;p id="countdown"&gt;&lt;/p&gt;
-</mark><span class="ln" data-n="78">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
-</span><span class="ln" data-n="79">&lt;footer&gt;&amp;copy; &lt;span id="year"&gt;&lt;/span&gt; Green Corner Garden&lt;/footer&gt;
+<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Under the line with <code>id="open-today"</code>, type another empty paragraph.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="76">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><span class="ln" data-n="77">&lt;p id="open-today"&gt;&lt;/p&gt;
+</span><mark class="ln" data-n="78">&lt;p id="countdown"&gt;&lt;/p&gt;
+</mark><span class="ln" data-n="79">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
+</span><span class="ln" data-n="80">&lt;footer&gt;&amp;copy; &lt;span id="year"&gt;&lt;/span&gt; Green Corner Garden&lt;/footer&gt;
 </span></code></pre></figure></li>
 <li data-n="2"><div class="sg-words"><p>Press the <strong>JavaScript</strong> tab. At the end, leave one empty line and type this code.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="78">  openToday.textContent = "Today is " + dayNames[today] + ". We are closed. See you on Saturday!";
 </span><span class="ln" data-n="79">}

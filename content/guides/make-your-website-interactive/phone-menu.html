@@ -4,19 +4,13 @@
 <aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor. If the photos are missing, press <strong>Open ZIP</strong> and choose your last ZIP.</p></aside>
 <h2>Make the menu</h2>
 <ol class="sg-steps sg-steps--code" start="1">
-<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Give the heading <strong>What we do</strong> an id.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="14">&lt;button type="button" id="more-button"&gt;Read more&lt;/button&gt;
-</span><span class="ln" data-n="15">&lt;p id="more-text" hidden&gt;We started in 2015 with one raised bed. Now we have twelve beds, a shed and a small pond.&lt;/p&gt;
-</span><mark class="ln" data-n="16">&lt;h2 id="what"&gt;What we do&lt;/h2&gt;
-</mark><span class="ln" data-n="17">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
-</span><span class="ln" data-n="18">&lt;div class="cards"&gt;
+<li data-n="1"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Give the heading <strong>What we do</strong> an id.</p><p class="sg-note">The heading <strong>Visit us</strong> already has one. It is <code>visit</code>.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="15">&lt;p id="more-text" hidden&gt;We started in 2015 with one raised bed. Now we have twelve beds, a shed and a small pond.&lt;/p&gt;
+</span><span class="ln" data-n="16">&lt;p&gt;&lt;a href="#visit"&gt;Plan your visit&lt;/a&gt;&lt;/p&gt;
+</span><mark class="ln" data-n="17">&lt;h2 id="what"&gt;What we do&lt;/h2&gt;
+</mark><span class="ln" data-n="18">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span><span class="ln" data-n="19">&lt;div class="cards"&gt;
 </span></code></pre></figure></li>
-<li data-n="2"><div class="sg-words"><p>Give the heading <strong>Visit us</strong> an id.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="31">&lt;/div&gt;
-</span><span class="ln" data-n="32">&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Community_garden"&gt;Read about community gardens&lt;/a&gt;&lt;/p&gt;
-</span><mark class="ln" data-n="33">&lt;h2 id="visit"&gt;Visit us&lt;/h2&gt;
-</mark><span class="ln" data-n="34">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
-</span><span class="ln" data-n="35">&lt;p&gt;&lt;a href="https://www.openstreetmap.org/"&gt;Find us on the map&lt;/a&gt;&lt;/p&gt;
-</span></code></pre></figure></li>
-<li data-n="3"><div class="sg-words"><p>Under the <code>&lt;h1&gt;</code> line, type a menu with two links.</p><p class="sg-note">You will add more links in the next sections.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="10">&lt;div class="page"&gt;
+<li data-n="2"><div class="sg-words"><p>Under the <code>&lt;h1&gt;</code> line, type a menu with two links.</p><p class="sg-note">You will add more links in the next sections.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="10">&lt;div class="page"&gt;
 </span><span class="ln" data-n="11">&lt;h1&gt;Green Corner Garden&lt;/h1&gt;
 </span><mark class="ln" data-n="12">&lt;nav id="menu"&gt;
 </mark><mark class="ln" data-n="13">  &lt;a href="#what"&gt;What we do&lt;/a&gt;
@@ -25,7 +19,7 @@
 </mark><span class="ln" data-n="16">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
 </span><span class="ln" data-n="17">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
 </span></code></pre></figure></li>
-<li data-n="4"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type a rule for the menu.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="56">  cursor: pointer;
+<li data-n="3"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type a rule for the menu.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="56">  cursor: pointer;
 </span><span class="ln" data-n="57">}
 </span><mark class="ln" data-n="58">#menu {
 </mark><mark class="ln" data-n="59">  display: flex;
@@ -35,24 +29,24 @@
 </mark><mark class="ln" data-n="63">  background-color: #c8e6c9;
 </mark><mark class="ln" data-n="64">}
 </mark></code></pre></figure></li>
-<li data-n="5"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/phone-menu-05-code.webp" alt="The CSS code box. Lines 58 to 64 are framed: #menu { display: flex; justify-content: center; gap: 20px; padding: 15px; background-color: #c8e6c9; }" width="440" height="251" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/phone-menu-05-page.webp" alt="The preview. A pale green menu under the heading bar with two links, What we do and Visit us." width="434" height="588" loading="lazy" decoding="async"></div></li>
-<li data-n="6"><div class="sg-words"><p>In the preview, click <strong>Visit us</strong>.</p><p class="sg-note">The page jumps to that heading.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/phone-menu-06.webp" alt="The preview. The page has moved down to the heading Visit us." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="4"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/phone-menu-04-code.webp" alt="The CSS code box. Lines 58 to 64 are framed: #menu { display: flex; justify-content: center; gap: 20px; padding: 15px; background-color: #c8e6c9; }" width="440" height="251" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/phone-menu-04-page.webp" alt="The preview. A pale green menu under the heading bar with two links, What we do and Visit us." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="5"><div class="sg-words"><p>In the preview, click <strong>Visit us</strong>.</p><p class="sg-note">The page jumps to that heading.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/phone-menu-05.webp" alt="The preview. The page has moved down to the heading Visit us." width="434" height="588" loading="lazy" decoding="async"></div></li>
 </ol>
 <h2>Fold it away on small screens</h2>
-<ol class="sg-steps sg-steps--code" start="7">
-<li data-n="7"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Above the <code>&lt;nav&gt;</code> line, type a button.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="10">&lt;div class="page"&gt;
+<ol class="sg-steps sg-steps--code" start="6">
+<li data-n="6"><div class="sg-words"><p>Press the <strong>HTML</strong> tab. Above the <code>&lt;nav&gt;</code> line, type a button.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="10">&lt;div class="page"&gt;
 </span><span class="ln" data-n="11">&lt;h1&gt;Green Corner Garden&lt;/h1&gt;
 </span><mark class="ln" data-n="12">&lt;button type="button" id="menu-button" aria-expanded="false"&gt;Menu&lt;/button&gt;
 </mark><span class="ln" data-n="13">&lt;nav id="menu"&gt;
 </span><span class="ln" data-n="14">  &lt;a href="#what"&gt;What we do&lt;/a&gt;
 </span></code></pre></figure></li>
-<li data-n="8"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type a rule that hides the button on wide screens.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="63">  background-color: #c8e6c9;
+<li data-n="7"><div class="sg-words"><p>Press the <strong>CSS</strong> tab. At the end, type a rule that hides the button on wide screens.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="63">  background-color: #c8e6c9;
 </span><span class="ln" data-n="64">}
 </span><mark class="ln" data-n="65">#menu-button {
 </mark><mark class="ln" data-n="66">  display: none;
 </mark><mark class="ln" data-n="67">}
 </mark></code></pre></figure></li>
-<li data-n="9"><div class="sg-words"><p>Under it, type the rules for small screens.</p><p class="sg-note">Your CSS now has two media queries. That is fine.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="66">  display: none;
+<li data-n="8"><div class="sg-words"><p>Under it, type the rules for small screens.</p><p class="sg-note">Your CSS now has two media queries. That is fine.</p></div><figure class="sg-code"><figcaption>CSS tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="66">  display: none;
 </span><span class="ln" data-n="67">}
 </span><mark class="ln" data-n="68">@media (max-width: 600px) {
 </mark><mark class="ln" data-n="69">  #menu-button {
@@ -69,11 +63,11 @@
 </mark><mark class="ln" data-n="80">  }
 </mark><mark class="ln" data-n="81">}
 </mark></code></pre></figure></li>
-<li data-n="10"><div class="sg-words"><p>Press <strong>Run</strong>.</p><p class="sg-note">If you still see the links, your preview is wider than 600 pixels. Drag the bar to the right.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/phone-menu-10-code.webp" alt="The CSS code box. Lines 65 to 80 are framed: #menu-button { … } More new lines are below." width="440" height="462" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/phone-menu-10-page.webp" alt="The preview. A wide green Menu button under the heading bar. The links are not on the page." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="9"><div class="sg-words"><p>Press <strong>Run</strong>.</p><p class="sg-note">If you still see the links, your preview is wider than 600 pixels. Drag the bar to the right.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/phone-menu-09-code.webp" alt="The CSS code box. Lines 65 to 80 are framed: #menu-button { … } More new lines are below." width="440" height="462" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/phone-menu-09-page.webp" alt="The preview. A wide green Menu button under the heading bar. The links are not on the page." width="434" height="588" loading="lazy" decoding="async"></div></li>
 </ol>
 <h2>Open and close it</h2>
-<ol class="sg-steps sg-steps--code" start="11">
-<li data-n="11"><div class="sg-words"><p>Press the <strong>JavaScript</strong> tab. At the end, leave one empty line and type this code.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="13">  }
+<ol class="sg-steps sg-steps--code" start="10">
+<li data-n="10"><div class="sg-words"><p>Press the <strong>JavaScript</strong> tab. At the end, leave one empty line and type this code.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="13">  }
 </span><span class="ln" data-n="14">});
 </span><mark class="ln" data-n="15"> 
 </mark><mark class="ln" data-n="16">// Phone menu
@@ -84,16 +78,16 @@
 </mark><mark class="ln" data-n="21">  menuButton.setAttribute("aria-expanded", isOpen);
 </mark><mark class="ln" data-n="22">});
 </mark></code></pre></figure></li>
-<li data-n="12"><div class="sg-words"><p>Press <strong>Run</strong> and click <strong>Menu</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/phone-menu-12-code.webp" alt="The JavaScript code box. Lines 15 to 22 are framed: // Phone menu … });" width="440" height="443" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/phone-menu-12-page.webp" alt="The preview. The menu is open under the Menu button. Its links are one under the other." width="434" height="588" loading="lazy" decoding="async"></div></li>
-<li data-n="13"><div class="sg-words"><p>At the end, type code that closes the menu when someone clicks a link.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="21">  menuButton.setAttribute("aria-expanded", isOpen);
+<li data-n="11"><div class="sg-words"><p>Press <strong>Run</strong> and click <strong>Menu</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/phone-menu-11-code.webp" alt="The JavaScript code box. Lines 15 to 22 are framed: // Phone menu … });" width="440" height="443" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/phone-menu-11-page.webp" alt="The preview. The menu is open under the Menu button. Its links are one under the other." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="12"><div class="sg-words"><p>At the end, type code that closes the menu when someone clicks a link.</p></div><figure class="sg-code"><figcaption>JavaScript tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="21">  menuButton.setAttribute("aria-expanded", isOpen);
 </span><span class="ln" data-n="22">});
 </span><mark class="ln" data-n="23">menu.addEventListener("click", function () {
 </mark><mark class="ln" data-n="24">  menu.classList.remove("open");
 </mark><mark class="ln" data-n="25">  menuButton.setAttribute("aria-expanded", false);
 </mark><mark class="ln" data-n="26">});
 </mark></code></pre></figure></li>
-<li data-n="14"><div class="sg-words"><p>Press <strong>Run</strong>. Click <strong>Menu</strong>, then <strong>Visit us</strong>. Scroll back up: the menu is closed.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/phone-menu-14-code.webp" alt="The JavaScript code box. Lines 23 to 26 are framed: menu.addEventListener(&quot;click&quot;, function () { menu.classList.remove(&quot;open&quot;); menuButton.setAttribute(&quot;aria-expanded&quot;, false); });" width="440" height="275" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/phone-menu-14-page.webp" alt="The preview. The page is at the heading Visit us." width="434" height="588" loading="lazy" decoding="async"></div></li>
-<li data-n="15"><div class="sg-words"><p>Drag the bar to the left to make the preview wide.</p><p class="sg-note">The button goes away and the links are in a row. To put the bar back in the middle, double-click it.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/phone-menu-15.webp" alt="The preview. The preview is wide. The links What we do and Visit us are side by side in the menu, and there is no Menu button." width="646" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="13"><div class="sg-words"><p>Press <strong>Run</strong>. Click <strong>Menu</strong>, then <strong>Visit us</strong>. Scroll back up: the menu is closed.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/make-your-website-interactive/phone-menu-13-code.webp" alt="The JavaScript code box. Lines 23 to 26 are framed: menu.addEventListener(&quot;click&quot;, function () { menu.classList.remove(&quot;open&quot;); menuButton.setAttribute(&quot;aria-expanded&quot;, false); });" width="440" height="275" loading="lazy" decoding="async"><img src="../images/guides/make-your-website-interactive/phone-menu-13-page.webp" alt="The preview. The page is at the heading Visit us." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="14"><div class="sg-words"><p>Drag the bar to the left to make the preview wide.</p><p class="sg-note">The button goes away and the links are in a row. To put the bar back in the middle, double-click it.</p></div><div class="sg-pic"><img src="../images/guides/make-your-website-interactive/phone-menu-14.webp" alt="The preview. The preview is wide. The links What we do and Visit us are side by side in the menu, and there is no Menu button." width="646" height="588" loading="lazy" decoding="async"></div></li>
 </ol>
 <h2>What the code does</h2>
 <ul><li><code>href="#visit"</code> is a link to the element with <code>id="visit"</code> on the same page.</li><li><code>#menu.open</code> in the CSS means: the menu, when it also has the class <code>open</code>. Your JavaScript adds and removes that class. The CSS does the rest.</li><li><code>classList.toggle("open")</code> adds the class if it is not there, and removes it if it is. It also answers <code>true</code> or <code>false</code>, so your code knows if the menu is open.</li><li><code>aria-expanded</code> tells screen readers if the menu is open. People who cannot see the page hear “Menu, collapsed” or “Menu, expanded”.</li></ul>

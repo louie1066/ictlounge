@@ -130,8 +130,7 @@ SECTIONS = [
      "view": (0, 0), "finish": [("tap", "#menu-button")],
      "steps": [
          ("h2", "Make the menu"),
-         step("Press the **HTML** tab. Give the heading **What we do** an id.", tab="html", sub=("<h2>What we do</h2>", '<h2 id="what">What we do</h2>')),
-         step("Give the heading **Visit us** an id.", sub=("<h2>Visit us</h2>", '<h2 id="visit">Visit us</h2>')),
+         step("Press the **HTML** tab. Give the heading **What we do** an id.", "The heading **Visit us** already has one. It is `visit`.", tab="html", sub=("<h2>What we do</h2>", '<h2 id="what">What we do</h2>')),
          step("Under the `<h1>` line, type a menu with two links.", "You will add more links in the next sections.", sub=("Green Corner Garden</h1>\n", 'Green Corner Garden</h1>\n<nav id="menu">\n  <a href="#what">What we do</a>\n  <a href="#visit">Visit us</a>\n</nav>\n')),
          step("Press the **CSS** tab. At the end, type a rule for the menu.", tab="css", sub=("$", "\n#menu {\n  display: flex;\n  justify-content: center;\n  gap: 20px;\n  padding: 15px;\n  background-color: #c8e6c9;\n}")),
          run("A pale green menu under the heading bar with two links, What we do and Visit us.", "#menu"),
