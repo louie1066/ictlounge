@@ -23,7 +23,7 @@ BLANK = {**base.states(), "js": "// JavaScript goes here"}
 GUIDE = {
     "id": "make-your-website-interactive", "title": "Make Your Website Interactive", "pdf": "Make_Your_Website_Interactive.pdf",
     "doc_title": "Make Your Website Interactive: a step-by-step JavaScript guide", "cover": "Add a menu, a photo gallery, a search box and more with JavaScript, one step at a time",
-    "for": "For anyone who knows a little HTML and CSS", "page_title": "Free JavaScript Guide: Interactive Website", "category": "web-design", "menu_blurb": "JavaScript for real web pages",
+    "for": "For anyone who knows a little HTML and CSS", "page_title": "Free JavaScript Guide", "category": "web-design", "menu_blurb": "JavaScript for real web pages",
     "level": "Intermediate", "cover_alt": "The HTML, CSS and JavaScript Editor with the garden website in its preview.",
     "image": "photo-gallery-finished.webp", "image_alt": "A web page with the heading Photos above a photo of a harvest basket, with Previous and Next buttons.",
     "intro": "Take a finished web page and bring it to life with JavaScript. You add a button, a phone menu, a photo gallery, a search box, a countdown and a form, one small step at a time.",
