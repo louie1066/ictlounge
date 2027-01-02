@@ -18,7 +18,7 @@
 @keyframes ar-tap { from { transform: scale(0.96); } to { transform: scale(1.05); } }
 .ar-foot { display: flex; align-items: center; justify-content: center; gap: 8px 18px; min-height: 34px; }
 .ar-foot .pk-note { min-height: 0; }
-.ar-wind { position: absolute; z-index: 2; left: 10px; top: 16px; display: grid; grid-template-columns: auto auto; align-items: center; justify-items: center; gap: 0 8px; padding: 6px 12px; border: 2px solid #fff; border-radius: 12px; background: rgba(20, 12, 60, 0.9); font-weight: 700; line-height: 1.15; pointer-events: none; transform-origin: 0 0; transition: transform 0.35s ease-in-out, left 0.35s ease-in-out; }
+.ar-wind { position: absolute; z-index: 2; left: var(--left, 10px); top: 16px; display: grid; grid-template-columns: auto auto; align-items: center; justify-items: center; gap: 0 8px; padding: 6px 12px; border: 2px solid #fff; border-radius: 12px; background: rgba(20, 12, 60, 0.9); font-weight: 700; line-height: 1.15; pointer-events: none; transform-origin: 0 0; transition: transform 0.35s ease-in-out, left 0.35s ease-in-out; }
 .ar-wind > span, .ar-wind small { grid-column: 1 / -1; font-size: 0.8rem; } .ar-wind b { font: 800 1.8rem/1 "Lounge Display", Verdana, sans-serif; color: var(--sun); }
 .ar-wind svg { width: 44px; height: 44px; fill: #7dfcff; }
 .ar-wind.is-big { left: 50%; transform: scale(1.7) translateX(-50%); }
@@ -63,10 +63,16 @@
 .bq-fish { position: absolute; left: -80px; width: clamp(38px, 5vw, 70px); opacity: 0.85; animation: bq-swim linear infinite; }
 .bq-fish svg { display: block; width: 100%; height: auto; }
 .bq-fish.is-back { animation-direction: reverse; } .bq-fish.is-back svg { transform: scaleX(-1); }
+.bq-shark { position: absolute; left: 50%; top: 76%; width: min(60vw, 680px); margin: calc(min(60vw, 680px) * -0.32) 0 0 calc(min(60vw, 680px) / -2); opacity: 0; animation: bq-shark 15s linear -3s infinite; }   /* it comes out of the distance, passes close by and goes */
+.bq-shark svg { display: block; width: 100%; height: auto; }
+.bq-tail { transform-box: fill-box; transform-origin: left; animation: bq-tail 0.9s ease-in-out infinite alternate; }
+@keyframes bq-shark { 0% { transform: translate(34vw, -20vh) scale(0.07); opacity: 0; } 14% { opacity: 0.35; } 40% { transform: translate(22vw, -12vh) scale(0.3); opacity: 0.65; } 72% { transform: translate(0, 0) scale(1); opacity: 0.97; } 88% { transform: translate(-46vw, 5vh) scale(1.35); opacity: 0.97; } 100% { transform: translate(-125vw, 10vh) scale(1.55); opacity: 0.9; } }
+@keyframes bq-tail { from { transform: skewY(-7deg) scaleX(0.9); } to { transform: skewY(7deg); } }
+@media (max-width: 600px) { .bq-shark { width: 100vw; margin: -32vw 0 0 -50vw; top: 81%; } .sl-game:has(.ar-end) .bq-shark { top: 15%; } }
 .bq-weed { transform-box: fill-box; transform-origin: bottom; animation: bq-weed 4s ease-in-out infinite alternate; }
 @media (max-width: 600px) { .bq-sea > svg { height: 110px; } }   /* lower on a phone, so the weeds and coral at the sides stay in view */
 @keyframes bq-rays { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
 @keyframes bq-bubble { to { transform: translate(18px, -112vh); } }
 @keyframes bq-swim { to { transform: translateX(calc(100vw + 160px)); } }
 @keyframes bq-weed { from { transform: skewX(-6deg); } to { transform: skewX(6deg); } }
-@media (prefers-reduced-motion: reduce) { .bq-rays, .bq-bubble, .bq-fish, .bq-weed { animation: none; } .bq-bubble, .bq-fish { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bq-rays, .bq-bubble, .bq-fish, .bq-weed, .bq-shark, .bq-tail { animation: none; } .bq-bubble, .bq-fish, .bq-shark { display: none; } }
