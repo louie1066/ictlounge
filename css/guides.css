@@ -8,6 +8,10 @@
 .lesson .lesson-card nav.credit-units.sg-menu { padding: 12px; }
 .lesson .lesson-card nav.credit-units.sg-menu ul li > *, .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { min-width: 2rem; min-height: 2rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
 .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { font-size: 1rem; }
+.lesson .lesson-card nav.credit-units.sg-menu .credit-arrow[hidden] { display: none; }
+.sg-menu button.credit-arrow { background: none; color: var(--accent-cyan); font-family: inherit; line-height: inherit; cursor: pointer; touch-action: manipulation; }
+.sg-menu button.credit-arrow.is-off { color: inherit; cursor: default; }
+@media (hover: hover) { .lesson .lesson-card nav.credit-units.sg-menu button.credit-arrow:not(.is-off):hover { background: var(--current-row); } }
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row a:hover, .lesson .lesson-card nav.credit-units.sg-menu .credit-row a:focus-visible { background: var(--current-row); color: var(--link); text-decoration: none; }
 .lesson .lesson-card nav.credit-units.sg-menu p { margin-top: 6px; font-size: 0.85rem; }
 /* A heading straight after the menu drops its own line, so there are not two lines together. */
