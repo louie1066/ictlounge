@@ -1,0 +1,154 @@
+<figure class="sg-hero"><img src="../images/guides/five-python-games/dice-duel-finished.webp" alt="The code of Dice Duel beside its output. The player has won." width="800" height="500"></figure>
+<h2>You will learn to</h2>
+<ul><li>Show words with <code>print</code> and ask questions with <code>input</code></li><li>Roll dice with <code>random</code></li><li>Repeat with <code>while</code> and choose with <code>if</code> and <code>else</code></li></ul>
+<p>Course lessons that match: <a href="../python-course/asking-for-input.html">Asking for Input</a>, <a href="../python-course/random-numbers.html">Random numbers</a>, <a href="../python-course/repeating-with-while.html">Repeating with while</a>.</p>
+<h2>Say hello</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Open the <a href="../tools/python-editor.html">Python Editor</a>. Click in the code box, press <code>Ctrl</code> and <code>A</code> together, then press <code>Delete</code>.</p><p class="sg-note">On a Mac, press <code>Cmd</code> and <code>A</code>. The box is now empty.</p></div></li>
+<li data-n="2"><div class="sg-words"><p>Type these two lines.</p><p class="sg-note"><code>print</code> shows words in the <strong>Output</strong> box. The words go inside quotation marks.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">print("DICE DUEL")
+</mark><mark class="ln" data-n="2">print("First to 20 points wins.")
+</mark></code></pre></figure></li>
+<li data-n="3"><div class="sg-words"><p>Ask for the player's name.</p><p class="sg-note"><code>input</code> asks a question and waits. The answer is kept in a <strong>variable</strong> called <code>name</code>. A variable is a named place to keep a value.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">print("DICE DUEL")
+</span><span class="ln" data-n="2">print("First to 20 points wins.")
+</span><mark class="ln" data-n="3">name = input("What is your name? ")
+</mark></code></pre></figure></li>
+<li data-n="4"><div class="sg-words"><p>Press <strong>Run</strong>. Click the box in the output, type your name and press <code>Enter</code>.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/dice-duel-04.webp" alt="The Output box. It says: DICE DUEL First to 20 points wins. What is your name? Ana" width="404" height="86" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Roll one die</h2>
+<ol class="sg-steps sg-steps--code" start="5">
+<li data-n="5"><div class="sg-words"><p>Above the first line, type <code>import random</code> and leave an empty line under it.</p><p class="sg-note"><code>random</code> is a set of tools for choosing things by chance. <code>import</code> brings it into your program.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">import random
+</mark><mark class="ln" data-n="2"> 
+</mark><span class="ln" data-n="3">print("DICE DUEL")
+</span><span class="ln" data-n="4">print("First to 20 points wins.")
+</span></code></pre></figure></li>
+<li data-n="6"><div class="sg-words"><p>At the end, make two scores.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="4">print("First to 20 points wins.")
+</span><span class="ln" data-n="5">name = input("What is your name? ")
+</span><mark class="ln" data-n="6">you = 0
+</mark><mark class="ln" data-n="7">robot = 0
+</mark></code></pre></figure></li>
+<li data-n="7"><div class="sg-words"><p>Leave an empty line. Then type the main loop.</p><p class="sg-note">The lines with four spaces are <strong>inside</strong> the loop. They repeat while both scores are less than 20.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="6">you = 0
+</span><span class="ln" data-n="7">robot = 0
+</span><mark class="ln" data-n="8"> 
+</mark><mark class="ln" data-n="9">while you &lt; 20 and robot &lt; 20:
+</mark><mark class="ln" data-n="10">    print()
+</mark><mark class="ln" data-n="11">    dice = input("Roll 1 or 2 dice? ")
+</mark><mark class="ln" data-n="12">    first = random.randint(1, 6)
+</mark><mark class="ln" data-n="13">    print("First die:", first)
+</mark><mark class="ln" data-n="14">    you = you + first
+</mark><mark class="ln" data-n="15">    print(name + ":", you, " Robot:", robot)
+</mark></code></pre></figure></li>
+<li data-n="8"><div class="sg-words"><p>Press <strong>Run</strong> and play until you reach 20.</p><p class="sg-note">You always roll one die for now, and the robot does not play yet.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/dice-duel-08.webp" alt="The Output box. It says: DICE DUEL First to 20 points wins. What is your name? Ana Roll 1 or 2 dice? 1 First die: 5 Ana: 5  Robot: 0 Roll 1 or 2 dice? 1 First die: 2 Ana: 7  Robot: 0 Roll 1 or 2 dice? 1 First die: 3 Ana: 10  Robot: 0 Roll 1 or 2 dice? " width="404" height="380" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Add the second die</h2>
+<ol class="sg-steps sg-steps--code" start="9">
+<li data-n="9"><div class="sg-words"><p>Under the line that rolls <code>first</code>, type this line. Keep the four spaces.</p><p class="sg-note">0 means that there is no second die.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="11">    dice = input("Roll 1 or 2 dice? ")
+</span><span class="ln" data-n="12">    first = random.randint(1, 6)
+</span><mark class="ln" data-n="13">    second = 0
+</mark><span class="ln" data-n="14">    print("First die:", first)
+</span><span class="ln" data-n="15">    you = you + first
+</span></code></pre></figure></li>
+<li data-n="10"><div class="sg-words"><p>Under the line that prints the first die, type these three lines.</p><p class="sg-note">Use two equals signs to <strong>compare</strong>. Use one to <strong>store</strong>. The lines inside the <code>if</code> have eight spaces.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="13">    second = 0
+</span><span class="ln" data-n="14">    print("First die:", first)
+</span><mark class="ln" data-n="15">    if dice == "2":
+</mark><mark class="ln" data-n="16">        second = random.randint(1, 6)
+</mark><mark class="ln" data-n="17">        print("Second die:", second)
+</mark><span class="ln" data-n="18">    you = you + first
+</span><span class="ln" data-n="19">    print(name + ":", you, " Robot:", robot)
+</span></code></pre></figure></li>
+<li data-n="11"><div class="sg-words"><p>Now add the risky rule. Replace the line <code>you = you + first</code> with these five lines.</p><p class="sg-note">To take away four spaces before <code>else</code>, hold <code>Shift</code> and press <code>Tab</code>.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="16">        second = random.randint(1, 6)
+</span><span class="ln" data-n="17">        print("Second die:", second)
+</span><mark class="ln" data-n="18">    if first == second:
+</mark><mark class="ln" data-n="19">        print("A double! You go back to 0.")
+</mark><mark class="ln" data-n="20">        you = 0
+</mark><mark class="ln" data-n="21">    else:
+</mark><mark class="ln" data-n="22">        you = you + first + second
+</mark><span class="ln" data-n="23">    print(name + ":", you, " Robot:", robot)
+</span></code></pre></figure></li>
+<li data-n="12"><div class="sg-words"><p>Press <strong>Run</strong>. Type <code>2</code> each time, until you roll a double.</p><p class="sg-note">Did you reach 20 first? Press <strong>Run</strong> and try again.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/dice-duel-12.webp" alt="The Output box. It says: DICE DUEL First to 20 points wins. … Second die: 2 A double! You go back to 0. Ana: 0  Robot: 0 Roll 1 or 2 dice? " width="404" height="464" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>The robot's turn</h2>
+<ol class="sg-steps sg-steps--code" start="13">
+<li data-n="13"><div class="sg-words"><p>Under the line <code>you = you + first + second</code>, leave an empty line and type the robot's dice.</p><p class="sg-note">Press <code>Shift</code> and <code>Tab</code> before you type <code>if you &lt; 20:</code>, because it has only four spaces. The robot plays only if you have not won yet. It rolls two dice while it has fewer than 14 points. After that it plays safe.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="21">    else:
+</span><span class="ln" data-n="22">        you = you + first + second
+</span><mark class="ln" data-n="23"> 
+</mark><mark class="ln" data-n="24">    if you &lt; 20:
+</mark><mark class="ln" data-n="25">        first = random.randint(1, 6)
+</mark><mark class="ln" data-n="26">        second = 0
+</mark><mark class="ln" data-n="27">        if robot &lt; 14:
+</mark><mark class="ln" data-n="28">            second = random.randint(1, 6)
+</mark><mark class="ln" data-n="29">        print("Robot rolled", first, "and", second)
+</mark><span class="ln" data-n="30">    print(name + ":", you, " Robot:", robot)
+</span></code></pre></figure></li>
+<li data-n="14"><div class="sg-words"><p>Under that, type the same rule for the robot.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="28">            second = random.randint(1, 6)
+</span><span class="ln" data-n="29">        print("Robot rolled", first, "and", second)
+</span><mark class="ln" data-n="30">        if first == second:
+</mark><mark class="ln" data-n="31">            print("A double! Robot goes back to 0.")
+</mark><mark class="ln" data-n="32">            robot = 0
+</mark><mark class="ln" data-n="33">        else:
+</mark><mark class="ln" data-n="34">            robot = robot + first + second
+</mark><span class="ln" data-n="35">    print(name + ":", you, " Robot:", robot)
+</span></code></pre></figure></li>
+</ol>
+<h2>Who won?</h2>
+<ol class="sg-steps sg-steps--code" start="15">
+<li data-n="15"><div class="sg-words"><p>At the very end, leave an empty line and type the last part. These lines start with <strong>no</strong> spaces, because they are not in the loop.</p><p class="sg-note"><code>&gt;=</code> means “more than or equal to”.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="34">            robot = robot + first + second
+</span><span class="ln" data-n="35">    print(name + ":", you, " Robot:", robot)
+</span><mark class="ln" data-n="36"> 
+</mark><mark class="ln" data-n="37">print()
+</mark><mark class="ln" data-n="38">if you &gt;= 20:
+</mark><mark class="ln" data-n="39">    print("You win,", name + "!")
+</mark><mark class="ln" data-n="40">else:
+</mark><mark class="ln" data-n="41">    print("Robot wins. Play again!")
+</mark></code></pre></figure></li>
+<li data-n="16"><div class="sg-words"><p>Press <strong>Run</strong> and play the whole game.</p><p class="sg-note">Think before you type. Is it worth rolling two dice when you have 18 points?</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/dice-duel-16.webp" alt="The Output box. It says: DICE DUEL First to 20 points wins. … Roll 1 or 2 dice? 2 First die: 4 Second die: 2 Ana: 21  Robot: 19 You win, Ana!" width="404" height="481" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>How it works</h2>
+<ul><li><code>random.randint(1, 6)</code> gives a whole number from 1 to 6, just like a real die.</li><li><code>while</code> repeats its lines as long as its condition is true. <code>and</code> means that <strong>both</strong> parts must be true.</li><li><code>input</code> always gives you text. That is why the code compares <code>dice</code> with <code>"2"</code>, in quotation marks, and not with the number 2.</li><li><code>you = you + first + second</code> means “take the old score, add the dice, and store the result as the new score”.</li><li><code>name + ":"</code> joins two pieces of text without a space between them. A comma in <code>print</code> puts a space there.</li></ul>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td><strong>IndentationError</strong></td><td>The spaces at the start of a line are wrong. Compare that line with the lines around it in the guide.</td></tr><tr><td>The second die never rolls</td><td>Type only <code>2</code> and press <code>Enter</code>. Check that the code says <code>"2"</code> with quotation marks.</td></tr><tr><td>The game never ends</td><td>The lines that change the scores must be inside the loop, with at least four spaces. Press <strong>Stop</strong> to end the program.</td></tr><tr><td><strong>NameError</strong></td><td>A name is spelled in two different ways. <code>Robot</code> and <code>robot</code> are not the same.</td></tr></tbody></table></div>
+<h2>Make it yours</h2>
+<ul><li>Make a longer game: change every <code>20</code> in the program to <code>30</code>.</li><li>Change <code>robot &lt; 14</code> to <code>robot &lt; 18</code>. Does the robot win more often, or less?</li><li>Use <code>random.randint(1, 8)</code> for dice with eight sides.</li></ul>
+<h2>The complete code</h2>
+<p>Is your game still not working? Compare your code with this, or <a href="../tools/python-editor.html#code=paW1wb3J0IHJhbmRvbQoKcHJpbnQoIkRJQ0UgRFVFTCIpCnByaW50KCJGaXJzdCB0byAyMCBwb2ludHMgd2lucy4iKQpuYW1lID0gaW5wdXQoIldoYXQgaXMgeW91ciBuYW1lPyAiKQp5b3UgPSAwCnJvYm90ID0gMAoKd2hpbGUgeW91IDwgMjAgYW5kIHJvYm90IDwgMjA6CiAgICBwcmludCgpCiAgICBkaWNlID0gaW5wdXQoIlJvbGwgMSBvciAyIGRpY2U_ICIpCiAgICBmaXJzdCA9IHJhbmRvbS5yYW5kaW50KDEsIDYpCiAgICBzZWNvbmQgPSAwCiAgICBwcmludCgiRmlyc3QgZGllOiIsIGZpcnN0KQogICAgaWYgZGljZSA9PSAiMiI6CiAgICAgICAgc2Vjb25kID0gcmFuZG9tLnJhbmRpbnQoMSwgNikKICAgICAgICBwcmludCgiU2Vjb25kIGRpZToiLCBzZWNvbmQpCiAgICBpZiBmaXJzdCA9PSBzZWNvbmQ6CiAgICAgICAgcHJpbnQoIkEgZG91YmxlISBZb3UgZ28gYmFjayB0byAwLiIpCiAgICAgICAgeW91ID0gMAogICAgZWxzZToKICAgICAgICB5b3UgPSB5b3UgKyBmaXJzdCArIHNlY29uZAoKICAgIGlmIHlvdSA8IDIwOgogICAgICAgIGZpcnN0ID0gcmFuZG9tLnJhbmRpbnQoMSwgNikKICAgICAgICBzZWNvbmQgPSAwCiAgICAgICAgaWYgcm9ib3QgPCAxNDoKICAgICAgICAgICAgc2Vjb25kID0gcmFuZG9tLnJhbmRpbnQoMSwgNikKICAgICAgICBwcmludCgiUm9ib3Qgcm9sbGVkIiwgZmlyc3QsICJhbmQiLCBzZWNvbmQpCiAgICAgICAgaWYgZmlyc3QgPT0gc2Vjb25kOgogICAgICAgICAgICBwcmludCgiQSBkb3VibGUhIFJvYm90IGdvZXMgYmFjayB0byAwLiIpCiAgICAgICAgICAgIHJvYm90ID0gMAogICAgICAgIGVsc2U6CiAgICAgICAgICAgIHJvYm90ID0gcm9ib3QgKyBmaXJzdCArIHNlY29uZAogICAgcHJpbnQobmFtZSArICI6IiwgeW91LCAiIFJvYm90OiIsIHJvYm90KQoKcHJpbnQoKQppZiB5b3UgPj0gMjA6CiAgICBwcmludCgiWW91IHdpbiwiLCBuYW1lICsgIiEiKQplbHNlOgogICAgcHJpbnQoIlJvYm90IHdpbnMuIFBsYXkgYWdhaW4hIik&amp;name=dice_duel.py">open the finished Dice Duel in the editor</a>. Download your own game first, because the link replaces the code in the box.</p>
+<figure class="sg-code"><figcaption>dice_duel.py</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">import random
+</span><span class="ln" data-n="2"> 
+</span><span class="ln" data-n="3">print("DICE DUEL")
+</span><span class="ln" data-n="4">print("First to 20 points wins.")
+</span><span class="ln" data-n="5">name = input("What is your name? ")
+</span><span class="ln" data-n="6">you = 0
+</span><span class="ln" data-n="7">robot = 0
+</span><span class="ln" data-n="8"> 
+</span><span class="ln" data-n="9">while you &lt; 20 and robot &lt; 20:
+</span><span class="ln" data-n="10">    print()
+</span><span class="ln" data-n="11">    dice = input("Roll 1 or 2 dice? ")
+</span><span class="ln" data-n="12">    first = random.randint(1, 6)
+</span><span class="ln" data-n="13">    second = 0
+</span><span class="ln" data-n="14">    print("First die:", first)
+</span><span class="ln" data-n="15">    if dice == "2":
+</span><span class="ln" data-n="16">        second = random.randint(1, 6)
+</span><span class="ln" data-n="17">        print("Second die:", second)
+</span><span class="ln" data-n="18">    if first == second:
+</span><span class="ln" data-n="19">        print("A double! You go back to 0.")
+</span><span class="ln" data-n="20">        you = 0
+</span><span class="ln" data-n="21">    else:
+</span><span class="ln" data-n="22">        you = you + first + second
+</span><span class="ln" data-n="23"> 
+</span><span class="ln" data-n="24">    if you &lt; 20:
+</span><span class="ln" data-n="25">        first = random.randint(1, 6)
+</span><span class="ln" data-n="26">        second = 0
+</span><span class="ln" data-n="27">        if robot &lt; 14:
+</span><span class="ln" data-n="28">            second = random.randint(1, 6)
+</span><span class="ln" data-n="29">        print("Robot rolled", first, "and", second)
+</span><span class="ln" data-n="30">        if first == second:
+</span><span class="ln" data-n="31">            print("A double! Robot goes back to 0.")
+</span><span class="ln" data-n="32">            robot = 0
+</span><span class="ln" data-n="33">        else:
+</span><span class="ln" data-n="34">            robot = robot + first + second
+</span><span class="ln" data-n="35">    print(name + ":", you, " Robot:", robot)
+</span><span class="ln" data-n="36"> 
+</span><span class="ln" data-n="37">print()
+</span><span class="ln" data-n="38">if you &gt;= 20:
+</span><span class="ln" data-n="39">    print("You win,", name + "!")
+</span><span class="ln" data-n="40">else:
+</span><span class="ln" data-n="41">    print("Robot wins. Play again!")
+</span></code></pre></figure>

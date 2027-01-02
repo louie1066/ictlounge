@@ -1,0 +1,333 @@
+<figure class="sg-hero"><img src="../images/guides/five-python-games/treasure-maze-finished.webp" alt="The code of Treasure Maze beside the game: a maze of green bushes with a blue turtle, red gems and a gold treasure." width="800" height="500"></figure>
+<h2>You will learn to</h2>
+<ul><li>Store a map in a list</li><li>Draw it with a loop inside a loop</li><li>Steer with the arrow keys and stop at walls</li></ul>
+<p>Course lessons that match: <a href="../python-course/what-is-a-list.html">What is a list?</a>, <a href="../python-course/grids-with-the-turtle.html">Grids with the turtle</a>, <a href="../python-course/parameters.html">Parameters: giving a procedure information</a>.</p>
+<h2>Draw the map</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Click in the code box, press <code>Ctrl</code> and <code>A</code> together, then press <code>Delete</code>.</p><p class="sg-note">Do you want to keep your last game? Press <strong>Download .py</strong> first.</p></div></li>
+<li data-n="2"><div class="sg-words"><p>Type the lines that make the screen.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">import turtle
+</mark><mark class="ln" data-n="2"> 
+</mark><mark class="ln" data-n="3">screen = turtle.Screen()
+</mark><mark class="ln" data-n="4">screen.bgcolor("palegreen")
+</mark><mark class="ln" data-n="5">screen.tracer(0)
+</mark></code></pre></figure></li>
+<li data-n="3"><div class="sg-words"><p>Leave an empty line and type the maze. <code>#</code> is a bush, a space is a path and <code>T</code> is the treasure.</p><p class="sg-note">Every row must have exactly 10 characters. There is a comma after every row except the last one.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="4">screen.bgcolor("palegreen")
+</span><span class="ln" data-n="5">screen.tracer(0)
+</span><mark class="ln" data-n="6"> 
+</mark><mark class="ln" data-n="7">maze = [
+</mark><mark class="ln" data-n="8">    "##########",
+</mark><mark class="ln" data-n="9">    "#   #    #",
+</mark><mark class="ln" data-n="10">    "# # # ## #",
+</mark><mark class="ln" data-n="11">    "# #   #  #",
+</mark><mark class="ln" data-n="12">    "# ##### ##",
+</mark><mark class="ln" data-n="13">    "#     #  #",
+</mark><mark class="ln" data-n="14">    "##### ## #",
+</mark><mark class="ln" data-n="15">    "#   #    #",
+</mark><mark class="ln" data-n="16">    "# #   ##T#",
+</mark><mark class="ln" data-n="17">    "##########"
+</mark><mark class="ln" data-n="18">]
+</mark></code></pre></figure></li>
+<li data-n="4"><div class="sg-words"><p>Leave an empty line and make a pen.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="17">    "##########"
+</span><span class="ln" data-n="18">]
+</span><mark class="ln" data-n="19"> 
+</mark><mark class="ln" data-n="20">pen = turtle.Turtle()
+</mark><mark class="ln" data-n="21">pen.hideturtle()
+</mark><mark class="ln" data-n="22">pen.penup()
+</mark></code></pre></figure></li>
+<li data-n="5"><div class="sg-words"><p>Type a function that sends a turtle to one square of the map.</p><p class="sg-note"><code>t</code> is the turtle, <code>c</code> is the column and <code>r</code> is the row. Each square is 40 wide. Square 0, 0 is at the top left.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="21">pen.hideturtle()
+</span><span class="ln" data-n="22">pen.penup()
+</span><mark class="ln" data-n="23"> 
+</mark><mark class="ln" data-n="24">def go_to_square(t, c, r):
+</mark><mark class="ln" data-n="25">    t.goto(c * 40 - 180, 180 - r * 40)
+</mark></code></pre></figure></li>
+<li data-n="6"><div class="sg-words"><p>Type a function that draws the maze. Then use it.</p><p class="sg-note"><code>range(10)</code> counts from 0 to 9. The loop inside the loop visits all 100 squares.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="24">def go_to_square(t, c, r):
+</span><span class="ln" data-n="25">    t.goto(c * 40 - 180, 180 - r * 40)
+</span><mark class="ln" data-n="26"> 
+</mark><mark class="ln" data-n="27">def draw_maze():
+</mark><mark class="ln" data-n="28">    pen.clear()
+</mark><mark class="ln" data-n="29">    for r in range(10):
+</mark><mark class="ln" data-n="30">        for c in range(10):
+</mark><mark class="ln" data-n="31">            go_to_square(pen, c, r)
+</mark><mark class="ln" data-n="32">            if maze[r][c] == "#":
+</mark><mark class="ln" data-n="33">                pen.dot(44, "darkgreen")
+</mark><mark class="ln" data-n="34">            if maze[r][c] == "T":
+</mark><mark class="ln" data-n="35">                pen.dot(32, "gold")
+</mark><mark class="ln" data-n="36"> 
+</mark><mark class="ln" data-n="37">draw_maze()
+</mark><mark class="ln" data-n="38">screen.update()
+</mark></code></pre></figure></li>
+<li data-n="7"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/treasure-maze-07.webp" alt="A maze of round dark green bushes on a light green background, with a gold treasure near the bottom right." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Add the hero</h2>
+<ol class="sg-steps sg-steps--code" start="8">
+<li data-n="8"><div class="sg-words"><p>Under <code>pen.penup()</code>, leave an empty line and make a second turtle.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="22">pen.penup()
+</span><span class="ln" data-n="23"> 
+</span><mark class="ln" data-n="24">hero = turtle.Turtle()
+</mark><mark class="ln" data-n="25">hero.shape("turtle")
+</mark><mark class="ln" data-n="26">hero.color("blue")
+</mark><mark class="ln" data-n="27">hero.penup()
+</mark><mark class="ln" data-n="28"> 
+</mark><span class="ln" data-n="29">def go_to_square(t, c, r):
+</span><span class="ln" data-n="30">    t.goto(c * 40 - 180, 180 - r * 40)
+</span></code></pre></figure></li>
+<li data-n="9"><div class="sg-words"><p>Under the <code>]</code> that ends the maze, type where the hero starts.</p><p class="sg-note"><code>col</code> is short for column. Column 1, row 1 is the first path square.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="17">    "##########"
+</span><span class="ln" data-n="18">]
+</span><mark class="ln" data-n="19">col = 1
+</mark><mark class="ln" data-n="20">row = 1
+</mark><span class="ln" data-n="21"> 
+</span><span class="ln" data-n="22">pen = turtle.Turtle()
+</span></code></pre></figure></li>
+<li data-n="10"><div class="sg-words"><p>Near the end, above <code>draw_maze()</code>, put the hero in its square.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="42">                pen.dot(32, "gold")
+</span><span class="ln" data-n="43"> 
+</span><mark class="ln" data-n="44">go_to_square(hero, col, row)
+</mark><span class="ln" data-n="45">draw_maze()
+</span><span class="ln" data-n="46">screen.update()
+</span></code></pre></figure></li>
+</ol>
+<h2>Move with the keys</h2>
+<ol class="sg-steps sg-steps--code" start="11">
+<li data-n="11"><div class="sg-words"><p>Above those last three lines, type the function that moves the hero.</p><p class="sg-note"><code>!=</code> means “is not equal to”. The code looks at the next square <strong>before</strong> the hero moves. If there is a bush, nothing happens.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="42">                pen.dot(32, "gold")
+</span><span class="ln" data-n="43"> 
+</span><mark class="ln" data-n="44">def move(across, down):
+</mark><mark class="ln" data-n="45">    global col, row
+</mark><mark class="ln" data-n="46">    if maze[row + down][col + across] != "#":
+</mark><mark class="ln" data-n="47">        col = col + across
+</mark><mark class="ln" data-n="48">        row = row + down
+</mark><mark class="ln" data-n="49">        go_to_square(hero, col, row)
+</mark><mark class="ln" data-n="50">        screen.update()
+</mark><mark class="ln" data-n="51"> 
+</mark><span class="ln" data-n="52">go_to_square(hero, col, row)
+</span><span class="ln" data-n="53">draw_maze()
+</span></code></pre></figure></li>
+<li data-n="12"><div class="sg-words"><p>Under it, type one function for left and one for right.</p><p class="sg-note"><code>setheading</code> turns the turtle: 0 is right, 90 is up, 180 is left and 270 is down.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="50">        screen.update()
+</span><span class="ln" data-n="51"> 
+</span><mark class="ln" data-n="52">def left():
+</mark><mark class="ln" data-n="53">    hero.setheading(180)
+</mark><mark class="ln" data-n="54">    move(-1, 0)
+</mark><mark class="ln" data-n="55"> 
+</mark><mark class="ln" data-n="56">def right():
+</mark><mark class="ln" data-n="57">    hero.setheading(0)
+</mark><mark class="ln" data-n="58">    move(1, 0)
+</mark><mark class="ln" data-n="59"> 
+</mark><span class="ln" data-n="60">go_to_square(hero, col, row)
+</span><span class="ln" data-n="61">draw_maze()
+</span></code></pre></figure></li>
+<li data-n="13"><div class="sg-words"><p>Then type the functions for up and down.</p><p class="sg-note">Row 0 is at the top, so going up makes the row number <strong>smaller</strong>.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="58">    move(1, 0)
+</span><span class="ln" data-n="59"> 
+</span><mark class="ln" data-n="60">def up():
+</mark><mark class="ln" data-n="61">    hero.setheading(90)
+</mark><mark class="ln" data-n="62">    move(0, -1)
+</mark><mark class="ln" data-n="63"> 
+</mark><mark class="ln" data-n="64">def down():
+</mark><mark class="ln" data-n="65">    hero.setheading(270)
+</mark><mark class="ln" data-n="66">    move(0, 1)
+</mark><mark class="ln" data-n="67"> 
+</mark><span class="ln" data-n="68">go_to_square(hero, col, row)
+</span><span class="ln" data-n="69">draw_maze()
+</span></code></pre></figure></li>
+<li data-n="14"><div class="sg-words"><p>At the very end, connect the functions to the keys.</p><p class="sg-note"><code>listen</code> tells the screen to wait for keys.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="69">draw_maze()
+</span><span class="ln" data-n="70">screen.update()
+</span><mark class="ln" data-n="71">screen.onkey(left, "Left")
+</mark><mark class="ln" data-n="72">screen.onkey(right, "Right")
+</mark><mark class="ln" data-n="73">screen.onkey(up, "Up")
+</mark><mark class="ln" data-n="74">screen.onkey(down, "Down")
+</mark><mark class="ln" data-n="75">screen.listen()
+</mark></code></pre></figure></li>
+<li data-n="15"><div class="sg-words"><p>Press <strong>Run</strong>. <strong>Click the drawing</strong>, then tap the arrow keys.</p><p class="sg-note">Try to walk into a bush. The hero stays where it is.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/treasure-maze-15.webp" alt="The blue turtle has walked a few squares into the maze." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Count the steps</h2>
+<ol class="sg-steps sg-steps--code" start="16">
+<li data-n="16"><div class="sg-words"><p>Under <code>row = 1</code>, make a step counter.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="19">col = 1
+</span><span class="ln" data-n="20">row = 1
+</span><mark class="ln" data-n="21">steps = 0
+</mark><span class="ln" data-n="22"> 
+</span><span class="ln" data-n="23">pen = turtle.Turtle()
+</span></code></pre></figure></li>
+<li data-n="17"><div class="sg-words"><p>Above <code>def move</code>, type a function that shows a message at the top.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="43">                pen.dot(32, "gold")
+</span><span class="ln" data-n="44"> 
+</span><mark class="ln" data-n="45">def show(message):
+</mark><mark class="ln" data-n="46">    pen.goto(0, 172)
+</mark><mark class="ln" data-n="47">    pen.color("white")
+</mark><mark class="ln" data-n="48">    pen.write(message, align="center", font=("Arial", 14, "bold"))
+</mark><mark class="ln" data-n="49">    screen.update()
+</mark><mark class="ln" data-n="50"> 
+</mark><span class="ln" data-n="51">def move(across, down):
+</span><span class="ln" data-n="52">    global col, row
+</span></code></pre></figure></li>
+<li data-n="18"><div class="sg-words"><p>In <code>move</code>, add <code>steps</code> to the <code>global</code> line.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="50"> 
+</span><span class="ln" data-n="51">def move(across, down):
+</span><mark class="ln" data-n="52">    global col, row, steps
+</mark><span class="ln" data-n="53">    if maze[row + down][col + across] != "#":
+</span><span class="ln" data-n="54">        col = col + across
+</span></code></pre></figure></li>
+<li data-n="19"><div class="sg-words"><p>Replace the line <code>screen.update()</code> at the end of <code>move</code> with these three lines.</p><p class="sg-note">They count the step, draw the maze again to wipe out the old message, and show the new one.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="55">        row = row + down
+</span><span class="ln" data-n="56">        go_to_square(hero, col, row)
+</span><mark class="ln" data-n="57">        steps = steps + 1
+</mark><mark class="ln" data-n="58">        draw_maze()
+</mark><mark class="ln" data-n="59">        show("Steps: " + str(steps))
+</mark><span class="ln" data-n="60"> 
+</span><span class="ln" data-n="61">def left():
+</span></code></pre></figure></li>
+<li data-n="20"><div class="sg-words"><p>Near the end, replace the last <code>screen.update()</code> with a message for the player.</p><p class="sg-note">The <code>show</code> function already updates the screen.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="77">go_to_square(hero, col, row)
+</span><span class="ln" data-n="78">draw_maze()
+</span><mark class="ln" data-n="79">show("Click the drawing, then use the arrow keys")
+</mark><span class="ln" data-n="80">screen.onkey(left, "Left")
+</span><span class="ln" data-n="81">screen.onkey(right, "Right")
+</span></code></pre></figure></li>
+<li data-n="21"><div class="sg-words"><p>Press <strong>Run</strong>, click the drawing and take a few steps.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/five-python-games/treasure-maze-21a.webp" alt="The maze with a message at the top: Click the drawing, then use the arrow keys." width="400" height="400" loading="lazy" decoding="async"><img src="../images/guides/five-python-games/treasure-maze-21b.webp" alt="The hero has moved and the message at the top counts the steps." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Collect the gems</h2>
+<ol class="sg-steps sg-steps--code" start="22">
+<li data-n="22"><div class="sg-words"><p>Under the <code>]</code> that ends the maze, type the places of three gems.</p><p class="sg-note">This is a list of lists. Each gem has a column and a row.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="17">    "##########"
+</span><span class="ln" data-n="18">]
+</span><mark class="ln" data-n="19">gems = [[1, 7], [4, 3], [8, 3]]
+</mark><span class="ln" data-n="20">col = 1
+</span><span class="ln" data-n="21">row = 1
+</span></code></pre></figure></li>
+<li data-n="23"><div class="sg-words"><p>In <code>draw_maze</code>, draw the gems. The <code>for</code> line has only four spaces, because it comes after both loops.</p><p class="sg-note"><code>gem[0]</code> is the first number, the column. <code>gem[1]</code> is the second number, the row.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="43">            if maze[r][c] == "T":
+</span><span class="ln" data-n="44">                pen.dot(32, "gold")
+</span><mark class="ln" data-n="45">    for gem in gems:
+</mark><mark class="ln" data-n="46">        go_to_square(pen, gem[0], gem[1])
+</mark><mark class="ln" data-n="47">        pen.dot(16, "red")
+</mark><span class="ln" data-n="48"> 
+</span><span class="ln" data-n="49">def show(message):
+</span></code></pre></figure></li>
+<li data-n="24"><div class="sg-words"><p>In <code>move</code>, type two lines under <code>steps = steps + 1</code>.</p><p class="sg-note">If there is a gem in this square, take it out of the list.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="60">        go_to_square(hero, col, row)
+</span><span class="ln" data-n="61">        steps = steps + 1
+</span><mark class="ln" data-n="62">        if [col, row] in gems:
+</mark><mark class="ln" data-n="63">            gems.remove([col, row])
+</mark><span class="ln" data-n="64">        draw_maze()
+</span><span class="ln" data-n="65">        show("Steps: " + str(steps))
+</span></code></pre></figure></li>
+</ol>
+<h2>Win the game</h2>
+<ol class="sg-steps sg-steps--code" start="25">
+<li data-n="25"><div class="sg-words"><p>Under <code>steps = 0</code>, type this line.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="21">row = 1
+</span><span class="ln" data-n="22">steps = 0
+</span><mark class="ln" data-n="23">playing = True
+</mark><span class="ln" data-n="24"> 
+</span><span class="ln" data-n="25">pen = turtle.Turtle()
+</span></code></pre></figure></li>
+<li data-n="26"><div class="sg-words"><p>In <code>move</code>, add <code>playing</code> to the <code>global</code> line and to the <code>if</code> line.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="55"> 
+</span><span class="ln" data-n="56">def move(across, down):
+</span><mark class="ln" data-n="57">    global col, row, steps, playing
+</mark><mark class="ln" data-n="58">    if playing and maze[row + down][col + across] != "#":
+</mark><span class="ln" data-n="59">        col = col + across
+</span><span class="ln" data-n="60">        row = row + down
+</span></code></pre></figure></li>
+<li data-n="27"><div class="sg-words"><p>Replace the <code>show</code> line in <code>move</code> with these five lines.</p><p class="sg-note"><code>len(gems)</code> is the number of gems left in the list. The treasure counts only when it is 0.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="64">            gems.remove([col, row])
+</span><span class="ln" data-n="65">        draw_maze()
+</span><mark class="ln" data-n="66">        if maze[row][col] == "T" and len(gems) == 0:
+</mark><mark class="ln" data-n="67">            playing = False
+</mark><mark class="ln" data-n="68">            show("You found the treasure in " + str(steps) + " steps!")
+</mark><mark class="ln" data-n="69">        else:
+</mark><mark class="ln" data-n="70">            show("Steps: " + str(steps) + "   Gems left: " + str(len(gems)))
+</mark><span class="ln" data-n="71"> 
+</span><span class="ln" data-n="72">def left():
+</span></code></pre></figure></li>
+<li data-n="28"><div class="sg-words"><p>Press <strong>Run</strong> and play the whole game.</p><p class="sg-note">The shortest way with all three gems is 38 steps. Can you find it?</p></div><div class="sg-pic sg-pair"><img src="../images/guides/five-python-games/treasure-maze-28a.webp" alt="The hero has one gem. The message shows the steps and says that two gems are left." width="400" height="400" loading="lazy" decoding="async"><img src="../images/guides/five-python-games/treasure-maze-28b.webp" alt="The hero is on the treasure. The message says how many steps it took." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>How it works</h2>
+<ul><li><code>maze</code> is a list of 10 rows. <code>maze[r][c]</code> is one character: row <code>r</code> first, then column <code>c</code>. Counting starts at 0.</li><li>A <strong>parameter</strong> is a value that you give to a function. <code>move(-1, 0)</code> means one square to the left. <code>move(0, 1)</code> means one square down.</li><li>All four key functions use <code>move</code>, so the rule about the bushes is written only once.</li><li>Turtles are drawn on top of pen marks. That is why the hero is never hidden behind a bush.</li><li>The bushes are 44 wide, a little wider than the squares, so that they touch each other.</li></ul>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The arrow keys do nothing</td><td>Click the drawing first. Then check that the last line is <code>screen.listen()</code>.</td></tr><tr><td><strong>IndexError</strong></td><td>One row of the maze is too short. Count the characters: each row needs 10.</td></tr><tr><td>The hero walks through the bushes</td><td>Check the <code>if</code> line in <code>move</code>. It needs <code>row + down</code> in the first brackets and <code>col + across</code> in the second.</td></tr><tr><td>Up and down are the wrong way round</td><td><code>up</code> needs <code>move(0, -1)</code> and <code>down</code> needs <code>move(0, 1)</code>.</td></tr><tr><td>The maze looks broken</td><td>Compare each row with the guide, also the spaces.</td></tr></tbody></table></div>
+<h2>Make it yours</h2>
+<ul><li>Design your own maze. Keep the bushes all the way round the edge, or the game can stop working.</li><li>Add a fourth gem. Choose a path square, not a bush.</li><li>Change the hero's colour, or its shape: <code>"arrow"</code>, <code>"circle"</code> or <code>"square"</code>.</li></ul>
+<h2>The complete code</h2>
+<p>Is your game still not working? Compare your code with this, or <a href="../tools/python-editor.html#code=paW1wb3J0IHR1cnRsZQoKc2NyZWVuID0gdHVydGxlLlNjcmVlbigpCnNjcmVlbi5iZ2NvbG9yKCJwYWxlZ3JlZW4iKQpzY3JlZW4udHJhY2VyKDApCgptYXplID0gWwogICAgIiMjIyMjIyMjIyMiLAogICAgIiMgICAjICAgICMiLAogICAgIiMgIyAjICMjICMiLAogICAgIiMgIyAgICMgICMiLAogICAgIiMgIyMjIyMgIyMiLAogICAgIiMgICAgICMgICMiLAogICAgIiMjIyMjICMjICMiLAogICAgIiMgICAjICAgICMiLAogICAgIiMgIyAgICMjVCMiLAogICAgIiMjIyMjIyMjIyMiCl0KZ2VtcyA9IFtbMSwgN10sIFs0LCAzXSwgWzgsIDNdXQpjb2wgPSAxCnJvdyA9IDEKc3RlcHMgPSAwCnBsYXlpbmcgPSBUcnVlCgpwZW4gPSB0dXJ0bGUuVHVydGxlKCkKcGVuLmhpZGV0dXJ0bGUoKQpwZW4ucGVudXAoKQoKaGVybyA9IHR1cnRsZS5UdXJ0bGUoKQpoZXJvLnNoYXBlKCJ0dXJ0bGUiKQpoZXJvLmNvbG9yKCJibHVlIikKaGVyby5wZW51cCgpCgpkZWYgZ29fdG9fc3F1YXJlKHQsIGMsIHIpOgogICAgdC5nb3RvKGMgKiA0MCAtIDE4MCwgMTgwIC0gciAqIDQwKQoKZGVmIGRyYXdfbWF6ZSgpOgogICAgcGVuLmNsZWFyKCkKICAgIGZvciByIGluIHJhbmdlKDEwKToKICAgICAgICBmb3IgYyBpbiByYW5nZSgxMCk6CiAgICAgICAgICAgIGdvX3RvX3NxdWFyZShwZW4sIGMsIHIpCiAgICAgICAgICAgIGlmIG1hemVbcl1bY10gPT0gIiMiOgogICAgICAgICAgICAgICAgcGVuLmRvdCg0NCwgImRhcmtncmVlbiIpCiAgICAgICAgICAgIGlmIG1hemVbcl1bY10gPT0gIlQiOgogICAgICAgICAgICAgICAgcGVuLmRvdCgzMiwgImdvbGQiKQogICAgZm9yIGdlbSBpbiBnZW1zOgogICAgICAgIGdvX3RvX3NxdWFyZShwZW4sIGdlbVswXSwgZ2VtWzFdKQogICAgICAgIHBlbi5kb3QoMTYsICJyZWQiKQoKZGVmIHNob3cobWVzc2FnZSk6CiAgICBwZW4uZ290bygwLCAxNzIpCiAgICBwZW4uY29sb3IoIndoaXRlIikKICAgIHBlbi53cml0ZShtZXNzYWdlLCBhbGlnbj0iY2VudGVyIiwgZm9udD0oIkFyaWFsIiwgMTQsICJib2xkIikpCiAgICBzY3JlZW4udXBkYXRlKCkKCmRlZiBtb3ZlKGFjcm9zcywgZG93bik6CiAgICBnbG9iYWwgY29sLCByb3csIHN0ZXBzLCBwbGF5aW5nCiAgICBpZiBwbGF5aW5nIGFuZCBtYXplW3JvdyArIGRvd25dW2NvbCArIGFjcm9zc10gIT0gIiMiOgogICAgICAgIGNvbCA9IGNvbCArIGFjcm9zcwogICAgICAgIHJvdyA9IHJvdyArIGRvd24KICAgICAgICBnb190b19zcXVhcmUoaGVybywgY29sLCByb3cpCiAgICAgICAgc3RlcHMgPSBzdGVwcyArIDEKICAgICAgICBpZiBbY29sLCByb3ddIGluIGdlbXM6CiAgICAgICAgICAgIGdlbXMucmVtb3ZlKFtjb2wsIHJvd10pCiAgICAgICAgZHJhd19tYXplKCkKICAgICAgICBpZiBtYXplW3Jvd11bY29sXSA9PSAiVCIgYW5kIGxlbihnZW1zKSA9PSAwOgogICAgICAgICAgICBwbGF5aW5nID0gRmFsc2UKICAgICAgICAgICAgc2hvdygiWW91IGZvdW5kIHRoZSB0cmVhc3VyZSBpbiAiICsgc3RyKHN0ZXBzKSArICIgc3RlcHMhIikKICAgICAgICBlbHNlOgogICAgICAgICAgICBzaG93KCJTdGVwczogIiArIHN0cihzdGVwcykgKyAiICAgR2VtcyBsZWZ0OiAiICsgc3RyKGxlbihnZW1zKSkpCgpkZWYgbGVmdCgpOgogICAgaGVyby5zZXRoZWFkaW5nKDE4MCkKICAgIG1vdmUoLTEsIDApCgpkZWYgcmlnaHQoKToKICAgIGhlcm8uc2V0aGVhZGluZygwKQogICAgbW92ZSgxLCAwKQoKZGVmIHVwKCk6CiAgICBoZXJvLnNldGhlYWRpbmcoOTApCiAgICBtb3ZlKDAsIC0xKQoKZGVmIGRvd24oKToKICAgIGhlcm8uc2V0aGVhZGluZygyNzApCiAgICBtb3ZlKDAsIDEpCgpnb190b19zcXVhcmUoaGVybywgY29sLCByb3cpCmRyYXdfbWF6ZSgpCnNob3coIkNsaWNrIHRoZSBkcmF3aW5nLCB0aGVuIHVzZSB0aGUgYXJyb3cga2V5cyIpCnNjcmVlbi5vbmtleShsZWZ0LCAiTGVmdCIpCnNjcmVlbi5vbmtleShyaWdodCwgIlJpZ2h0IikKc2NyZWVuLm9ua2V5KHVwLCAiVXAiKQpzY3JlZW4ub25rZXkoZG93biwgIkRvd24iKQpzY3JlZW4ubGlzdGVuKCk&amp;name=treasure_maze.py">open the finished Treasure Maze in the editor</a>. Download your own game first, because the link replaces the code in the box.</p>
+<figure class="sg-code"><figcaption>treasure_maze.py</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">import turtle
+</span><span class="ln" data-n="2"> 
+</span><span class="ln" data-n="3">screen = turtle.Screen()
+</span><span class="ln" data-n="4">screen.bgcolor("palegreen")
+</span><span class="ln" data-n="5">screen.tracer(0)
+</span><span class="ln" data-n="6"> 
+</span><span class="ln" data-n="7">maze = [
+</span><span class="ln" data-n="8">    "##########",
+</span><span class="ln" data-n="9">    "#   #    #",
+</span><span class="ln" data-n="10">    "# # # ## #",
+</span><span class="ln" data-n="11">    "# #   #  #",
+</span><span class="ln" data-n="12">    "# ##### ##",
+</span><span class="ln" data-n="13">    "#     #  #",
+</span><span class="ln" data-n="14">    "##### ## #",
+</span><span class="ln" data-n="15">    "#   #    #",
+</span><span class="ln" data-n="16">    "# #   ##T#",
+</span><span class="ln" data-n="17">    "##########"
+</span><span class="ln" data-n="18">]
+</span><span class="ln" data-n="19">gems = [[1, 7], [4, 3], [8, 3]]
+</span><span class="ln" data-n="20">col = 1
+</span><span class="ln" data-n="21">row = 1
+</span><span class="ln" data-n="22">steps = 0
+</span><span class="ln" data-n="23">playing = True
+</span><span class="ln" data-n="24"> 
+</span><span class="ln" data-n="25">pen = turtle.Turtle()
+</span><span class="ln" data-n="26">pen.hideturtle()
+</span><span class="ln" data-n="27">pen.penup()
+</span><span class="ln" data-n="28"> 
+</span><span class="ln" data-n="29">hero = turtle.Turtle()
+</span><span class="ln" data-n="30">hero.shape("turtle")
+</span><span class="ln" data-n="31">hero.color("blue")
+</span><span class="ln" data-n="32">hero.penup()
+</span><span class="ln" data-n="33"> 
+</span><span class="ln" data-n="34">def go_to_square(t, c, r):
+</span><span class="ln" data-n="35">    t.goto(c * 40 - 180, 180 - r * 40)
+</span><span class="ln" data-n="36"> 
+</span><span class="ln" data-n="37">def draw_maze():
+</span><span class="ln" data-n="38">    pen.clear()
+</span><span class="ln" data-n="39">    for r in range(10):
+</span><span class="ln" data-n="40">        for c in range(10):
+</span><span class="ln" data-n="41">            go_to_square(pen, c, r)
+</span><span class="ln" data-n="42">            if maze[r][c] == "#":
+</span><span class="ln" data-n="43">                pen.dot(44, "darkgreen")
+</span><span class="ln" data-n="44">            if maze[r][c] == "T":
+</span><span class="ln" data-n="45">                pen.dot(32, "gold")
+</span><span class="ln" data-n="46">    for gem in gems:
+</span><span class="ln" data-n="47">        go_to_square(pen, gem[0], gem[1])
+</span><span class="ln" data-n="48">        pen.dot(16, "red")
+</span><span class="ln" data-n="49"> 
+</span><span class="ln" data-n="50">def show(message):
+</span><span class="ln" data-n="51">    pen.goto(0, 172)
+</span><span class="ln" data-n="52">    pen.color("white")
+</span><span class="ln" data-n="53">    pen.write(message, align="center", font=("Arial", 14, "bold"))
+</span><span class="ln" data-n="54">    screen.update()
+</span><span class="ln" data-n="55"> 
+</span><span class="ln" data-n="56">def move(across, down):
+</span><span class="ln" data-n="57">    global col, row, steps, playing
+</span><span class="ln" data-n="58">    if playing and maze[row + down][col + across] != "#":
+</span><span class="ln" data-n="59">        col = col + across
+</span><span class="ln" data-n="60">        row = row + down
+</span><span class="ln" data-n="61">        go_to_square(hero, col, row)
+</span><span class="ln" data-n="62">        steps = steps + 1
+</span><span class="ln" data-n="63">        if [col, row] in gems:
+</span><span class="ln" data-n="64">            gems.remove([col, row])
+</span><span class="ln" data-n="65">        draw_maze()
+</span><span class="ln" data-n="66">        if maze[row][col] == "T" and len(gems) == 0:
+</span><span class="ln" data-n="67">            playing = False
+</span><span class="ln" data-n="68">            show("You found the treasure in " + str(steps) + " steps!")
+</span><span class="ln" data-n="69">        else:
+</span><span class="ln" data-n="70">            show("Steps: " + str(steps) + "   Gems left: " + str(len(gems)))
+</span><span class="ln" data-n="71"> 
+</span><span class="ln" data-n="72">def left():
+</span><span class="ln" data-n="73">    hero.setheading(180)
+</span><span class="ln" data-n="74">    move(-1, 0)
+</span><span class="ln" data-n="75"> 
+</span><span class="ln" data-n="76">def right():
+</span><span class="ln" data-n="77">    hero.setheading(0)
+</span><span class="ln" data-n="78">    move(1, 0)
+</span><span class="ln" data-n="79"> 
+</span><span class="ln" data-n="80">def up():
+</span><span class="ln" data-n="81">    hero.setheading(90)
+</span><span class="ln" data-n="82">    move(0, -1)
+</span><span class="ln" data-n="83"> 
+</span><span class="ln" data-n="84">def down():
+</span><span class="ln" data-n="85">    hero.setheading(270)
+</span><span class="ln" data-n="86">    move(0, 1)
+</span><span class="ln" data-n="87"> 
+</span><span class="ln" data-n="88">go_to_square(hero, col, row)
+</span><span class="ln" data-n="89">draw_maze()
+</span><span class="ln" data-n="90">show("Click the drawing, then use the arrow keys")
+</span><span class="ln" data-n="91">screen.onkey(left, "Left")
+</span><span class="ln" data-n="92">screen.onkey(right, "Right")
+</span><span class="ln" data-n="93">screen.onkey(up, "Up")
+</span><span class="ln" data-n="94">screen.onkey(down, "Down")
+</span><span class="ln" data-n="95">screen.listen()
+</span></code></pre></figure>
