@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The five fields of the cron line 30 6 * * 1-5</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <text x="320" y="50" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Five fields, then the command</text>
+  <text x="76" y="104" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">minute</text>
+  <rect x="20" y="124" width="112" height="100" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="76" y="188" font-size="40" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">30</text>
+  <text x="76" y="260" font-size="20" text-anchor="middle" fill="#1e293b">0 to 59</text>
+  <text x="198" y="104" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">hour</text>
+  <rect x="142" y="124" width="112" height="100" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="198" y="188" font-size="40" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">6</text>
+  <text x="198" y="260" font-size="20" text-anchor="middle" fill="#1e293b">0 to 23</text>
+  <text x="320" y="104" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">day</text>
+  <rect x="264" y="124" width="112" height="100" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="188" font-size="40" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">*</text>
+  <text x="320" y="260" font-size="20" text-anchor="middle" fill="#1e293b">of month</text>
+  <text x="442" y="104" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">month</text>
+  <rect x="386" y="124" width="112" height="100" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="442" y="188" font-size="40" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">*</text>
+  <text x="442" y="260" font-size="20" text-anchor="middle" fill="#1e293b">1 to 12</text>
+  <text x="564" y="104" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">weekday</text>
+  <rect x="508" y="124" width="112" height="100" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="564" y="188" font-size="40" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">1-5</text>
+  <text x="564" y="260" font-size="20" text-anchor="middle" fill="#1e293b">Mon to Fri</text>
+  <text x="320" y="318" font-size="24" text-anchor="middle" fill="#1e293b">then what to run:</text>
+  <rect x="60" y="334" width="520" height="56" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="74" y="368" font-size="24" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">/home/robin/bin/report.sh</text>
+  <rect x="40" y="412" width="560" height="52" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="447" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">06:30, from Monday to Friday</text>
+</svg>

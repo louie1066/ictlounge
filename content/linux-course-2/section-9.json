@@ -1,0 +1,1093 @@
+{
+ "lessons": [
+  {
+   "id": "pack-with-tar",
+   "title": "Pack with tar",
+   "summary": "Pack a folder into one file, look inside it and unpack it somewhere safe.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Many files in one",
+     "html": "<p>Sending a folder with hundreds of files is slow work. An <strong>archive</strong> is one file that holds many files and folders. The command <code>tar</code> makes and opens archives.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Archive",
+       "say": "One file that holds many files and folders.",
+       "eg": "photos.tar.gz"
+      },
+      {
+       "word": "Compress",
+       "say": "To write data in a shorter form, so that the file takes less space."
+      },
+      {
+       "word": "Extract",
+       "say": "To take the files out of an archive again. People also say unpack."
+      }
+     ],
+     "image": {
+      "src": "linux-course/tar-pack-unpack.svg",
+      "alt": "The folder sightings is packed with tar -czf into one archive file. The archive can be listed with -t and extracted with -x into the folder test.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "tar",
+       "say": "Makes, lists and opens archives"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Create, and name the file",
+     "html": "<p><code>tar</code> takes letters that say what to do. <code>-c</code> creates an archive, <code>-z</code> compresses it and <code>-f</code> says that the file name comes next. So <code>f</code> is the last letter.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ tar -c replaces a file without asking</strong><p><strong>What is lost:</strong> <code>tar -c</code> writes over a file that already has the archive name, and the old contents are gone for good.</p><p><strong>Do this first:</strong> check the name with <code>ls</code>, and always type the archive name straight after <code>-czf</code>.</p></div>",
+     "code": [
+      "tar -czf sightings.tar.gz sightings",
+      "ls -l"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>First the name of the new archive, then what goes in. The ending <code>.tar.gz</code> tells people that it is a compressed tar archive.</p>",
+     "cheat": [
+      {
+       "code": "tar -czf a.tar.gz folder",
+       "say": "Packs and compresses a folder"
+      },
+      {
+       "code": "-c",
+       "say": "Create a new archive"
+      },
+      {
+       "code": "-z",
+       "say": "Compress with gzip"
+      },
+      {
+       "code": "-f",
+       "say": "The next word is the file name"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What do the letters c, z and f mean in tar -czf?",
+     "options": [
+      "Create, compress, file name",
+      "Copy, zoom, folder",
+      "Create, zip up, fast",
+      "Check, compress, find"
+     ],
+     "answer": 0,
+     "explain": "c creates, z compresses with gzip and f names the archive file.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Look inside first",
+     "html": "<p><code>-t</code> lists what is in an archive. Nothing is taken out. <code>-v</code> makes <code>tar</code> show each name while it works.</p>",
+     "code": [
+      "tar -czvf photos.tar.gz photos",
+      "tar -tzf photos.tar.gz"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "tar -tzf a.tar.gz",
+       "say": "Lists what is in the archive"
+      },
+      {
+       "code": "-t",
+       "say": "List the names"
+      },
+      {
+       "code": "-v",
+       "say": "Show the names while working"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you list an archive before you extract it?",
+     "options": [
+      "To see what it will put on your disk",
+      "To make it smaller",
+      "To give it a new name",
+      "To ask for a password"
+     ],
+     "answer": 0,
+     "explain": "The list shows names and folders, so you know what will appear and what could be replaced.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Take the files out",
+     "html": "<p><code>-x</code> extracts. <code>-C folder</code> puts the files into that folder, which must already exist.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Extracting replaces files of the same name</strong><p><strong>What is lost:</strong> <code>tar</code> does not ask. A file with the same name and path is replaced by the old copy in the archive, and your newer changes are gone for good.</p><p><strong>Do this first:</strong> list the archive with <code>-t</code>, and extract into a new, empty folder with <code>-C</code>.</p></div>",
+     "code": [
+      "tar -xzf sightings.tar.gz -C test",
+      "ls test/sightings"
+     ],
+     "cmd": {
+      "start": "~/station",
+      "before": [
+       "tar -czf photos.tar.gz photos",
+       "tar -czf sightings.tar.gz sightings",
+       "mkdir test"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "tar -xzf a.tar.gz -C test",
+       "say": "Extracts into the folder test"
+      },
+      {
+       "code": "-x",
+       "say": "Extract"
+      },
+      {
+       "code": "-C folder",
+       "say": "Work in that folder"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will ls test show after this?",
+     "options": [
+      "sightings",
+      "sightings.tar.gz",
+      "january.csv march.csv",
+      "test"
+     ],
+     "answer": 0,
+     "explain": "The archive holds the folder sightings, so that folder appears inside test.",
+     "pos": 3,
+     "predict": true,
+     "code": [
+      "mkdir test",
+      "tar -xzf sightings.tar.gz -C test",
+      "ls test"
+     ],
+     "cmd": {
+      "start": "~/station",
+      "before": [
+       "tar -czf sightings.tar.gz sightings"
+      ]
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: pack the folder photos, list the archive, then extract it into test.",
+     "code": [
+      "tar [[-czf]] photos.tar.gz photos",
+      "tar [[-tzf]] photos.tar.gz",
+      "tar -xzf photos.tar.gz [[-C]] test"
+     ],
+     "extra": [
+      "-xzf",
+      "-v"
+     ],
+     "explain": "-c creates, -t lists, -x extracts, and -C chooses the folder."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: pack the sightings",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Pack the folder <code>sightings</code> into <strong>sightings.tar.gz</strong>, compressed.</li><li>List what is in the archive.</li><li>Make a new folder called <strong>test</strong>.</li><li>Extract the archive into <code>test</code>.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "archive_has",
+       "label": "The archive holds the sightings",
+       "fail": "Create sightings.tar.gz from the folder sightings with -czf.",
+       "path": "sightings.tar.gz",
+       "text": [
+        "sightings/january.csv",
+        "sightings/march.csv"
+       ]
+      },
+      {
+       "type": "typed",
+       "label": "Lists the archive",
+       "fail": "Use -t with -f and the archive name.",
+       "pattern": "^tar (-?[a-z]*t[a-z]*f|-t .*-f|--list .*-f) sightings\\.tar\\.gz$"
+      },
+      {
+       "type": "exists",
+       "label": "The files are extracted into test",
+       "fail": "Make the folder test, then extract with -x and -C test.",
+       "path": "test/sightings/march.csv"
+      }
+     ],
+     "solution": [
+      "tar -czf sightings.tar.gz sightings",
+      "tar -tzf sightings.tar.gz",
+      "mkdir test",
+      "tar -xzf sightings.tar.gz -C test"
+     ],
+     "hint": "c to create, t to list, x to extract. The file name follows f. -C goes with the folder at the end."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can pack a folder and open it again. Next, you compress single files and share with Windows and Mac users.</p>",
+     "remember": [
+      "<code>tar -czf</code> packs, <code>-tzf</code> lists and <code>-xzf</code> extracts.",
+      "<code>f</code> is the last letter, and the archive name follows it.",
+      "List first, then extract into a new folder: extracting replaces files without asking."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gzip-and-zip",
+   "title": "gzip and zip",
+   "summary": "Compress one file with gzip, and share a folder with anyone using zip.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "gzip works on one file",
+     "html": "<p><code>gzip</code> compresses a file and adds <code>.gz</code> to its name. The original file is <strong>replaced</strong>. With <code>-k</code> (keep), both stay.</p>",
+     "code": [
+      "gzip -k logs/monday.log",
+      "ls -l logs"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p><code>gzip</code> does not pack folders. For a folder, use <code>tar -czf</code>.</p>",
+     "cheat": [
+      {
+       "code": "gzip file",
+       "say": "Replaces the file with file.gz"
+      },
+      {
+       "code": "gzip -k file",
+       "say": "Makes file.gz and keeps the file"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Open it again",
+     "html": "<p><code>gunzip</code> turns <code>file.gz</code> back into <code>file</code>. The <code>.gz</code> file is then gone.</p>",
+     "code": [
+      "gzip logs/tuesday.log",
+      "ls logs",
+      "gunzip logs/tuesday.log.gz",
+      "ls logs"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>If a file with that name is already there, <code>gunzip</code> asks before it replaces it.</p>",
+     "cheat": [
+      {
+       "code": "gunzip file.gz",
+       "say": "Gets the original file back"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You run gzip notes.txt. Which files are in the folder after it?",
+     "options": [
+      "Only notes.txt.gz",
+      "notes.txt and notes.txt.gz",
+      "Only notes.txt, but smaller",
+      "Only notes.zip"
+     ],
+     "answer": 0,
+     "explain": "gzip replaces the file. Use gzip -k when you want to keep the original.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "gzip notes.txt",
+      "ls"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What shrinks and what does not",
+     "html": "<p>Text has many repeats, so large text files can shrink a lot. A photo such as a <code>.jpg</code> is already compressed, so it hardly gets smaller.</p>",
+     "image": {
+      "src": "linux-course/gzip-and-zip.svg",
+      "alt": "gzip turns one file into one smaller .gz file and removes the original. zip puts many files into one .zip file and keeps the originals.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "tar -czf photos.tar.gz photos",
+      "du -sh photos",
+      "ls -lh photos.tar.gz"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>Here <code>du -sh</code> shows the size of a folder and <code>ls -lh</code> the size of a file, in units such as K and M. The archive of photos is almost as big as the folder.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do the photos hardly shrink?",
+     "options": [
+      "JPG files are already compressed",
+      "Photos cannot go in an archive",
+      "gzip only works on folders",
+      "The disk is full"
+     ],
+     "answer": 0,
+     "explain": "Compressing twice gains very little.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "zip works everywhere",
+     "html": "<p>Windows and Mac computers open <strong>zip</strong> files without extra programs. <code>zip</code> keeps your original files. For a folder, add <code>-r</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Zip file",
+       "say": "A compressed archive that almost every computer can open.",
+       "eg": "reports.zip"
+      }
+     ],
+     "code": [
+      "zip -r reports.zip reports",
+      "unzip -l reports.zip"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p><code>unzip -l</code> lists the contents and <code>unzip reports.zip</code> extracts them. It asks before it replaces a file. On a real computer you may need to install both first (Section 11).</p>",
+     "cheat": [
+      {
+       "code": "zip -r a.zip folder",
+       "say": "Puts a folder into a zip file"
+      },
+      {
+       "code": "unzip -l a.zip",
+       "say": "Lists the files in a zip"
+      },
+      {
+       "code": "unzip a.zip",
+       "say": "Extracts a zip file"
+      },
+      {
+       "code": "zip",
+       "say": "Makes a zip file"
+      },
+      {
+       "code": "unzip",
+       "say": "Opens a zip file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A friend uses Windows and wants your reports folder. Which do you send?",
+     "options": [
+      "A zip file",
+      "A .gz of the folder",
+      "A link to the folder",
+      "The folder name in a message"
+     ],
+     "answer": 0,
+     "explain": "Windows opens zip files easily. gzip cannot pack a folder.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: zip a folder, list the zip, and unpack a .gz file.",
+     "code": [
+      "zip [[-r]] reports.zip reports",
+      "unzip [[-l]] reports.zip",
+      "[[gunzip]] logs/monday.log.gz"
+     ],
+     "extra": [
+      "-k",
+      "unzip"
+     ],
+     "explain": "-r takes the whole folder, -l only lists, and gunzip opens .gz files."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: pack for a friend",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Compress <code>logs/monday.log</code> and <strong>keep the original</strong>.</li><li>Make <strong>reports.zip</strong> from the folder <code>reports</code>, with the files in it.</li><li>List what is in the zip file.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "There is a compressed copy of monday.log",
+       "fail": "Use gzip on logs/monday.log.",
+       "path": "logs/monday.log.gz"
+      },
+      {
+       "type": "exists",
+       "label": "The original log is still there",
+       "fail": "Use -k so that gzip keeps the original.",
+       "path": "logs/monday.log",
+       "given": true
+      },
+      {
+       "type": "archive_has",
+       "label": "The zip holds the report",
+       "fail": "A folder needs zip -r, or only the empty folder goes in.",
+       "path": "reports.zip",
+       "text": "reports/draft.txt"
+      },
+      {
+       "type": "typed",
+       "label": "Lists the zip",
+       "fail": "Use unzip with -l.",
+       "pattern": "^unzip -l reports\\.zip$"
+      }
+     ],
+     "solution": [
+      "gzip -k logs/monday.log",
+      "zip -r reports.zip reports",
+      "unzip -l reports.zip"
+     ],
+     "hint": "gzip needs an option to keep the file. zip needs an option to go into folders."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can make files smaller and share them. Next, you find what fills a disk.</p>",
+     "remember": [
+      "<code>gzip</code> replaces the file. <code>gzip -k</code> keeps it.",
+      "<code>zip -r</code> packs a folder that Windows and Mac can open.",
+      "Text shrinks well. Photos hardly shrink."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "disk-space-and-links",
+   "title": "Disk Space and Links",
+   "summary": "Find what fills a disk, and make a shortcut to a file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How full is the disk?",
+     "html": "<p><code>df</code> (disk free) shows each disk and how much space is free. <code>-h</code> means human: sizes in G, M and K, which people can read quickly.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Disk space",
+       "say": "The room on a drive for files.",
+       "eg": "29G free"
+      }
+     ],
+     "code": [
+      "df",
+      "df -h"
+     ],
+     "after": "<p>Look at the line with <code>/</code> in the last column. That is the main disk. <code>Avail</code> is the free space.</p>",
+     "cheat": [
+      {
+       "code": "df -h",
+       "say": "Shows how full the disks are"
+      },
+      {
+       "code": "df",
+       "say": "Shows disk space in blocks of 1K"
+      },
+      {
+       "code": "-h",
+       "say": "Sizes in K, M and G"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How big is a folder?",
+     "html": "<p><code>du</code> (disk usage) shows how much room folders take. <code>-s</code> gives one total for each name, and <code>-h</code> shows the size in K, M or G.</p>",
+     "code": [
+      "du -h",
+      "du -s photos",
+      "du -sh photos"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>A small file can show 4.0K, because the disk gives room in blocks.</p>",
+     "cheat": [
+      {
+       "code": "du -h",
+       "say": "Sizes of all folders inside"
+      },
+      {
+       "code": "du -sh photos",
+       "say": "One total for photos"
+      },
+      {
+       "code": "du",
+       "say": "Shows the disk space that files use"
+      },
+      {
+       "code": "-s",
+       "say": "With du, one total only"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The biggest at the end",
+     "html": "<p>Send the list to <code>sort -h</code>. It understands K, M and G, so the biggest item comes last.</p>",
+     "code": [
+      "du -sh * | sort -h"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "du -sh * | sort -h",
+       "say": "Lists items by size, biggest last"
+      },
+      {
+       "code": "sort -h",
+       "say": "Sorts sizes such as 4K and 2M"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to know how much free space is left on the whole disk. Which do you use?",
+     "options": [
+      "df -h",
+      "du -sh",
+      "ls -lh",
+      "sort -h"
+     ],
+     "answer": 0,
+     "explain": "df looks at whole disks. du looks at folders and files.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "A shortcut: the symbolic link",
+     "html": "<p><code>ln -s</code> makes a <strong>symbolic link</strong>: a small file that holds the path to another file. First the real file, then the name of the link.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Symbolic link",
+       "say": "A shortcut that holds the path of another file or folder.",
+       "eg": "latest.log -> logs/wednesday.log"
+      }
+     ],
+     "image": {
+      "src": "linux-course/link-points-to-path.svg",
+      "alt": "The link latest.log points to the file logs/wednesday.log. If you delete the link, the file stays. If you delete the file, the link is broken.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "ln -s logs/wednesday.log latest.log",
+      "ls -l latest.log",
+      "head -n 2 latest.log"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>In the list, the arrow shows where the link goes. A relative path is read from the folder of the link.</p>",
+     "cheat": [
+      {
+       "code": "ln -s file link",
+       "say": "Makes a shortcut to a file"
+      },
+      {
+       "code": "ln",
+       "say": "Makes a link"
+      },
+      {
+       "code": "-s",
+       "say": "With ln, a symbolic link"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You delete the link latest.log with rm. What happens to wednesday.log?",
+     "options": [
+      "Nothing, the real file stays",
+      "It is deleted too",
+      "It is renamed latest.log",
+      "It becomes empty"
+     ],
+     "answer": 0,
+     "explain": "rm on a link removes only the shortcut.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What will cat show here?",
+     "options": [
+      "cat: latest.log: No such file or directory",
+      "The lines of wednesday.log",
+      "The words logs/wednesday.log",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "The link still points to the path, but nothing is there. It is a broken link.",
+     "pos": 2,
+     "predict": true,
+     "error_ok": true,
+     "code": [
+      "ln -s logs/wednesday.log latest.log",
+      "rm logs/wednesday.log",
+      "cat latest.log"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the size of photos as one total, free space, and a link.",
+     "code": [
+      "du [[-sh]] photos",
+      "df [[-h]]",
+      "ln [[-s]] logs/monday.log today.log"
+     ],
+     "extra": [
+      "-a",
+      "-r"
+     ],
+     "explain": "-s gives a total, -h shows K, M and G, and ln -s makes a symbolic link."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: space and a shortcut",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Show the free space of the disks, with sizes in K, M and G.</li><li>Show the size of every item in station, with the biggest last.</li><li>Make a link called <strong>latest.log</strong> in station that points to <code>logs/wednesday.log</code>.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Shows the free space",
+       "fail": "Use df with -h.",
+       "pattern": "^df (-[a-zA-Z]*h[a-zA-Z]*|--human-readable)( /)?$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the sizes in order",
+       "fail": "Use du -sh * and send it to sort -h with a pipe.",
+       "pattern": "^du (-sh|-hs|-s -h|-h -s) (\\./)?\\* ?\\| ?sort -h$"
+      },
+      {
+       "type": "link",
+       "label": "latest.log points to wednesday.log",
+       "fail": "Use ln -s: first the real file, then the name of the link.",
+       "path": "latest.log",
+       "to": "logs/wednesday.log"
+      }
+     ],
+     "solution": [
+      "df -h",
+      "du -sh * | sort -h",
+      "ln -s logs/wednesday.log latest.log"
+     ],
+     "hint": "df is for the disks, du for the items. The star means every name in the folder that does not start with a dot."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find the big things and make shortcuts. Time to use it all.</p>",
+     "remember": [
+      "<code>df -h</code> is for whole disks, <code>du -sh</code> is for folders.",
+      "<code>du -sh * | sort -h</code> puts the biggest last.",
+      "Deleting a link keeps the file. Deleting the file breaks the link."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-9-quiz-and-project",
+   "title": "Section 9 Quiz and Project",
+   "summary": "Check what you know, then make a backup that you have tested.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A backup you can trust",
+     "html": "<p>A <strong>backup</strong> is a spare copy that you keep in case the first one is lost. It counts only when you have unpacked it once and checked it.</p><p>Keep a real backup on another drive, too.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Backup",
+       "say": "A spare copy of files, kept in case the originals are lost.",
+       "eg": "backup.tar.gz"
+      }
+     ],
+     "image": {
+      "src": "linux-course/tested-backup.svg",
+      "alt": "Pack the folder station into backup.tar.gz, unpack it into the folder check, and compare with diff -r. No output means they are the same.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which letters list an archive without taking files out?",
+     "options": [
+      "tar -tzf",
+      "tar -xzf",
+      "tar -czf",
+      "tar -vzx"
+     ],
+     "answer": 0,
+     "explain": "t lists. x would extract and c would create.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What is left after gzip report.txt?",
+     "options": [
+      "report.txt.gz only",
+      "Both files",
+      "report.txt only",
+      "A folder called report"
+     ],
+     "answer": 0,
+     "explain": "gzip replaces the file, unless you use -k.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to send a folder to a Mac user. Which command makes the file?",
+     "options": [
+      "zip -r",
+      "gzip -k",
+      "du -sh",
+      "ln -s"
+     ],
+     "answer": 0,
+     "explain": "zip -r packs the whole folder, and Mac computers open it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does du -sh * show?",
+     "options": [
+      "The size of each item in the folder",
+      "The free space on each disk",
+      "The names of hidden files only",
+      "The links in the folder"
+     ],
+     "answer": 0,
+     "explain": "du measures items. df is the one for free space.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What will ls test show after these lines?",
+     "options": [
+      "logs",
+      "logs.tar",
+      "monday.log tuesday.log",
+      "test logs"
+     ],
+     "answer": 0,
+     "explain": "The archive holds the folder logs, so logs appears inside test.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "tar -cf logs.tar logs",
+      "mkdir test",
+      "tar -xf logs.tar -C test",
+      "ls test"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "In ls -l you see latest -> logs/monday.log. What does it mean?",
+     "options": [
+      "latest is a link to that file",
+      "latest is a copy of that file",
+      "latest was moved into logs",
+      "logs is a link to latest"
+     ],
+     "answer": 0,
+     "explain": "The arrow shows where a symbolic link points.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: list the backup, and extract it into check.",
+     "code": [
+      "tar [[-tzf]] backup.tar.gz",
+      "tar [[-xzf]] backup.tar.gz -C check"
+     ],
+     "extra": [
+      "-czf",
+      "-r"
+     ],
+     "explain": "t lists, x extracts."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the biggest folders last, and a folder packed for Windows.",
+     "code": [
+      "du -sh * | sort [[-h]]",
+      "zip [[-r]] photos.zip photos"
+     ],
+     "extra": [
+      "-l",
+      "-k"
+     ],
+     "explain": "sort -h reads the units, and zip -r takes the whole folder."
+    },
+    {
+     "type": "code",
+     "title": "Project: test the backup",
+     "html": "<p>Mei asks for a backup of the station that you know works. You start in your home folder, <code>~</code>.</p><ol><li>Pack the folder <code>station</code> into <strong>backup.tar.gz</strong>.</li><li>Make a folder <strong>check</strong> and extract the backup into it.</li><li>Prove that <code>station</code> and <code>check/station</code> are the same, with <code>diff</code> and the option for folders. No output means no difference.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "archive_has",
+       "label": "The backup holds the station",
+       "fail": "Create backup.tar.gz from the folder station.",
+       "path": "backup.tar.gz",
+       "text": "station/readme.txt"
+      },
+      {
+       "type": "same_as",
+       "label": "The unpacked copy is the same",
+       "fail": "Extract into check with -C check.",
+       "path": "check/station",
+       "to": "station"
+      },
+      {
+       "type": "typed",
+       "label": "Compares the two folders",
+       "fail": "Use diff -r with the two folder names.",
+       "pattern": "^diff (-[rq]+ )+(station/? check/station/?|check/station/? station/?)$"
+      }
+     ],
+     "solution": [
+      "tar -czf backup.tar.gz station",
+      "mkdir check",
+      "tar -xzf backup.tar.gz -C check",
+      "diff -r station check/station"
+     ],
+     "hint": "Create, make the folder, extract with -C, then compare with diff -r.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done, Robin",
+     "html": "<p>Your backup works, because you tested it. One job is left: the Intermediate Challenge, a real request from a researcher.</p>"
+    }
+   ]
+  },
+  {
+   "id": "intermediate-challenge-the-data-request",
+   "title": "Intermediate Challenge: The Data Request",
+   "summary": "Use find, text tools, permissions and archives together to answer a real request.",
+   "certificate": true,
+   "certificate_text": "and answered a researcher's data request with Linux commands.",
+   "certificate_note": "This is a certificate of Compute Lounge. It is not an exam certificate.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "An email arrives",
+     "html": "<p>Mei forwards this message to you.</p><blockquote><p><strong>From:</strong> Dr Lee, sea bird researcher<br><strong>Subject:</strong> Puffin counts</p><p>Hello, please send me every puffin row from your three sightings files, and the total number of puffins. Please make sure that only you can change the files. Thank you.</p></blockquote><p>You have the tools for every part of it. Read the whole request first, then plan.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Plan before you type",
+     "html": "<p>Write the order on paper. A good order is:</p><ol><li>Make a folder for the answer.</li><li>Find the puffin rows and save them.</li><li>Add up the total and save it.</li><li>Set the permissions.</li><li>Pack the folder and look inside.</li></ol><p>Check after each step with <code>ls</code> or <code>cat</code>. A mistake is easier to find early.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job must be done before you add up the total?",
+     "options": [
+      "Save the puffin rows in a file",
+      "Pack the folder with tar",
+      "Set the permissions",
+      "Delete the csv files"
+     ],
+     "answer": 0,
+     "explain": "The total is made from the puffin rows, so you need them first.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which tool finds all rows that contain the word puffin?",
+     "options": [
+      "grep",
+      "chmod",
+      "du",
+      "gzip"
+     ],
+     "answer": 0,
+     "explain": "grep searches the lines of files.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this command print?",
+     "options": [
+      "The sum of the third column",
+      "The number of rows",
+      "The names of the birds",
+      "The biggest count only"
+     ],
+     "answer": 0,
+     "explain": "-F, splits each line at the commas, and the program adds up $3.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "awk -F, '{s += $3} END {print s}' sightings/march.csv"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which letters pack the folder request into one compressed file?",
+     "options": [
+      "tar -czf",
+      "tar -tzf",
+      "tar -xzf",
+      "gzip -k"
+     ],
+     "answer": 0,
+     "explain": "c creates the archive. gzip cannot pack a folder.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: save two columns of a file in out.csv, then list the names in an archive.",
+     "code": [
+      "cut -d, -f2,3 sightings/march.csv > [[out.csv]]",
+      "tar [[-tzf]] request.tar.gz"
+     ],
+     "extra": [
+      "in.csv",
+      "-xzf"
+     ],
+     "explain": "The sign > writes the output into the file you name. -t lists an archive."
+    },
+    {
+     "type": "code",
+     "title": "Challenge: the data request",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Make the folder <strong>request</strong>.</li><li>Put every row about puffins from the three files in <code>sightings</code> into <code>request/puffins.csv</code>, <strong>without</strong> the file names.</li><li>Put the total number of puffins, and only that number, in <code>request/total.txt</code>.</li><li>Folder <code>request</code>: you may do all, the group may read and go in, others nothing. The two files: you read and write, the group reads, others nothing.</li><li>Pack the folder <code>request</code> as <strong>request.tar.gz</strong>.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "Has the January puffin rows",
+       "fail": "Collect the puffin lines of all three files into puffins.csv.",
+       "path": "request/puffins.csv",
+       "text": [
+        "2027-01-04,puffin,12,Mei",
+        "2027-01-15,puffin,8,Mei"
+       ]
+      },
+      {
+       "type": "file_has",
+       "label": "Has the March puffin row",
+       "fail": "Use all three files, for example with *.csv.",
+       "path": "request/puffins.csv",
+       "text": "2027-03-02,puffin,40,Mei"
+      },
+      {
+       "type": "file_has",
+       "label": "Has both February puffin rows",
+       "fail": "Use all three files.",
+       "path": "request/puffins.csv",
+       "text": [
+        "2027-02-03,puffin,15,Ana",
+        "2027-02-25,puffin,18,Ana"
+       ]
+      },
+      {
+       "type": "file_lacks",
+       "label": "No file names and no other birds",
+       "fail": "Join the files with cat before you search, so that no file names appear.",
+       "path": "request/puffins.csv",
+       "text": [
+        ".csv:",
+        "gull",
+        "tern",
+        "seal"
+       ]
+      },
+      {
+       "type": "file_is",
+       "label": "total.txt has the total",
+       "fail": "Add up the third column of puffins.csv with awk and save it.",
+       "path": "request/total.txt",
+       "text": "93"
+      },
+      {
+       "type": "mode",
+       "label": "The folder has the right permissions",
+       "fail": "Owner: all. Group: read and go in. Others: nothing.",
+       "path": "request",
+       "is": "750"
+      },
+      {
+       "type": "mode",
+       "label": "puffins.csv has the right permissions",
+       "fail": "Owner: read and write. Group: read. Others: nothing.",
+       "path": "request/puffins.csv",
+       "is": "640"
+      },
+      {
+       "type": "mode",
+       "label": "total.txt has the right permissions",
+       "fail": "Owner: read and write. Group: read. Others: nothing.",
+       "path": "request/total.txt",
+       "is": "640"
+      },
+      {
+       "type": "archive_has",
+       "label": "The archive holds both files",
+       "fail": "Pack the folder request with tar -czf.",
+       "path": "request.tar.gz",
+       "text": [
+        "request/puffins.csv",
+        "request/total.txt"
+       ]
+      }
+     ],
+     "solution": [
+      "mkdir request",
+      "cat sightings/*.csv | grep puffin > request/puffins.csv",
+      "awk -F, '{s += $3} END {print s}' request/puffins.csv > request/total.txt",
+      "chmod 750 request",
+      "chmod 640 request/*",
+      "tar -czf request.tar.gz request"
+     ],
+     "hint": "Join the three files with cat, then pipe to grep. awk with -F, adds the third column. Use 750 for the folder and 640 for the files.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Congratulations, Robin!",
+     "html": "<p>You finished <strong>Linux Intermediate</strong>. You can find files, search and change text, set permissions and make backups that work. That is real work, and you did it by typing.</p><p>You can now claim your certificate below.</p><p>Next is <strong>Linux Advanced</strong>: running programs, installing software, networks and shell scripts.</p>",
+     "remember": [
+      "Read the whole job, then plan the order before you type.",
+      "Check each step before the next one.",
+      "Give only the rights that are needed, and test what you pack."
+     ]
+    }
+   ]
+  }
+ ]
+}

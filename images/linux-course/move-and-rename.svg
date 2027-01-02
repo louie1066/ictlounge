@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>mv renames a file, or moves it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="20" y="20" width="600" height="190" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="56" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700">Rename: same folder, new name</text>
+  <path d="M110 80H153.2L170 96.8V154H110Z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M153.2 80V96.8H170" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M119 107H161" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M119 121H161" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M119 134H161" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M470 80H513.2L530 96.8V154H470Z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M513.2 80V96.8H530" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M479 107H521" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M479 121H521" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M479 134H521" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M215 118H425" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="140" y="188" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">draft.txt</text>
+  <text x="500" y="188" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">final.txt</text>
+  <rect x="20" y="230" width="600" height="230" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="268" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700">Move: new folder</text>
+  <path d="M60 410V294Q60 290 64 290H124.8L139.2 301H236Q240 301 240 305V410Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M400 410V294Q400 290 404 290H464.8L479.2 301H576Q580 301 580 305V410Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120 320H158.88L174 335.12V390H120Z" fill="#ffffff" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+  <path d="M158.88 320V335.12H174" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+  <path d="M466 320H504.88L520 335.12V390H466Z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M504.88 320V335.12H520" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M475 345H511" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M475 358H511" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M475 371H511" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M265 355H375" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a15803d)"/>
+  <text x="150" y="440" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">old notes</text>
+  <text x="490" y="440" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">reports</text>
+</svg>

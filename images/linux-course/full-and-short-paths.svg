@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A full path and a short path to the same folder</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <path d="M240 90V20Q240 16 244 16H297.6L310.4 27H396Q400 27 400 31V90Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="320.0" y="67.86" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">station</text>
+  <path d="M50 234V164Q50 160 54 160H114.8L129.2 171H226Q230 171 230 175V234Z" fill="#dcfce7" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="140.0" y="211.86" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">reports</text>
+  <path d="M410 234V164Q410 160 414 160H474.8L489.2 171H586Q590 171 590 175V234Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="500.0" y="211.86" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">sightings</text>
+  <path d="M320 90V125M140 125H500M140 125V160M500 125V160" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="140" y="266" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700">you are here</text>
+  <text x="500" y="266" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700">you want this</text>
+  <rect x="20" y="286" width="600" height="82" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="316" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Full path: starts at /</text>
+  <text x="320" y="350" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">/home/robin/station/sightings</text>
+  <rect x="20" y="382" width="600" height="82" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="412" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Short path: starts where you are</text>
+  <text x="320" y="446" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">../sightings</text>
+</svg>

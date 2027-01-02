@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>tar packs a folder into one archive, lists it and extracts it into another folder</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <path d="M30 180V64Q30 60 34 60H91.19999999999999L104.8 71H196Q200 71 200 75V180Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="115.0" y="134.14" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">sightings</text>
+  <path d="M215 125H385" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="300" y="105" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">tar -czf</text>
+  <rect x="400" y="50" width="210" height="140" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="505" y="112" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">sightings</text>
+  <text x="505" y="146" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">.tar.gz</text>
+  <path d="M505 198V296" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="490" y="255" font-size="22" text-anchor="end" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">tar -xzf -C test</text>
+  <path d="M400 446V310Q400 306 404 306H475.6L492.4 317H606Q610 317 610 321V446Z" fill="#dcfce7" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="505.0" y="391.58" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">test</text>
+  <rect x="30" y="270" width="250" height="150" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="155" y="310" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">tar -tzf</text>
+  <text x="155" y="352" font-size="22" text-anchor="middle" fill="#1e293b">lists the names,</text>
+  <text x="155" y="386" font-size="22" text-anchor="middle" fill="#1e293b">takes nothing out</text>
+</svg>

@@ -1,0 +1,86 @@
+{
+ "title": "Linux Intermediate: Search, Connect and Protect",
+ "page_title": "Linux Intermediate: Free Course on grep, Pipes and chmod",
+ "intro": "Work faster with Linux. Handle many files with one line, search and sort their words, join commands together, and decide who may open what. You practise everything in a safe terminal on the page.",
+ "description": "Free intermediate Linux course: wildcards, find, grep, pipes, sed and awk, permissions, users, sudo and tar backups, practised in your browser.",
+ "level": "Intermediate",
+ "teaches": "The Linux command line (Bash on Ubuntu): wildcards and find, grep, redirection and pipes, cut, sort, uniq, tr, sed and awk, permissions, users and groups, sudo, archives, disk space and backups",
+ "before": "Do <a href=\"../linux-course/index.html\">Linux Basic</a> first, or be able to move between folders and copy, move and delete files by typing. For ages 12 and up, and for adults.",
+ "device_note": "Best with a keyboard, on a computer or tablet. It works on a phone too.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea. Click <strong>Try it</strong> to run the examples yourself.",
+  "<strong>Type:</strong> each task gives you a practice computer with its own files. <strong>Submit</strong> checks your work and tells you what to fix.",
+  "<strong>One story:</strong> you are still Robin, the computer helper at Puffin Point, a made-up wildlife station. Now you find things fast and keep them safe.",
+  "<strong>Safe:</strong> the practice computer lives only on this page. It copies the most useful parts of Ubuntu, a popular version of Linux, not everything.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the task. For more room, open the task in the <a href=\"../tools/linux-terminal.html\">Linux Terminal</a>.",
+  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Start again</strong> gives you a fresh practice computer.",
+  "<strong>Certificate:</strong> finish the last section of this course to claim it."
+ ],
+ "trademark": "Linux is a registered trademark of Linus Torvalds. Ubuntu is a registered trademark of Canonical Ltd. This course is not made or endorsed by either of them.",
+ "next_course": {
+  "href": "../linux-course-3/index.html",
+  "label": "Next: Linux Advanced"
+ },
+ "sections": [
+  {
+   "number": 5,
+   "title": "Many Files at Once",
+   "summary": "Work on many files with one line, and find a lost one.",
+   "file": "section-5.json",
+   "picture": {
+    "src": "linux-course/section-5-many-files-at-once.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A terminal with the pattern star dot jpg, with arrows to four files"
+   }
+  },
+  {
+   "number": 6,
+   "title": "Search and Connect",
+   "summary": "Find words in files, save results and join commands with the pipe.",
+   "file": "section-6.json",
+   "picture": {
+    "src": "linux-course/section-6-search-and-connect.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A magnifying glass beside a file with one line marked, and two boxes joined by a pipe and an arrow"
+   }
+  },
+  {
+   "number": 7,
+   "title": "Work on Text",
+   "summary": "Cut, sort, count and change the lines of a file.",
+   "file": "section-7.json",
+   "picture": {
+    "src": "linux-course/section-7-work-on-text.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A page of text with one column marked, an arrow to a bar chart, and the command sort, uniq -c below"
+   }
+  },
+  {
+   "number": 8,
+   "title": "Permissions and Users",
+   "summary": "Read and change who may do what, and use sudo with care.",
+   "file": "section-8.json",
+   "picture": {
+    "src": "linux-course/section-8-permissions-and-users.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A file, a padlock and three users: who may open it?"
+   }
+  },
+  {
+   "number": 9,
+   "title": "Archives and Disk Space",
+   "summary": "Pack files, find what fills the disk, and make a backup you have tested.",
+   "file": "section-9.json",
+   "picture": {
+    "src": "linux-course/section-9-archives-and-disk-space.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Folders packed into one box, above a bar that shows how full a disk is"
+   }
+  }
+ ]
+}

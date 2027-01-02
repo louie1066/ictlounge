@@ -1,0 +1,1267 @@
+{
+ "lessons": [
+  {
+   "id": "sort-and-count",
+   "title": "Sort and Count",
+   "summary": "Put lines in order, and find out which line comes up most often.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Lines in order",
+     "html": "<p>The command <code>sort</code> shows the lines of a file in order, from A to Z. It does not change the file.</p><p>The bird counts are in <strong>CSV</strong> files: each line is one record, with commas between the parts.</p><!--term-->",
+     "terms": [
+      {
+       "word": "CSV",
+       "say": "A text file of rows, with commas between the columns. It means comma-separated values.",
+       "eg": "puffin,12,Mei"
+      }
+     ],
+     "code": [
+      "cat sightings/january.csv",
+      "sort sightings/january.csv"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>Numbers come before letters, so the heading line goes to the end.</p>",
+     "cheat": [
+      {
+       "code": "sort file",
+       "say": "Shows the lines in order"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Sort numbers as numbers",
+     "html": "<p>Without an option, <code>sort</code> compares text, one character at a time. Then 10 comes before 9, because 1 comes before 9.</p><p>With <code>-n</code> it compares <strong>numbers</strong>. With <code>-r</code> it turns the order round. Compare the three results below, line by line.</p>",
+     "code": [
+      "sort numbers.txt",
+      "sort -n numbers.txt",
+      "sort -nr numbers.txt"
+     ],
+     "cmd": {
+      "start": "~/station",
+      "add": {
+       "station/numbers.txt": "9\n10\n2\n"
+      }
+     },
+     "cheat": [
+      {
+       "code": "sort -n file",
+       "say": "Sorts by number value"
+      },
+      {
+       "code": "sort -r file",
+       "say": "Sorts in the opposite order"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A file holds the numbers 9, 10 and 2, one on each line. In which order does plain sort show them?",
+     "options": [
+      "10, 2, 9",
+      "2, 9, 10",
+      "9, 10, 2",
+      "10, 9, 2"
+     ],
+     "answer": 0,
+     "explain": "As text, sort looks at the first character: 1, then 2, then 9. Use -n for number order.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Sort by a column",
+     "html": "<p>A <strong>column</strong> is one part of every line, such as the count. To sort by a column, tell <code>sort</code> two things:</p><ul><li><code>-t,</code> says that commas separate the columns.</li><li><code>-k3</code> says: sort by column 3.</li></ul><p><code>grep -v date</code> takes out the heading first.</p>",
+     "code": [
+      "grep -v date sightings/march.csv | sort -t, -k3 -n"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "sort -t, file",
+       "say": "Uses the comma between columns"
+      },
+      {
+       "code": "sort -k3 file",
+       "say": "Sorts by column 3 and what follows it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does sort -t, -k3 -n do with a CSV file?",
+     "options": [
+      "Sorts by the numbers in column 3",
+      "Sorts by column 1 and shows 3 lines",
+      "Shows only column 3, in order",
+      "Sorts the lines and removes 3 of them"
+     ],
+     "answer": 0,
+     "explain": "-t, sets the comma between columns, -k3 chooses column 3 and -n compares numbers.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Count repeats with uniq",
+     "html": "<p><code>uniq</code> joins lines that are the same <strong>and next to each other</strong>. With <code>-c</code> it puts a count in front. So sort first: then equal lines stand together.</p><p>Here <code>grep -o</code> first takes only the bird names out of the file.</p>",
+     "image": {
+      "src": "linux-course/sort-then-uniq.svg",
+      "alt": "Three columns. The list puffin, gull, puffin goes through sort and becomes gull, puffin, puffin. Then uniq -c gives 1 gull and 2 puffin.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "grep -oE 'puffin|gull|tern|seal' sightings/january.csv | sort | uniq -c"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "uniq file",
+       "say": "Joins equal lines that are next to each other"
+      },
+      {
+       "code": "uniq -c",
+       "say": "Counts how often each line repeats"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you sort the lines before uniq?",
+     "options": [
+      "uniq joins only equal lines that are neighbours",
+      "uniq reads only the lines that contain numbers",
+      "sort removes all the lines that are empty",
+      "uniq cannot read anything from a pipe"
+     ],
+     "answer": 0,
+     "explain": "Two puffin lines with a gull between them would be counted separately. Sorting brings them together.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "The most common first",
+     "html": "<p>Add one more <code>sort -nr</code>, and the biggest count is at the top. This line is worth remembering:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Script\"><code>sort | uniq -c | sort -nr</code></pre><p>If you only want each line once, without counts, use <code>sort -u</code>. The letter u stands for unique.</p>",
+     "code": [
+      "grep -oE 'puffin|gull|tern|seal' sightings/march.csv | sort | uniq -c | sort -nr",
+      "grep -oE 'puffin|gull|tern|seal' sightings/march.csv | sort -u"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "sort | uniq -c | sort -nr",
+       "say": "The most common lines first"
+      },
+      {
+       "code": "sort -u",
+       "say": "Sorts and keeps each line once"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the lines: number order, count the repeats of the names, then sort in the opposite order.",
+     "code": [
+      "sort [[-n]] numbers.txt",
+      "sort names.txt | [[uniq]] -c",
+      "sort [[-r]] names.txt"
+     ],
+     "extra": [
+      "-t",
+      "unique"
+     ],
+     "explain": "-n compares numbers. uniq -c counts equal lines that stand together. -r turns the order round."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the biggest count first",
+     "html": "<p>You start in the <code>station</code> folder. The count is column 3 of <code>sightings/january.csv</code>.</p><p>Show the January sightings <strong>without the heading</strong>, with the <strong>biggest count first</strong>.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Leaves out the heading and sorts the rest",
+       "fail": "Take the heading out with grep -v date, then pipe the lines into sort.",
+       "pattern": "^(cat (sightings/)?january\\.csv ?\\| ?)?(grep -v ['\\\"]?date['\\\"]?|tail -n \\+2).*\\| ?sort "
+      },
+      {
+       "type": "output_has",
+       "label": "Shows the biggest count first",
+       "fail": "Sort by column 3 as numbers, in the opposite order: -t, -k3 -nr",
+       "text": [
+        "2027-01-09,gull,31",
+        "2027-01-04,puffin,12",
+        "2027-01-22,tern,10",
+        "2027-01-15,puffin,8",
+        "2027-01-28,seal,3"
+       ]
+      }
+     ],
+     "solution": [
+      "grep -v date sightings/january.csv | sort -t, -k3 -nr"
+     ],
+     "hint": "First grep -v date, then a pipe, then sort with -t, and -k3 and -nr."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now put data in order and count it. Next, you will cut single columns out of a file.</p>",
+     "remember": [
+      "<code>sort -n</code> compares numbers, and <code>-r</code> turns the order round.",
+      "<code>-t,</code> and <code>-k3</code> sort by column 3.",
+      "<code>uniq</code> only sees neighbours, so sort first."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut-and-change-characters",
+   "title": "Cut and Change Characters",
+   "summary": "Take one column out of a file, and swap or remove single characters.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Cut out a column",
+     "html": "<p><code>cut</code> shows only a part of each line. For columns, say two things:</p><ul><li><code>-d,</code> the <strong>separator</strong> is a comma.</li><li><code>-f2</code> says: show field 2. A field is one column.</li></ul><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Separator",
+       "say": "The character between two columns. It is also called a delimiter.",
+       "eg": "the comma in puffin,12"
+      },
+      {
+       "word": "Field",
+       "say": "One part of a line, such as one column.",
+       "eg": "bird"
+      }
+     ],
+     "image": {
+      "src": "linux-course/cut-one-column.svg",
+      "alt": "A line of four fields: date, bird, count and ranger. The command cut with -d, and -f2 keeps only the second field, bird.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "cut -d, -f2 sightings/january.csv",
+      "cut -d, -f2,3 sightings/january.csv"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p><code>-f2,3</code> shows two fields, with the comma between them. The file itself stays the same.</p>",
+     "cheat": [
+      {
+       "code": "cut -d, -f2 file",
+       "say": "Shows column 2 of a file with commas"
+      },
+      {
+       "code": "-d,",
+       "say": "The comma separates the columns"
+      },
+      {
+       "code": "-f2",
+       "say": "Chooses field 2"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Cut by position",
+     "html": "<p>With <code>-c</code>, <code>cut</code> counts characters, not columns. <code>-c1-10</code> means characters 1 to 10. In these files, that is the date.</p>",
+     "code": [
+      "cut -c1-10 sightings/january.csv",
+      "cut -c1-5 logs/monday.log"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>Use this when every line has the same layout, such as the time at the start of a log.</p>",
+     "cheat": [
+      {
+       "code": "cut -c1-5 file",
+       "say": "Shows characters 1 to 5 of each line"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Skip the heading",
+     "html": "<p>You know that <code>tail</code> shows the end of a file. Write <code>-n +2</code>, and it shows everything <strong>from line 2</strong>. The heading is line 1, so it is left out. The second example then cuts the bird names from what is left.</p>",
+     "code": [
+      "tail -n +2 sightings/january.csv",
+      "tail -n +2 sightings/january.csv | cut -d, -f2"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "tail -n +2 file",
+       "say": "Shows the file from line 2 to the end"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line shows only the ranger names, in column 4?",
+     "options": [
+      "cut -d, -f4 march.csv",
+      "cut -d, -c4 march.csv",
+      "cut -f, -d4 march.csv",
+      "cut -c4 march.csv"
+     ],
+     "answer": 0,
+     "explain": "-d, gives the separator and -f4 the column. -c counts characters, not columns.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What does tail -n +2 january.csv leave out?",
+     "options": [
+      "Line 1, the heading",
+      "The last 2 lines",
+      "The first 2 lines",
+      "Line 2 only"
+     ],
+     "answer": 0,
+     "explain": "+2 means start at line 2. Only the line before it is left out.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Swap characters with tr",
+     "html": "<p><code>tr</code> changes one set of characters into another. <code>a-z</code> means all small letters, and <code>A-Z</code> all capitals.</p><p><code>tr</code> takes <strong>no file name</strong>. Give it text with a pipe or with <code>&lt;</code>. Each character of the first set becomes the matching one of the second.</p>",
+     "code": [
+      "echo puffin | tr a-z A-Z",
+      "tr a-z A-Z < notes.txt"
+     ],
+     "cmd": {
+      "start": "~"
+     },
+     "cheat": [
+      {
+       "code": "tr a-z A-Z",
+       "say": "Changes small letters into capitals"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remove characters with tr -d",
+     "html": "<p>With <code>-d</code> (delete), <code>tr</code> removes characters. It does not swap them. The quotes keep signs such as the comma safe from Bash. This helps to tidy numbers and times.</p>",
+     "code": [
+      "echo '1,250' | tr -d ','",
+      "cut -c1-5 logs/tuesday.log | tr -d ':'"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>The file is not changed. Only the output has no commas or colons.</p>",
+     "cheat": [
+      {
+       "code": "tr -d ','",
+       "say": "Removes every comma"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Spot the bug: tr a-z A-Z names.txt gives an error. Why?",
+     "options": [
+      "tr takes no file name, so use < names.txt",
+      "tr needs the capitals first",
+      "tr only works with numbers",
+      "The file name must end in .csv"
+     ],
+     "answer": 0,
+     "explain": "tr reads only from a pipe or from <. Write tr a-z A-Z < names.txt",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the lines: column 2, the names without the heading, and a word in capitals.",
+     "code": [
+      "cut -d, [[-f2]] sightings/march.csv",
+      "tail -n [[+2]] sightings/march.csv | cut -d, -f2",
+      "echo tern | [[tr]] a-z A-Z"
+     ],
+     "extra": [
+      "-c2",
+      "2"
+     ],
+     "explain": "-f2 is field 2, +2 starts at line 2 and tr swaps characters."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: which birds in January?",
+     "html": "<p>You start in the <code>sightings</code> folder.</p><p>Show each bird of <code>january.csv</code> <strong>once</strong>, with the <strong>number of lines</strong> that name it. Put the most common bird <strong>first</strong>. Leave out the heading. One line of commands does it all.</p>",
+     "cmd": {
+      "start": "~/station/sightings"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Takes out the bird column without the heading",
+       "fail": "Start with tail -n +2, then cut out field 2.",
+       "pattern": "^(tail -n \\+2 january\\.csv ?\\| ?cut |cut .*january\\.csv ?\\| ?(tail -n \\+2|grep -v ['\\\"]?bird)|grep -v ['\\\"]?(date|bird)['\\\"]? january\\.csv ?\\| ?cut ).*uniq (-c|--count)"
+      },
+      {
+       "type": "typed",
+       "label": "Puts the biggest count first",
+       "fail": "End the line with sort -nr, after uniq -c.",
+       "pattern": "uniq (-c|--count) ?\\| ?sort (-nr|-rn|-n -r|-r -n|-r)$"
+      },
+      {
+       "type": "output_has",
+       "label": "Counts the puffin lines",
+       "fail": "Sort the names before uniq -c, so that both puffin lines stand together.",
+       "text": "2 puffin"
+      }
+     ],
+     "solution": [
+      "tail -n +2 january.csv | cut -d, -f2 | sort | uniq -c | sort -nr"
+     ],
+     "hint": "Five parts with pipes: tail, cut, sort, uniq -c and sort -nr."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now take exactly the part of a file that you need. Next, you will replace words.</p>",
+     "remember": [
+      "<code>cut -d, -f2</code> shows column 2, and <code>cut -c</code> counts characters.",
+      "<code>tail -n +2</code> starts at line 2 and skips a heading.",
+      "<code>tr</code> reads only from a pipe or from <code>&lt;</code>."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-and-replace-with-sed",
+   "title": "Find and Replace with sed",
+   "summary": "Replace words in many lines at once, and change a file without losing the old one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Replace a word",
+     "html": "<p><code>sed</code> is a <strong>stream editor</strong>. It reads lines one after another, changes them as you say and shows the result.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Stream",
+       "say": "Text that flows through a command, line by line.",
+       "eg": "a file read by sed"
+      }
+     ],
+     "image": {
+      "src": "linux-course/sed-substitute.svg",
+      "alt": "The sed script s/gull/Gull/g in four parts: s means substitute, gull is the old text, Gull is the new text, and g means every one in the line.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "sed 's/gull/herring gull/' sightings/march.csv"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p><code>s/old/new/</code> means substitute: put new in place of old. <strong>The file is not changed.</strong> Only the output is new.</p>",
+     "cheat": [
+      {
+       "code": "sed 's/old/new/' file",
+       "say": "Shows the file with old replaced by new"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Every one in the line",
+     "html": "<p>Without more, <code>sed</code> changes only the <strong>first</strong> match in each line. Add <code>g</code> (global) at the end to change them all. Run the two examples and look for the difference between the two lines that they show on the screen.</p>",
+     "code": [
+      "echo 'gull, gull, tern' | sed 's/gull/Gull/'",
+      "echo 'gull, gull, tern' | sed 's/gull/Gull/g'"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "sed 's/old/new/g' file",
+       "say": "Replaces every match in every line"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this command show?",
+     "options": [
+      "na la la",
+      "na na na",
+      "la la na",
+      "la la la"
+     ],
+     "answer": 0,
+     "explain": "Without g, sed changes only the first match in the line.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "echo 'la la la' | sed 's/la/na/'"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Show some lines only",
+     "html": "<p><code>sed</code> can also pick lines by number. <code>-n</code> tells it to print nothing by itself. Then <code>2,4p</code> means: print lines 2 to 4. The letter p stands for print. This is handy when you want to look at the middle of a file.</p>",
+     "code": [
+      "sed -n '2,4p' sightings/march.csv"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "sed -n '2,4p' file",
+       "say": "Shows lines 2 to 4"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Change the file itself",
+     "html": "<p>The option <code>-i</code> (in place) writes the result back into the file. Put an ending such as <code>.bak</code> straight after it, with no space, and <code>sed</code> first keeps a copy of the old file with that ending added.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ sed -i changes the file for good</strong><p>The old text is gone, and there is no undo. <strong>First run the command without <code>-i</code></strong> and read the result. Then use <code>-i.bak</code>, so that a copy of the old file stays. Run it only once: a second run writes over <code>file.bak</code> without asking, and the first text is lost.</p></div><p><strong>On other systems:</strong> on a Mac, <code>-i</code> needs an ending after a space. Write <code>sed -i '' 's/old/new/' file</code> for no copy, or <code>-i.bak</code>.</p>",
+     "code": [
+      "sed -i.bak 's/tern/Tern/g' sightings/march.csv",
+      "ls sightings",
+      "cat sightings/march.csv"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "sed -i 's/old/new/g' file",
+       "say": "Changes the file itself, with no copy"
+      },
+      {
+       "code": "sed -i.bak 's/old/new/g' file",
+       "say": "Changes the file and keeps the old one as file.bak"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You ran sed 's/gull/Gull/g' march.csv and saw the new words. What is in march.csv now?",
+     "options": [
+      "The old text, because there was no -i",
+      "The new text, because sed saved it",
+      "Nothing, because sed emptied it",
+      "Both the old and the new lines"
+     ],
+     "answer": 0,
+     "explain": "Without -i, sed only shows the result. The file stays as it was.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you have after sed -i.bak 's/a/b/' list.txt?",
+     "options": [
+      "New text in list.txt, old text in list.txt.bak",
+      "Old text in list.txt, new text in list.txt.bak",
+      "Only list.txt.bak, which holds the new text",
+      "Two files that both hold the new text"
+     ],
+     "answer": 0,
+     "explain": "The ending .bak is added to the copy of the old file. list.txt gets the new text.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: every match, and lines 1 to 3.",
+     "code": [
+      "sed 's/gull/Gull/[[g]]' sightings/march.csv",
+      "sed [[-n]] '1,3p' sightings/march.csv",
+      "sed -n '1,3[[p]]' sightings/march.csv"
+     ],
+     "extra": [
+      "a",
+      "-i"
+     ],
+     "explain": "g changes every match. -n with p prints only the lines that you choose."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: name the gull properly",
+     "html": "<p>The March list should say <strong>herring gull</strong>, not gull. You start in the <code>sightings</code> folder.</p><ol><li><strong>Test first:</strong> show <code>march.csv</code> with every <strong>gull</strong> changed to <strong>herring gull</strong>.</li><li>Then change the file, and keep a copy of the old one named <code>march.csv.bak</code>.</li></ol>",
+     "cmd": {
+      "start": "~/station/sightings"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Tests the change first",
+       "fail": "Run sed without -i first, and read the result.",
+       "pattern": "^sed (?!.*(-i|--in-place)).*gull.herring gull.*march\\.csv"
+      },
+      {
+       "type": "file_has",
+       "label": "march.csv says herring gull",
+       "fail": "Use sed with -i.bak on march.csv",
+       "path": "march.csv",
+       "text": "herring gull"
+      },
+      {
+       "type": "file_lacks",
+       "label": "Says it only once",
+       "fail": "Your file has herring twice. Copy march.csv.bak back over march.csv and change it once.",
+       "path": "march.csv",
+       "text": "herring herring",
+       "given": true
+      },
+      {
+       "type": "file_has",
+       "label": "Keeps the old file as march.csv.bak",
+       "fail": "Write -i.bak, so that sed keeps a copy.",
+       "path": "march.csv.bak",
+       "text": ",gull,"
+      }
+     ],
+     "solution": [
+      "sed 's/gull/herring gull/g' march.csv",
+      "sed -i.bak 's/gull/herring gull/g' march.csv"
+     ],
+     "hint": "The first command has no -i. The second one is the same with -i.bak added."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now repair many lines with one command, and keep the old file safe. Next, you will meet a tool that can also calculate.</p>",
+     "remember": [
+      "<code>s/old/new/</code> replaces, and <code>g</code> does it for every match.",
+      "Without <code>-i</code> the file is not changed.",
+      "Test first, then use <code>-i.bak</code> to keep a copy."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "columns-and-totals-with-awk",
+   "title": "Columns and Totals with awk",
+   "summary": "Print columns, choose rows by their value and add up numbers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "awk sees columns",
+     "html": "<p><code>awk</code> reads a file line by line and splits each line into <strong>fields</strong>, which are the columns. <code>$1</code> is the first field, <code>$2</code> the second.</p>",
+     "code": [
+      "awk '{print $1}' logs/tuesday.log",
+      "awk '{print $1, $2}' logs/tuesday.log"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>The instructions stand inside <code>{ }</code> and in <strong>single quotes</strong>, so that Bash leaves <code>$1</code> alone.</p>",
+     "cheat": [
+      {
+       "code": "awk '{print $1}' file",
+       "say": "Shows the first field of each line"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Commas with -F",
+     "html": "<p><code>awk</code> normally splits at spaces and tabs. For a CSV file, write <code>-F,</code> to split at commas. A comma inside <code>print</code> puts a space between the fields. Without the comma, the two values would stick together, with no space between them.</p>",
+     "image": {
+      "src": "linux-course/awk-columns.svg",
+      "alt": "With -F, the line puffin,12,Mei is split at the commas into three fields: $1 is puffin, $2 is 12 and $3 is Mei.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "awk -F, '{print $2, $3}' sightings/january.csv"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "awk -F, '{print $2}' file",
+       "say": "Shows column 2 of a CSV file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In the line 2027-03-02,puffin,40,Mei what is $3 with awk -F, ?",
+     "options": [
+      "40",
+      "puffin",
+      "Mei",
+      "2027-03-02"
+     ],
+     "answer": 0,
+     "explain": "The fields are the date, the bird, the count and the ranger. $3 is the third.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Choose the rows",
+     "html": "<p>Put a <strong>condition</strong> before the braces. <code>awk</code> then does the action only for lines where it is true. <code>NR</code> is the line number, so <code>NR &gt; 1</code> skips the heading. <code>&amp;&amp;</code> means and.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Condition",
+       "say": "A test that is true or false for a line.",
+       "eg": "$3 > 10"
+      }
+     ],
+     "code": [
+      "awk -F, '$3 > 10 {print $2, $3}' sightings/january.csv",
+      "awk -F, 'NR > 1 && $3 > 10 {print $2, $3}' sightings/january.csv"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>Look at the first result. The heading word, <code>count</code>, is not a number, so <code>awk</code> compared it as text, and the heading got in.</p>",
+     "cheat": [
+      {
+       "code": "awk 'condition {action}' file",
+       "say": "Does the action for the lines that fit"
+      },
+      {
+       "code": "NR > 1",
+       "say": "Every line after the first"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which rows does awk -F, 'NR > 1 && $3 > 20 {print $2}' march.csv use?",
+     "options": [
+      "Rows after the heading with a count over 20",
+      "Rows 3 to 20 of the file",
+      "Rows after the heading with a count under 20",
+      "Only row 20"
+     ],
+     "answer": 0,
+     "explain": "NR > 1 leaves out line 1, and $3 > 20 keeps the counts over 20. && asks for both.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Add up a column",
+     "html": "<p><code>sum += $3</code> adds field 3 to a box called <code>sum</code>. A box that holds a value like this is a <strong>variable</strong>. The part after <code>END</code> runs once, after the last line. Here it prints the total of the January counts.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Variable",
+       "say": "A name that holds a value, which can change.",
+       "eg": "sum"
+      }
+     ],
+     "code": [
+      "awk -F, 'NR > 1 {sum += $3} END {print sum}' sightings/january.csv"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "awk -F, '{sum += $3} END {print sum}' file",
+       "say": "Adds up column 3"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A total for each bird",
+     "html": "<p><code>t[$2] += $3</code> keeps one total <strong>for each name</strong> in column 2. In <code>END</code>, <code>for (b in t)</code> is a loop: it repeats the <code>print</code> once for each name. <code>b</code> is the name and <code>t[b]</code> is its total.</p><p><code>awk</code> does not promise any order here, so sort the result. Here each line shows a total and a bird.</p>",
+     "code": [
+      "awk -F, 'NR > 1 {t[$2] += $3} END {for (b in t) print t[b], b}' sightings/january.csv | sort -nr"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "t[$2] += $3",
+       "say": "One total for each name in column 2"
+      },
+      {
+       "code": "for (b in t)",
+       "say": "Goes through all the names"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "When does the part after END run?",
+     "options": [
+      "Once, after the last line",
+      "Once for every line",
+      "Only before the first line",
+      "Only if a line is wrong"
+     ],
+     "answer": 0,
+     "explain": "END runs when all the lines have been read. That is why it is the right place for a total.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: show the birds, and print the total count.",
+     "code": [
+      "awk -F, '{print [[$2]]}' sightings/january.csv",
+      "awk [[-F,]] '{print $1}' sightings/january.csv",
+      "awk -F, '{s += $3} [[END]] {print s}' sightings/january.csv"
+     ],
+     "extra": [
+      "$0",
+      "BEGIN"
+     ],
+     "explain": "$2 is the second field, -F, splits at commas and END runs last."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: busy days",
+     "html": "<p>You start in the <code>sightings</code> folder. Use <code>january.csv</code>.</p><ol><li>Show the <strong>bird</strong> and the <strong>count</strong> of each row where the count is <strong>over 10</strong>. Leave out the heading.</li><li>Show the <strong>total</strong> of all the counts.</li></ol>",
+     "cmd": {
+      "start": "~/station/sightings"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Leaves out the heading and uses the condition",
+       "fail": "Use a condition with NR > 1 and $3 > 10, joined by &&.",
+       "pattern": "^(?=.*awk)(?=.*(NR ?(>|>=|!=) ?[12]|tail -n \\+2|grep -v))(?=.*(\\$3 ?>=? ?1[01]|1[01] ?<=? ?\\$3)).*print"
+      },
+      {
+       "type": "output_has",
+       "label": "Shows the counts over 10",
+       "fail": "Print fields 2 and 3 with awk -F,",
+       "text": "puffin 12 gull 31"
+      },
+      {
+       "type": "output_has",
+       "label": "Shows the total, 64",
+       "fail": "Add up column 3 with sum += $3 and print it in END.",
+       "text": "64"
+      }
+     ],
+     "solution": [
+      "awk -F, 'NR > 1 && $3 > 10 {print $2, $3}' january.csv",
+      "awk -F, 'NR > 1 {sum += $3} END {print sum}' january.csv"
+     ],
+     "hint": "The first command has a condition and print. The second adds in braces and prints in END."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now ask questions of a table without a spreadsheet. Next, you will compare files and split output in two.</p>",
+     "remember": [
+      "<code>$1</code>, <code>$2</code> are the fields, and <code>-F,</code> splits at commas.",
+      "<code>condition {action}</code> chooses the rows, and <code>NR</code> is the line number.",
+      "<code>END</code> runs after the last line, which is right for totals."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compare-and-split-the-flow",
+   "title": "Compare and Split the Flow",
+   "summary": "See what changed between two files, and save output while you watch it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What is different?",
+     "html": "<p><code>diff</code> compares two files and shows only the lines that differ. The word is short for difference.</p><!--term-->",
+     "terms": [
+      {
+       "word": "diff",
+       "say": "A list of the differences between two files."
+      }
+     ],
+     "code": [
+      "cp readme.txt new.txt",
+      "echo 'Open at 9' >> new.txt",
+      "diff readme.txt new.txt"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "error_ok": true,
+     "after": "<ul><li><code>&lt;</code> marks a line from the <strong>left</strong> file, the first one you named.</li><li><code>&gt;</code> marks a line from the <strong>right</strong> file.</li><li><code>4a5</code> means: after line 4, add line 5 of the right file.</li></ul>",
+     "cheat": [
+      {
+       "code": "diff old new",
+       "say": "Shows the lines that differ"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "diff a.txt b.txt shows the line > seal. Where is the word seal?",
+     "options": [
+      "Only in b.txt, the right file",
+      "Only in a.txt, the left file",
+      "In both files",
+      "In neither file"
+     ],
+     "answer": 0,
+     "explain": "> points to the right file, the second one in the command. < points to the left file.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Two more ways to compare",
+     "html": "<p><code>-u</code> shows the style that programmers use: a few lines around each change, with <code>-</code> for a removed line and <code>+</code> for an added one.</p><p><code>-r</code> compares two folders, file by file. It also names a file that only one of them has. The example deletes one photo with <code>rm</code>, from the copy only, so that there is a difference to find.</p>",
+     "code": [
+      "cp readme.txt new.txt",
+      "echo 'Open at 9' >> new.txt",
+      "diff -u readme.txt new.txt",
+      "cp -r photos copy",
+      "rm copy/seal-01.jpg",
+      "diff -r photos copy"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "error_ok": true,
+     "cheat": [
+      {
+       "code": "diff -u old new",
+       "say": "Shows changes with the lines around them"
+      },
+      {
+       "code": "diff -r folder1 folder2",
+       "say": "Compares two folders"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the last command show?",
+     "options": [
+      "Nothing at all",
+      "All the lines of the file",
+      "The word same",
+      "The number of lines"
+     ],
+     "answer": 0,
+     "explain": "The copy is the same, so diff has nothing to report. No output means no difference.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "cp readme.txt copy.txt",
+      "diff readme.txt copy.txt"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Save and watch with tee",
+     "html": "<p><code>tee</code> sits in a pipe. It writes what it gets into a file <strong>and</strong> passes it on to the screen. With <code>&gt;</code> you would see nothing.</p><p>Like <code>&gt;</code>, <code>tee</code> replaces an old file without asking, so check the name.</p>",
+     "image": {
+      "src": "linux-course/tee-splits.svg",
+      "alt": "The output of grep flows into tee, which is shaped like the letter T. One copy goes on to the screen and one copy goes into the file errors.txt.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "grep ERROR logs/monday.log | tee errors.txt",
+      "cat errors.txt"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "command | tee file",
+       "say": "Shows the output and saves it in a file"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Add with tee -a",
+     "html": "<p>With <code>-a</code> (append), <code>tee</code> adds at the end of the file and keeps the old lines, as <code>&gt;&gt;</code> does. Use it to build one list from several commands. The example collects the errors of two days, and shows each part as it arrives.</p>",
+     "code": [
+      "grep ERROR logs/monday.log | tee errors.txt",
+      "grep ERROR logs/tuesday.log | tee -a errors.txt",
+      "cat errors.txt"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "command | tee -a file",
+       "say": "Shows the output and adds it to a file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to see the sorted list on the screen and also keep it in a file. What do you use?",
+     "options": [
+      "sort names.txt | tee list.txt",
+      "sort names.txt > list.txt",
+      "sort names.txt >> list.txt",
+      "sort names.txt | list.txt"
+     ],
+     "answer": 0,
+     "explain": "tee shows and saves. > and >> only save, and list.txt is not a command.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: save and show, add and show, and compare two folders.",
+     "code": [
+      "grep ERROR logs/monday.log | [[tee]] errors.txt",
+      "grep WARN logs/monday.log | tee [[-a]] errors.txt",
+      "diff [[-r]] sightings logs"
+     ],
+     "extra": [
+      "cat",
+      "-u"
+     ],
+     "explain": "tee saves and shows, -a adds to the file and -r compares folders."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: compare, then keep a list",
+     "html": "<p>You start in the <code>station</code> folder.</p><ol><li>Copy <code>readme.txt</code> to <code>new.txt</code>.</li><li>Add the line <strong>Open at 9</strong> to <code>new.txt</code>.</li><li>Show the difference between <code>readme.txt</code> and <code>new.txt</code>.</li><li>With one line, show the January bird names (column 2 of <code>sightings/january.csv</code>, no heading) in order, and save them in <code>reports/birds.txt</code>.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "new.txt has the old text and the new line",
+       "fail": "Copy readme.txt first, then add the line with >>",
+       "path": "new.txt",
+       "text": [
+        "Welcome to Puffin Point!",
+        "Ask before you delete.",
+        "Open at 9"
+       ]
+      },
+      {
+       "type": "typed",
+       "label": "Compares the two files",
+       "fail": "Use diff with readme.txt first and new.txt second.",
+       "pattern": "^diff (-u )?readme\\.txt new\\.txt$",
+       "any": true
+      },
+      {
+       "type": "typed",
+       "label": "Saves and shows with one line",
+       "fail": "End the line with a pipe into tee reports/birds.txt",
+       "pattern": "\\| ?sort\\b.*\\| ?tee (\\./)?reports/birds\\.txt$"
+      },
+      {
+       "type": "file_is",
+       "label": "birds.txt holds the five names in order",
+       "fail": "Skip the heading with tail -n +2, cut field 2, sort, then tee.",
+       "path": "reports/birds.txt",
+       "text": "gull\npuffin\npuffin\nseal\ntern"
+      }
+     ],
+     "solution": [
+      "cp readme.txt new.txt",
+      "echo 'Open at 9' >> new.txt",
+      "diff readme.txt new.txt",
+      "tail -n +2 sightings/january.csv | cut -d, -f2 | sort | tee reports/birds.txt"
+     ],
+     "hint": "The last line has four parts: tail, cut, sort and tee.",
+     "error_ok": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You now have a full set of text tools. One more lesson brings them together.</p>",
+     "remember": [
+      "In <code>diff</code>, <code>&lt;</code> is the left file and <code>&gt;</code> the right one.",
+      "No output from <code>diff</code> means the files are the same.",
+      "<code>tee</code> saves and shows, and <code>tee -a</code> adds."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Section 7 Quiz and Project",
+   "summary": "Check what you know, then turn three files of raw counts into a short bird report.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which tool for which job?",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">You want to</th><th scope=\"col\">Use</th></tr></thead><tbody><tr><td>put lines in order</td><td><code>sort</code></td></tr><tr><td>count equal lines</td><td><code>uniq -c</code></td></tr><tr><td>take one column</td><td><code>cut</code></td></tr><tr><td>swap or remove characters</td><td><code>tr</code></td></tr><tr><td>replace words</td><td><code>sed</code></td></tr><tr><td>calculate with columns</td><td><code>awk</code></td></tr><tr><td>compare two files</td><td><code>diff</code></td></tr><tr><td>save and show</td><td><code>tee</code></td></tr></tbody></table></div><p>Most real jobs need a few of them, joined by pipes.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line puts the biggest number at the top?",
+     "options": [
+      "sort -nr counts.txt",
+      "sort -n counts.txt",
+      "sort -r counts.txt",
+      "uniq -c counts.txt"
+     ],
+     "answer": 0,
+     "explain": "-n compares numbers and -r turns the order round. -r alone would compare text.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line shows column 2 of a file with commas?",
+     "options": [
+      "cut -d, -f2 list.csv",
+      "cut -c2 list.csv",
+      "cut -f, -d2 list.csv",
+      "awk 2 list.csv"
+     ],
+     "answer": 0,
+     "explain": "-d, sets the separator and -f2 chooses the column.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this line show?",
+     "options": [
+      "GULL",
+      "gull",
+      "Gull",
+      "GULLgull"
+     ],
+     "answer": 0,
+     "explain": "tr changes every small letter into a capital.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "echo gull | tr a-z A-Z"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does sed 's/seal/otter/g' list.txt do to the file list.txt?",
+     "options": [
+      "Nothing, it only shows the changed text",
+      "It replaces every seal in the file",
+      "It deletes the lines with seal",
+      "It makes a copy called list.txt.bak"
+     ],
+     "answer": 0,
+     "explain": "Without -i, sed does not write to the file.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does awk -F, 'NR > 1 {n += $3} END {print n}' march.csv show?",
+     "options": [
+      "The total of column 3, without the heading",
+      "The number of lines in the file",
+      "Column 3 of every line",
+      "The biggest value in column 3"
+     ],
+     "answer": 0,
+     "explain": "n += $3 adds each value of column 3, and END prints the total once.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "diff one.txt two.txt shows nothing. What does that mean?",
+     "options": [
+      "The two files are the same",
+      "The two files are empty",
+      "One file is missing",
+      "diff did not work"
+     ],
+     "answer": 0,
+     "explain": "diff reports only differences. A missing file would give an error message.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the lines: count equal birds, most common first.",
+     "code": [
+      "sort birds.txt | [[uniq -c]]",
+      "sort birds.txt | uniq -c | [[sort -nr]]"
+     ],
+     "extra": [
+      "uniq -u",
+      "sort -n"
+     ],
+     "explain": "uniq -c counts the neighbours, and sort -nr puts the biggest count first."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: add up a column, and replace every match.",
+     "code": [
+      "awk -F, '{t += $3} [[END]] {print t}' sightings/march.csv",
+      "sed 's/tern/Tern/[[g]]' sightings/march.csv"
+     ],
+     "extra": [
+      "BEGIN",
+      "a"
+     ],
+     "explain": "END runs after the last line, and g changes every match."
+    },
+    {
+     "type": "code",
+     "title": "Project: bird report",
+     "html": "<p>Mei wants the total count of each bird for the three months. You start in the <code>station</code> folder.</p><p>Make <code>reports/totals.txt</code> from all three CSV files in <code>sightings</code>. Each line has the <strong>total</strong>, a space and the <strong>bird</strong>. The <strong>biggest</strong> total comes first. No heading lines.</p><p>Build the line in steps: read the files, drop the headings, add up with <code>awk</code>, sort, then save.</p>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "Has the total for each bird",
+       "fail": "Add up column 3 for each name with t[$2] += $3, and print t[b], b in END.",
+       "path": "reports/totals.txt",
+       "text": "puffin"
+      },
+      {
+       "type": "file_is",
+       "label": "Lists the totals, biggest first, with no heading",
+       "fail": "Remove the headings with grep -v date, and sort the result with sort -nr.",
+       "path": "reports/totals.txt",
+       "text": "93 puffin\n80 gull\n33 tern\n8 seal"
+      }
+     ],
+     "solution": [
+      "cat sightings/*.csv | grep -v date | awk -F, '{t[$2] += $3} END {for (b in t) print t[b], b}' | sort -nr > reports/totals.txt",
+      "cat reports/totals.txt"
+     ],
+     "hint": "cat sightings/*.csv, then grep -v date, then awk with t[$2] += $3 and an END loop, then sort -nr and >.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done, Robin",
+     "html": "<p>Three files of raw lines are now a report that anyone can read. In Section 8 you will find out who may read and change these files: permissions, users and <code>sudo</code>.</p>"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Braces make three names, and mkdir makes three folders</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="110" y="28" width="420" height="76" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="124" y="68" font-size="30" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="160.15" y="68" font-size="30" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">mkdir week-{1..3}</text>
+  <path d="M320 112V150" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="320" y="188" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">the shell makes three names</text>
+  <rect x="50" y="206" width="540" height="70" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="64" y="246" font-size="30" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">week-1 week-2 week-3</text>
+  <path d="M120 284V326" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M50 436V340Q50 336 54 336H100.4L111.6 347H186Q190 347 190 351V436Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="120.0" y="400.14" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">week-1</text>
+  <path d="M320 284V326" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M250 436V340Q250 336 254 336H300.4L311.6 347H386Q390 347 390 351V436Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="320.0" y="400.14" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">week-2</text>
+  <path d="M520 284V326" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M450 436V340Q450 336 454 336H500.4L511.6 347H586Q590 347 590 351V436Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="520.0" y="400.14" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">week-3</text>
+</svg>

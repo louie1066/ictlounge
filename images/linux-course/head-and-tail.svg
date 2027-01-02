@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>head shows the top of a file, and tail shows the bottom</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="30" y="24" width="330" height="432" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="44" y="40" width="302" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="60" y="61" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 1</text>
+  <rect x="44" y="74" width="302" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="60" y="95" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 2</text>
+  <rect x="44" y="108" width="302" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="60" y="129" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 3</text>
+  <text x="60" y="163" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 4</text>
+  <text x="60" y="197" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 5</text>
+  <text x="60" y="231" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 6</text>
+  <text x="60" y="265" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 7</text>
+  <text x="60" y="299" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 8</text>
+  <text x="60" y="333" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 9</text>
+  <rect x="44" y="346" width="302" height="28" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="60" y="367" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 10</text>
+  <rect x="44" y="380" width="302" height="28" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="60" y="401" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 11</text>
+  <rect x="44" y="414" width="302" height="28" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="60" y="435" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">line 12</text>
+  <path d="M440 91H368" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <path d="M440 397H368" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a15803d)"/>
+  <text x="530" y="84" font-size="26" text-anchor="middle" fill="#1d4ed8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">head -n 3</text>
+  <text x="530" y="118" font-size="23" text-anchor="middle" fill="#1e293b">the start</text>
+  <text x="530" y="390" font-size="26" text-anchor="middle" fill="#15803d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">tail -n 3</text>
+  <text x="530" y="424" font-size="23" text-anchor="middle" fill="#1e293b">the end</text>
+  <text x="500" y="230" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">a log grows</text>
+  <text x="500" y="262" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">at the bottom</text>
+  <path d="M500 280V336" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+</svg>

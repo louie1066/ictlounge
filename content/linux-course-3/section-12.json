@@ -1,0 +1,1281 @@
+{
+ "lessons": [
+  {
+   "id": "variables-store-a-value",
+   "title": "Variables",
+   "summary": "Store a value under a name, use it again, and choose the right quotes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A name for a value",
+     "html": "<p>You can store a value under a name and use it later. Such a name is called a <strong>variable</strong>. To store a value, write the name, then <code>=</code>, then the value, with <strong>no spaces</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Variable",
+       "say": "A name that holds a value for you.",
+       "eg": "bird=puffin"
+      }
+     ],
+     "code": [
+      "bird=puffin",
+      "echo $bird",
+      "echo \"I saw a $bird\""
+     ],
+     "after": "<p>When you want the value, put <code>$</code> in front of the name. A name may have letters, numbers and <code>_</code>, but it cannot start with a number.</p>",
+     "cheat": [
+      {
+       "code": "bird=puffin",
+       "say": "Stores puffin in the variable bird"
+      },
+      {
+       "code": "$bird",
+       "say": "The value of the variable bird"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Robin typed bird = puffin and saw: bird: command not found. What went wrong?",
+     "options": [
+      "With spaces round =, Bash reads bird as a command",
+      "The word puffin needs a capital letter first",
+      "A variable name cannot be an English word",
+      "The variable must be made with echo first"
+     ],
+     "answer": 0,
+     "explain": "Spaces separate the parts of a command. Without spaces, bird=puffin stores the value.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Two kinds of quotes",
+     "html": "<p>Quotes keep words together. In <strong>double quotes</strong>, Bash still puts the value in place of <code>$name</code>. In <strong>single quotes</strong>, every letter stays as you typed it.</p>",
+     "code": [
+      "bird=tern",
+      "echo \"I saw a $bird\"",
+      "echo 'I saw a $bird'"
+     ],
+     "image": {
+      "src": "linux-course/two-kinds-of-quotes.svg",
+      "alt": "The variable bird holds tern. In double quotes, echo shows I saw a tern. In single quotes, echo shows the letters $bird unchanged.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Make it a habit to write <code>\"$name\"</code> in double quotes. Then a value with spaces or a <code>*</code> stays in one piece.</p>",
+     "cheat": [
+      {
+       "code": "\"$name\"",
+       "say": "Fills in the value, and keeps it in one piece"
+      },
+      {
+       "code": "'$name'",
+       "say": "Stays as the letters $name"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the last line show?",
+     "options": [
+      "Hello, $who",
+      "Hello, Mei",
+      "Hello,",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "Single quotes keep every letter as it is, so Bash does not fill in the value.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "who=Mei",
+      "echo 'Hello, $who'"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Variables that are already there",
+     "html": "<p>The shell sets some variables for you. Their names are in capital letters.</p>",
+     "code": [
+      "echo $HOME",
+      "echo $USER",
+      "echo $SHELL"
+     ],
+     "after": "<ul><li><code>HOME</code> is your home folder.</li><li><code>USER</code> is your user name.</li><li><code>SHELL</code> is the path of your shell.</li></ul><p>Use small letters for your own variables, so that you do not change one of these by accident.</p>",
+     "cheat": [
+      {
+       "code": "$HOME",
+       "say": "Your home folder"
+      },
+      {
+       "code": "$USER",
+       "say": "Your user name"
+      },
+      {
+       "code": "$SHELL",
+       "say": "The path of your shell"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Hand it on with export",
+     "html": "<p>A variable belongs to your shell only. A program that you start does not get it, unless you <strong>export</strong> it. Exported variables are called <strong>environment variables</strong>. The command <code>env</code> lists them.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Environment variable",
+       "say": "A variable that the shell hands on to the programs that it starts.",
+       "eg": "HOME"
+      }
+     ],
+     "code": [
+      "colour=red",
+      "export STATION=\"Puffin Point\"",
+      "env"
+     ],
+     "after": "<p>Look in the list: <code>STATION</code> is there, and <code>colour</code> is not. When you do not need a variable any more, <code>unset STATION</code> removes it.</p>",
+     "cheat": [
+      {
+       "code": "export NAME=value",
+       "say": "Stores a value that programs can see"
+      },
+      {
+       "code": "env",
+       "say": "Lists the environment variables"
+      },
+      {
+       "code": "unset NAME",
+       "say": "Removes a variable"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does export add to a variable?",
+     "options": [
+      "Programs that you start can see it",
+      "It is saved in a file on the drive",
+      "Nobody can change it any more",
+      "It is shown in capital letters"
+     ],
+     "answer": 0,
+     "explain": "export hands the variable on to programs. It is still gone when you close the terminal.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands. The first line stores a value, and the second one uses it.",
+     "code": [
+      "[[bird=gull]]",
+      "echo \"Hello [[$bird]]\"",
+      "[[export]] bird"
+     ],
+     "extra": [
+      "bird = gull",
+      "bird",
+      "env"
+     ],
+     "explain": "There are no spaces round =. The $ sign asks for the value, and export hands it on to programs."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: bird and station",
+     "html": "<ol><li>Store <strong>puffin</strong> in the variable <code>bird</code>.</li><li>Show <strong>I saw a puffin</strong>, and use the variable in your command.</li><li>Make the variable <code>STATION</code> with the value <strong>Puffin Point</strong>, so that programs can see it.</li><li>Prove it: list the environment variables.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "var",
+       "label": "bird holds puffin",
+       "fail": "Write bird=puffin with no spaces.",
+       "name": "bird",
+       "is": "puffin"
+      },
+      {
+       "type": "typed",
+       "label": "Uses the variable in a sentence",
+       "fail": "Use echo with double quotes, and write $bird where the bird goes.",
+       "pattern": "^echo \\\"I saw a \\$\\{?bird\\}?\\\"$"
+      },
+      {
+       "type": "output_has",
+       "label": "Shows I saw a puffin",
+       "fail": "Inside double quotes, $bird turns into puffin.",
+       "text": "I saw a puffin"
+      },
+      {
+       "type": "var",
+       "label": "STATION is there for programs",
+       "fail": "Use export, with quotes round Puffin Point.",
+       "name": "STATION",
+       "is": "Puffin Point",
+       "exported": true
+      },
+      {
+       "type": "typed",
+       "label": "Lists the environment variables",
+       "fail": "Use env. You can add | grep STATION to see one line.",
+       "pattern": "^(env|printenv)( STATION)?( \\| grep .*)?$"
+      }
+     ],
+     "solution": [
+      "bird=puffin",
+      "echo \"I saw a $bird\"",
+      "export STATION=\"Puffin Point\"",
+      "env | grep STATION"
+     ],
+     "hint": "The value Puffin Point has a space, so it needs quotes. grep can pick one line out of the list."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can store values and hand them on. Next you will find out how the shell uses a variable to find your commands.</p>",
+     "remember": [
+      "<code>name=value</code> has no spaces. <code>$name</code> gives the value.",
+      "Double quotes fill in <code>$name</code>. Single quotes do not.",
+      "<code>export</code> lets programs see a variable."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "where-commands-come-from",
+   "title": "Where Commands Come From",
+   "summary": "Find out how Bash finds a command, and check what a command really is.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The list called PATH",
+     "html": "<p>Most commands are program files. When you type <code>ls</code>, Bash looks for a file with this name. It looks only in the folders that are listed in the variable <strong>PATH</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "PATH",
+       "say": "The list of folders where the shell looks for programs.",
+       "eg": "/usr/bin:/bin"
+      }
+     ],
+     "code": [
+      "echo \"$PATH\""
+     ],
+     "after": "<p>A colon <code>:</code> separates one folder from the next. Bash looks in them from left to right and runs the first match. Your list on a real computer is longer.</p>",
+     "cheat": [
+      {
+       "code": "echo \"$PATH\"",
+       "say": "Shows the folders where Bash looks"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does each : in PATH do?",
+     "options": [
+      "It separates one folder from the next",
+      "It stands for your home folder",
+      "It means that the folder is locked",
+      "It joins two commands into one"
+     ],
+     "answer": 0,
+     "explain": "PATH is one long text. The colons cut it into folder names.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What is this command?",
+     "html": "<p>Some commands are part of Bash itself. These are <strong>builtins</strong>. Others are files, and some are only aliases, which you will meet in the next lesson. <code>type</code> tells you which.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Builtin",
+       "say": "A command that is part of the shell, with no file of its own.",
+       "eg": "cd"
+      }
+     ],
+     "code": [
+      "type cd",
+      "type ls",
+      "type ll"
+     ],
+     "after": "<p><strong>On other systems:</strong> On a real Ubuntu, <code>type ls</code> often says that <code>ls</code> is an alias for <code>ls --color=auto</code>. It still runs the file <code>/usr/bin/ls</code>.</p>",
+     "cheat": [
+      {
+       "code": "type ls",
+       "say": "Shows if a command is a builtin, an alias or a file"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why your script needs ./",
+     "html": "<p>The folder that you are in is usually <strong>not</strong> in PATH. So Bash does not look there. To run a file in this folder, you give its path: <code>./hello.sh</code>.</p>",
+     "image": {
+      "src": "linux-course/path-search.svg",
+      "alt": "Bash looks for a command in the folders of PATH, from left to right: /usr/local/bin, then /usr/bin, then /bin. The folder that you are in is not on the list, so you write ./ for it.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>This is a safety rule too. Imagine that a stranger puts a file called <code>ls</code> in a folder. Typing <code>ls</code> there still runs the real one.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you type ./hello.sh and not only hello.sh?",
+     "options": [
+      "The folder you are in is not in PATH",
+      "Every script name must start with a dot",
+      "The dot gives the file the right to run",
+      "Bash only runs files from your home"
+     ],
+     "answer": 0,
+     "explain": "Bash searches the PATH folders only. ./ means: the file is right here.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Your own folder of tools",
+     "html": "<p>Many people keep their own scripts in a folder called <code>bin</code> in their home folder. Add it to PATH, and you can run them from anywhere.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Add to PATH, never replace it</strong><p>If you write <code>PATH=\"$HOME/bin\"</code>, you <strong>lose the whole old list</strong>, and the shell cannot find <code>ls</code> and other commands by their names. Always keep <code>$PATH</code> inside the new value. If it goes wrong, close the terminal and open a new one.</p></div>",
+     "code": [
+      "mkdir -p ~/bin",
+      "PATH=\"$PATH:$HOME/bin\"",
+      "echo \"$PATH\""
+     ],
+     "after": "<p>The new folder is at the end of the list. This change lasts until you close the terminal.</p>",
+     "cheat": [
+      {
+       "code": "PATH=\"$PATH:$HOME/bin\"",
+       "say": "Adds your bin folder to the end of PATH"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will type cd say?",
+     "options": [
+      "cd is a shell builtin",
+      "cd is /usr/bin/cd",
+      "cd is aliased to ls",
+      "cd: command not found"
+     ],
+     "answer": 0,
+     "explain": "cd changes the folder of the shell itself, so it is part of Bash.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "type cd"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "PATH is empty, and there is no file called ls in this folder. What happens when you type ls?",
+     "options": [
+      "Bash does not find ls",
+      "ls runs as it always does",
+      "Bash deletes the ls file",
+      "The computer starts again"
+     ],
+     "answer": 0,
+     "explain": "The system folders are not in the list any more, so Bash cannot find the program. The file is still there: /usr/bin/ls works with its full path.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the line. It adds your bin folder and keeps the old list.",
+     "code": [
+      "[[PATH]]=\"[[$PATH]]:$HOME/bin\"",
+      "[[type]] ls"
+     ],
+     "extra": [
+      "HOME",
+      "$HOME",
+      "find"
+     ],
+     "explain": "The old value $PATH comes first, then a colon, then the new folder. type shows what ls is."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a place for your tools",
+     "html": "<ol><li>Show your PATH.</li><li>Check what <code>cd</code> is, and what <code>ls</code> is.</li><li>Make the folder <code>bin</code> in your home folder.</li><li>Add that folder to the <strong>end</strong> of PATH.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Shows PATH",
+       "fail": "Use echo \"$PATH\"",
+       "text": "/usr/bin:/bin"
+      },
+      {
+       "type": "typed",
+       "label": "Checks cd",
+       "fail": "Use type with the name cd.",
+       "pattern": "^type (.* )?cd\\b"
+      },
+      {
+       "type": "typed",
+       "label": "Checks ls",
+       "fail": "Use type with the name ls.",
+       "pattern": "^type (.* )?ls\\b"
+      },
+      {
+       "type": "exists",
+       "label": "The folder bin is in your home folder",
+       "fail": "Make it with mkdir. Its path is ~/bin",
+       "path": "~/bin",
+       "is": "dir"
+      },
+      {
+       "type": "var",
+       "label": "bin is at the end of PATH",
+       "fail": "Keep the old value: write $PATH, then a colon, then $HOME/bin. If PATH is broken, press Start again.",
+       "name": "PATH",
+       "is": "/usr/local/bin:/usr/bin:/bin:/home/robin/bin"
+      }
+     ],
+     "solution": [
+      "echo \"$PATH\"",
+      "type cd",
+      "type ls",
+      "mkdir -p ~/bin",
+      "PATH=\"$PATH:$HOME/bin\""
+     ],
+     "hint": "The new value has three pieces: the old PATH, a colon, and your bin folder."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know where commands come from. Next you will give your favourite commands short names of their own.</p>",
+     "remember": [
+      "Bash looks for programs in the folders of <code>PATH</code>, from left to right.",
+      "<code>type</code> shows if a command is a builtin, an alias or a file.",
+      "Add to PATH with <code>\"$PATH:...\"</code>. Never replace it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shortcuts-that-stay",
+   "title": "Shortcuts That Stay",
+   "summary": "Give a long command a short name, and keep it for the next time.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A short name: alias",
+     "html": "<p>Do you type the same long command again and again? An <strong>alias</strong> gives it a short name.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Alias",
+       "say": "A short name that stands for a command.",
+       "eg": "ll"
+      }
+     ],
+     "code": [
+      "alias seen='wc -l sightings/*.csv'",
+      "seen"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>Put the command in quotes, with no spaces round <code>=</code>. Type <code>alias</code> alone to see all of yours, and <code>unalias seen</code> to remove this one.</p>",
+     "cheat": [
+      {
+       "code": "alias name='command'",
+       "say": "Makes a short name for a command"
+      },
+      {
+       "code": "alias",
+       "say": "Lists your aliases"
+      },
+      {
+       "code": "unalias name",
+       "say": "Removes an alias"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You make an alias and close the terminal. What happens to the alias?",
+     "options": [
+      "It is gone",
+      "It stays for ever",
+      "It moves to PATH",
+      "It becomes a file"
+     ],
+     "answer": 0,
+     "explain": "An alias lives in the shell that you typed it in. To keep it, you write it in a file.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "The file that Bash reads first",
+     "html": "<p>Each time a new terminal opens, Bash runs the commands in the file <code>~/.bashrc</code>. Put an alias or an <code>export</code> line there, and you have it every time.</p><!--term-->",
+     "terms": [
+      {
+       "word": ".bashrc",
+       "say": "A file of commands in your home folder. Bash runs it when a new terminal opens.",
+       "eg": "~/.bashrc"
+      }
+     ],
+     "code": [
+      "cat ~/.bashrc"
+     ],
+     "image": {
+      "src": "linux-course/bashrc-keeps-it.svg",
+      "alt": "An alias typed in one terminal is gone when you close it. An alias written in the file .bashrc is there again in each new terminal.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>On a real Ubuntu this file is much longer. Read it, but change only lines that you understand.</p><p><strong>On other systems:</strong> On a Mac the shell is zsh, and the file is <code>~/.zshrc</code>.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Add a line in safety",
+     "html": "<p>First make a copy. Then add your line to the end of the file with <code>&gt;&gt;</code>.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ One > wipes the file</strong><p><code>&gt;</code> <strong>replaces everything</strong> in <code>~/.bashrc</code> with your one line. All your other settings are lost. Use <code>&gt;&gt;</code>, which adds to the end, and first keep a copy with <code>cp ~/.bashrc ~/.bashrc.bak</code>.</p></div>",
+     "code": [
+      "cp ~/.bashrc ~/.bashrc.bak",
+      "echo \"alias h='history'\" >> ~/.bashrc",
+      "cat ~/.bashrc"
+     ],
+     "cheat": [
+      {
+       "code": "cp ~/.bashrc ~/.bashrc.bak",
+       "say": "Keeps a copy of your settings"
+      },
+      {
+       "code": "echo \"...\" >> ~/.bashrc",
+       "say": "Adds a line to your settings"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Load it now: source",
+     "html": "<p>The terminal that is open has already read the file. <code>source</code> runs the file again, in this same shell.</p>",
+     "code": [
+      "echo \"alias h='history'\" >> ~/.bashrc",
+      "source ~/.bashrc",
+      "h"
+     ],
+     "after": "<p>If you made a mistake, copy your backup back: <code>cp ~/.bashrc.bak ~/.bashrc</code>.</p>",
+     "cheat": [
+      {
+       "code": "source ~/.bashrc",
+       "say": "Runs your settings again in this shell"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does source ~/.bashrc do?",
+     "options": [
+      "Runs the lines of the file in this shell",
+      "Makes a backup copy of the file first",
+      "Opens the file in the editor nano",
+      "Puts the file back as it was before"
+     ],
+     "answer": 0,
+     "explain": "source reads the file and runs each line here, so new aliases work at once.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Spot the bug: Robin wants to add a line: echo \"alias c='clear'\" > ~/.bashrc",
+     "options": [
+      "The > must be >>, or the file is wiped",
+      "The alias needs spaces round the = sign",
+      "echo cannot write into a hidden file",
+      "The ~ must be written as $PATH"
+     ],
+     "answer": 0,
+     "explain": "One > replaces the whole file. Two add a line to the end.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: a new alias, a line for your settings, and loading them.",
+     "code": [
+      "[[alias]] ll='ls -lh'",
+      "echo \"alias c='clear'\" [[>>]] ~/.bashrc",
+      "[[source]] ~/.bashrc"
+     ],
+     "extra": [
+      ">",
+      "export",
+      "unalias"
+     ],
+     "explain": "alias makes the short name, >> adds to the end of the file, and source runs it now."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a shortcut for errors",
+     "html": "<p>Mei reads the errors in the camera logs every morning. Make a shortcut for them.</p><ol><li>Keep a copy of <code>~/.bashrc</code> as <code>~/.bashrc.bak</code>.</li><li>Add an alias <code>errors</code> to <code>~/.bashrc</code>. It runs <code>grep ERROR ~/station/logs/*.log</code>.</li><li>Load the file.</li><li>Use your alias.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "Keeps a copy of .bashrc",
+       "fail": "Use cp to copy ~/.bashrc to ~/.bashrc.bak before you change it.",
+       "path": "~/.bashrc.bak",
+       "text": "export EDITOR=nano"
+      },
+      {
+       "type": "file_has",
+       "label": "The old settings are still there",
+       "fail": "Your file lost its old lines. Press Start again, and use >> to add a line.",
+       "path": "~/.bashrc",
+       "text": "export EDITOR=nano",
+       "given": true
+      },
+      {
+       "type": "file_has",
+       "label": "The alias is in .bashrc",
+       "fail": "Add the alias line to ~/.bashrc with echo and >>",
+       "path": "~/.bashrc",
+       "text": "alias errors="
+      },
+      {
+       "type": "alias",
+       "label": "The shell knows errors",
+       "fail": "Load the file with source.",
+       "name": "errors"
+      },
+      {
+       "type": "output_has",
+       "label": "The errors show",
+       "fail": "Type errors. The alias must run grep on all the log files.",
+       "text": "Gate battery empty"
+      }
+     ],
+     "solution": [
+      "cp ~/.bashrc ~/.bashrc.bak",
+      "echo \"alias errors='grep ERROR ~/station/logs/*.log'\" >> ~/.bashrc",
+      "source ~/.bashrc",
+      "errors"
+     ],
+     "hint": "Put the whole alias line in double quotes after echo. The command inside the alias is in single quotes."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You have shortcuts that come back every day. Next you will put the answer of one command inside another one.</p>",
+     "remember": [
+      "An alias is gone when the terminal closes, unless it is in <code>~/.bashrc</code>.",
+      "Keep a copy, and add with <code>&gt;&gt;</code>, never with <code>&gt;</code>.",
+      "<code>source ~/.bashrc</code> loads the file now."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "commands-inside-commands",
+   "title": "Commands Inside Commands",
+   "summary": "Use the answer of one command inside another, do sums, and put today's date in a file name.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The answer goes in the line",
+     "html": "<p>Write a command inside <code>$( )</code>. Bash runs it <strong>first</strong>, and puts its output in that place. This is called <strong>command substitution</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Command substitution",
+       "say": "Bash runs the command in $( ) and puts its output in the line.",
+       "eg": "$(date)"
+      }
+     ],
+     "code": [
+      "echo \"I am on $(hostname)\""
+     ],
+     "image": {
+      "src": "linux-course/inside-first.svg",
+      "alt": "The line echo I am on $(hostname) in two steps. First hostname runs and gives puffin. Then echo runs with the words I am on puffin.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "$(command)",
+       "say": "Puts the output of a command in the line"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In the line echo \"Files: $(ls | wc -l)\", what runs first?",
+     "options": [
+      "ls | wc -l",
+      "echo Files",
+      "The double quote",
+      "All at once"
+     ],
+     "answer": 0,
+     "explain": "Bash must know the answer inside $( ) before it can run echo.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Keep the answer",
+     "html": "<p>You can store the answer in a variable. Here, <code>ls photos | wc -l</code> counts the photos.</p>",
+     "code": [
+      "n=$(ls photos | wc -l)",
+      "echo \"Photos: $n\""
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>The command runs once, when you store it. If more photos arrive later, <code>n</code> keeps the old number.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Sums with $(( ))",
+     "html": "<p>Two round brackets on each side are for sums. Use <code>+</code>, <code>-</code>, <code>*</code> for times and <code>/</code> for divide.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Arithmetic expansion",
+       "say": "Bash works out the sum in $(( )) and puts the result in the line.",
+       "eg": "$((2 + 3))"
+      }
+     ],
+     "code": [
+      "echo $((12 + 30))",
+      "birds=40",
+      "echo $((birds * 2))"
+     ],
+     "after": "<p>Bash works with <strong>whole numbers</strong> only. A division drops the part after the point. Inside <code>$(( ))</code> you can leave out the <code>$</code> of a variable.</p>",
+     "cheat": [
+      {
+       "code": "$((3 + 4))",
+       "say": "Works out a sum with whole numbers"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does echo $((7 / 2)) show?",
+     "options": [
+      "3",
+      "3.5",
+      "4",
+      "7 / 2"
+     ],
+     "answer": 0,
+     "explain": "Bash uses whole numbers only. It drops the .5 and does not round up.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "echo $((7 / 2))"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Today's date in a name",
+     "html": "<p><code>date +%F</code> gives the date as year, month and day. The <code>+</code> starts your own form for the date.</p>",
+     "code": [
+      "date +%F",
+      "echo \"backup-$(date +%F).tar.gz\""
+     ],
+     "after": "<p>With the year first, a list sorted by name is also sorted by date. The clock of the practice computer stands at 14 June 2027.</p>",
+     "cheat": [
+      {
+       "code": "date +%F",
+       "say": "Today's date, such as 2027-01-31"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is 2027-01-31 a good way to write a date in a file name?",
+     "options": [
+      "Sorting by name also sorts by date",
+      "Linux refuses every other form",
+      "It makes the file a lot smaller",
+      "Only this form can be deleted"
+     ],
+     "answer": 0,
+     "explain": "Year, then month, then day. The biggest part comes first, so the order of names is the order of time.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: today's date in a sentence, and a sum.",
+     "code": [
+      "echo \"Today is [[$(date +%F)]]\"",
+      "echo [[$((6 * 7))]]"
+     ],
+     "extra": [
+      "$date",
+      "$[date]",
+      "(6 * 7)"
+     ],
+     "explain": "$( ) puts in the output of a command. $(( )) works out a sum."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: count and pack",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Store the number of photos in the variable <code>n</code>. Use <code>ls</code> and <code>wc -l</code>.</li><li>Show <strong>We have 5 photos</strong> with your variable.</li><li>Pack the folder <code>logs</code> into a file with today's date in its name, such as <code>logs-2027-01-31.tar.gz</code>. Let the command write the date.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "var",
+       "label": "n holds the number of photos",
+       "fail": "Write n=$( ) with ls photos | wc -l inside.",
+       "name": "n",
+       "is": "5"
+      },
+      {
+       "type": "typed",
+       "label": "Uses the variable",
+       "fail": "Use echo with double quotes, and $n where the number goes.",
+       "pattern": "^echo \\\"We have \\$\\{?n\\}? photos\\\"$"
+      },
+      {
+       "type": "output_has",
+       "label": "Shows We have 5 photos",
+       "fail": "Check the words: We have 5 photos",
+       "text": "We have 5 photos"
+      },
+      {
+       "type": "typed",
+       "label": "Lets the computer write the date",
+       "fail": "Put $(date +%F) in the file name of your tar command.",
+       "pattern": "^tar .*\\$\\(date \\+(%F|%Y-%m-%d)\\)"
+      },
+      {
+       "type": "archive_has",
+       "label": "The logs are packed",
+       "fail": "Use tar -czf with the name logs-, then the date, then .tar.gz, then the folder logs.",
+       "path": "logs-2027-06-14.tar.gz",
+       "text": [
+        "monday.log",
+        "wednesday.log"
+       ]
+      }
+     ],
+     "solution": [
+      "n=$(ls photos | wc -l)",
+      "echo \"We have $n photos\"",
+      "tar -czf \"logs-$(date +%F).tar.gz\" logs"
+     ],
+     "hint": "Both jobs use $( ): once round a pipe, and once round date +%F."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can build a line from the answers of other commands. Next you will ask if a command worked.</p>",
+     "remember": [
+      "<code>$(command)</code> runs first and leaves its output in the line.",
+      "<code>$(( ))</code> does sums with whole numbers.",
+      "<code>date +%F</code> puts the year first, so names sort by date."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "did-it-work",
+   "title": "Did It Work?",
+   "summary": "Ask a command if it worked, and run the next one only when it should.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A number after each command",
+     "html": "<p>Every command gives back a number when it ends: the <strong>exit status</strong>. <code>0</code> means that it worked. Any other number means that it did not. The variable <code>$?</code> holds the last one.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Exit status",
+       "say": "The number that a command gives back when it ends. 0 means it worked.",
+       "eg": "echo $?"
+      }
+     ],
+     "code": [
+      "ls readme.txt",
+      "echo $?",
+      "ls nothing",
+      "echo $?"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "error_ok": true,
+     "after": "<p>Two commands, <code>true</code> and <code>false</code>, do nothing but give 0 and 1. They are useful for tests.</p>",
+     "cheat": [
+      {
+       "code": "echo $?",
+       "say": "Shows the exit status of the last command"
+      },
+      {
+       "code": "true",
+       "say": "Does nothing and gives 0"
+      },
+      {
+       "code": "false",
+       "say": "Does nothing and gives 1"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A command ends with the exit status 0. What does that mean?",
+     "options": [
+      "It worked",
+      "It found nothing",
+      "It failed",
+      "It is still running"
+     ],
+     "answer": 0,
+     "explain": "0 means success. Numbers above 0 mean that something did not work.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Only if it worked: &&",
+     "html": "<p><code>&amp;&amp;</code> runs the next command <strong>only if</strong> the first one worked. <code>||</code> runs it <strong>only if</strong> the first one failed.</p>",
+     "code": [
+      "mkdir new && cd new",
+      "pwd",
+      "grep owl ~/station/sightings/january.csv || echo \"No owls\""
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "image": {
+      "src": "linux-course/and-or.svg",
+      "alt": "After the first command, Bash looks at the exit status. With && the next command runs when the status is 0. With || it runs when the status is not 0.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "a && b",
+       "say": "Runs b only if a worked"
+      },
+      {
+       "code": "a || b",
+       "say": "Runs b only if a failed"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "In any case: ;",
+     "html": "<p>A semicolon <code>;</code> puts two commands on one line. The second one runs whether the first one worked or not.</p>",
+     "code": [
+      "false; echo \"I still run\"",
+      "false && echo \"You do not see me\""
+     ],
+     "error_ok": true,
+     "after": "<p>That difference matters a lot when the second command deletes something.</p>",
+     "cheat": [
+      {
+       "code": "a ; b",
+       "say": "Runs b after a, in any case"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which words will this line show?",
+     "options": [
+      "two",
+      "one",
+      "one and two",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "false fails, so the part after && is skipped. The part after || runs because of the failure.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "false && echo one || echo two"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A trap with rm",
+     "html": "<p>Look at this line: <code>cd reports; rm *</code>. It looks fine. But what if the name of the folder has a typing mistake?</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ ; can delete in the wrong place</strong><p>If <code>cd</code> fails, you stay where you are, and <code>rm *</code> <strong>deletes the files in that folder</strong>. They do not go to a bin. Write <code>cd reports &amp;&amp; rm *</code>, and look with <code>ls</code> before you delete.</p></div><p>With <code>&amp;&amp;</code>, a failed <code>cd</code> stops the line, and nothing is deleted.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line is safe when the folder old may not exist?",
+     "options": [
+      "cd old && rm *",
+      "cd old; rm *",
+      "cd old || rm *",
+      "rm *; cd old"
+     ],
+     "answer": 0,
+     "explain": "Only && makes rm wait for a successful cd. The other lines can delete files somewhere else.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the lines. Go into the new folder only if it was made, and speak only if the search fails.",
+     "code": [
+      "mkdir trip [[&&]] cd trip",
+      "grep owl list.txt [[||]] echo \"No owls\"",
+      "echo [[$?]]"
+     ],
+     "extra": [
+      ";",
+      "$#",
+      "|"
+     ],
+     "explain": "&& waits for success, || waits for failure, and $? is the exit status of the last command."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: safe steps",
+     "html": "<p>You start in <code>~/station</code>.</p><ol><li>Make the folder <code>safe</code> and, in the same line, copy <code>readme.txt</code> into it <strong>only if</strong> that worked.</li><li>Search for <strong>owl</strong> in <code>sightings/january.csv</code>. In the same line, show <strong>No owls</strong> if there are none.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "readme.txt is in safe",
+       "fail": "Make the folder safe, then copy readme.txt into it.",
+       "path": "safe/readme.txt"
+      },
+      {
+       "type": "typed",
+       "label": "Copies only if mkdir worked",
+       "fail": "Write mkdir safe, then &&, then the copy command, on one line.",
+       "pattern": "^mkdir (-p )?(\\./)?safe/? ?&& ?cp "
+      },
+      {
+       "type": "typed",
+       "label": "Speaks only if the search fails",
+       "fail": "Write the grep command, then ||, then echo, on one line.",
+       "pattern": "^grep .*owl.* ?\\|\\| ?echo "
+      },
+      {
+       "type": "output_has",
+       "label": "Shows No owls",
+       "fail": "Let echo show the words No owls",
+       "text": "No owls"
+      }
+     ],
+     "solution": [
+      "mkdir safe && cp readme.txt safe",
+      "grep owl sightings/january.csv || echo \"No owls\""
+     ],
+     "hint": "Use && after mkdir and || after grep. grep fails when it finds no line."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Your lines can now decide what happens next. That is the first step towards scripts that you can trust.</p>",
+     "remember": [
+      "Exit status <code>0</code> means it worked. <code>$?</code> holds the last one.",
+      "<code>&amp;&amp;</code> runs on success, <code>||</code> on failure, <code>;</code> in any case.",
+      "Before <code>rm</code>, use <code>&amp;&amp;</code> after <code>cd</code>, not <code>;</code>."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-12-quiz-and-project",
+   "title": "Section 12 Quiz and Project",
+   "summary": "Check what you know, then set up your own working place.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Signs that look alike",
+     "html": "<p>This section has many signs. Here they are side by side.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">You type</th><th scope=\"col\">You get</th></tr></thead><tbody><tr><td><code>\"$bird\"</code></td><td>The value of the variable</td></tr><tr><td><code>'$bird'</code></td><td>The letters $bird</td></tr><tr><td><code>$(date)</code></td><td>The output of the command date</td></tr><tr><td><code>$((2 + 3))</code></td><td>The result of a sum, 5</td></tr><tr><td><code>a &amp;&amp; b</code></td><td>b runs if a worked</td></tr><tr><td><code>a || b</code></td><td>b runs if a failed</td></tr></tbody></table></div>",
+     "image": {
+      "src": "linux-course/my-terminal.svg",
+      "alt": "Three things that make a terminal your own, all written in .bashrc: a variable, an alias and a PATH line.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Now show what you know, then set up the terminal the way you like it.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line stores the word seal in the variable animal?",
+     "options": [
+      "animal=seal",
+      "animal = seal",
+      "$animal=seal",
+      "animal: seal"
+     ],
+     "answer": 0,
+     "explain": "No spaces round =, and no $ when you store. The $ is for reading the value.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which folders does Bash search for the command ls?",
+     "options": [
+      "The folders in PATH",
+      "Your home folder only",
+      "The folder you are in",
+      "Every folder there is"
+     ],
+     "answer": 0,
+     "explain": "PATH is the list, and Bash goes through it from left to right.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you write an alias that you want every day?",
+     "options": [
+      "In the file ~/.bashrc",
+      "In the variable $PATH",
+      "In the file notes.txt",
+      "In the history list"
+     ],
+     "answer": 0,
+     "explain": "Bash runs ~/.bashrc each time a new terminal opens.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "birds=6 is stored. What does echo \"$((birds + 1))\" show?",
+     "options": [
+      "7",
+      "birds + 1",
+      "61",
+      "$((birds + 1))"
+     ],
+     "answer": 0,
+     "explain": "Double quotes still let Bash work out $(( )). Only single quotes stop it.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part fills a line with the output of hostname?",
+     "options": [
+      "$(hostname)",
+      "$hostname",
+      "'hostname'",
+      "$((hostname))"
+     ],
+     "answer": 0,
+     "explain": "$( ) runs a command. $name reads a variable, and $(( )) does a sum.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to hear a message only when a copy fails. Which sign goes between the copy and echo?",
+     "options": [
+      "||",
+      "&&",
+      ";",
+      "|"
+     ],
+     "answer": 0,
+     "explain": "|| runs the second command only after a failure.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the lines: load your settings file now, and store a value that other programs can see.",
+     "code": [
+      "[[source]] ~/.bashrc",
+      "[[export]] EDITOR=nano"
+     ],
+     "extra": [
+      "sudo",
+      "alias"
+     ],
+     "explain": "source runs the file now. export makes the value visible to programs."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the lines: show the output of ls logs in a sentence, and run ls only if cd worked.",
+     "code": [
+      "echo \"Logs: [[$(ls logs)]]\"",
+      "cd logs [[&&]] ls"
+     ],
+     "extra": [
+      "$ls logs",
+      ";"
+     ],
+     "explain": "$( ) puts in the output. && runs ls only if cd worked."
+    },
+    {
+     "type": "code",
+     "title": "Project: my terminal",
+     "html": "<p>Make the terminal your own. <strong>Do not lose any old line</strong> of <code>~/.bashrc</code>.</p><ol><li>Keep a copy of the file as <code>~/.bashrc.bak</code>.</li><li>Add a line that exports <code>STATION_DIR</code> with the full path of your station folder. <code>$HOME/station</code> gives that path.</li><li>Add an alias <code>st</code> that goes to <code>~/station</code>.</li><li>Load the file.</li><li>Show the value of <code>STATION_DIR</code>, then use <code>st</code>.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "Keeps a copy of .bashrc",
+       "fail": "Copy ~/.bashrc to ~/.bashrc.bak first.",
+       "path": "~/.bashrc.bak",
+       "text": "export EDITOR=nano"
+      },
+      {
+       "type": "file_has",
+       "label": "The old lines are still there",
+       "fail": "Old lines are lost. Press Start again, and use >> to add lines.",
+       "path": "~/.bashrc",
+       "text": [
+        "export EDITOR=nano",
+        "alias ll="
+       ],
+       "given": true
+      },
+      {
+       "type": "file_has",
+       "label": "STATION_DIR is in .bashrc",
+       "fail": "Add an export STATION_DIR=... line to ~/.bashrc",
+       "path": "~/.bashrc",
+       "text": "export STATION_DIR="
+      },
+      {
+       "type": "file_has",
+       "label": "st is in .bashrc",
+       "fail": "Add an alias st=... line to ~/.bashrc",
+       "path": "~/.bashrc",
+       "text": "alias st="
+      },
+      {
+       "type": "var",
+       "label": "Programs can see STATION_DIR",
+       "fail": "Load the file with source. The value is $HOME/station",
+       "name": "STATION_DIR",
+       "is": "/home/robin/station",
+       "exported": true
+      },
+      {
+       "type": "output_has",
+       "label": "Shows the folder",
+       "fail": "Use echo to show $STATION_DIR",
+       "text": "/home/robin/station"
+      },
+      {
+       "type": "typed",
+       "label": "Uses st",
+       "fail": "Type st after you load the file.",
+       "pattern": "^st$"
+      },
+      {
+       "type": "cwd",
+       "label": "You are in the station folder",
+       "fail": "The alias st must run cd ~/station",
+       "path": "~/station"
+      }
+     ],
+     "solution": [
+      "cp ~/.bashrc ~/.bashrc.bak",
+      "echo 'export STATION_DIR=\"$HOME/station\"' >> ~/.bashrc",
+      "echo \"alias st='cd ~/station'\" >> ~/.bashrc",
+      "source ~/.bashrc",
+      "echo \"$STATION_DIR\"",
+      "st"
+     ],
+     "hint": "You did the same with the alias errors. For the export line, put single quotes round the whole line after echo.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done, Robin",
+     "html": "<p>Your terminal now has your own names and settings. In Section 13 you will put many commands in one file, a <strong>script</strong>, and let the computer do the work.</p>"
+    }
+   ]
+  }
+ ]
+}
