@@ -1,0 +1,47 @@
+<h2>You will add</h2>
+<ul><li>A photo of the garden</li><li>A description of the photo</li><li>A width that fits the page</li></ul>
+<p>Course lessons that match: <a href="../html-course/your-own-images.html">Your Own Pictures</a>, <a href="../html-course/alt-text.html">Alt Text</a>, <a href="../html-course/image-size.html">Picture Size</a>.</p>
+<aside class="callout callout-blue"><p><strong>Carry on from the last section.</strong> Your code is still in the editor.</p></aside>
+<h2>Build it</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Save <a href="../images/guides/build-your-first-website/garden.jpg">the garden photo</a> on your computer. Keep the name <code>garden.jpg</code>.</p><p class="sg-note">Open the link, right-click the photo and choose <strong>Save image as</strong>. On a tablet or phone, press and hold the photo.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/garden.jpg" alt="The photo to save: wooden raised beds full of plants beside a path, with a small red shed and trees behind them." width="600" height="250" loading="lazy" decoding="async"></div></li>
+<li data-n="2"><div class="sg-words"><p>In the editor, scroll down to <strong>Your pictures</strong> and press <strong>Choose files</strong>.</p><p class="sg-note">Some browsers call this button <strong>Browse</strong>.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/images-02.webp" alt="The Your pictures area under the code box, with the Choose files button framed." width="568" height="130" loading="lazy" decoding="async"></div></li>
+<li data-n="3"><div class="sg-words"><p>Choose <code>garden.jpg</code>. It appears in the list.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/images-03.webp" alt="The Your pictures area. The list now shows garden.jpg with a small copy of the photo." width="568" height="194" loading="lazy" decoding="async"></div></li>
+<li data-n="4"><div class="sg-words"><p>Under the <code>&lt;h1&gt;</code> line, type the image tag.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="6">&lt;body&gt;
+</span><span class="ln" data-n="7">&lt;h1&gt;Green Corner Garden&lt;/h1&gt;
+</span><mark class="ln" data-n="8">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them"&gt;
+</mark><span class="ln" data-n="9">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
+</span><span class="ln" data-n="10">&lt;h2&gt;What we do&lt;/h2&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/images-04.webp" alt="The HTML code box. Line 8 is framed: &lt;img src=&quot;garden.jpg&quot; alt=&quot;Raised beds full of plants, with a red shed behind them&quot;&gt;" width="440" height="266" loading="lazy" decoding="async"></div></li>
+<li data-n="5"><div class="sg-words"><p>Press <strong>Run</strong>.</p><p class="sg-note">The photo is too wide for the page. You will fix that now.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/images-05-code.webp" alt="The HTML code box. Line 8 is framed: &lt;img src=&quot;garden.jpg&quot; alt=&quot;Raised beds full of plants, with a red shed behind them&quot;&gt;" width="440" height="266" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/images-05-page.webp" alt="The preview. The photo is much wider than the preview. Only its left side fits." width="434" height="588" loading="lazy" decoding="async"></div></li>
+<li data-n="6"><div class="sg-words"><p>Before the <code>&gt;</code> at the end of the image tag, type a space and <code>width="400"</code>.</p></div><figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="6">&lt;body&gt;
+</span><span class="ln" data-n="7">&lt;h1&gt;Green Corner Garden&lt;/h1&gt;
+</span><mark class="ln" data-n="8">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
+</mark><span class="ln" data-n="9">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
+</span><span class="ln" data-n="10">&lt;h2&gt;What we do&lt;/h2&gt;
+</span></code></pre></figure><div class="sg-pic"><img src="../images/guides/build-your-first-website/images-06.webp" alt="The HTML code box. Line 8 is framed: &lt;img src=&quot;garden.jpg&quot; alt=&quot;Raised beds full of plants, with a red shed behind them&quot; width=&quot;400&quot;&gt;" width="440" height="266" loading="lazy" decoding="async"></div></li>
+<li data-n="7"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/build-your-first-website/images-07-code.webp" alt="The HTML code box. Line 8 is framed: &lt;img src=&quot;garden.jpg&quot; alt=&quot;Raised beds full of plants, with a red shed behind them&quot; width=&quot;400&quot;&gt;" width="440" height="266" loading="lazy" decoding="async"><img src="../images/guides/build-your-first-website/images-07-page.webp" alt="The preview. The whole photo fits under the heading." width="434" height="556" loading="lazy" decoding="async"></div></li>
+<li data-n="8"><div class="sg-words"><p>Press <strong>Download ZIP</strong> to save your website.</p><p class="sg-note">A ZIP is one file that holds all the others. Your pictures are inside it too.</p></div><div class="sg-pic"><img src="../images/guides/build-your-first-website/images-08.webp" alt="The buttons above the code box with Download ZIP framed. The message says: Your ZIP file is ready: my-web-page.zip." width="903" height="167" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>What the code does</h2>
+<ul><li><code>&lt;img&gt;</code> puts a picture on the page. It has no end tag, because there is no text to put inside it.</li><li><code>src</code> is short for <strong>source</strong>. It is the exact file name of the picture.</li><li><code>alt</code> is the <strong>alternative text</strong>. Screen readers read it aloud for people who cannot see the picture. It also appears if the picture does not load. Say what is important in the picture, in one short sentence.</li><li><code>width="400"</code> sets the width to 400 <strong>pixels</strong>. A pixel is one of the tiny dots on a screen. The height changes by itself, so the photo keeps its shape.</li></ul>
+<h2>Your code so far</h2>
+<p>The highlighted lines are new in this section.</p>
+<figure class="sg-code"><figcaption>HTML tab</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">&lt;!DOCTYPE html&gt;
+</span><span class="ln" data-n="2">&lt;html lang="en"&gt;
+</span><span class="ln" data-n="3">&lt;head&gt;
+</span><span class="ln" data-n="4">&lt;title&gt;Green Corner Garden&lt;/title&gt;
+</span><span class="ln" data-n="5">&lt;/head&gt;
+</span><span class="ln" data-n="6">&lt;body&gt;
+</span><span class="ln" data-n="7">&lt;h1&gt;Green Corner Garden&lt;/h1&gt;
+</span><mark class="ln" data-n="8">&lt;img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400"&gt;
+</mark><span class="ln" data-n="9">&lt;p&gt;Welcome! We are neighbours who grow fruit and vegetables together.&lt;/p&gt;
+</span><span class="ln" data-n="10">&lt;h2&gt;What we do&lt;/h2&gt;
+</span><span class="ln" data-n="11">&lt;p&gt;Every Saturday we dig, plant and share.&lt;/p&gt;
+</span><span class="ln" data-n="12">&lt;h2&gt;Visit us&lt;/h2&gt;
+</span><span class="ln" data-n="13">&lt;p&gt;We are open on Saturdays from 9 am to 1 pm. Entry is free.&lt;/p&gt;
+</span><span class="ln" data-n="14">&lt;/body&gt;
+</span><span class="ln" data-n="15">&lt;/html&gt;
+</span></code></pre></figure>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>A warning says that no picture has that name</td><td>The name in <code>src</code> must match exactly. <code>Garden.jpg</code> and <code>garden.jpg</code> are different.</td></tr><tr><td>The picture is gone after you reload the page</td><td>The editor does not keep pictures. Press <strong>Choose files</strong> and add it again, or open your ZIP.</td></tr><tr><td>The photo is too big to add</td><td>Each picture can be up to 2 MB. Use ours, or make yours smaller with the <a href="../tools/image-converter.html">Image Converter</a>.</td></tr></tbody></table></div>

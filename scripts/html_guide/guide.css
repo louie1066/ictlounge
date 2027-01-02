@@ -1,0 +1,24 @@
+
+/* Build Your First Website: added to scripts/cad_guide/guide.css. Each step has its code and its pictures under the words. */
+.cstep { display: grid; grid-template-columns: 8mm 1fr; gap: 4.5mm; padding: 2.6mm 0 3mm; border-top: .3mm solid #cbd5e1; }
+.cstep .n { width: 8mm; height: 8mm; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font: 700 12pt "LoungeDisplay"; }
+.cstep p { line-height: 1.45; }
+.cstep .note { margin-top: .8mm; font-size: 10.4pt; color: #48525c; }
+.cstep .pics { display: flex; align-items: flex-start; gap: 4mm; margin-top: 2.2mm; }
+.cstep .pics img { display: block; height: auto; border: .3mm solid #cbd5e1; border-radius: 1.2mm; }
+.big img { display: block; margin: 0 auto; border: .3mm solid #cbd5e1; border-radius: 1.5mm; }
+.sg-code { margin-top: 2mm; border: .3mm solid #cbd5e1; border-radius: 1.2mm; overflow: hidden; background: #f8fafc; }
+.b > .sg-code { margin: 1mm 0 3mm; }
+.sg-code figcaption { margin: 0; padding: .6mm 3mm; background: #e2e8f0; color: #22384c; font-size: 8.6pt; font-weight: 700; }
+.sg-code pre { padding: 1mm 0; }
+.sg-code code { padding: 0; border: 0; background: none; font: 400 9.2pt/1.5 "Liberation Mono", monospace; }
+.sg-code .ln { display: block; position: relative; padding: 0 2mm 0 11mm; white-space: pre-wrap; overflow-wrap: anywhere; color: #1e293b; background: none; }
+.sg-code .ln::before { content: attr(data-n); position: absolute; left: 0; width: 8mm; text-align: right; color: #64748b; font-weight: 400; }
+.sg-code mark.ln { background: #fff0c2; font-weight: 700; box-shadow: inset 1.2mm 0 0 #e8590c; }
+#contents .row { margin: 2.4mm 0; }
+#contents .row b { font-size: 13pt; }
+#contents .row small { font-size: 9.6pt; }
+#contents .num { width: 10.5mm; height: 10.5mm; font-size: 15pt; }
+#contents .row + p { margin-top: 5mm; }
+#contents p { margin-top: 2.5mm; }
+.cover img { width: 174mm; }
