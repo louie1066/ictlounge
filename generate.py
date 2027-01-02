@@ -3184,6 +3184,22 @@ def web_guide_related(web):
     return '<p class="sg-related">' + re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', esc(web["related"])) + "</p>\n"
 
 
+def guide_new_tabs(text, guide):
+    """Links that leave a web guide (tools, courses, other guides, other websites) open in a new tab, so the reader keeps their place.
+    Links to the guide's own pages, jump links and downloads stay as they are."""
+    own = {web_guide_url(guide, p) for p in guide["web"]["pages"]} | {""}
+
+    def link(m):
+        attrs, words = m.groups()
+        href = re.search(r'\bhref="([^"]*)"', attrs)
+        if not href or href.group(1).split("#")[0] in own or re.search(r"\s(download|target)\b", re.sub(r'"[^"]*"', "", attrs)) or href.group(1).startswith("mailto:") or href.group(1).endswith(".zip"):
+            return m.group(0)
+        attrs = re.sub(r'\srel="[^"]*"', "", attrs)
+        return f'<a{attrs} {NEW_TAB}>{words}<span class="visually-hidden"> (opens in a new tab)</span></a>'
+
+    return re.sub(r"<a(\s[^>]*)>(.*?)</a>", link, text, flags=re.S)
+
+
 def web_guide_page(guide, number):
     """One page of a guide that is read on the site ("web" in content/shop/guides.json). The text comes from
     content/guides/<id>/, made from the PDF by scripts/make_web_guide.py."""
@@ -3211,6 +3227,7 @@ def web_guide_page(guide, number):
         body += web_guide_related(web)
     if web.get("demo") and number in (0, len(web["pages"]) - 1):   # first and last page: the website that the guide builds
         head += (f'<p><a href="../{esc(web["demo"])}" target="_blank" rel="noopener"><strong>See the finished website</strong></a> (opens in a new tab)</p>\n')
+    head, body = guide_new_tabs(head, guide), guide_new_tabs(body, guide)
     menu = web_guide_menu(guide, number)
     return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card sg-guide">\n'
             f'<p class="breadcrumb breadcrumb--top">{crumb}</p>\n{head}{menu}{body}{menu}<p class="breadcrumb breadcrumb--bottom">{crumb}</p>\n'

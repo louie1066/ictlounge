@@ -19,6 +19,8 @@ FIRST = "build-your-first-website.html"
 PHOTOS = ["harvest.jpg", "strawberries.jpg", "sunflower.jpg"]
 NOW = (2027, 1, 13, 10, 15, 20)          # the pictures are taken "on" Wednesday 13 January 2027, so the dates in the words match them
 BLANK = {**base.states(), "js": "// JavaScript goes here"}
+COPY_NOTE = (f"**To use our code:** Press **Copy** above a box. In the [editor]({TOOL}), open the same tab, select all the old code with `Ctrl` and `A`, and paste with `Ctrl` and `V` (`Cmd` on a Mac). This replaces your own code, so press **Download ZIP** first if you want to keep it. "
+             f"The photos are not in the code. They are in [garden-starter.zip]({STARTER}): open it first with **Open ZIP**, then paste the code.")
 
 GUIDE = {
     "demo": "garden-site-interactive",          # the finished website: files/guides/<demo>/, linked from the first and last page
