@@ -1,6 +1,6 @@
 /* Archery Quiz, the pictures: everything is drawn here with canvas shapes, so there are no image files. js/archery-game.js decides where
    the crosshair, the archer and the arrow are, and calls these.
-   1. Size and camera   2. Simple shapes and shading   3. The backdrop   4. The crowd, flag and breeze   5. The target   6. The arrow
+   1. Size and camera   2. Simple shapes and shading   3. The backdrop   4. The crowd and breeze   5. The target   6. The arrow
    7. Bits that fly up   8. The archer   9. Crosshair, scope, power meter and time bar */
 window.ArcheryArt = function (E) {
   "use strict";
@@ -13,14 +13,28 @@ window.ArcheryArt = function (E) {
   // Positions are in metres: x across and y up from the middle of the target, z away from the archer. The camera is behind the archer, a little above the middle of the target.
   const CAM = 0.4; A.EYE = CAM - GROUND;
   let c, W, H, D, CX, unit, near, hor, stand, BACK, top, old = "", scene = null, flat = null, held = null, heldAt = 0, drawn = "", layer = null, lens = null, most = 2, scale = 1, slope = 0.42, butts = [];   // unit: pixels for one metre at the target. near: pixels for one metre where the archer is. CX: the middle of the target across the screen. hor: the height of the horizon. stand: the archer's place across the screen. top: how far down the middle of the target is
-  const P = (x, y, z) => { const k = unit * (FAR + BACK) / (z + BACK); return [CX + x * k, hor + (CAM - y) * k, k]; };
+  // The camera can leave its place and fly down the range. go: how far forward it is. camX and camY: where it is, sideways and up. At home it is 0, 0 and CAM.
+  let go = 0, camX = 0, camY = CAM, slid = 0;   // slid: how far the picture has slid sideways, in pixels
+  const P = (x, y, z) => { const k = unit * (FAR + BACK) / Math.max(0.6, z - go + BACK); return [CX + (x - camX) * k, hor + (camY - y) * k, k]; };
+  A.home = () => { go = camX = 0; camY = CAM; };
+  A.gap = (z) => z - go + BACK;   // how far something is in front of the camera
+  A.ride = (z, gap) => z + BACK - gap;   // how far forward the camera has to be, to be `gap` metres behind z
+  A.zoomed = (zoom) => (FAR + BACK) * (1 - 1 / zoom);   // how far forward it has to be for the target to look `zoom` times bigger
+  // Puts the camera somewhere on the range. at: { go, x, y }. move: pixels to slide the picture by.
+  A.fly = (at, move) => { go = at.go; camX = at.x; camY = at.y; slid = move[0]; scale = 1; c.setTransform(D, 0, 0, D, D * move[0], D * move[1]); };
+  // Things drawn in the home view (the target, the archer) at the distance z, made bigger and moved to where the flying camera sees them.
+  const seenAt = (z, inside) => {
+    const k = P(0, 0, z)[2], was = [go, camX, camY, scale]; A.home(); const k0 = P(0, 0, z)[2], q = k / k0; c.save(); c.translate(CX - was[1] * k, hor + (was[2] - CAM) * k); c.scale(q, q); c.translate(-CX, -hor); scale *= q; inside(); c.restore(); [go, camX, camY, scale] = was;
+  };
+  A.targetView = (inside) => { if (A.gap(FAR) > 2) seenAt(FAR, inside); };
+  A.archerView = (inside) => { if (A.gap(0) > 5) seenAt(0, inside); };
   A.P = (p) => P(p.x, p.y, p.z); A.reset = () => { old = drawn = ""; };
   A.size = (el) => {
     if (!el || !el.clientWidth || !el.clientHeight) return false;
     D = Math.min(most, window.devicePixelRatio || 1); const sized = (w, h) => w + "x" + h + "x" + D, now = el.clientWidth + "x" + el.clientHeight + "x" + D; c = el.getContext("2d");
     if (now !== old || el.width !== Math.round(el.clientWidth * D)) {
       old = now; A.W = W = el.clientWidth; A.H = H = el.clientHeight; el.width = Math.round(W * D); el.height = Math.round(H * D); layer = lens = flat = held = null; butts = [];
-      unit = Math.min(W / 12.8, Math.max(H / 15.6, Math.min(H / 8, 30))); near = Math.min(H * 0.37, W * 0.335); CX = W * clamp(0.5 + (700 - W) / 1900, 0.5, 0.66); slope = CX - W * 0.5 > W * 0.05 ? 0.6 : 0.42; BACK = FAR / (near / unit - 1);
+      unit = Math.min(W / 12.8, Math.max(H / 15.6, Math.min(H / 8, 30))) * 100 / FAR; near = Math.min(H * 0.37, W * 0.335); CX = W * clamp(0.5 + (700 - W) / 1900, 0.5, 0.66); slope = CX - W * 0.5 > W * 0.05 ? 0.6 : 0.42; BACK = FAR / (near / unit - 1);
       hor = clamp(H * 0.95 - A.EYE * near, H * 0.3, H * 0.44); top = hor + CAM * unit; stand = Math.max(near * 0.4, CX - near * 1.95); if (drawn !== W + "x" + H) { scene = backdrop(); drawn = W + "x" + H; }
       flat = copy(); flat.getContext("2d").drawImage(scene, 0, 0, flat.width, flat.height);
     }
@@ -40,14 +54,12 @@ window.ArcheryArt = function (E) {
   const ARROW = 0.74, REST = 0.33; A.PUSH = 0.38;   // ARROW: its length. REST: how far along the bow arm its tail is when the string is straight. PUSH: how far the string pushes it
   A.hand = (aim) => { const n = A.tilt(aim), r = REST + ARROW; return { x: (stand + (0.12 + r * Math.cos(n)) * near - CX) / near, y: GROUND + 1.41 + r * Math.sin(n) }; };   // where the tip is when it leaves the string
   A.length = (p, v) => Math.hypot(lerp(ARROW, 0.44, clamp(v * 3, 0, 1)) * P(p.x, p.y, p.z)[2], clamp(v * 3.5, 0, 1) * Math.min(W, H) * 0.16 / scale);   // how long it looks in the scene, v of the way through its flight. It shrinks fast, because it is flying away from us, but never so much that it is hard to see
-  A.middle = () => [CX, top];
-  A.close = () => clamp(Math.min(W, H * 0.9) * 0.56 / (unit * 1.2), 1.6, 7.6);   // how far to zoom in on an arrow that hits
-  A.wide = () => clamp(H * 0.5 / (unit * 5), 1.2, 2.4);   // how far to stay zoomed in to show the target and the crowd together
+  A.middle = () => Object.assign([CX, top], { hor: hor, up: CAM });   // the middle of the target on the screen, the horizon, and how high the camera is at home
+  A.close = () => clamp(Math.min(W, H * 0.9) * 0.56 / (unit * 1.2), 2.4, 11.4);   // how far to zoom in on an arrow that hits
+  A.wide = () => clamp(H * 0.5 / (unit * 5), 1.8, 3.6);   // how far to stay zoomed in to show the target and the crowd together
   // zoom: 1 is the whole scene. at: the place on the screen that stays still while everything else grows. shake: pixels.
-  A.camera = (zoom, at, shake) => { scale = zoom; at = at || [CX, top]; shake = shake || [0, 0]; c.setTransform(D * zoom, 0, 0, D * zoom, D * (at[0] * (1 - zoom) + shake[0]), D * (at[1] * (1 - zoom) + shake[1])); };
+  A.camera = (zoom, at, shake) => { A.home(); scale = zoom; at = at || [CX, top]; shake = shake || [0, 0]; c.setTransform(D * zoom, 0, 0, D * zoom, D * (at[0] * (1 - zoom) + shake[0]), D * (at[1] * (1 - zoom) + shake[1])); };
 
-  // The chase camera: puts the point `from` of the scene at the place `onto` on the screen, and makes everything around it `zoom` times bigger.
-  A.follow = (zoom, from, onto, shake) => { scale = zoom; c.setTransform(D * zoom, 0, 0, D * zoom, D * (onto[0] - from[0] * zoom + shake[0]), D * (onto[1] - from[1] * zoom + shake[1])); };
   // On a slow device the picture is drawn with fewer pixels. Gives false when there is nothing left to save.
   A.lighter = () => { if (most <= 1) return false; most = most > 1.5 ? 1.5 : 1; old = ""; return true; };
 
@@ -141,29 +153,59 @@ window.ArcheryArt = function (E) {
     const blade = (x, y, l, colour, wide) => { g.strokeStyle = colour; g.lineWidth = wide; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + (r() - 0.5) * l * 0.3, y - l * 0.6, x + (r() - 0.5) * l, y - l); g.stroke(); };
     for (let i = 0, n = Math.min(11000, W * H / 42); i < n; i++) { const q = Math.pow(i / n, 0.8), y = lerp(foot, H + 6, q), l = 1.2 + q * q * near * 0.06; blade(r() * W, y, l, ["rgba(220,250,130,.3)", "rgba(20,70,24,.26)", "rgba(120,190,70,.35)"][i % 3], 0.6 + q * 0.9); }
     for (let i = 0; i < W / 9; i++) { const q = 0.3 + r() * 0.7, x = r() * W, y = lerp(foot, H, q), s = 0.5 + q * near * 0.008; dot(g, x, y - s, s, r() < 0.6 ? "#fff" : "#ffe14a"); }   // daisies and buttercups
-    // The lane: white lines, a line to stand on, and boards that show the distance
-    [-1, 1].forEach((s) => { const a = P(s * 1.9, GROUND, FAR + 2), b = P(s * 1.9, GROUND, close), w = 0.05; fill(g, [[a[0] - a[2] * w, a[1]], [a[0] + a[2] * w, a[1]], [b[0] + b[2] * w, b[1]], [b[0] - b[2] * w, b[1]]], "rgba(255,255,255,.72)"); });
-    [90, 80, 70, 60, 50, 40, 30, 20, 10].forEach((z) => {
-      const p = P(-1.9, GROUND, z), q = P(1.9, GROUND, z); line(g, [p, q], Math.max(0.7, p[2] * 0.014), "rgba(255,255,255,.3)"); if (z % 20) return;
-      const a = P(2.1, GROUND, z), u = a[2], h = u * 0.34, w = Math.max(26, u * 0.5), t = w * 0.5, x = a[0] - w / 2, y = a[1] - h - t; if (a[0] + w / 2 > W - 70) return;
-      dot(g, a[0] + w * 0.16, a[1], w * 0.45, "rgba(14,50,18,.28)", w * 0.07); line(g, [a, [a[0], a[1] - h]], Math.max(1.5, u * 0.045), "#6b4a2c"); box(g, x, y, w, t, t * 0.18); g.fillStyle = down(g, y, y + t, [[0, "#ffffff"], [1, "#dfe5ee"]]); g.fill(); g.strokeStyle = "#2b3a68"; g.lineWidth = Math.max(1, w * 0.03); g.stroke();
-      g.fillStyle = "#1b1057"; g.font = "700 " + w * 0.3 + FONT; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(z + " m", a[0], y + t * 0.54);
-    });
     for (let i = 0; i < W / 5; i++) { const x = r() * W, l = near * (0.05 + r() * 0.09); for (let j = 0; j < 4; j++) blade(x + j * 2, H + 3, l, j % 2 ? "rgba(36,100,36,.75)" : "rgba(150,214,84,.6)", 1.5); }   // long grass at the front
     const v = g.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.45, W / 2, H * 0.5, Math.hypot(W, H) * 0.62); v.addColorStop(0, "rgba(10,16,50,0)"); v.addColorStop(1, "rgba(10,16,50,.3)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
     return el;
   }
   const under = () => { c.fillStyle = "#7fbdec"; c.fillRect(0, 0, W, hor); c.fillStyle = "#57a543"; c.fillRect(0, hor, W, H - hor); };   // plain sky and grass first, so an old frame can never show through
-  A.background = () => { under(); c.drawImage(scale > 1.02 ? scene : flat, 0, 0, W, H); };
+  // Numbers painted on the grass, made of blocks: 3 across and 5 along. They are long, like the letters on a road, because they are seen from low down.
+  const BLOCKS = ["111101101101111", "010110010010111", "111001111100111", "111001111001111", "101101111001001", "111100111001111", "111100111101111", "111001001001001", "111101111101111", "111101111001111"];
+  const painted = (text, z) => {
+    const w = 0.26, l = 1.05, wide = (text.length * 4 - 1) * w; c.beginPath();
+    [...text].forEach((d, n) => [...BLOCKS[d]].forEach((on, i) => {
+      if (on === "0") return; const x = n * 4 * w - wide / 2 + i % 3 * w, near = z + (4 - Math.floor(i / 3)) * l; if (A.gap(near) < 1.2) return;
+      const a = P(x, GROUND, near), b = P(x, GROUND, near + l); c.moveTo(a[0], a[1]); c.lineTo(a[0] + w * a[2], a[1]); c.lineTo(b[0] + w * b[2], b[1]); c.lineTo(b[0], b[1]); c.closePath();
+    })); c.fill();
+  };
+  // The lane, and the distance: a line and a peg on each side every 10 metres, and a painted number and a board every 20
+  const lane = () => {
+    const close = Math.max(-BACK * 0.8, go - BACK + 1.2), w = 0.05; c.fillStyle = "rgba(255,255,255,.72)";
+    [-1, 1].forEach((s) => { const a = P(s * 1.9, GROUND, FAR + 2), b = P(s * 1.9, GROUND, close); if (A.gap(FAR) > 2) fill(c, [[a[0] - a[2] * w, a[1]], [a[0] + a[2] * w, a[1]], [b[0] + b[2] * w, b[1]], [b[0] - b[2] * w, b[1]]], "rgba(255,255,255,.72)"); });
+    for (let z = FAR - 10; z > 0; z -= 10) {
+      if (A.gap(z) < 1.5) continue; const p = P(-1.9, GROUND, z), q = P(1.9, GROUND, z), k = p[2]; line(c, [p, q], Math.max(0.7, k * 0.05), "rgba(255,255,255,.6)");
+      if (z % 20 === 0) { c.fillStyle = "rgba(255,255,255,.8)"; painted(String(z), z + 0.9); }
+      [-1, 1].forEach((s) => { const a = P(s * 2.1, GROUND, z), h = k * 0.34; line(c, [a, [a[0], a[1] - h]], Math.max(1, k * 0.05), "#ffffff"); line(c, [[a[0], a[1] - h * 0.72], [a[0], a[1] - h]], Math.max(1, k * 0.05), "#e5322d"); });
+      if (z % 20) continue;
+      const a = P(2.6, GROUND, z), h = k * 0.34, b = Math.max(24, k * 0.62), t = b * 0.5, x = a[0] - b / 2, y = a[1] - h - t; const show = a[0] + b / 2 > W - 62 ? clamp(go / 30, 0, 1) : 1; if (!show) continue; c.save(); c.globalAlpha = show;   // behind the power meter on a phone, so they fade in when the camera leaves
+      dot(c, a[0] + b * 0.16, a[1], b * 0.45, "rgba(14,50,18,.28)", b * 0.07); line(c, [a, [a[0], a[1] - h]], Math.max(1.5, k * 0.045), "#6b4a2c"); box(c, x, y, b, t, t * 0.18); c.fillStyle = "#ffffff"; c.fill(); c.strokeStyle = "#2b3a68"; c.lineWidth = Math.max(1, b * 0.03); c.stroke();
+      c.fillStyle = "#1b1057"; c.font = "700 " + b * 0.3 + FONT; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(z + " m", a[0], y + t * 0.54); c.restore();
+    }
+  };
+  // At home the stored picture is copied as it is. When the camera flies, everything above the field is made bigger, and the field is laid again in
+  // thin strips, each one copied from the place in the picture that is the right distance away. The mown squares repeat every 14 metres.
+  A.background = () => {
+    under(); if (!go && !camX && camY === CAM) { c.drawImage(scale > 1.02 ? scene : flat, 0, 0, W, H); return lane(); }
+    const S = scene.width / W, K = unit * (FAR + BACK), deep = E.BANK.z + BACK, d = deep - go, k = K / d, q = deep / d, eye = camY - GROUND, foot = hor + A.EYE * K / deep;
+    c.fillStyle = "#57a543"; c.fillRect(-W, hor, W * 3, H * 2);
+    // Copies a band of the picture. If its right edge comes into view, the same band is put beside it, mirrored, so there is no gap.
+    const band = (sy, sh, x, y, w, h) => { c.drawImage(scene, 0, sy, scene.width, sh, x, y, w, h); if (x + w + slid < W) { c.save(); c.translate((x + w) * 2 - 1, 0); c.scale(-1, 1); c.drawImage(scene, 0, sy, scene.width, sh, x, y, w, h); c.restore(); } };
+    const far = hor + eye * k, low = hor + eye * K / 1.2, step = 7, end = Math.min(low, H * 1.6);
+    for (let y = far; y < end; y += step) {
+      const d1 = eye * K / (y - hor), d2 = eye * K / (y + step - hor); let m = go; if (m > 2 * d2 + 14) m -= 14 * Math.ceil((m - 2 * d2 - 14) / 14);
+      const a = hor + A.EYE * K / (d1 + m), b = hor + A.EYE * K / (d2 + m), z = (d1 + d2) / 2, wide = (z + m) / z; if (a >= H) break;
+      band(a * S, Math.max(1, Math.min(b, H) * S - a * S), CX - CX * wide - camX * K / z, y, W * wide, step + 0.7);
+    }
+    band(0, foot * S, CX - CX * q - camX * k, far - foot * q, W * q, foot * q + 0.7); lane();
+  };
   // While the player aims, nothing behind moves fast. The backdrop and the crowd are kept as one picture, drawn again 10 times a second.
   A.waiting = (t) => {
     if (!held || t - heldAt >= 0.1 || t < heldAt) {
-      const real = c; held = held || copy(); heldAt = t; c = held.getContext("2d"); c.setTransform(D, 0, 0, D, 0, 0); c.drawImage(flat, 0, 0, W, H); A.crowd(t, "idle", 0); c = real;
+      const real = c; held = held || copy(); heldAt = t; c = held.getContext("2d"); c.setTransform(D, 0, 0, D, 0, 0); A.background(); A.crowd(t, "idle", 0); c = real;
     }
     under(); c.drawImage(held, 0, 0, W, H);
   };
 
-  /* ---------- 4. The crowd, flag and breeze ---------- */
+  /* ---------- 4. The crowd and breeze ---------- */
   // Every person is drawn once in four poses on one sheet, and then copied from it: 0 watching, 1 clapping, 2 arms up, 3 hands on head.
   const PX = 110, CW = 0.96, CH = 1.25, PEOPLE = 12; let sheet = null;
   function people() {
@@ -201,22 +243,7 @@ window.ArcheryArt = function (E) {
     }
     if (moving && (mood === "wild" || mood === "cheer") && since < 2.6) for (let i = 0; i < 5; i++) { const n = Math.floor(t * 9) * 7 + i; if (any(n) < (mood === "wild" ? 0.6 : 0.3)) { const p = P((any(n + 1) - 0.5) * STAND.half * 2, STAND.base + 0.7 + any(n + 2) * 1.3, E.BANK.z + 1), r = p[2] * 0.5; c.fillStyle = glow(c, p[0], p[1], r, [[0, "rgba(255,255,255,.95)"], [0.25, "rgba(240,246,255,.6)"], [1, "rgba(255,255,255,0)"]]); c.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); } }   // cameras
     // The wall in front of them
-    const a = P(0, E.BANK.top + 0.42, E.BANK.z), k = a[2], h = k * 0.72, w = k * (STAND.half * 2 + 2); c.fillStyle = down(c, a[1], a[1] + h, [[0, "#46557f"], [1, "#2a3556"]]); c.fillRect(CX - w / 2, a[1], w, h); c.fillStyle = "#e8ecf6"; c.fillRect(CX - w / 2, a[1], w, k * 0.09); c.fillStyle = "rgba(10,14,36,.28)"; for (let i = 1; i < 10; i++) c.fillRect(CX - w / 2 + w * i / 10, a[1] + k * 0.09, Math.max(0.5, k * 0.03), h - k * 0.09);
-  };
-  // A tall flag beside the target flies the way the wind blows, and hangs down when there is none. Across the screen is sideways.
-  // Blowing away from us it rises and gets smaller, and blowing towards us it drops and gets bigger.
-  A.flag = (wind, t) => {
-    const w = E.parts(wind), k = wind.speed / 10, sx = wind.speed ? w.x / wind.speed : 0, on = wind.speed ? w.on / wind.speed : 0;
-    const s = P(1.75, 1.9, FAR), foot = P(1.75, GROUND, FAR), len = Math.max(40, unit * 1.1), high = len * 0.44, reach = len * (0.55 + 0.45 * k);
-    dot(c, foot[0], foot[1], unit * 0.12, "rgba(14,50,18,.3)", unit * 0.02); line(c, [foot, s], Math.max(3.5, unit * 0.07), "#1b1057"); line(c, [foot, s], Math.max(1.8, unit * 0.04), "#f4f7fc"); dot(c, s[0], s[1] - 2, Math.max(2.5, unit * 0.05), "#ffd21f");
-    const at = (u, v) => {
-      if (!wind.speed) return [s[0] + v * high * 0.3 + Math.sin(t * 1.5) * u * 1.5, s[1] + 2 + u * len * 0.8 + v * high * 0.35];   // hanging
-      const wave = Math.sin(u * 6 - t * (4 + k * 9)) * len * 0.07 * u * (0.5 + k);
-      const size = 1 - (on > 0 ? 0.6 : 0.9) * on * u;   // the flag is right of our line of sight, so away from us also looks a little to the left
-      return [s[0] + u * reach * (sx - 0.55 * on) + wave * Math.abs(on), s[1] + 2 + v * high * size + u * reach * (-0.55 * on + (1 - k) * 0.4) + wave];
-    };
-    for (let i = 0; i < 8; i++) { const a = i / 8, b = (i + 1) / 8 + 0.01, light = Math.cos(a * 6 - t * (4 + k * 9)) * 0.22; [[0, 1, "#ff5a36"], [0.34, 0.66, "#ffffff"]].forEach((z) => fill(c, [at(a, z[0]), at(b, z[0]), at(b, z[1]), at(a, z[1])], tone(z[2], light))); }
-    line(c, [0, 0.25, 0.5, 0.75, 1].map((u) => at(u, 0)).concat([1, 0.75, 0.5, 0.25, 0].map((u) => at(u, 1))), 1.2, "rgba(27,16,87,.8)");
+    const a = P(0, E.BANK.top + 0.42, E.BANK.z), k = a[2], h = k * 0.72, w = k * (STAND.half * 2 + 2); c.fillStyle = down(c, a[1], a[1] + h, [[0, "#46557f"], [1, "#2a3556"]]); c.fillRect(a[0] - w / 2, a[1], w, h); c.fillStyle = "#e8ecf6"; c.fillRect(a[0] - w / 2, a[1], w, k * 0.09); c.fillStyle = "rgba(10,14,36,.28)"; for (let i = 1; i < 10; i++) c.fillRect(a[0] - w / 2 + w * i / 10, a[1] + k * 0.09, Math.max(0.5, k * 0.03), h - k * 0.09);
   };
   // Petals that drift across with the wind
   A.breeze = (wind, t) => {
@@ -277,11 +304,11 @@ window.ArcheryArt = function (E) {
   A.shade = (p) => { const s = P(p.x, GROUND, p.z); dot(c, s[0], s[1], Math.max(3, s[2] * 0.16), "rgba(10,40,14,.38)", Math.max(1, s[2] * 0.022)); };   // the arrow's shadow on the grass
 
   // Darkens what is behind the arrow, so the eye stays on it. how: 0 to 1.
-  A.dim = (how) => { if (how > 0.01) { c.save(); c.setTransform(D, 0, 0, D, 0, 0); c.fillStyle = "rgba(12,14,44," + 0.34 * how + ")"; c.fillRect(0, 0, W, H); c.restore(); } };
-  // Streaks of air that rush past the arrow. at: the arrow's place on the screen, hard: 0 to 1, t: seconds.
-  A.rush = (at, way, hard, t) => {
-    if (hard <= 0.02) return; const L = Math.max(W, H) * 0.75, cos = Math.cos(way), sin = Math.sin(way);
-    for (let i = 0; i < 16; i++) { const along = (0.5 - (any(i + 11) + t * (2.1 + any(i + 23))) % 1) * L * 1.5, off = (any(i + 37) - 0.5) * L * 0.9, s = L * (0.06 + any(i + 53) * 0.12), x = at[0] + cos * along - sin * off, y = at[1] + sin * along + cos * off, f = Math.cos(along / (L * 1.5) * Math.PI) * hard * Math.min(1, Math.abs(off) / (L * 0.08)); line(c, [[x, y], [x + cos * s, y + sin * s]], 1 + any(i + 61) * 1.6, "rgba(255,255,255," + 0.34 * f + ")"); }
+  A.dim = (how) => { if (how > 0.01) { c.save(); c.setTransform(D, 0, 0, D, 0, 0); c.fillStyle = "rgba(12,14,44," + 0.14 * how + ")"; c.fillRect(0, 0, W, H); c.restore(); } };
+  // Streaks of air that rush out from the far end of the range. move: how far the picture has slid. hard: 0 to 1, t: seconds.
+  A.rush = (move, hard, t) => {
+    if (hard <= 0.02) return; const L = Math.hypot(W, H) * 0.7, x = CX + move[0], y = hor + move[1];
+    for (let i = 0; i < 18; i++) { const a = any(i + 37) * TAU, far = (any(i + 11) + t * (1.1 + any(i + 23) * 0.8)) % 1, r0 = L * (0.16 + far * far), r1 = r0 + L * (0.03 + far * 0.16), cos = Math.cos(a), sin = Math.sin(a); line(c, [[x + cos * r0, y + sin * r0], [x + cos * r1, y + sin * r1]], 0.8 + far * 2, "rgba(255,255,255," + 0.32 * hard * far + ")"); }
   };
   // The points, which jump out of the target. at: where the arrow went in, on the screen.
   A.score = (at, text, t, gold) => {
@@ -377,7 +404,7 @@ window.ArcheryArt = function (E) {
   };
   // The crosshair on the range, and the same view made bigger in a round scope, because the target is far away.
   A.cross = (aim, locked) => {
-    cross(aim, locked, 12); const r = Math.min(W * 0.19, H * 0.17, 120), x = W < 600 ? W * 0.6 : W * 0.69, y = r + 18, q = r / (unit * 0.86);
+    cross(aim, locked, 10); const r = Math.min(W * 0.19, H * 0.17, 120), x = W < 600 ? W * 0.6 : W * 0.69, y = r + 18, q = r / (unit * 0.86);
     if (!lens) {   // what the scope shows never changes, so it is drawn once
       const real = c; lens = document.createElement("canvas"); lens.width = lens.height = Math.ceil(r * 2 * D); c = lens.getContext("2d"); c.setTransform(D * q, 0, 0, D * q, D * (r - CX * q), D * (r - top * q)); A.background(); A.crowd(0, "idle", 0); scale = 2; A.target(-1); scale = 1; c = real;   // scale 2: the sharp copy of the target
     }
