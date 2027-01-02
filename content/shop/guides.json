@@ -106,7 +106,7 @@
       "pdf_note": "53 pages, 14.7 MB",
       "page_title": "Free 3D Modelling Guide",
       "intro": "Build a snowman, a racing car, a castle, a space rocket and a trophy in our free 3D CAD Designer. No experience needed. For ages 10 and up, and for adults.",
-      "related": "Finished these projects? Go on to the intermediate guide, [Five Useful 3D Models](five-useful-3d-models.html).",
+      "related": "Finished these projects? Go on to the intermediate guide, [Five Useful 3D Models](five-useful-3d-models.html). After that, try the advanced guide, [Five Working 3D Models](five-working-3d-models.html).",
       "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
       "contents_note": "The projects go from easiest to hardest. Each one starts from an empty design, so you can also jump straight to the one you like best.",
       "pages": [
@@ -177,7 +177,7 @@
       "pdf_note": "51 pages, 13.7 MB",
       "page_title": "Intermediate 3D Modelling Guide",
       "intro": "Make a cable tidy, a bookend, a soap dish, a mini drawer and a house money box in our free 3D CAD Designer. This is an intermediate guide, for anyone who can already place, resize and group shapes. For ages 11 and up, and for adults.",
-      "related": "New to the 3D CAD Designer? Start with the basic guide, [Five Fun 3D Models](five-3d-models.html), or the free course, [3D Design Basic](../cad-course/index.html). Ready to build? Open the [3D CAD Designer](../tools/3d-designer.html).",
+      "related": "New to the 3D CAD Designer? Start with the basic guide, [Five Fun 3D Models](five-3d-models.html), or the free course, [3D Design Basic](../cad-course/index.html). Ready to build? Open the [3D CAD Designer](../tools/3d-designer.html). Finished these projects? Go on to the advanced guide, [Five Working 3D Models](five-working-3d-models.html).",
       "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
       "contents_note": "The projects go from easiest to hardest, and later projects use skills from earlier ones. So it is best to work in order. Each project starts from an empty design.",
       "pages": [
@@ -228,6 +228,77 @@
           "kind": "Everything together · about 35 minutes",
           "summary": "Build a little house that saves your coins. They go in through the roof, and the roof lifts off when you need them.",
           "description": "Free intermediate 3D design project: build a house money box with a lift-off roof. 53 short steps with real screenshots."
+        }
+      ]
+    }
+  },
+  {
+    "id": "five-working-3d-models",
+    "menu_blurb": "Advanced: five objects with joints that work",
+    "category": "3d-design",
+    "level": "Advanced",
+    "image": "images/guides/five-working-3d-models/marble-dispenser-finished.webp",
+    "image_alt": "A 3D marble dispenser. A teal tower with a tall window and an open orange lid stands on a navy base. A yellow slider with a red knob and a green tray are at the front.",
+    "title": "Five Working 3D Models",
+    "tag": "Web guide and PDF",
+    "kind": "free",
+    "summary": "Build five objects with parts that slide, turn, snap and lock. Learn to plan joints and work out clearances. Read it online or download the PDF.",
+    "web": {
+      "pdf": "files/guides/Five_Working_3D_Models_Advanced.pdf",
+      "pdf_note": "67 pages, 16.3 MB",
+      "page_title": "Advanced 3D Modelling Guide",
+      "intro": "Build a plant stand, a battery box, a twist-lock pot, a photo frame and a marble dispenser in our free 3D CAD Designer. This is an advanced guide about parts that slide, turn, snap and lock together. For ages 12 and up, and for adults.",
+      "related": "Not ready yet? Start with the basic guide, [Five Fun 3D Models](five-3d-models.html), or the intermediate guide, [Five Useful 3D Models](five-useful-3d-models.html). The free course [3D Design Basic](../cad-course/index.html) explains the tool and 3D printing. Ready to build? Open the [3D CAD Designer](../tools/3d-designer.html).",
+      "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
+      "contents_note": "The projects go from easiest to hardest. Project 5 uses the joints from the first four, so it is best to work in order. Each project starts from an empty design.",
+      "pages": [
+        {
+          "title": "Before you start",
+          "slug": "",
+          "label": "Start",
+          "kind": "",
+          "summary": "",
+          "description": ""
+        },
+        {
+          "title": "Slot-Together Plant Stand",
+          "slug": "plant-stand",
+          "label": "Project 1",
+          "kind": "An interlocking joint · about 25 minutes",
+          "summary": "Make a stand for a small plant pot from three flat parts that lock together without glue or screws.",
+          "description": "Free advanced 3D design project: plan a plant stand from a drawing and cut an interlocking joint. 19 steps with real screenshots."
+        },
+        {
+          "title": "Sliding-Lid Battery Box",
+          "slug": "battery-box",
+          "label": "Project 2",
+          "kind": "A lid that slides · about 30 minutes",
+          "summary": "Store six AA batteries in a box with a lid that slides in a channel and cannot fall off when you turn the box over.",
+          "description": "Free advanced 3D design project: build a battery box with a dovetail sliding lid. 21 steps with real screenshots."
+        },
+        {
+          "title": "Twist-Lock Pot",
+          "slug": "twist-lock-pot",
+          "label": "Project 3",
+          "kind": "A lid that turns and locks · about 35 minutes",
+          "summary": "Make a small pot for screws, beads or pins. Push the lid on, give it a quarter turn and it locks.",
+          "description": "Free advanced 3D design project: build a pot with a twist-lock lid, lugs and a hidden groove. 19 steps with real screenshots."
+        },
+        {
+          "title": "Photo Frame with a Fold-Out Leg",
+          "slug": "photo-frame",
+          "label": "Project 4",
+          "kind": "A snap-fit hinge · about 45 minutes",
+          "summary": "Frame a mini instant photo. The back panel slides in, and a leg snaps onto a hinge and folds out to hold the frame up.",
+          "description": "Free advanced 3D design project: build a photo frame with a sliding back and a snap-fit hinge. 29 steps with real screenshots."
+        },
+        {
+          "title": "Marble Dispenser",
+          "slug": "marble-dispenser",
+          "label": "Project 5",
+          "kind": "Everything together · about 80 minutes",
+          "summary": "Build a machine that gives you exactly one marble each time you pull the slider. It has five parts and uses every joint in this guide.",
+          "description": "Free advanced 3D design project: build a five-part marble dispenser with a slider, a twist lock and a hinge. 55 steps with real screenshots."
         }
       ]
     }

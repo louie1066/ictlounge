@@ -304,7 +304,7 @@ GUIDE = {
     "contents_note": "The projects go from easiest to hardest, and later projects use skills from earlier ones. So it is best to work in order. Each project starts from an empty design.",
     "menu_blurb": "Intermediate: five useful things to build", "image": "house-money-box", "page_title": "Intermediate 3D Modelling Guide",
     "summary": "Build five useful objects in your browser and learn exact alignment, repeated cuts, hollow shapes and parts that fit together. Read it online or download the PDF.",
-    "related": "New to the 3D CAD Designer? Start with the basic guide, [Five Fun 3D Models](five-3d-models.html), or the free course, [3D Design Basic](../cad-course/index.html). Ready to build? Open the [3D CAD Designer](../tools/3d-designer.html).",
+    "related": "New to the 3D CAD Designer? Start with the basic guide, [Five Fun 3D Models](five-3d-models.html), or the free course, [3D Design Basic](../cad-course/index.html). Ready to build? Open the [3D CAD Designer](../tools/3d-designer.html). Finished these projects? Go on to the advanced guide, [Five Working 3D Models](five-working-3d-models.html).",
     "after": BASIC,
 }
 
