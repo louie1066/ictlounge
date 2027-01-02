@@ -7781,6 +7781,7 @@ TOOL_ICONS = {
     "morse-code": "M3 12h3M9 12h1.5M13 12h4M20 12h.01M7 8v8M14 8v8",
     "html-css-js-editor": "M3 4h18v16H3zM3 9h18M9 12l-2 2 2 2M15 12l2 2-2 2M13 11l-2 6",
     "python-editor": "M3 4h18v16H3zM3 9h18M6 12l3 2-3 2M11 17h6",
+    "cpp-editor": "M3 4h18v16H3zM3 9h18M9.5 12.5a2.5 2.5 0 1 0 0 4M11.5 14.5h3M13 13v3M16 14.5h3M17.500 13v3",
     "clackety": "M4 3h3l1 1.5h3L12 3h8v5h-8l-1 1.5H8L7 8H4zM4 8v5h3l1 1.5h3l1-1.5h5V8M4 13v6h3l1 1.5h3l1-1.5h8v-6h-4",
     "markdown-editor": "M3 5h18v14H3zM6 15V9l3 3 3-3v6M17 9v6M15 13l2 2 2-2",
     "flowchart-creator": "M8 2h8v4H8zM12 6v3M12 9l5 4-5 4-5-4zM12 17v2M8 19h8v3H8zM17 13h4v7.5h-5",
@@ -7840,7 +7841,7 @@ def load_tools():
 TOOL_SUBGROUPS = {
     "Classroom and revision tools": [("In the classroom", ("name-picker", "group-maker", "blast-off-quiz")),
                                      ("Revision", ("flash-cards", "past-paper-finder", "snakes-and-ladders", "penalty-shootout", "archery-quiz"))],
-    "Coding and logic tools": [("Code editors", ("clackety", "python-editor", "html-css-js-editor", "markdown-editor")),
+    "Coding and logic tools": [("Code editors", ("clackety", "python-editor", "cpp-editor", "html-css-js-editor", "markdown-editor")),
                                ("Logic and flowcharts", ("flowchart-creator", "logic-gate-simulator", "truth-table"))],
     "Number, data and code tools": [("Numbers and data", ("number-base-converter", "twos-complement-converter", "file-size-calculator", "random-data-generator")),
                                     ("Text codes", ("text-to-binary-converter", "morse-code", "caesar-cipher", "base64"))],

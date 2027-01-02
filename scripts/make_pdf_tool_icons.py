@@ -484,6 +484,28 @@ def _(i):
     ])
 
 
+@tool("cpp-editor")                   # a code window with a big "C++" and a text line
+def _(i):
+    art(i, [
+        "................",
+        ".LLLLLLLLLLLLLL.",
+        ".LRLALNLLLLLLLL.",
+        ".KKKKKKKKKKKKKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".KKSSSKKKKKKKKK.",
+        ".KSKKKKKAKKKAKK.",
+        ".KSKKKKAAAKAAAK.",
+        ".KSKKKKKAKKKAKK.",
+        ".KKSSSKKKKKKKKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".KMMMMKAAAAKKKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".LLLLLLLLLLLLLL.",
+        "................",
+    ])
+
+
 @tool("file-size-calculator")         # three green bars that grow, on a white baseline (sizes going up)
 def _(i):
     rows = [["."] * 16 for _ in range(16)]
