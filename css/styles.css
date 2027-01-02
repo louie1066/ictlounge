@@ -11240,6 +11240,47 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 }
 @media print { .c3 { display: none; } }
 
+/* ---------- Image to STL (tools/image-to-stl.html, js/image-to-stl.js) ----------
+   Uses the 3D CAD Designer's own classes (c3-) for its buttons, boxes and 3D view. i3- is only for what is new here. */
+.i3-step { margin: 0 0 22px; scroll-margin-top: 84px; }
+.i3-step[hidden], .i3 .c3-inline[hidden] { display: none; }
+.i3-step > h2 { display: flex; gap: 10px; align-items: center; margin-top: 0; }
+.lesson .i3-step:first-child > h2 { padding-top: 0; border-top: 0; }
+.i3-n { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--btn-main-bg); color: var(--btn-main-text); font-size: 1rem; }
+.i3-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+.i3-mid { justify-content: center; margin: 0 0 12px; }
+.pdf-drop .i3-types { margin: 0; }
+.i3 .c3-status { margin: 8px 0; }
+.i3-tools { margin: 8px 0; }
+.i3-tools input[type="range"] { width: 130px; }
+.i3-tools select { min-height: 38px; }
+.i3-picture { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; line-height: 0; }
+.i3-picture canvas { display: block; max-width: 100%; max-height: 62vh; width: auto; height: auto; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.i3-picture:is([data-mode="keep"], [data-mode="erase"]) canvas { cursor: none; }
+.i3-picture[data-mode="part"] canvas { cursor: crosshair; }
+.i3-ring { position: absolute; box-sizing: border-box; border: 2px solid #ffffff; border-radius: 50%; box-shadow: 0 0 0 1px #111827, inset 0 0 0 1px #111827; pointer-events: none; }
+.i3-ring[hidden] { display: none; }
+.i3-scan::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26%; background: linear-gradient(rgba(45, 255, 200, 0), rgba(45, 255, 200, 0.45)); border-bottom: 3px solid #2dffc8; animation: i3-scan 1.8s ease-in-out infinite alternate; }
+@keyframes i3-scan { from { transform: translateY(-100%); } to { transform: translateY(290%); } }
+.i3:not(.i3-ready) .i3-next:not(:disabled), .i3-ready [data-do="download"]:not(:disabled) { background: var(--btn-next-bg); border-color: var(--btn-next-bg); color: var(--btn-next-text); box-shadow: 0 0 0 4px var(--btn-next-glow); }
+@media (prefers-reduced-motion: no-preference) { .i3:not(.i3-ready) .i3-next:not(:disabled), .i3-ready [data-do="download"]:not(:disabled) { animation: btn-next-glow 1.8s ease-in-out infinite; } }
+.i3-model { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.i3-side { min-width: 0; }
+.i3-side input[type="number"] { min-height: 38px; }
+.i3-slider { display: grid; gap: 2px; margin-top: 8px; font-size: 0.88rem; font-weight: 700; }
+.i3-slider input { width: 100%; margin: 4px 0; }
+.i3-ends { display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.8rem; font-weight: 400; }
+.lesson .lesson-card .i3-checks, .i3-checks { display: grid; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 0.9rem; line-height: 1.35; }
+.i3-checks li { position: relative; margin: 0; padding-left: 26px; list-style: none; }
+.lesson .i3 .i3-checks li::marker { content: none; }
+.i3-checks li::before { content: "\2713"; position: absolute; left: 4px; font-weight: 700; }
+.i3-checks .i3-warn { padding: 7px 9px 7px 30px; border: 1px solid var(--panel-yellow-border); border-radius: 6px; background: var(--panel-yellow-bg); }
+.i3-checks .i3-warn::before { content: "!"; left: 13px; }
+.i3-save { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 700px) { .i3-model { grid-template-columns: minmax(0, 1fr) 270px; } .i3 .c3-frame { height: 460px; } .i3-save .quiz-button { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .i3-scan::after { animation: none; height: 100%; } }
+@media print { .i3 { display: none; } }
+
 /* ---------- Tool pages: small buttons and chosen options, in the same style as .quiz-button and the 3D CAD Designer (.c3-btn) ----------
    Small buttons: white with a thin grey outline. Chosen (a pressed button or picked option): blue-grey with a dark outline. */
 .tool-card :is(.pdf-small, .cc-copy, .cc-eyedropper, .pe-tool, .cv-steps button) { border-color: var(--btn-extra-border); border-radius: 6px; }
