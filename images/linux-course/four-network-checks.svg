@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four checks when a website does not open: router, name, port and page</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <text x="320" y="52" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">A website does not open</text>
+  <rect x="40" y="78" width="250" height="64" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="120" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700">1. Router</text>
+  <rect x="350" y="78" width="250" height="64" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="364" y="112" font-size="24" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ping -c 1</text>
+  <path d="M296 110H342" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M165 146V166" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="40" y="170" width="250" height="64" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="165" y="212" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700">2. Name</text>
+  <rect x="350" y="170" width="250" height="64" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="364" y="204" font-size="24" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">dig +short</text>
+  <path d="M296 202H342" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M165 238V258" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="40" y="262" width="250" height="64" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="304" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700">3. Port</text>
+  <rect x="350" y="262" width="250" height="64" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="364" y="296" font-size="24" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ss -tln</text>
+  <path d="M296 294H342" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M165 330V350" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="40" y="354" width="250" height="64" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="165" y="396" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700">4. Page</text>
+  <rect x="350" y="354" width="250" height="64" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="364" y="388" font-size="24" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">curl -I</text>
+  <path d="M296 386H342" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="320" y="466" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700">Fix the first check that fails</text>
+</svg>

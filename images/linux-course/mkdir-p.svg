@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>mkdir -p makes the folders on the way too</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="20" y="30" width="600" height="72" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="34" y="68" font-size="28" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="67.74000000000001" y="68" font-size="28" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">mkdir -p trips/north/day1</text>
+  <path d="M40 250V154Q40 150 44 150H104.8L119.2 161H216Q220 161 220 165V250Z" fill="#dcfce7" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="130.0" y="215.58" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">trips</text>
+  <path d="M230 350V254Q230 250 234 250H294.8L309.2 261H406Q410 261 410 265V350Z" fill="#dcfce7" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="320.0" y="315.58" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">north</text>
+  <path d="M420 450V354Q420 350 424 350H484.8L499.2 361H596Q600 361 600 365V450Z" fill="#dcfce7" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="510.0" y="415.58" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">day1</text>
+  <path d="M228 210H320V244" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M418 310H510V344" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="436" y="168" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">one command,</text>
+  <text x="436" y="202" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">three folders</text>
+  <text x="170" y="408" font-size="24" text-anchor="middle" fill="#1e293b">each one inside</text>
+  <text x="170" y="440" font-size="24" text-anchor="middle" fill="#1e293b">the one before</text>
+</svg>

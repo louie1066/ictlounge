@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A tree of folders, from / at the top down to station, with the command pwd</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <path d="M180 90V18Q180 14 184 14H223.2L232.8 25H296Q300 25 300 29V90Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="240.0" y="69.74" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700">/</text>
+  <path d="M240 90V111M90 111H390M90 111V132M390 111V132" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 208V136Q30 132 34 132H73.19999999999999L82.8 143H146Q150 143 150 147V208Z" fill="#dcfce7" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="90.0" y="184.14" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">home</text>
+  <path d="M330 208V136Q330 132 334 132H373.2L382.8 143H446Q450 143 450 147V208Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="390.0" y="184.14" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">etc</text>
+  <path d="M90 208V229M90 229H240M90 229V250M240 229V250" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 326V254Q30 250 34 250H73.19999999999999L82.8 261H146Q150 261 150 265V326Z" fill="#dcfce7" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="90.0" y="302.14" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">robin</text>
+  <path d="M180 326V254Q180 250 184 250H226.8L237.2 261H306Q310 261 310 265V326Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="245.0" y="302.14" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">station</text>
+  <rect x="330" y="262" width="140" height="56" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="344" y="294" font-size="22" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="370.51" y="294" font-size="22" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pwd</text>
+</svg>

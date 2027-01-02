@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The terminal is the window, the shell reads your line, and Linux does the job</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="20" y="60" width="190" height="150" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <path d="M21.5 90V68a6.5 6.5 0 0 1 6.5 -6.5H202a6.5 6.5 0 0 1 6.5 6.5V90Z" fill="#332a38"/>
+  <text x="32" y="82" font-size="17" text-anchor="start" fill="#f2f2f2">Terminal</text>
+  <text x="34" y="124" font-size="24" text-anchor="start" fill="#8ae234" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <text x="62.92" y="124" font-size="24" text-anchor="start" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">date</text>
+  <text x="115" y="250" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Terminal</text>
+  <text x="115" y="282" font-size="21" text-anchor="middle" fill="#1e293b">the window</text>
+  <path d="M218 135H252" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="260" y="60" width="140" height="150" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="330" y="146" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700">Bash</text>
+  <text x="330" y="250" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Shell</text>
+  <text x="330" y="282" font-size="21" text-anchor="middle" fill="#1e293b">reads your line</text>
+  <path d="M408 135H442" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="450" y="60" width="170" height="150" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="535" y="146" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700">Linux</text>
+  <text x="535" y="250" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">System</text>
+  <text x="535" y="282" font-size="21" text-anchor="middle" fill="#1e293b">does the job</text>
+  <path d="M535 300V372H125V316" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <text x="330" y="358" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700">the answer comes back</text>
+  <rect x="170" y="400" width="320" height="56" rx="8" fill="#1b1420" stroke="#475569" stroke-width="3"/>
+  <text x="184" y="432" font-size="22" text-anchor="start" fill="#e6e1e8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Mon Jun 14</text>
+</svg>

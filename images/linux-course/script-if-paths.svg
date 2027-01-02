@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The three branches of if, elif and else</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="30" y="30" width="260" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="160" y="72" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">[ -z "$1" ]</text>
+  <text x="160" y="108" font-size="23" text-anchor="middle" fill="#1e293b">no argument?</text>
+  <path d="M296 80H366" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="330" y="68" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">yes</text>
+  <path d="M160 136V176" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="176" y="164" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700">no</text>
+  <rect x="30" y="184" width="260" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="160" y="226" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">[ ! -f "$1" ]</text>
+  <text x="160" y="262" font-size="23" text-anchor="middle" fill="#1e293b">not a file?</text>
+  <path d="M296 234H366" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="330" y="222" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">yes</text>
+  <path d="M160 290V330" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="176" y="318" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700">no</text>
+  <rect x="376" y="30" width="240" height="100" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="496" y="72" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Give me a file</text>
+  <text x="496" y="108" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">exit 1</text>
+  <rect x="376" y="184" width="240" height="100" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="496" y="226" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">No such file</text>
+  <text x="496" y="262" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">exit 1</text>
+  <rect x="30" y="338" width="420" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="240" y="380" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">else: count the lines</text>
+  <text x="240" y="416" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">wc -l</text>
+</svg>

@@ -19,8 +19,11 @@ FIRST = "build-your-first-website.html"
 PHOTOS = ["harvest.jpg", "strawberries.jpg", "sunflower.jpg"]
 NOW = (2027, 1, 13, 10, 15, 20)          # the pictures are taken "on" Wednesday 13 January 2027, so the dates in the words match them
 BLANK = {**base.states(), "js": "// JavaScript goes here"}
+COPY_NOTE = (f"**To use our code:** Press **Copy** above a box. In the [editor]({TOOL}), open the same tab, select all the old code with `Ctrl` and `A`, and paste with `Ctrl` and `V` (`Cmd` on a Mac). This replaces your own code, so press **Download ZIP** first if you want to keep it. "
+             f"The photos are not in the code. They are in [garden-starter.zip]({STARTER}): open it first with **Open ZIP**, then paste the code.")
 
 GUIDE = {
+    "demo": "garden-site-interactive",          # the finished website: files/guides/<demo>/, linked from the first and last page
     "id": "make-your-website-interactive", "title": "Make Your Website Interactive", "pdf": "Make_Your_Website_Interactive.pdf",
     "doc_title": "Make Your Website Interactive: a step-by-step JavaScript guide", "cover": "Add a menu, a photo gallery, a search box and more with JavaScript, one step at a time",
     "for": "For anyone who knows a little HTML and CSS", "page_title": "Free JavaScript Guide", "category": "web-design", "menu_blurb": "JavaScript for real web pages",
@@ -393,6 +396,10 @@ def make_starter(root):
 
 def photo_files(root):
     return [root / "images/guides/build-your-first-website/garden.jpg"] + [root / "images/guides" / GUIDE["id"] / p for p in PHOTOS]
+
+
+def site(root):
+    base.make_site(root, GUIDE["demo"], states(), photo_files(root))
 
 
 def states():

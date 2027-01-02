@@ -13,3 +13,11 @@
 .sg-code .ln { display: block; position: relative; padding: 0 10px 0 48px; white-space: pre-wrap; overflow-wrap: anywhere; color: inherit; background: none; }
 .sg-code .ln::before { content: attr(data-n); position: absolute; left: 0; width: 34px; text-align: right; color: #64748b; font-weight: 400; }
 .sg-code mark.ln { background: #fff0c2; color: #1e293b; font-weight: 700; box-shadow: inset 5px 0 0 #e8590c; }
+/* The complete code: it can be selected (the rest of the site cannot), and js/guides.js adds the Copy button */
+.sg-copy pre { -webkit-user-select: text; user-select: text; }
+.sg-guide .sg-copy figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sg-copy-button { min-width: 6.5rem; min-height: 36px; padding: 4px 14px; border: 1px solid #22384c; border-radius: 6px; background: #22384c; color: #fff; font: inherit; cursor: pointer; }
+.sg-copy-button:hover { background: #fff; color: #22384c; }
+.sg-copy-button:focus-visible { outline: 3px solid #e8590c; outline-offset: 2px; }
+@media (max-width: 767px) { .sg-copy-button { min-height: 44px; } }
+@media print { .sg-copy-button { display: none; } }

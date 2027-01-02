@@ -1,0 +1,88 @@
+/* The Linux courses (/linux-course/, -2, -3) and the Linux Terminal tool: what is different from the Command Prompt window
+   (css/cmd-course.css, loaded first). The terminal is dark in light and dark mode. Page colours come from css/styles.css. */
+
+.lx-term { --cmd-bg: #1b1420; --cmd-fg: #e6e1e8; --cmd-bright: #ffffff; position: relative; }
+.lx-term .cmd-title { background: #332a38; }
+.lx-prompt { color: #8ae234; }
+.cmd-err { color: #ffb4a8; }
+.lx-secret { -webkit-text-security: disc; text-security: disc; }
+.lx-term .cmd-text { white-space: pre; }
+
+/* nano, less, man and top lie over the text of the window */
+.lx-app { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; background: #1b1420; color: #e6e1e8; font-family: var(--cmd-mono); font-size: calc(14px * var(--fs-zoom, 1)); }
+.lx-app[hidden] { display: none; }
+.lx-app-head { margin: 0; padding: 6px 12px; background: #e6e1e8; color: #1b1420; font: inherit; line-height: 1.4; overflow-wrap: anywhere; }
+.lx-nano-head { display: flex; justify-content: space-between; gap: 10px; }
+.lx-pager { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 8px 12px; white-space: pre; line-height: 1.4; tab-size: 8; outline: none; }
+.lx-pager:focus-visible { box-shadow: inset 0 0 0 3px #5eead4; }
+.lx-pager mark { background: #fcd34d; color: #1b1420; }
+.lx-nano { flex: 1 1 auto; min-height: 0; width: 100%; box-sizing: border-box; margin: 0; padding: 8px 12px; border: 0; border-radius: 0; resize: none; background: #1b1420; color: #ffffff; caret-color: #ffffff; font: inherit; line-height: 1.45; white-space: pre; overflow: auto; tab-size: 8; outline: none; box-shadow: none; }
+.lx-nano:focus-visible { box-shadow: inset 0 0 0 2px #5eead4; }
+.lx-app .lx-pager:focus-visible, .lx-app .lx-nano:focus-visible { outline: none; }   /* one focus line, not two */
+.lx-app-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; background: #332a38; }
+.lx-app-foot .cmd-key { font-weight: 400; }
+.lx-app-foot .cmd-key b { color: #fcd34d; }
+.lx-app-status { font: inherit; color: #ffffff; }
+.lx-app-foot .lx-app-status { min-width: 4ch; }
+.lx-app-foot .lx-key-main { border-color: #fcd34d; font-weight: 700; }
+.lx-nano-status { margin: 0; padding: 0 12px; min-height: 1.5em; text-align: center; }
+.lx-nano-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 12px; background: #e6e1e8; color: #1b1420; }
+.lx-nano-ask[hidden] { display: none; }
+.lx-find { flex: 1 1 10rem; min-width: 0; min-height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #8a8f98; border-radius: 6px; background: #ffffff; color: #0b1220; font: inherit; font-size: 16px; }
+
+/* The two boxes under the window: a hint (yellow) and what a command does on a real computer (red) */
+.lx-help { display: flex; flex-direction: column; gap: 10px; }
+.lx-help:not(:has(> :not([hidden]))) { display: none; }
+.lx-help .py-help { margin: 0; }
+.lx-warn { padding: 10px 14px; border-left: 5px solid #dc2626; border-radius: 0 6px 6px 0; background: #451a1a; color: #ffffff; }
+.lx-warn[hidden] { display: none; }
+.lx-warn .lx-warn-title { margin: 0 0 4px; padding: 0; border: 0; color: #fecaca; font-size: 1rem; }
+.lx-warn p { margin: 0; }
+:root[data-theme="light"] .lx-warn { background: #fef2f2; color: #450a0a; }
+:root[data-theme="light"] .lx-warn .lx-warn-title { color: #991b1b; }
+.lx-open { margin: 12px 0 0; font-size: 0.95rem; }
+
+/* A red warning in the lesson text */
+.lesson .lx-danger { margin: 16px 0; padding: 12px 16px; border: 2px solid #dc2626; border-radius: 8px; background: #451a1a; color: #ffffff; }
+.lesson .lx-danger > strong:first-child { display: block; color: #fecaca; }
+.lesson .lx-danger p { margin: 4px 0 0; color: inherit; }
+.lesson .lx-danger code { background: rgba(255, 255, 255, 0.14); color: inherit; border-color: transparent; }
+:root[data-theme="light"] .lesson .lx-danger { background: #fef2f2; color: #450a0a; }
+:root[data-theme="light"] .lesson .lx-danger > strong:first-child { color: #991b1b; }
+:root[data-theme="light"] .lesson .lx-danger code { background: #fee2e2; }
+
+/* The tool page: task and script at the left, terminal at the right, as in the Python Editor */
+.lx-tool { --py-help-bg: #3a2f0b; --py-help-line: #fcd34d; }
+:root[data-theme="light"] .lx-tool { --py-help-bg: #fff8db; --py-help-line: #b45309; }
+.lx-tool [hidden] { display: none !important; }
+.lx-tool .cmd-screen { height: 460px; }
+.lx-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.lx-left, .lx-right { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.lx-pick { flex: 1 1 14rem; max-width: 30rem; }
+.lx-task { padding: 14px 16px; border: 2px solid var(--border); border-radius: 8px; }
+.lx-task h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: 1.15rem; }
+.lx-task summary { cursor: pointer; font-weight: 700; }
+.lx-task ul.pc-checks { margin: 8px 0; }
+.lx-from { margin: 0 0 6px; font-size: 0.95rem; }
+.lx-result { margin: 0; padding: 10px 14px; border-radius: 6px; font-weight: 700; }
+.lx-result.is-pass { background: #14532d; color: #ffffff; }
+.lx-result.is-fail { background: #7f1d1d; color: #ffffff; }
+@media (min-width: 1024px) {
+  .lx-work.has-left { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+}
+@media (max-width: 1023.98px) { .lx-right { order: 0; } .lx-left { order: -1; } }
+@media (max-width: 767.98px) {
+  .lx-tool .cmd-screen { height: 340px; }
+  .lx-nano { font-size: 16px; }
+  .lx-app-foot .cmd-key { flex: 1 1 auto; padding: 0 6px; font-size: 0.85rem; }
+  .lx-term .cmd-touch { flex-wrap: wrap; }
+  .lx-term .cmd-touch .cmd-key { flex: 1 1 12%; min-height: 38px; }
+}
+.lx-full { position: fixed; inset: 0; z-index: 1000; overflow: auto; padding: 12px; background: var(--bg, #0b1220); }
+.lx-full .cmd-screen { height: calc(100dvh - 15rem); min-height: 260px; }
+html.lx-full-open { overflow: hidden; }
+.hc-full .lx-open { display: none; }
+@media (prefers-reduced-motion: no-preference) { .lx-task.is-new { animation: lx-in 0.35s ease-out; } @keyframes lx-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } } }
+
+/* A picture of the terminal in the lesson text has the colours of the terminal */
+.lesson .lx-shot { background: #1b1420; color: #e6e1e8; }

@@ -1,0 +1,74 @@
+{
+ "title": "Linux Basic: Your First Commands",
+ "page_title": "Linux Basic: Free Linux Commands Course for Beginners",
+ "intro": "Learn to use Linux by typing commands. You practise in a safe terminal on the page, so it works on any device and cannot harm your own computer. You start with your first command and finish by putting a whole set of folders in order.",
+ "description": "A free Linux commands course for beginners. Practise in your browser: type commands, move around folders, and make, read, copy and delete files safely.",
+ "level": "Beginner",
+ "teaches": "The Linux command line (Bash on Ubuntu): commands, options and help, folders and paths, and making, reading, editing, copying, moving and deleting files",
+ "before": "You do not need to know anything first, and you do not need Linux. If you can type, you can start. For ages 12 and up, and for adults.",
+ "device_note": "Best with a keyboard, on a computer or tablet. It works on a phone too.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea. Click <strong>Try it</strong> to run the examples yourself.",
+  "<strong>Type:</strong> each task gives you a practice computer with its own files. <strong>Submit</strong> checks your work and tells you what to fix.",
+  "<strong>One story:</strong> you are Robin, the new helper at Puffin Point, a made-up wildlife station. You learn your way around its computer and tidy it.",
+  "<strong>Safe:</strong> the practice computer lives only on this page. It copies the most useful parts of Ubuntu, a popular version of Linux, not everything.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the task. For more room, open the task in the <a href=\"../tools/linux-terminal.html\">Linux Terminal</a>.",
+  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Start again</strong> gives you a fresh practice computer.",
+  "<strong>Certificate:</strong> finish the last section of this course to claim it."
+ ],
+ "trademark": "Linux is a registered trademark of Linus Torvalds. Ubuntu is a registered trademark of Canonical Ltd. This course is not made or endorsed by either of them.",
+ "next_course": {
+  "href": "../linux-course-2/index.html",
+  "label": "Next: Linux Intermediate"
+ },
+ "sections": [
+  {
+   "number": 1,
+   "title": "Meet the Terminal",
+   "summary": "Type your first commands, read the prompt, ask for help and fix mistakes.",
+   "file": "section-1.json",
+   "picture": {
+    "src": "linux-course/section-1-meet-the-terminal.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A Linux terminal with the command echo Hello and its answer, and a keyboard below it"
+   }
+  },
+  {
+   "number": 2,
+   "title": "Find Your Way Around",
+   "summary": "See where you are, list folders and move between them.",
+   "file": "section-2.json",
+   "picture": {
+    "src": "linux-course/section-2-find-your-way-around.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A tree of folders, from / at the top down to station, with the command pwd"
+   }
+  },
+  {
+   "number": 3,
+   "title": "Make and Read Files",
+   "summary": "Make folders and files, read them, and write in them with nano.",
+   "file": "section-3.json",
+   "picture": {
+    "src": "linux-course/section-3-make-and-read-files.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A folder, a text file and a pencil, with the command nano plan.txt"
+   }
+  },
+  {
+   "number": 4,
+   "title": "Copy, Move and Delete",
+   "summary": "Put files in order, delete with care, and pass the Basic challenge.",
+   "file": "section-4.json",
+   "picture": {
+    "src": "linux-course/section-4-copy-move-and-delete.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A file being copied into a folder, a terminal with the command cp, and a crossed out bin"
+   }
+  }
+ ]
+}

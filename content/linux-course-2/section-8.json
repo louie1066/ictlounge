@@ -1,0 +1,1426 @@
+{
+ "lessons": [
+  {
+   "id": "who-can-do-what",
+   "title": "Who Can Do What",
+   "summary": "Read the permission letters and see who may read, change or run each file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One computer, many users",
+     "html": "<p>A Linux computer can have many <strong>users</strong>. Each one has a name. Users can also belong to <strong>groups</strong>, such as all the rangers of a station.</p><p>Every file has an <strong>owner</strong> and a group.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "User",
+       "say": "One account on the computer, with its own name and home folder.",
+       "eg": "robin"
+      },
+      {
+       "word": "Group",
+       "say": "A named list of users who can be given the same rights.",
+       "eg": "sudo"
+      },
+      {
+       "word": "Owner",
+       "say": "The user that a file belongs to. It is often the user who made it."
+      }
+     ],
+     "code": [
+      "id",
+      "groups"
+     ],
+     "after": "<p><code>id</code> shows your user and group numbers and names. <code>groups</code> shows only the names of your groups.</p>",
+     "cheat": [
+      {
+       "code": "id",
+       "say": "Shows your user, your groups and their numbers"
+      },
+      {
+       "code": "groups",
+       "say": "Shows the names of your groups"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The ten signs",
+     "html": "<p>You have seen signs like <code>-rw-rw-r--</code> at the start of each line of <code>ls -l</code>. They are the <strong>permissions</strong>: the rules for who may do what.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Permissions",
+       "say": "The rules of a file or folder that say who may read it, change it or run it.",
+       "eg": "-rw-r--r--"
+      },
+      {
+       "word": "Others",
+       "say": "All users who are not the owner and are not in the group of the file."
+      }
+     ],
+     "image": {
+      "src": "linux-course/permission-letters.svg",
+      "alt": "The ten signs -rw-r----- in four parts. The first sign is the kind of thing. The next three, rw-, are for the owner. The next three, r--, are for the group. The last three, ---, are for others.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>The first sign is the kind: <code>-</code> is a file, <code>d</code> is a folder and <code>l</code> is a link, a kind of shortcut (lesson 9.3). Then come three signs for the owner, three for the group and three for others.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What will ls show at the start of this line? The owner may read and write, the group may only read, others may do nothing.",
+     "options": [
+      "-rw-r-----",
+      "-rw-rw----",
+      "-r--rw----",
+      "-rw----r--"
+     ],
+     "answer": 0,
+     "explain": "Three signs for the owner (rw-), three for the group (r--) and three for others (---).",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "ls -l /etc/shadow"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "r, w and x on a file",
+     "html": "<p>Each part of three can hold these letters, always in this order. A dash means that the right is missing.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Letter</th><th scope=\"col\">On a file, you may</th></tr></thead><tbody><tr><td>r (read)</td><td>look at what is inside</td></tr><tr><td>w (write)</td><td>change what is inside</td></tr><tr><td>x (execute)</td><td>run it as a program</td></tr></tbody></table></div><p>Linux uses only one part for you. If you are the owner, the owner part counts. If not, but you are in the group, the group part counts. If not, the part for others counts.</p>",
+     "code": [
+      "ls -l readme.txt"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A file shows -rw-r-----. Who are the middle three signs, r--, for?",
+     "options": [
+      "The users in the group of the file",
+      "The owner of the file",
+      "All other users of the computer",
+      "Only the administrator"
+     ],
+     "answer": 0,
+     "explain": "The order is always owner, group, others. The middle part is for the group.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "On a folder they mean more",
+     "html": "<p>Folders have the same letters, but they do other jobs.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Letter</th><th scope=\"col\">On a folder, you may</th></tr></thead><tbody><tr><td>r</td><td>see the names inside</td></tr><tr><td>w</td><td>add, delete and rename what is inside (this needs x too)</td></tr><tr><td>x</td><td>go into the folder and use what is inside</td></tr></tbody></table></div><p>To see the folder itself, not its contents, add <code>-d</code> to <code>ls -l</code>.</p>",
+     "code": [
+      "ls -ld reports"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "ls -ld reports",
+       "say": "Shows the permissions of the folder itself"
+      },
+      {
+       "code": "-d",
+       "say": "With ls, show the folder, not what is in it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does x on a folder let you do?",
+     "options": [
+      "Go into the folder and use what is inside",
+      "Delete the folder from any place",
+      "Run every file in the folder",
+      "Only see how big the folder is"
+     ],
+     "answer": 0,
+     "explain": "On a folder, x means that you may go in and reach the things inside. Without it, cd gives Permission denied.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the permissions of the folder station itself, your user, and your groups.",
+     "code": [
+      "ls [[-ld]] station",
+      "[[id]]",
+      "[[groups]]"
+     ],
+     "extra": [
+      "-l",
+      "who"
+     ],
+     "explain": "-l gives the long list and -d shows the folder itself. id and groups tell you who you are."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who are you here?",
+     "html": "<p>You start in <code>~/station</code>. Mei wants to know which rights you have.</p><ol><li>Show your user and its numbers.</li><li>Show the names of your groups.</li><li>Show the permissions of the folder <code>reports</code> itself, not of the files in it.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Shows your user and numbers",
+       "fail": "Use the command id.",
+       "pattern": "^id( robin)?$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows your groups",
+       "fail": "Use the command groups.",
+       "pattern": "^groups( robin)?$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the permissions of the folder reports",
+       "fail": "Use ls with the letters l and d, then reports.",
+       "pattern": "^ls (-[a-z]*(ld|dl)[a-z]*|-l -d|-d -l) (\\./)?reports/?$"
+      }
+     ],
+     "solution": [
+      "id",
+      "groups",
+      "ls -ld reports"
+     ],
+     "hint": "The third command is ls with two option letters: one for the long list and one for the folder itself."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can read who may do what. In the next lesson you change it.</p>",
+     "remember": [
+      "The ten signs are: the kind, then three for the owner, three for the group and three for others.",
+      "r is read, w is write and x is execute, or go in for a folder.",
+      "<code>ls -ld</code> shows the permissions of a folder itself."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "change-permissions-with-letters",
+   "title": "Change Permissions with Letters",
+   "summary": "Give and take away rights with chmod, for exactly the people you choose.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The command chmod",
+     "html": "<p><code>chmod</code> means \"change mode\". The <strong>mode</strong> is another word for the permissions of a file. You say <strong>who</strong>, then <strong>what to do</strong>, then <strong>which right</strong>, and last the file.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Mode",
+       "say": "The permissions of a file or folder, written in letters or numbers.",
+       "eg": "rw-r--r--"
+      }
+     ],
+     "after": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Who</th><th scope=\"col\">Means</th></tr></thead><tbody><tr><td>u</td><td>the owner (user)</td></tr><tr><td>g</td><td>the group</td></tr><tr><td>o</td><td>others</td></tr><tr><td>a</td><td>all three</td></tr></tbody></table></div><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Sign</th><th scope=\"col\">Means</th></tr></thead><tbody><tr><td>+</td><td>add the right</td></tr><tr><td>-</td><td>take the right away</td></tr><tr><td>=</td><td>set exactly these rights</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "chmod o-r file",
+       "say": "Takes the read right away from others"
+      },
+      {
+       "code": "u g o a",
+       "say": "Owner, group, others, all"
+      },
+      {
+       "code": "+ - =",
+       "say": "Add, take away, set exactly"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Take a right away",
+     "html": "<p>The group may change the file <code>readme.txt</code>. Watch the signs before and after.</p>",
+     "code": [
+      "ls -l readme.txt",
+      "chmod g-w readme.txt",
+      "ls -l readme.txt"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p><code>g-w</code> means: group, take away, write. Like many commands, <code>chmod</code> prints nothing when it works. Check with <code>ls -l</code>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "readme.txt starts as -rw-rw-r--. What will ls show after this change?",
+     "options": [
+      "-rw-rw----",
+      "-rw-rw-r--",
+      "-rw-r--r--",
+      "----rw-r--"
+     ],
+     "answer": 0,
+     "explain": "o-r takes the read right from others only. The owner and the group keep rw-.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "chmod o-r readme.txt",
+      "ls -l readme.txt"
+     ],
+     "cmd": {
+      "start": "~/station"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Several at once",
+     "html": "<p>You can join letters. <code>go-rwx</code> takes all rights from the group and others. <code>a=r</code> gives everybody read, and nothing else.</p>",
+     "code": [
+      "chmod a=r readme.txt",
+      "ls -l readme.txt",
+      "chmod u+w readme.txt",
+      "ls -l readme.txt"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>With <code>=</code>, every right that you do not name is taken away. That is why the owner needed <code>u+w</code> again.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line adds the right to change the file for the group?",
+     "options": [
+      "chmod g+w plan.txt",
+      "chmod g=x plan.txt",
+      "chmod o+w plan.txt",
+      "chmod g-w plan.txt"
+     ],
+     "answer": 0,
+     "explain": "g is the group, + adds and w is write.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Make a file runnable",
+     "html": "<p>A <strong>script</strong> is a file with commands in it. To run it by its name, it needs the right x. You add it with <code>chmod u+x</code>. You will write scripts in Section 13.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Script",
+       "say": "A text file with commands that the computer runs one after the other.",
+       "eg": "feed.sh"
+      }
+     ],
+     "code": [
+      "echo \"echo Feeding time\" > feed.sh",
+      "./feed.sh",
+      "chmod u+x feed.sh",
+      "./feed.sh"
+     ],
+     "error_ok": true,
+     "after": "<p>The first try fails with <code>Permission denied</code>. After <code>chmod u+x</code> it runs. The <code>./</code> means \"the file in this folder\".</p>",
+     "cheat": [
+      {
+       "code": "chmod u+x file",
+       "say": "Lets the owner run the file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Who may change the permissions of a file with chmod?",
+     "options": [
+      "The owner of the file, and root",
+      "Every user who can read it",
+      "Every user in its group",
+      "Only the oldest user"
+     ],
+     "answer": 0,
+     "explain": "Only the owner can change them. The administrator, called root, can do it too. You meet root in lesson 8.4.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: others may not read, the owner may run the file, and the group may not write.",
+     "code": [
+      "chmod [[o-r]] notes.txt",
+      "chmod [[u+x]] feed.sh",
+      "chmod [[g-w]] notes.txt"
+     ],
+     "extra": [
+      "o+r",
+      "x+u"
+     ],
+     "explain": "First who (u, g or o), then the sign, then the right."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a private draft",
+     "html": "<p>You start in <code>~/station/reports</code>. The report in <code>draft.txt</code> is not ready, so only you should see it.</p><ol><li>Take away all rights of the group and of others on <code>draft.txt</code>. Keep your own rights.</li><li>Check the result with a long list of the file.</li></ol>",
+     "cmd": {
+      "start": "~/station/reports"
+     },
+     "checks": [
+      {
+       "type": "mode",
+       "label": "Only you can read and write draft.txt",
+       "fail": "The group and others need no rights. Keep read and write for yourself.",
+       "path": "draft.txt",
+       "is": "600"
+      },
+      {
+       "type": "typed",
+       "label": "Checks the permissions",
+       "fail": "Use ls -l draft.txt.",
+       "pattern": "^ls -[a-z]*l[a-z]*( (\\./)?(draft\\.txt|\\.))?$"
+      }
+     ],
+     "solution": [
+      "chmod go-rwx draft.txt",
+      "ls -l draft.txt"
+     ],
+     "hint": "Join the letters for group and others, take away all three rights, then name the file."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can change rights with letters. Numbers do the same job in a shorter way, and that comes next.</p>",
+     "remember": [
+      "<code>chmod</code> takes who (u, g, o, a), a sign (+, -, =) and rights (r, w, x).",
+      "<code>chmod u+x</code> lets you run a script.",
+      "Only the owner of a file, or root, can change its permissions."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "change-permissions-with-numbers",
+   "title": "Change Permissions with Numbers",
+   "summary": "Write permissions as three numbers, and learn which ones are safe.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Each letter has a number",
+     "html": "<p>Each right has a value: <strong>r is 4</strong>, <strong>w is 2</strong> and <strong>x is 1</strong>. Add the values of one part. Do this for the owner, the group and others.</p>",
+     "image": {
+      "src": "linux-course/permission-numbers.svg",
+      "alt": "r is 4, w is 2 and x is 1. The owner with rw- has 4 plus 2, which is 6. The group with r-- has 4. Others with --- have 0. So the number is 640.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>So <code>rw-r-----</code> is <strong>640</strong>. The order is the same as before: owner, group, others.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which number means rwxr-x---?",
+     "options": [
+      "750",
+      "640",
+      "755",
+      "570"
+     ],
+     "answer": 0,
+     "explain": "The owner has 4+2+1=7, the group has 4+1=5 and others have 0.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Numbers that you see often",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Number</th><th scope=\"col\">Letters</th><th scope=\"col\">Good for</th></tr></thead><tbody><tr><td>644</td><td>rw-r--r--</td><td>a normal file that others may read</td></tr><tr><td>600</td><td>rw-------</td><td>a private file</td></tr><tr><td>755</td><td>rwxr-xr-x</td><td>a folder or script for everybody</td></tr><tr><td>700</td><td>rwx------</td><td>a private folder</td></tr></tbody></table></div><p>With numbers you set all nine signs at once. The old rights do not matter.</p>",
+     "code": [
+      "chmod 600 notes.txt",
+      "ls -l notes.txt"
+     ],
+     "cheat": [
+      {
+       "code": "chmod 644 file",
+       "say": "Owner reads and writes, the others read"
+      },
+      {
+       "code": "chmod 600 file",
+       "say": "Only the owner reads and writes"
+      },
+      {
+       "code": "chmod 755 folder",
+       "say": "Owner does all, the others read and go in"
+      },
+      {
+       "code": "chmod 700 folder",
+       "say": "Only the owner can use it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A file has your diary in it. Nobody else may read it. Which number do you choose?",
+     "options": [
+      "600",
+      "644",
+      "755",
+      "066"
+     ],
+     "answer": 0,
+     "explain": "600 gives the owner read and write, and gives the group and others nothing.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Why 777 is almost never right",
+     "html": "<p>You may read on the web: \"If you see Permission denied, type <code>chmod 777</code>.\" Do not do it.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ chmod 777 opens the file to everybody</strong><p><strong>What you lose:</strong> all protection. Every user of the computer, and every program, can change the file, empty it or put something else inside. The old contents are then gone. On a folder with 777, anyone can delete or rename the files in it, even files of other users.</p><p><strong>Do this instead:</strong> look with <code>ls -l</code> first. Then give the smallest right that does the job, to the owner or the group only.</p></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is chmod 777 a bad answer to Permission denied?",
+     "options": [
+      "Every user can then change the file",
+      "It deletes the file at once",
+      "Only root can read the file then",
+      "It moves the file to another folder"
+     ],
+     "answer": 0,
+     "explain": "777 gives read, write and execute to everybody. Anyone can then change or empty the file.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "A whole folder at once: chmod -R",
+     "html": "<div class=\"lx-danger\" role=\"note\"><strong>⚠ chmod -R changes everything inside</strong><p><strong>What you lose:</strong> the old permissions of the folder and of every file and folder inside it. They are not saved anywhere, and there is no undo. A number without x, such as 600 or 644, locks you out of the folders and stops scripts from running. A number such as 755 can let everybody read private files. On system folders such as <code>/</code>, <code>/etc</code> or <code>/usr</code>, it can break the computer so badly that you must install it again.</p><p><strong>Do this first:</strong> check where you are with <code>pwd</code>, read the path twice and look inside with <code>ls -l</code>. Use <code>-R</code> only on a folder of your own.</p></div><p><code>-R</code> means \"recursive\": the folder and all that is in it. Here letters are safer than a number, because they change only what you name.</p>",
+     "code": [
+      "chmod -R go-rwx reports",
+      "ls -ld reports",
+      "ls -l reports"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "cheat": [
+      {
+       "code": "chmod -R go-rwx folder",
+       "say": "Makes a folder and all inside it private"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: a private file, a normal file, and a private folder.",
+     "code": [
+      "chmod [[600]] diary.txt",
+      "chmod [[644]] readme.txt",
+      "chmod [[700]] secrets"
+     ],
+     "extra": [
+      "777",
+      "466"
+     ],
+     "explain": "6 is read and write, 4 is read and 7 is all three."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: set the numbers",
+     "html": "<p>You start in <code>~/station</code>. Use numbers.</p><ol><li>Give <code>readme.txt</code> these rights: you read and write, the group and others only read.</li><li>Give the folder <code>reports</code> these rights: you may do all, the group may read and go in, others nothing.</li><li>Check both with one <code>ls</code> command that shows the folder itself.</li></ol>",
+     "cmd": {
+      "start": "~/station"
+     },
+     "checks": [
+      {
+       "type": "mode",
+       "label": "readme.txt has the right numbers",
+       "fail": "Owner: read and write. Group: read. Others: read. Add up the values.",
+       "path": "readme.txt",
+       "is": "644"
+      },
+      {
+       "type": "mode",
+       "label": "reports has the right numbers",
+       "fail": "Owner: all three. Group: read and go in. Others: nothing.",
+       "path": "reports",
+       "is": "750"
+      },
+      {
+       "type": "typed",
+       "label": "Checks both",
+       "fail": "Use ls -ld and name both: readme.txt reports",
+       "pattern": "^ls (-[a-z]*(ld|dl)[a-z]*|-l -d|-d -l) (readme\\.txt reports/?|reports/? readme\\.txt)$"
+      }
+     ],
+     "solution": [
+      "chmod 644 readme.txt",
+      "chmod 750 reports",
+      "ls -ld readme.txt reports"
+     ],
+     "hint": "Add 4, 2 and 1 for each part. The check is ls -ld with two names after it."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Numbers and letters do the same job. Some files, though, are not yours to change. For those you need the next lesson.</p>",
+     "remember": [
+      "r is 4, w is 2, x is 1. Three numbers stand for owner, group and others.",
+      "644 for a normal file, 600 for a private one, 755 or 700 for folders.",
+      "Avoid 777, and check the path before you use <code>chmod -R</code>."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "be-the-administrator-with-sudo",
+   "title": "Be the Administrator with sudo",
+   "summary": "Do one job as root, and know when you should not.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who is root?",
+     "html": "<p>Every Linux computer has a special user called <strong>root</strong>. Root is the <strong>administrator</strong>: root may read, change and delete almost anything, whatever the permissions say.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Root",
+       "say": "The user who may do almost anything on a Linux computer."
+      },
+      {
+       "word": "Administrator",
+       "say": "A person or account that looks after the whole computer."
+      }
+     ],
+     "code": [
+      "ls -l /etc/shadow",
+      "cat /etc/shadow"
+     ],
+     "error_ok": true,
+     "after": "<p>The file <code>/etc/shadow</code> holds the scrambled passwords. You are not root, so you get <code>Permission denied</code>. This is the protection at work.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "One command as root",
+     "html": "<p><code>sudo</code> runs <strong>one</strong> command as root. It first asks for <strong>your own</strong> password. Then it remembers you for a few minutes.</p><!--term-->",
+     "terms": [
+      {
+       "word": "sudo",
+       "say": "A command that runs one other command as the administrator, if you are allowed.",
+       "eg": "sudo head /etc/shadow"
+      }
+     ],
+     "image": {
+      "src": "linux-course/sudo-one-command.svg",
+      "alt": "Without sudo, robin tries to read a protected file and gets Permission denied. With sudo, robin gives the password, and only that one command runs as root.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>In the practice terminal the password is <strong>puffin</strong>. Never type a real password on a web page. A real terminal may show nothing, or stars, while you type.</p>",
+     "cheat": [
+      {
+       "code": "sudo command",
+       "say": "Runs one command as the administrator"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Think before you use it",
+     "html": "<div class=\"lx-danger\" role=\"note\"><strong>⚠ With sudo, one small mistake can break the whole system</strong><p><strong>What you can lose:</strong> system files, the files of every user, or a computer that starts. Linux trusts root, so it does not stop you, and there is no Trash and no undo.</p><p><strong>Do this first:</strong> read the whole line, understand every part, check the paths with <code>ls</code> and keep a copy of any file that you change.</p><p><strong>Only use sudo on a computer that you are allowed to manage.</strong> On a school or work computer, ask the person who looks after it.</p></div><p><code>Permission denied</code> means: stop and think. Do you really need this, and is it yours to change?</p>",
+     "code": [
+      "sudo head -n 1 /etc/shadow"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does sudo do?",
+     "options": [
+      "Runs one command as the administrator",
+      "Makes you root for ever",
+      "Changes your password",
+      "Hides a command from the history"
+     ],
+     "answer": 0,
+     "explain": "sudo runs that one command as root, if you are allowed to. The next command runs as you again.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "In which case should you NOT use sudo?",
+     "options": [
+      "To edit a file in your own home folder",
+      "To install a program on your own computer",
+      "To add a new user on a computer you manage",
+      "To read a protected system log you look after"
+     ],
+     "answer": 0,
+     "explain": "Your own files need no sudo. With sudo, new files there could belong to root, and you could not change them later.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What happens when you run this?",
+     "options": [
+      "bash: /etc/motd: Permission denied",
+      "Hello is added to the file",
+      "Hello is shown, but not saved",
+      "sudo: command not found"
+     ],
+     "answer": 0,
+     "explain": "Your shell opens /etc/motd for the > sign before sudo starts, and your shell is not root. So the line fails.",
+     "pos": 1,
+     "predict": true,
+     "error_ok": true,
+     "code": [
+      "sudo echo Hello >> /etc/motd"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Write to a protected file",
+     "html": "<p><code>/etc/motd</code> is the message of the day. To add a line, let <code>sudo</code> run <code>tee</code>, the command that writes what comes through the pipe.</p>",
+     "code": [
+      "echo Hello | sudo tee -a /etc/motd",
+      "cat /etc/motd"
+     ],
+     "after": "<p><code>-a</code> means add at the end. Without it, <code>tee</code> replaces the whole file and the old text is lost.</p>",
+     "cheat": [
+      {
+       "code": "... | sudo tee -a file",
+       "say": "Adds a line to a protected file"
+      },
+      {
+       "code": "tee -a",
+       "say": "Adds to the end instead of replacing"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: read a protected file, and add a line at the end of another one.",
+     "code": [
+      "[[sudo]] cat /etc/shadow",
+      "echo \"Hello\" | sudo [[tee]] [[-a]] /etc/motd"
+     ],
+     "extra": [
+      "echo",
+      "-n"
+     ],
+     "explain": "sudo runs the command as root. tee -a writes at the end of the file."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the message of the day",
+     "html": "<p>On this practice computer you are allowed to manage the system.</p><ol><li>Try to read <code>/etc/shadow</code> without <code>sudo</code>. Read the error.</li><li>Now read only its <strong>first line</strong> with <code>sudo</code>.</li><li>Add the line <strong>Puffin Point</strong> at the end of <code>/etc/motd</code>. Keep the old line.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Tries without sudo first",
+       "fail": "Type cat /etc/shadow without sudo.",
+       "pattern": "^(cat|head( -n ?1| -1)?|less) /etc/shadow$",
+       "any": true
+      },
+      {
+       "type": "typed",
+       "label": "Reads only the first line as root",
+       "fail": "Use sudo with head and -n 1.",
+       "pattern": "^(sudo head (-n ?1|-1|--lines=1) /etc/shadow|sudo cat /etc/shadow \\| ?head (-n ?1|-1))$"
+      },
+      {
+       "type": "file_has",
+       "label": "Adds Puffin Point and keeps the old line",
+       "fail": "Send the words with echo through a pipe to sudo tee -a /etc/motd.",
+       "path": "/etc/motd",
+       "text": "computer of Puffin Point.\nPuffin Point"
+      }
+     ],
+     "solution": [
+      "cat /etc/shadow",
+      "sudo head -n 1 /etc/shadow",
+      "echo \"Puffin Point\" | sudo tee -a /etc/motd"
+     ],
+     "hint": "head -n 1 shows one line. For the last step, echo the words, then a pipe, then sudo tee with -a.",
+     "error_ok": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can do a job as root, and you know to be careful. Next, you make new users and groups.</p>",
+     "remember": [
+      "Root may do almost anything. <code>sudo</code> runs one command as root.",
+      "Read and understand the whole line before you press Enter, and use sudo only on a computer you manage.",
+      "To write to a protected file, pipe into <code>sudo tee -a</code>."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "users-and-groups",
+   "title": "Users and Groups",
+   "summary": "Add a user and a group, and put the user in the group without losing other groups.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where users are written down",
+     "html": "<p>The users are listed in the file <code>/etc/passwd</code>, and the groups in <code>/etc/group</code>. Everybody may read them. One line is one user or one group.</p>",
+     "code": [
+      "tail -n 3 /etc/passwd",
+      "tail -n 3 /etc/group"
+     ],
+     "after": "<p>The parts of a line are separated by <code>:</code>. The first part is the name. The passwords are not in these files.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Add a user",
+     "html": "<p><code>adduser</code> makes a new account with its own group and home folder. It changes the system, so it needs <code>sudo</code>. Use it only on a computer you manage.</p><p><code>sudo</code> may ask for your password first. Then <code>adduser</code> asks for the new password twice. Here, type <strong>puffin</strong> each time. Then press Enter at each question, and answer <strong>Y</strong> at the end.</p>",
+     "code": [
+      "sudo adduser tom",
+      "id tom"
+     ],
+     "cheat": [
+      {
+       "code": "sudo adduser tom",
+       "say": "Makes the user tom, with a home folder"
+      },
+      {
+       "code": "id tom",
+       "say": "Shows the groups of tom"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file lists the users of the computer?",
+     "options": [
+      "/etc/passwd",
+      "/etc/group",
+      "/etc/motd",
+      "/home/users"
+     ],
+     "answer": 0,
+     "explain": "/etc/passwd has one line for each user. /etc/group lists the groups.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "A group, and a user in it",
+     "html": "<p><code>groupadd</code> makes a group. <code>usermod -aG</code> adds a user to it. The group comes first, then the user.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ usermod -G without -a removes groups</strong><p><strong>What is lost:</strong> <code>-G</code> alone <strong>replaces</strong> the list of extra groups. The user is removed from every other group, except their own main group. If <code>sudo</code> is one of them, that user can no longer use <code>sudo</code>. If you do this to the only administrator, nobody may be able to use <code>sudo</code>, and the repair needs special recovery steps.</p><p><strong>Do this first:</strong> run <code>groups</code> with the name and write the list down. Then always type <code>-aG</code> together. <code>a</code> means append: add.</p></div>",
+     "code": [
+      "sudo groupadd rangers",
+      "sudo usermod -aG rangers robin",
+      "groups robin"
+     ],
+     "cheat": [
+      {
+       "code": "sudo groupadd rangers",
+       "say": "Makes the group rangers"
+      },
+      {
+       "code": "sudo usermod -aG rangers ana",
+       "say": "Adds ana to rangers and keeps the other groups"
+      },
+      {
+       "code": "usermod",
+       "say": "Changes an account"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is wrong with this line, if Ana is already in other groups?",
+     "options": [
+      "Without -a, Ana leaves the other groups",
+      "The user must come before the group",
+      "usermod never needs sudo",
+      "A group cannot have a lower-case name"
+     ],
+     "answer": 0,
+     "explain": "-G sets the whole list of extra groups. With -aG the new group is added and the old ones stay.",
+     "pos": 0,
+     "title": "Spot the bug",
+     "code": [
+      "sudo usermod -G rangers ana"
+     ],
+     "cmd": {
+      "users": [
+       "ana"
+      ],
+      "groups": {
+       "rangers": []
+      }
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You add yourself to a new group. What does groups show straight after it?",
+     "options": [
+      "robin adm sudo",
+      "robin adm sudo rangers",
+      "rangers",
+      "robin rangers"
+     ],
+     "answer": 0,
+     "explain": "Your running session keeps the old list. Sign out and in again, and the new group counts.",
+     "pos": 3,
+     "predict": true,
+     "code": [
+      "sudo groupadd rangers",
+      "sudo usermod -aG rangers robin",
+      "groups"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Passwords and removing users",
+     "html": "<p><code>passwd</code> changes your own password. <code>sudo passwd tom</code> sets a new one for another user. <code>sudo deluser tom</code> removes the account.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ deluser: check the name twice</strong><p><strong>What is lost:</strong> the account. That person can no longer sign in. The home folder stays, unless you add the option <code>--remove-home</code>, which deletes the person's files for good.</p><p><strong>Do this first:</strong> check the name with <code>id</code> and copy any files that are still needed.</p></div><p><strong>On other systems:</strong> Fedora uses <code>useradd</code> to add a user, and its group of administrators is <code>wheel</code> instead of <code>sudo</code>.</p>",
+     "code": [
+      "id tom",
+      "sudo deluser tom",
+      "ls /home"
+     ],
+     "cmd": {
+      "users": [
+       "tom"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "passwd",
+       "say": "Changes your own password"
+      },
+      {
+       "code": "sudo passwd tom",
+       "say": "Sets a new password for tom"
+      },
+      {
+       "code": "sudo deluser tom",
+       "say": "Removes the account of tom"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: a new group, and ana added to it without losing other groups.",
+     "code": [
+      "sudo [[groupadd]] rangers",
+      "sudo usermod [[-aG]] rangers ana"
+     ],
+     "extra": [
+      "-G",
+      "adduser"
+     ],
+     "explain": "groupadd makes the group. -aG adds to it and keeps the old groups."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new ranger",
+     "html": "<p>A new ranger, Ana, starts today. On this practice computer you are allowed to manage the system.</p><ol><li>Add the user <strong>ana</strong>. Use the practice password <strong>puffin</strong>.</li><li>Add the group <strong>rangers</strong>.</li><li>Put ana in the group rangers. Keep the other groups.</li><li>Check the groups of ana.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "The user ana exists",
+       "fail": "Use sudo adduser ana.",
+       "path": "/etc/passwd",
+       "text": "ana:x:"
+      },
+      {
+       "type": "file_has",
+       "label": "The group rangers exists",
+       "fail": "Use sudo groupadd rangers.",
+       "path": "/etc/group",
+       "text": "rangers:x:"
+      },
+      {
+       "type": "member",
+       "label": "ana is in the group rangers",
+       "fail": "Use sudo usermod with -aG: first the group, then the user.",
+       "user": "ana",
+       "group": "rangers"
+      },
+      {
+       "type": "member",
+       "label": "ana is still in the group users",
+       "fail": "ana lost a group. Use -aG, not -G alone. Start again.",
+       "user": "ana",
+       "group": "users"
+      },
+      {
+       "type": "typed",
+       "label": "Checks the groups of ana",
+       "fail": "Use id ana or groups ana.",
+       "pattern": "^(id|groups) ana$"
+      }
+     ],
+     "solution": [
+      "sudo adduser ana",
+      "sudo groupadd rangers",
+      "sudo usermod -aG rangers ana",
+      "id ana"
+     ],
+     "hint": "Three commands change the system, so each needs sudo. The check at the end does not."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can manage users and groups. Now give a file to the right people.</p>",
+     "remember": [
+      "<code>sudo adduser</code> makes a user and <code>sudo groupadd</code> makes a group.",
+      "Use <code>sudo usermod -aG</code> together: without <code>-a</code>, other groups are lost.",
+      "A new group counts after the user signs in again."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "who-owns-it",
+   "title": "Who Owns It",
+   "summary": "Change the owner and the group of a file, and share a folder safely.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Owner and group in the list",
+     "html": "<p>In <code>ls -l</code>, after the number, come two names. The first is the <strong>owner</strong> and the second is the <strong>group</strong>.</p>",
+     "code": [
+      "ls -l"
+     ],
+     "cmd": {
+      "start": "~/station"
+     },
+     "after": "<p>Your files are usually owned by robin, with the group robin. The group rights are for the users in that second name.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Change both with chown",
+     "html": "<p><code>chown</code> means \"change owner\". Write the new <code>owner:group</code> with a colon, then the file. Only root can give a file to another user, so you need <code>sudo</code>.</p><p>Here you are allowed to manage the computer. Elsewhere, ask first.</p>",
+     "code": [
+      "sudo chown ana:rangers plan.txt",
+      "ls -l plan.txt"
+     ],
+     "cmd": {
+      "start": "~/station",
+      "add": {
+       "~/station/plan.txt": "Plan for June\n"
+      },
+      "users": [
+       "ana"
+      ],
+      "groups": {
+       "rangers": [
+        "robin",
+        "ana"
+       ]
+      }
+     },
+     "cheat": [
+      {
+       "code": "sudo chown ana:rangers file",
+       "say": "Gives the file to ana and the group rangers"
+      },
+      {
+       "code": "sudo chown ana file",
+       "say": "Changes only the owner"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will ls show for the owner and the group?",
+     "options": [
+      "ana rangers",
+      "rangers ana",
+      "robin rangers",
+      "ana robin"
+     ],
+     "answer": 0,
+     "explain": "The name before the colon is the owner, the name after it is the group.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "sudo chown ana:rangers plan.txt",
+      "ls -l plan.txt"
+     ],
+     "cmd": {
+      "start": "~/station",
+      "add": {
+       "~/station/plan.txt": "Plan for June\n"
+      },
+      "users": [
+       "ana"
+      ],
+      "groups": {
+       "rangers": [
+        "robin",
+        "ana"
+       ]
+      }
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Who can use chown to give your file to another user?",
+     "options": [
+      "Only root, for example with sudo",
+      "Every user who can read the file",
+      "Every user in the group",
+      "Nobody, the owner never changes"
+     ],
+     "answer": 0,
+     "explain": "Even the owner cannot give a file away. That needs root.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Change only the group",
+     "html": "<p><code>chgrp</code> means \"change group\". You may use it without <code>sudo</code> on your own files, if you are in the new group.</p>",
+     "code": [
+      "chgrp rangers plan.txt",
+      "ls -l plan.txt"
+     ],
+     "cmd": {
+      "start": "~/station",
+      "add": {
+       "~/station/plan.txt": "Plan for June\n"
+      },
+      "users": [
+       "ana"
+      ],
+      "groups": {
+       "rangers": [
+        "robin",
+        "ana"
+       ]
+      }
+     },
+     "cheat": [
+      {
+       "code": "chgrp rangers file",
+       "say": "Changes the group of a file"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A whole folder: chown -R",
+     "html": "<div class=\"lx-danger\" role=\"note\"><strong>⚠ sudo chown -R on the wrong folder breaks the system</strong><p><strong>What is lost:</strong> the old owner and group of every file inside. They are not saved, and there is no undo. On <code>/</code>, <code>/etc</code>, <code>/usr</code> or <code>/home</code>, programs and <code>sudo</code> can stop working, and you may have to install the system again.</p><p><strong>Do this first:</strong> check the path with <code>ls -ld</code>. Read it again before you press Enter. One extra space in a path can make it mean something else.</p></div><p><code>-R</code> changes the folder and everything inside.</p>",
+     "code": [
+      "sudo chown -R robin:rangers reports",
+      "ls -l reports"
+     ],
+     "cmd": {
+      "start": "~/station",
+      "add": {
+       "~/station/plan.txt": "Plan for June\n"
+      },
+      "users": [
+       "ana"
+      ],
+      "groups": {
+       "rangers": [
+        "robin",
+        "ana"
+       ]
+      }
+     },
+     "cheat": [
+      {
+       "code": "sudo chown -R robin:rangers folder",
+       "say": "Changes owner and group of a folder and all in it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Share a folder safely",
+     "html": "<p>For a team, do two things: give the folder the <strong>team group</strong>, then give that <strong>group</strong> the rights. Others get nothing.</p><p>A file that someone makes there later gets that person's own group. The command <code>chmod g+s</code> on the folder changes this: new files in it then get the group of the folder.</p>",
+     "image": {
+      "src": "linux-course/shared-folder.svg",
+      "alt": "A folder reports with three parts: the owner robin may read, write and go in, the group rangers may do the same, and others may do nothing. The number is 770.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>On a real Ubuntu computer, other users also need x on every folder above. Home folders are closed to them, so team folders often live outside, for example in <code>/srv</code>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the safe way to let a team of rangers change the files in a folder?",
+     "options": [
+      "Give it the group rangers and group rights",
+      "Give it the number 777",
+      "Give everybody the password of the owner",
+      "Copy it to every home folder with sudo"
+     ],
+     "answer": 0,
+     "explain": "The group rights reach only the team. 777 would let every user change the files.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: ana as owner and rangers as group, then the group only.",
+     "code": [
+      "sudo chown [[ana:rangers]] plan.txt",
+      "[[chgrp]] rangers notes.txt"
+     ],
+     "extra": [
+      "rangers:ana",
+      "groupadd"
+     ],
+     "explain": "chown takes owner:group. chgrp changes only the group."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: share the reports",
+     "html": "<p>You start in <code>~/station</code>. The group <code>rangers</code> already exists and you are in it.</p><ol><li>Make <strong>rangers</strong> the group of the folder <code>reports</code> and of everything in it. You stay the owner.</li><li>Set the folder so that you and the group may read, write and go in, and others may do nothing.</li><li>Check the folder itself.</li></ol>",
+     "cmd": {
+      "start": "~/station",
+      "groups": {
+       "rangers": [
+        "robin"
+       ]
+      }
+     },
+     "checks": [
+      {
+       "type": "owner",
+       "label": "reports belongs to robin and rangers",
+       "fail": "Change the group of reports to rangers and keep robin as owner.",
+       "path": "reports",
+       "user": "robin",
+       "group": "rangers"
+      },
+      {
+       "type": "owner",
+       "label": "The files inside have the group rangers",
+       "fail": "Use -R so that the files inside change too.",
+       "path": "reports/draft.txt",
+       "user": "robin",
+       "group": "rangers"
+      },
+      {
+       "type": "mode",
+       "label": "The folder has the right permissions",
+       "fail": "Owner: all three. Group: all three. Others: nothing.",
+       "path": "reports",
+       "is": "770"
+      },
+      {
+       "type": "typed",
+       "label": "Checks the folder",
+       "fail": "Use ls -ld reports.",
+       "pattern": "^ls (-[a-z]*(ld|dl)[a-z]*|-l -d|-d -l) (\\./)?reports/?$"
+      }
+     ],
+     "solution": [
+      "sudo chown -R robin:rangers reports",
+      "chmod 770 reports",
+      "ls -ld reports"
+     ],
+     "hint": "First the owner and group with -R, then the numbers. 7 means read, write and go in."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can decide who owns a file. Time to bring the whole section together.</p>",
+     "remember": [
+      "<code>sudo chown owner:group</code> changes both. <code>chgrp</code> changes only the group.",
+      "Check the path before <code>chown -R</code>: there is no undo.",
+      "To share a folder, give it the team group and group rights."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-8-quiz-and-project",
+   "title": "Section 8 Quiz and Project",
+   "summary": "Check what you know, then make a safe shared folder for visitors.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The section in one place",
+     "html": "<p>Keep this picture in your head: owner, group, others, and r is 4, w is 2, x is 1.</p>",
+     "image": {
+      "src": "linux-course/permission-numbers.svg",
+      "alt": "r is 4, w is 2 and x is 1. rw- for the owner is 6, r-- for the group is 4 and --- for others is 0, so the number is 640.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Number</th><th scope=\"col\">Good for</th></tr></thead><tbody><tr><td>644</td><td>a normal file</td></tr><tr><td>600</td><td>a private file</td></tr><tr><td>750</td><td>a folder for you and your group</td></tr><tr><td>700</td><td>a private folder</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the number 640 mean?",
+     "options": [
+      "You read and write, the group reads",
+      "You read, the group writes",
+      "Everybody reads and writes",
+      "You do all, others only read"
+     ],
+     "answer": 0,
+     "explain": "6 is read and write, 4 is read, 0 is nothing.",
+     "pos": 3,
+     "predict": true,
+     "code": [
+      "chmod 640 notes.txt",
+      "ls -l notes.txt"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line takes the write right from the group?",
+     "options": [
+      "chmod g-w log.txt",
+      "chmod g+w log.txt",
+      "chmod o-w log.txt",
+      "chmod w-g log.txt"
+     ],
+     "answer": 0,
+     "explain": "Who, then the sign, then the right.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A script has the rights -rw-r--r--. You want to run it with ./name. What do you add?",
+     "options": [
+      "x for the owner",
+      "w for others",
+      "r for the group",
+      "d for the file"
+     ],
+     "answer": 0,
+     "explain": "Use chmod u+x. Without x, Linux says Permission denied.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the difference between you and root?",
+     "options": [
+      "Root may do almost anything",
+      "Root is another word for your home",
+      "Root can only read files",
+      "Root is a group for rangers"
+     ],
+     "answer": 0,
+     "explain": "Root is the administrator. Use sudo only when a job needs it.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does usermod -aG rangers ana do?",
+     "options": [
+      "Adds ana to rangers and keeps the other groups",
+      "Replaces all groups of ana with rangers",
+      "Makes a new user called rangers",
+      "Gives ana the password of the rangers"
+     ],
+     "answer": 0,
+     "explain": "-a means append. Without it, ana would leave the other extra groups.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A file shows the names tom and rangers. What are they?",
+     "options": [
+      "tom is the owner, rangers is the group",
+      "tom is the group, rangers is the owner",
+      "Both are owners of the file",
+      "Both are the names of folders"
+     ],
+     "answer": 0,
+     "explain": "ls -l shows the owner first, then the group.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: a folder that your group may use, and a visitor in a group.",
+     "code": [
+      "chmod [[750]] shared",
+      "sudo usermod [[-aG]] visitors ana"
+     ],
+     "extra": [
+      "777",
+      "-G"
+     ],
+     "explain": "750 gives the group read and go in. -aG keeps the old groups."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: owner and group at once, then a look at the folder itself.",
+     "code": [
+      "sudo chown [[robin:visitors]] shared",
+      "ls [[-ld]] shared"
+     ],
+     "extra": [
+      "visitors:robin",
+      "-a"
+     ],
+     "explain": "chown takes owner:group. ls -ld shows the folder itself."
+    },
+    {
+     "type": "code",
+     "title": "Project: the shared desk",
+     "html": "<p>Visitors will soon read a file from a shared desk. You start in your home folder, <code>~</code>, and you may manage this computer.</p><ol><li>Make the group <strong>visitors</strong>.</li><li>Make a folder <strong>shared</strong>, owned by you and that group.</li><li>Set the folder: you may do all, the group may read and go in but not write, others nothing.</li><li>Put a copy of <code>station/readme.txt</code> in it. Give it the group visitors. The group may read the copy but not change it.</li></ol><p>On a real computer, put a shared folder outside your home folder, or visitors cannot reach it.</p>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "The group visitors exists",
+       "fail": "Use sudo groupadd visitors.",
+       "path": "/etc/group",
+       "text": "visitors:x:"
+      },
+      {
+       "type": "owner",
+       "label": "shared belongs to you and visitors",
+       "fail": "Use sudo chown robin:visitors on the folder.",
+       "path": "shared",
+       "user": "robin",
+       "group": "visitors"
+      },
+      {
+       "type": "mode",
+       "label": "The folder has the right permissions",
+       "fail": "Owner: all. Group: read and go in. Others: nothing.",
+       "path": "shared",
+       "is": "750"
+      },
+      {
+       "type": "exists",
+       "label": "The copy is in the folder",
+       "fail": "Copy station/readme.txt into shared.",
+       "path": "shared/readme.txt"
+      },
+      {
+       "type": "owner",
+       "label": "The copy has the group visitors",
+       "fail": "Change the owner and group with -R, or change the group of the copy.",
+       "path": "shared/readme.txt",
+       "group": "visitors"
+      },
+      {
+       "type": "mode",
+       "label": "The group can read the copy",
+       "fail": "Give the group the read right on the copy.",
+       "path": "shared/readme.txt",
+       "has": "g+r"
+      },
+      {
+       "type": "mode",
+       "label": "The group cannot change the copy",
+       "fail": "Take the write right of the group away from the copy.",
+       "path": "shared/readme.txt",
+       "lacks": "g+w"
+      }
+     ],
+     "solution": [
+      "sudo groupadd visitors",
+      "mkdir shared",
+      "cp station/readme.txt shared",
+      "sudo chown -R robin:visitors shared",
+      "chmod 750 shared",
+      "chmod 640 shared/readme.txt"
+     ],
+     "hint": "Make the group, the folder and the copy first. Then set the owner and group, and last the numbers.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done, Robin",
+     "html": "<p>You decide who may read, change and run each file. In Section 9 you pack files into one, find what fills the disk and make a backup that you have tested.</p>"
+    }
+   ]
+  }
+ ]
+}

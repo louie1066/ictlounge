@@ -1,0 +1,79 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="ce py lx-tool pc-editor--cmd" data-linux-terminal hidden>
+<div class="py-toolbar py-actions">
+<button type="button" class="quiz-button" data-check hidden>&#10003; Check task</button>
+<button type="button" class="quiz-button pdf-secondary" data-stop>&#9632; Stop (Ctrl+C)</button>
+<label class="visually-hidden" for="lx-tasks">Practice tasks</label>
+<select id="lx-tasks" class="py-select lx-pick" data-tasks><option value="">Practice tasks&hellip;</option></select>
+</div>
+<div class="py-toolbar py-toolbar--small">
+<button type="button" class="quiz-button pdf-secondary" data-script aria-pressed="false">Script editor</button>
+<input type="file" id="lx-file" class="visually-hidden py-fileinput" data-file accept=".sh,.txt,.csv,.log,.md,text/plain">
+<label class="quiz-button pdf-secondary py-open" for="lx-file">Open a text file</label>
+<button type="button" class="quiz-button pdf-secondary" data-download>Download a file</button>
+<button type="button" class="quiz-button pdf-secondary" data-link hidden>Copy link to this task</button>
+<span class="py-size" role="group" aria-label="Text size">
+<button type="button" class="quiz-button pdf-secondary py-size-btn" data-smaller aria-label="Smaller text">A&minus;</button>
+<button type="button" class="quiz-button pdf-secondary py-size-btn" data-bigger aria-label="Larger text">A+</button>
+</span>
+<button type="button" class="quiz-button pdf-secondary" data-full aria-pressed="false">Full screen</button>
+<button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button>
+<button type="button" class="quiz-button pdf-secondary" data-cron hidden>&#9193; Jump to the next cron job</button>
+</div>
+<p class="pdf-status ce-status py-status" data-status role="status" aria-live="polite"><span data-status-text></span> <button type="button" class="py-linkbtn" data-restore hidden>Bring back my work</button></p>
+<div class="lx-work" data-work>
+<div class="lx-left" data-left hidden></div>
+<div class="lx-right" data-right></div>
+</div>
+</div>
+
+<h2>How to use the Linux Terminal</h2>
+<ol>
+<li>Click in the dark window, type a command such as <code>ls</code> and press <kbd>Enter</kbd>.</li>
+<li>You are <strong>robin</strong>, a helper at Puffin Point, a made-up wildlife station. The folder <code>station</code> has photos, logs and bird counts to practise with.</li>
+<li>If a command fails, read the message first. A yellow box under the window then explains it in plain English.</li>
+<li>Press the <kbd>&uarr;</kbd> key for an earlier command, and <kbd>Tab</kbd> to finish a name. On a phone, use the buttons under the window.</li>
+<li>Pick a task from <strong>Practice tasks</strong>, do it in the window, and click <strong>Check task</strong>. It looks at the result, so any correct way passes.</li>
+<li>Click <strong>Script editor</strong> to write a Bash script beside the window, or type <code>nano hello.sh</code>.</li>
+<li><strong>Open a text file</strong> puts a copy of one file from your device in the home folder. <strong>Download a file</strong> saves one from the practice computer.</li>
+<li><strong>Reset</strong> puts the practice computer back to how it was. Your work is also kept in this browser, so it is still there when you come back.</li>
+</ol>
+
+<h2>What works here</h2>
+<p>The practice computer copies <strong>Ubuntu</strong>, a popular version of Linux, and <strong>Bash</strong>, the program that reads your commands. It was written for learning, so it has the commands that people use most, not all of them.</p>
+<ul>
+<li><strong>Files and folders:</strong> ls, cd, pwd, mkdir, touch, cp, mv, rm, rmdir, cat, less, head, tail, nano, find, file, ln, du and df.</li>
+<li><strong>Text:</strong> grep, sort, uniq, cut, tr, wc, sed, awk, diff and tee, with pipes and redirection.</li>
+<li><strong>Users and permissions:</strong> sudo, chmod, chown, adduser, groupadd, usermod, id and groups.</li>
+<li><strong>Archives:</strong> tar, gzip, zip and unzip.</li>
+<li><strong>Bash scripts:</strong> variables, if, case, for, while, functions, arguments and exit status.</li>
+<li><strong>System and network, acted out:</strong> ps, top, kill, systemctl, journalctl, apt, ip, ping, dig, curl, ssh, rsync and crontab.</li>
+</ul>
+
+<h2>What is different from a real computer</h2>
+<ul>
+<li>Nothing leaves the page. There is no real internet here: a few practice pages on <code>www.example.com</code> answer, and nothing else.</li>
+<li>The password for <code>sudo</code> is <code>puffin</code>. Never type a real password on a page like this.</li>
+<li>The clock stands at 14 June 2027 and moves on a little with each command.</li>
+<li>Dangerous commands work on the practice files only, and a red box tells you what they would do on a real computer.</li>
+<li>The help pages are short. On a real computer, <code>man ls</code> shows much more.</li>
+</ul>
+
+<h2>Words to know</h2>
+<ul>
+<li><strong>Linux</strong> is an operating system, like Windows or macOS. A ready-to-use version, such as Ubuntu, is called a <strong>distribution</strong>.</li>
+<li>A <strong>terminal</strong> is a window for typing commands. The <strong>shell</strong> is the program inside it that reads them.</li>
+<li>The <strong>prompt</strong>, such as <code>robin@puffin:~$</code>, shows who you are, which computer this is and which folder you are in.</li>
+<li>An <strong>option</strong> changes how a command works. It starts with a dash, as in <code>ls -l</code>.</li>
+<li>A <strong>path</strong> is the address of a file, such as <code>/home/robin/notes.txt</code>. The sign <code>~</code> means your home folder.</li>
+<li><strong>root</strong> is the user who may do anything. <code>sudo</code> runs one command as root.</li>
+</ul>
+
+<h2>Common mistakes and how to fix them</h2>
+<ul>
+<li><strong>command not found:</strong> check the spelling. Linux commands use small letters.</li>
+<li><strong>No such file or directory:</strong> type <code>pwd</code> to see where you are and <code>ls</code> to see the names. <code>Photos</code> and <code>photos</code> are two different names.</li>
+<li><strong>Permission denied:</strong> the file belongs to someone else, or a script still needs <code>chmod u+x</code>.</li>
+<li><strong>A name with a space:</strong> put quotes round it, as in <code>cd "old notes"</code>.</li>
+<li><strong>The prompt is now just &gt;:</strong> a quote is still open. Press <kbd>Ctrl</kbd> and <kbd>C</kbd> together and start again.</li>
+</ul>

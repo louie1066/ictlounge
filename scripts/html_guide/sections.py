@@ -16,8 +16,12 @@ PHOTO = "../images/guides/build-your-first-website/garden.jpg"
 MAP = "https://www.openstreetmap.org/"
 WIKI = "https://en.wikipedia.org/wiki/Community_garden"
 BLANK = {"html": "<!DOCTYPE html>\n<html>\n<body>\n\n</body>\n</html>", "css": "/* CSS goes here */"}
+# Web page only: how to use the Copy buttons of the complete code
+COPY_NOTE = (f"**To use our code:** Press **Copy** above a box. In the [editor]({TOOL}), open the same tab, select all the old code with `Ctrl` and `A`, and paste with `Ctrl` and `V` (`Cmd` on a Mac). This replaces your own code, so press **Download ZIP** first if you want to keep it. "
+             f"The photo is not in the code: save [garden.jpg]({PHOTO}) and add it with **Choose files**.")
 
 GUIDE = {
+    "demo": "garden-site",          # the finished website: files/guides/<demo>/, linked from the first and last page
     "id": "build-your-first-website", "title": "Build Your First Website", "pdf": "Build_Your_First_Website.pdf",
     "doc_title": "Build Your First Website: a step-by-step HTML guide for beginners", "cover": "Make a web page that works on phones, tablets and computers, one step at a time",
     "for": "For absolute beginners of any age", "page_title": "Free HTML Guide for Beginners", "category": "web-design", "menu_blurb": "HTML for beginners, step by step",
@@ -321,6 +325,25 @@ SECTIONS = [
          step("Press **Download ZIP** to save the finished website.", act=[("zip",)], pics=["saved"], see="The buttons above the code box with Download ZIP framed. The message says: Your ZIP file is ready: my-web-page.zip.")],
      "explain": None, "wrong": None},
 ]
+
+def make_site(root, folder, code, photos):
+    """Writes the finished website to files/guides/<folder>/, the page that the guide links to: the files that Download ZIP writes, plus noindex
+    so that search engines do not list this sample page."""
+    out = root / "files/guides" / folder
+    out.mkdir(parents=True, exist_ok=True)
+    page = code["html"].replace("</head>", '<meta name="robots" content="noindex">\n<link rel="stylesheet" href="style.css">\n</head>')
+    if "js" in code:
+        page = page.replace("</body>", '<script src="script.js"></script>\n</body>')
+        (out / "script.js").write_text(code["js"] + "\n", encoding="utf-8")
+    (out / "index.html").write_text(page + "\n", encoding="utf-8")
+    (out / "style.css").write_text(code["css"] + "\n", encoding="utf-8")
+    for photo in photos:
+        (out / photo.name).write_bytes(photo.read_bytes())
+
+
+def site(root):
+    make_site(root, GUIDE["demo"], states(), [root / "images/guides/build-your-first-website/garden.jpg"])
+
 
 def changed(before, after):
     """Numbers of the lines in after that are new or different."""

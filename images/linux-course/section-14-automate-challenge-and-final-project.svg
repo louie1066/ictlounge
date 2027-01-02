@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A clock with an arrow to a script file called station.sh</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <circle cx="130" cy="170" r="100" fill="#dbeafe" stroke="#1d4ed8" stroke-width="5"/>
+  <path d="M130 100V170L178 200" fill="none" stroke="#1e293b" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="130" cy="84" r="5" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="216" cy="170" r="5" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="130" cy="256" r="5" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="44" cy="170" r="5" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+  <path d="M244 170H292" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M310 66H410.8L450 105.2V266H310Z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M410.8 66V105.2H450" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="380" y="168" font-size="56" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">#!</text>
+  <circle cx="380" cy="226" r="22" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M370.1 227.1L377.8 235.9L391.0 217.2" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="380" y="310" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">station.sh</text>
+</svg>
