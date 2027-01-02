@@ -15,6 +15,7 @@
       "intro": "Build games, music and a magic trick with Clackety, our block programming tool. No experience needed. For ages 10 and up.",
       "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
       "contents_note": "The projects go from easiest to hardest. Each one starts from a blank project, so you can also jump straight to the one you like best.",
+      "related": "Finished these projects? Go on to real code with [Five Python Games](five-python-games.html).",
       "pages": [
         {
           "title": "Before you start",
@@ -86,6 +87,80 @@
           "kind": "Chase game · about 20 minutes",
           "summary": "Smash the space key to outrun a hungry goo monster, then escape in a rocket.",
           "description": "Free Clackety project for beginners: make a chase game with a goo monster and a rocket. 30 short steps with pictures."
+        }
+      ]
+    }
+  },
+  {
+    "id": "five-python-games",
+    "menu_blurb": "Beginner: five games to type and play",
+    "category": "coding",
+    "level": "Beginner",
+    "image": "images/guides/five-python-games/brick-breaker-finished.webp",
+    "image_alt": "The code of Brick Breaker beside the game: rows of coloured bricks, a yellow ball and a white bat on a dark blue background.",
+    "title": "Five Python Games",
+    "tag": "Web guide and PDF",
+    "kind": "free",
+    "summary": "Code a dice duel, a balloon pop, a treasure maze, a hungry snail and a brick breaker. Every line is explained, with real screenshots. Read it online or download the PDF.",
+    "web": {
+      "pdf": "files/guides/Five_Python_Games.pdf",
+      "pdf_note": "66 pages, 4.2 MB",
+      "unit": "game",
+      "contents_heading": "The five games",
+      "page_title": "Five Python Games to Code: Free Guide",
+      "css": "guide-website.css",
+      "intro": "Code five games in our free Python Editor: a dice duel, a balloon pop, a treasure maze, a hungry snail and a brick breaker. You type a few lines at a time and test the game after every part.",
+      "related": "New to coding? Start with blocks in [Five Seriously Silly Programs](five-silly-programs.html), or learn each idea step by step in our free course, [Python Basic](../python-course/index.html). Ready to build? Open the [Python Editor](../tools/python-editor.html). Want to make web pages next? Try [Build Your First Website](build-your-first-website.html).",
+      "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
+      "contents_note": "The games get harder, and each one uses ideas from the one before. Work in order if you are new to Python.",
+      "pages": [
+        {
+          "title": "Before you start",
+          "slug": "",
+          "label": "Start",
+          "kind": "",
+          "summary": "",
+          "description": ""
+        },
+        {
+          "title": "Dice Duel",
+          "slug": "dice-duel",
+          "label": "Game 1",
+          "kind": "Words and numbers · about 25 minutes",
+          "summary": "Race a robot to 20 points. Roll one die to play safe, or two to go faster. But a double takes you back to 0!",
+          "description": "Code a dice game in Python, step by step: print, input, random numbers, a while loop and if. Free beginner guide with real screenshots."
+        },
+        {
+          "title": "Balloon Pop",
+          "slug": "balloon-pop",
+          "label": "Game 2",
+          "kind": "Mouse clicks · about 35 minutes",
+          "summary": "Click each balloon before it moves. It gets faster every time. How many of the 20 can you pop?",
+          "description": "Code a clicking game with Python turtle graphics, step by step: draw a balloon, move it with a timer and check mouse clicks. Free beginner guide."
+        },
+        {
+          "title": "Treasure Maze",
+          "slug": "treasure-maze",
+          "label": "Game 3",
+          "kind": "Arrow keys and a map · about 45 minutes",
+          "summary": "Steer a turtle through a garden maze. Collect three red gems, then find the treasure in as few steps as you can.",
+          "description": "Code a maze game in Python with turtle graphics, step by step: draw a map from a list, steer with the arrow keys and stop at walls. Free guide."
+        },
+        {
+          "title": "Hungry Snail",
+          "slug": "hungry-snail",
+          "label": "Game 4",
+          "kind": "Timers and growing lists · about 50 minutes",
+          "summary": "Guide a snail to the leaves. Each leaf makes its slime trail longer and the snail faster. Do not touch the trail or the edge!",
+          "description": "Code a growing trail game in Python with turtle graphics, step by step: timers, arrow keys, lists that grow and game over. Free beginner guide."
+        },
+        {
+          "title": "Brick Breaker",
+          "slug": "brick-breaker",
+          "label": "Game 5",
+          "kind": "Everything together · about 60 minutes",
+          "summary": "Bounce a ball off your bat and break every brick. You have three lives and three levels, and the ball gets faster.",
+          "description": "Code a brick breaker game in Python with turtle graphics, step by step: a bat, a bouncing ball, bricks, lives and levels. Free beginner guide."
         }
       ]
     }

@@ -1,0 +1,315 @@
+<figure class="sg-hero"><img src="../images/guides/five-python-games/hungry-snail-finished.webp" alt="The code of Hungry Snail beside the game: an orange snail with a long grey trail and a bright green leaf." width="800" height="500"></figure>
+<h2>You will learn to</h2>
+<ul><li>Keep a game moving with a timer</li><li>Add to a list and take away from it</li><li>Find out when the game is over</li></ul>
+<p>Course lessons that match: <a href="../python-course/list-tools.html">List tools</a>, <a href="../python-course/looping-through-lists.html">Looping through lists</a>, <a href="../python-course/true-or-false.html">True or False?</a>.</p>
+<h2>Draw the snail</h2>
+<ol class="sg-steps sg-steps--code" start="1">
+<li data-n="1"><div class="sg-words"><p>Click in the code box, press <code>Ctrl</code> and <code>A</code> together, then press <code>Delete</code>.</p><p class="sg-note">Do you want to keep your last game? Press <strong>Download .py</strong> first.</p></div></li>
+<li data-n="2"><div class="sg-words"><p>Type the lines that make the screen and the pen.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><mark class="ln" data-n="1">import turtle
+</mark><mark class="ln" data-n="2">import random
+</mark><mark class="ln" data-n="3"> 
+</mark><mark class="ln" data-n="4">screen = turtle.Screen()
+</mark><mark class="ln" data-n="5">screen.bgcolor("darkolivegreen")
+</mark><mark class="ln" data-n="6">screen.tracer(0)
+</mark><mark class="ln" data-n="7"> 
+</mark><mark class="ln" data-n="8">pen = turtle.Turtle()
+</mark><mark class="ln" data-n="9">pen.hideturtle()
+</mark><mark class="ln" data-n="10">pen.penup()
+</mark></code></pre></figure></li>
+<li data-n="3"><div class="sg-words"><p>Leave an empty line. Type the trail and the place of the snail.</p><p class="sg-note">The trail is a list of places. The last one is the snail itself. The snail moves 20 steps at a time.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="9">pen.hideturtle()
+</span><span class="ln" data-n="10">pen.penup()
+</span><mark class="ln" data-n="11"> 
+</mark><mark class="ln" data-n="12">trail = [[-40, 0], [-20, 0], [0, 0]]
+</mark><mark class="ln" data-n="13">x = 0
+</mark><mark class="ln" data-n="14">y = 0
+</mark></code></pre></figure></li>
+<li data-n="4"><div class="sg-words"><p>Type a function that draws everything. Then use it.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="13">x = 0
+</span><span class="ln" data-n="14">y = 0
+</span><mark class="ln" data-n="15"> 
+</mark><mark class="ln" data-n="16">def draw():
+</mark><mark class="ln" data-n="17">    pen.clear()
+</mark><mark class="ln" data-n="18">    for spot in trail:
+</mark><mark class="ln" data-n="19">        pen.goto(spot[0], spot[1])
+</mark><mark class="ln" data-n="20">        pen.dot(16, "lightgray")
+</mark><mark class="ln" data-n="21">    pen.goto(x, y)
+</mark><mark class="ln" data-n="22">    pen.dot(22, "orange")
+</mark><mark class="ln" data-n="23">    pen.dot(10, "saddlebrown")
+</mark><mark class="ln" data-n="24">    screen.update()
+</mark><mark class="ln" data-n="25"> 
+</mark><mark class="ln" data-n="26">draw()
+</mark></code></pre></figure></li>
+<li data-n="5"><div class="sg-words"><p>Press <strong>Run</strong>.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/hungry-snail-05.webp" alt="An orange snail with a brown centre in the middle of a dark green garden. Two grey dots of slime are behind it." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Make it crawl</h2>
+<ol class="sg-steps sg-steps--code" start="6">
+<li data-n="6"><div class="sg-words"><p>Under <code>y = 0</code>, type how far the snail goes each time, and the size of its trail.</p><p class="sg-note">20 across and 0 up means that it crawls to the right.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="13">x = 0
+</span><span class="ln" data-n="14">y = 0
+</span><mark class="ln" data-n="15">step_x = 20
+</mark><mark class="ln" data-n="16">step_y = 0
+</mark><mark class="ln" data-n="17">size = 3
+</mark><mark class="ln" data-n="18">wait = 250
+</mark><span class="ln" data-n="19"> 
+</span><span class="ln" data-n="20">def draw():
+</span></code></pre></figure></li>
+<li data-n="7"><div class="sg-words"><p>Above the last line, type the <code>crawl</code> function.</p><p class="sg-note"><code>append</code> adds the new place to the end of the list. <code>pop(0)</code> takes away the first one, which is the oldest. So the trail moves, but it stays the same size.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="28">    screen.update()
+</span><span class="ln" data-n="29"> 
+</span><mark class="ln" data-n="30">def crawl():
+</mark><mark class="ln" data-n="31">    global x, y
+</mark><mark class="ln" data-n="32">    x = x + step_x
+</mark><mark class="ln" data-n="33">    y = y + step_y
+</mark><mark class="ln" data-n="34">    trail.append([x, y])
+</mark><mark class="ln" data-n="35">    if len(trail) &gt; size:
+</mark><mark class="ln" data-n="36">        trail.pop(0)
+</mark><mark class="ln" data-n="37">    draw()
+</mark><mark class="ln" data-n="38">    screen.ontimer(crawl, wait)
+</mark><mark class="ln" data-n="39"> 
+</mark><span class="ln" data-n="40">draw()
+</span></code></pre></figure></li>
+<li data-n="8"><div class="sg-words"><p>At the end, start the game with a click.</p><p class="sg-note">You have to click the drawing for the arrow keys, so the same click can start the game.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="39"> 
+</span><span class="ln" data-n="40">draw()
+</span><mark class="ln" data-n="41"> 
+</mark><mark class="ln" data-n="42">def start(click_x, click_y):
+</mark><mark class="ln" data-n="43">    global started
+</mark><mark class="ln" data-n="44">    if not started:
+</mark><mark class="ln" data-n="45">        started = True
+</mark><mark class="ln" data-n="46">        crawl()
+</mark><mark class="ln" data-n="47"> 
+</mark><mark class="ln" data-n="48">screen.onclick(start)
+</mark></code></pre></figure></li>
+<li data-n="9"><div class="sg-words"><p>Under <code>wait = 250</code>, type this line.</p><p class="sg-note">The program uses it to remember that the game has begun. So a second click cannot start a second timer.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="17">size = 3
+</span><span class="ln" data-n="18">wait = 250
+</span><mark class="ln" data-n="19">started = False
+</mark><span class="ln" data-n="20"> 
+</span><span class="ln" data-n="21">def draw():
+</span></code></pre></figure></li>
+<li data-n="10"><div class="sg-words"><p>Press <strong>Run</strong> and click the drawing.</p><p class="sg-note">The snail crawls off the screen. Next you will steer it.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/hungry-snail-10.webp" alt="The snail has crawled to the right. Its trail is still three places long." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Steer it</h2>
+<ol class="sg-steps sg-steps--code" start="11">
+<li data-n="11"><div class="sg-words"><p>Above <code>def start</code>, type the function that turns the snail.</p><p class="sg-note"><code>trail[-2]</code> is the last item but one: the place that the snail has just left. The <code>if</code> stops it from turning back into its own trail.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="41">draw()
+</span><span class="ln" data-n="42"> 
+</span><mark class="ln" data-n="43">def turn(new_x, new_y):
+</mark><mark class="ln" data-n="44">    global step_x, step_y
+</mark><mark class="ln" data-n="45">    if [x + new_x, y + new_y] != trail[-2]:
+</mark><mark class="ln" data-n="46">        step_x = new_x
+</mark><mark class="ln" data-n="47">        step_y = new_y
+</mark><mark class="ln" data-n="48"> 
+</mark><span class="ln" data-n="49">def start(click_x, click_y):
+</span><span class="ln" data-n="50">    global started
+</span></code></pre></figure></li>
+<li data-n="12"><div class="sg-words"><p>Under it, type the four key functions.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="47">        step_y = new_y
+</span><span class="ln" data-n="48"> 
+</span><mark class="ln" data-n="49">def left():
+</mark><mark class="ln" data-n="50">    turn(-20, 0)
+</mark><mark class="ln" data-n="51"> 
+</mark><mark class="ln" data-n="52">def right():
+</mark><mark class="ln" data-n="53">    turn(20, 0)
+</mark><mark class="ln" data-n="54"> 
+</mark><mark class="ln" data-n="55">def up():
+</mark><mark class="ln" data-n="56">    turn(0, 20)
+</mark><mark class="ln" data-n="57"> 
+</mark><mark class="ln" data-n="58">def down():
+</mark><mark class="ln" data-n="59">    turn(0, -20)
+</mark><mark class="ln" data-n="60"> 
+</mark><span class="ln" data-n="61">def start(click_x, click_y):
+</span><span class="ln" data-n="62">    global started
+</span></code></pre></figure></li>
+<li data-n="13"><div class="sg-words"><p>At the end, connect the keys.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="66"> 
+</span><span class="ln" data-n="67">screen.onclick(start)
+</span><mark class="ln" data-n="68">screen.onkey(left, "Left")
+</mark><mark class="ln" data-n="69">screen.onkey(right, "Right")
+</mark><mark class="ln" data-n="70">screen.onkey(up, "Up")
+</mark><mark class="ln" data-n="71">screen.onkey(down, "Down")
+</mark><mark class="ln" data-n="72">screen.listen()
+</mark></code></pre></figure></li>
+<li data-n="14"><div class="sg-words"><p>Press <strong>Run</strong>, click the drawing and steer with the arrow keys.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/hungry-snail-14.webp" alt="The snail has turned and is crawling up." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Feed it</h2>
+<ol class="sg-steps sg-steps--code" start="15">
+<li data-n="15"><div class="sg-words"><p>Under <code>started = False</code>, type the place of the first leaf.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="18">wait = 250
+</span><span class="ln" data-n="19">started = False
+</span><mark class="ln" data-n="20">leaf = [100, 60]
+</mark><span class="ln" data-n="21"> 
+</span><span class="ln" data-n="22">def draw():
+</span></code></pre></figure></li>
+<li data-n="16"><div class="sg-words"><p>In <code>draw</code>, type two lines above <code>screen.update()</code> to draw the leaf.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="28">    pen.dot(22, "orange")
+</span><span class="ln" data-n="29">    pen.dot(10, "saddlebrown")
+</span><mark class="ln" data-n="30">    pen.goto(leaf[0], leaf[1])
+</mark><mark class="ln" data-n="31">    pen.dot(18, "lime")
+</mark><span class="ln" data-n="32">    screen.update()
+</span><span class="ln" data-n="33"> 
+</span></code></pre></figure></li>
+<li data-n="17"><div class="sg-words"><p>Above <code>def crawl</code>, type a function that finds a new place for the leaf.</p><p class="sg-note">The snail moves in steps of 20, so the leaf must be at a multiple of 20 too. The <code>while</code> loop tries again if the new place is on the trail.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="32">    screen.update()
+</span><span class="ln" data-n="33"> 
+</span><mark class="ln" data-n="34">def new_leaf():
+</mark><mark class="ln" data-n="35">    global leaf
+</mark><mark class="ln" data-n="36">    while leaf in trail:
+</mark><mark class="ln" data-n="37">        leaf = [random.randint(-9, 9) * 20, random.randint(-9, 8) * 20]
+</mark><mark class="ln" data-n="38"> 
+</mark><span class="ln" data-n="39">def crawl():
+</span><span class="ln" data-n="40">    global x, y
+</span></code></pre></figure></li>
+<li data-n="18"><div class="sg-words"><p>In <code>crawl</code>, add <code>size</code> and <code>wait</code> to the <code>global</code> line.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="38"> 
+</span><span class="ln" data-n="39">def crawl():
+</span><mark class="ln" data-n="40">    global x, y, size, wait
+</mark><span class="ln" data-n="41">    x = x + step_x
+</span><span class="ln" data-n="42">    y = y + step_y
+</span></code></pre></figure></li>
+<li data-n="19"><div class="sg-words"><p>Under the <code>append</code> line, type what happens when the snail eats.</p><p class="sg-note"><code>max</code> gives the larger of two numbers, so the waiting time never goes below 100.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="42">    y = y + step_y
+</span><span class="ln" data-n="43">    trail.append([x, y])
+</span><mark class="ln" data-n="44">    if [x, y] == leaf:
+</mark><mark class="ln" data-n="45">        size = size + 1
+</mark><mark class="ln" data-n="46">        wait = max(100, wait - 10)
+</mark><mark class="ln" data-n="47">        new_leaf()
+</mark><span class="ln" data-n="48">    if len(trail) &gt; size:
+</span><span class="ln" data-n="49">        trail.pop(0)
+</span></code></pre></figure></li>
+<li data-n="20"><div class="sg-words"><p>Press <strong>Run</strong> and eat a few leaves.</p><p class="sg-note">The trail grows by one place for each leaf.</p></div><div class="sg-pic"><img src="../images/guides/five-python-games/hungry-snail-20.webp" alt="The snail has eaten four leaves, and its trail is longer. A new leaf is waiting." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>Score and game over</h2>
+<ol class="sg-steps sg-steps--code" start="21">
+<li data-n="21"><div class="sg-words"><p>Above <code>def new_leaf</code>, type a function that shows a message.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="32">    screen.update()
+</span><span class="ln" data-n="33"> 
+</span><mark class="ln" data-n="34">def show(message, height):
+</mark><mark class="ln" data-n="35">    pen.goto(0, height)
+</mark><mark class="ln" data-n="36">    pen.color("white")
+</mark><mark class="ln" data-n="37">    pen.write(message, align="center", font=("Arial", 14, "bold"))
+</mark><mark class="ln" data-n="38">    screen.update()
+</mark><mark class="ln" data-n="39"> 
+</mark><span class="ln" data-n="40">def new_leaf():
+</span><span class="ln" data-n="41">    global leaf
+</span></code></pre></figure></li>
+<li data-n="22"><div class="sg-words"><p>In <code>draw</code>, replace the line <code>screen.update()</code> with the score.</p><p class="sg-note">The trail starts with 3 places, so <code>size - 3</code> is the number of leaves.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="30">    pen.goto(leaf[0], leaf[1])
+</span><span class="ln" data-n="31">    pen.dot(18, "lime")
+</span><mark class="ln" data-n="32">    show("Leaves: " + str(size - 3), 175)
+</mark><span class="ln" data-n="33"> 
+</span><span class="ln" data-n="34">def show(message, height):
+</span></code></pre></figure></li>
+<li data-n="23"><div class="sg-words"><p>In <code>crawl</code>, type the test for game over under the line that changes <code>y</code>. Move the other lines four spaces to the right, so that they are inside <code>else</code>.</p><p class="sg-note"><code>abs</code> takes away the minus sign, so one test works for the left and the right edge. After game over there is no new timer, so the snail stops.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="47">    x = x + step_x
+</span><span class="ln" data-n="48">    y = y + step_y
+</span><mark class="ln" data-n="49">    if abs(x) &gt; 190 or abs(y) &gt; 190 or [x, y] in trail:
+</mark><mark class="ln" data-n="50">        show("Game over! Press Run to play again.", 0)
+</mark><mark class="ln" data-n="51">    else:
+</mark><mark class="ln" data-n="52">        trail.append([x, y])
+</mark><mark class="ln" data-n="53">        if [x, y] == leaf:
+</mark><mark class="ln" data-n="54">            size = size + 1
+</mark><mark class="ln" data-n="55">            wait = max(100, wait - 10)
+</mark><mark class="ln" data-n="56">            new_leaf()
+</mark><mark class="ln" data-n="57">        if len(trail) &gt; size:
+</mark><mark class="ln" data-n="58">            trail.pop(0)
+</mark><mark class="ln" data-n="59">        draw()
+</mark><mark class="ln" data-n="60">        screen.ontimer(crawl, wait)
+</mark><span class="ln" data-n="61"> 
+</span><span class="ln" data-n="62">draw()
+</span></code></pre></figure></li>
+<li data-n="24"><div class="sg-words"><p>Under the line <code>draw()</code> near the end, tell the player how to start.</p></div><figure class="sg-code"><figcaption>Python code</figcaption><pre tabindex="0"><code><span class="ln" data-n="61"> 
+</span><span class="ln" data-n="62">draw()
+</span><mark class="ln" data-n="63">show("Click the drawing to start", 30)
+</mark><span class="ln" data-n="64"> 
+</span><span class="ln" data-n="65">def turn(new_x, new_y):
+</span></code></pre></figure></li>
+<li data-n="25"><div class="sg-words"><p>Press <strong>Run</strong> and play the whole game.</p></div><div class="sg-pic sg-pair"><img src="../images/guides/five-python-games/hungry-snail-25a.webp" alt="The game in play. The score at the top says Leaves: 9 and the grey trail is long." width="400" height="400" loading="lazy" decoding="async"><img src="../images/guides/five-python-games/hungry-snail-25b.webp" alt="The snail has hit the edge. The message says: Game over! Press Run to play again." width="400" height="400" loading="lazy" decoding="async"></div></li>
+</ol>
+<h2>How it works</h2>
+<ul><li>The snail does not really move. The program changes the list and draws everything again, a few times each second.</li><li><code>append</code> adds to the <strong>end</strong> of a list. <code>pop(0)</code> takes away the item at the <strong>start</strong>. When <code>size</code> goes up, nothing is taken away once, so the trail grows.</li><li><code>or</code> means that <strong>one</strong> true part is enough to end the game.</li><li><code>[x, y] in trail</code> is true when the new place is already in the list: the snail has hit its own trail.</li><li>You can count from the end of a list with minus numbers. <code>trail[-1]</code> is the last item and <code>trail[-2]</code> is the one before it.</li></ul>
+<h2>If something goes wrong</h2>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th scope="col">What goes wrong</th><th scope="col">How to fix it</th></tr></thead><tbody><tr><td>The snail moves once and then stops</td><td>The last line of <code>crawl</code> must be <code>screen.ontimer(crawl, wait)</code>, inside the <code>else</code>.</td></tr><tr><td>The snail never eats the leaf</td><td>Both must be at multiples of 20. Check <code>* 20</code> in <code>new_leaf</code> and the numbers in the key functions.</td></tr><tr><td>It is game over straight away</td><td>The test with <code>[x, y] in trail</code> must come <strong>before</strong> the <code>append</code> line.</td></tr><tr><td>The trail grows and never stops</td><td>Check the line <code>if len(trail) &gt; size:</code> and the <code>pop(0)</code> under it.</td></tr></tbody></table></div>
+<h2>Make it yours</h2>
+<ul><li>Change <code>wait = 250</code> to <code>wait = 150</code> for a fast snail.</li><li>Make each leaf add two places to the trail. What do you have to change in the score?</li><li>Add a stone that the snail must not touch. Draw it in <code>draw</code>, and add another <code>or</code> to the game over test.</li></ul>
+<h2>The complete code</h2>
+<p>Is your game still not working? Compare your code with this, or <a href="../tools/python-editor.html#code=paW1wb3J0IHR1cnRsZQppbXBvcnQgcmFuZG9tCgpzY3JlZW4gPSB0dXJ0bGUuU2NyZWVuKCkKc2NyZWVuLmJnY29sb3IoImRhcmtvbGl2ZWdyZWVuIikKc2NyZWVuLnRyYWNlcigwKQoKcGVuID0gdHVydGxlLlR1cnRsZSgpCnBlbi5oaWRldHVydGxlKCkKcGVuLnBlbnVwKCkKCnRyYWlsID0gW1stNDAsIDBdLCBbLTIwLCAwXSwgWzAsIDBdXQp4ID0gMAp5ID0gMApzdGVwX3ggPSAyMApzdGVwX3kgPSAwCnNpemUgPSAzCndhaXQgPSAyNTAKc3RhcnRlZCA9IEZhbHNlCmxlYWYgPSBbMTAwLCA2MF0KCmRlZiBkcmF3KCk6CiAgICBwZW4uY2xlYXIoKQogICAgZm9yIHNwb3QgaW4gdHJhaWw6CiAgICAgICAgcGVuLmdvdG8oc3BvdFswXSwgc3BvdFsxXSkKICAgICAgICBwZW4uZG90KDE2LCAibGlnaHRncmF5IikKICAgIHBlbi5nb3RvKHgsIHkpCiAgICBwZW4uZG90KDIyLCAib3JhbmdlIikKICAgIHBlbi5kb3QoMTAsICJzYWRkbGVicm93biIpCiAgICBwZW4uZ290byhsZWFmWzBdLCBsZWFmWzFdKQogICAgcGVuLmRvdCgxOCwgImxpbWUiKQogICAgc2hvdygiTGVhdmVzOiAiICsgc3RyKHNpemUgLSAzKSwgMTc1KQoKZGVmIHNob3cobWVzc2FnZSwgaGVpZ2h0KToKICAgIHBlbi5nb3RvKDAsIGhlaWdodCkKICAgIHBlbi5jb2xvcigid2hpdGUiKQogICAgcGVuLndyaXRlKG1lc3NhZ2UsIGFsaWduPSJjZW50ZXIiLCBmb250PSgiQXJpYWwiLCAxNCwgImJvbGQiKSkKICAgIHNjcmVlbi51cGRhdGUoKQoKZGVmIG5ld19sZWFmKCk6CiAgICBnbG9iYWwgbGVhZgogICAgd2hpbGUgbGVhZiBpbiB0cmFpbDoKICAgICAgICBsZWFmID0gW3JhbmRvbS5yYW5kaW50KC05LCA5KSAqIDIwLCByYW5kb20ucmFuZGludCgtOSwgOCkgKiAyMF0KCmRlZiBjcmF3bCgpOgogICAgZ2xvYmFsIHgsIHksIHNpemUsIHdhaXQKICAgIHggPSB4ICsgc3RlcF94CiAgICB5ID0geSArIHN0ZXBfeQogICAgaWYgYWJzKHgpID4gMTkwIG9yIGFicyh5KSA-IDE5MCBvciBbeCwgeV0gaW4gdHJhaWw6CiAgICAgICAgc2hvdygiR2FtZSBvdmVyISBQcmVzcyBSdW4gdG8gcGxheSBhZ2Fpbi4iLCAwKQogICAgZWxzZToKICAgICAgICB0cmFpbC5hcHBlbmQoW3gsIHldKQogICAgICAgIGlmIFt4LCB5XSA9PSBsZWFmOgogICAgICAgICAgICBzaXplID0gc2l6ZSArIDEKICAgICAgICAgICAgd2FpdCA9IG1heCgxMDAsIHdhaXQgLSAxMCkKICAgICAgICAgICAgbmV3X2xlYWYoKQogICAgICAgIGlmIGxlbih0cmFpbCkgPiBzaXplOgogICAgICAgICAgICB0cmFpbC5wb3AoMCkKICAgICAgICBkcmF3KCkKICAgICAgICBzY3JlZW4ub250aW1lcihjcmF3bCwgd2FpdCkKCmRyYXcoKQpzaG93KCJDbGljayB0aGUgZHJhd2luZyB0byBzdGFydCIsIDMwKQoKZGVmIHR1cm4obmV3X3gsIG5ld195KToKICAgIGdsb2JhbCBzdGVwX3gsIHN0ZXBfeQogICAgaWYgW3ggKyBuZXdfeCwgeSArIG5ld195XSAhPSB0cmFpbFstMl06CiAgICAgICAgc3RlcF94ID0gbmV3X3gKICAgICAgICBzdGVwX3kgPSBuZXdfeQoKZGVmIGxlZnQoKToKICAgIHR1cm4oLTIwLCAwKQoKZGVmIHJpZ2h0KCk6CiAgICB0dXJuKDIwLCAwKQoKZGVmIHVwKCk6CiAgICB0dXJuKDAsIDIwKQoKZGVmIGRvd24oKToKICAgIHR1cm4oMCwgLTIwKQoKZGVmIHN0YXJ0KGNsaWNrX3gsIGNsaWNrX3kpOgogICAgZ2xvYmFsIHN0YXJ0ZWQKICAgIGlmIG5vdCBzdGFydGVkOgogICAgICAgIHN0YXJ0ZWQgPSBUcnVlCiAgICAgICAgY3Jhd2woKQoKc2NyZWVuLm9uY2xpY2soc3RhcnQpCnNjcmVlbi5vbmtleShsZWZ0LCAiTGVmdCIpCnNjcmVlbi5vbmtleShyaWdodCwgIlJpZ2h0IikKc2NyZWVuLm9ua2V5KHVwLCAiVXAiKQpzY3JlZW4ub25rZXkoZG93biwgIkRvd24iKQpzY3JlZW4ubGlzdGVuKCk&amp;name=hungry_snail.py">open the finished Hungry Snail in the editor</a>. Download your own game first, because the link replaces the code in the box.</p>
+<figure class="sg-code"><figcaption>hungry_snail.py</figcaption><pre tabindex="0"><code><span class="ln" data-n="1">import turtle
+</span><span class="ln" data-n="2">import random
+</span><span class="ln" data-n="3"> 
+</span><span class="ln" data-n="4">screen = turtle.Screen()
+</span><span class="ln" data-n="5">screen.bgcolor("darkolivegreen")
+</span><span class="ln" data-n="6">screen.tracer(0)
+</span><span class="ln" data-n="7"> 
+</span><span class="ln" data-n="8">pen = turtle.Turtle()
+</span><span class="ln" data-n="9">pen.hideturtle()
+</span><span class="ln" data-n="10">pen.penup()
+</span><span class="ln" data-n="11"> 
+</span><span class="ln" data-n="12">trail = [[-40, 0], [-20, 0], [0, 0]]
+</span><span class="ln" data-n="13">x = 0
+</span><span class="ln" data-n="14">y = 0
+</span><span class="ln" data-n="15">step_x = 20
+</span><span class="ln" data-n="16">step_y = 0
+</span><span class="ln" data-n="17">size = 3
+</span><span class="ln" data-n="18">wait = 250
+</span><span class="ln" data-n="19">started = False
+</span><span class="ln" data-n="20">leaf = [100, 60]
+</span><span class="ln" data-n="21"> 
+</span><span class="ln" data-n="22">def draw():
+</span><span class="ln" data-n="23">    pen.clear()
+</span><span class="ln" data-n="24">    for spot in trail:
+</span><span class="ln" data-n="25">        pen.goto(spot[0], spot[1])
+</span><span class="ln" data-n="26">        pen.dot(16, "lightgray")
+</span><span class="ln" data-n="27">    pen.goto(x, y)
+</span><span class="ln" data-n="28">    pen.dot(22, "orange")
+</span><span class="ln" data-n="29">    pen.dot(10, "saddlebrown")
+</span><span class="ln" data-n="30">    pen.goto(leaf[0], leaf[1])
+</span><span class="ln" data-n="31">    pen.dot(18, "lime")
+</span><span class="ln" data-n="32">    show("Leaves: " + str(size - 3), 175)
+</span><span class="ln" data-n="33"> 
+</span><span class="ln" data-n="34">def show(message, height):
+</span><span class="ln" data-n="35">    pen.goto(0, height)
+</span><span class="ln" data-n="36">    pen.color("white")
+</span><span class="ln" data-n="37">    pen.write(message, align="center", font=("Arial", 14, "bold"))
+</span><span class="ln" data-n="38">    screen.update()
+</span><span class="ln" data-n="39"> 
+</span><span class="ln" data-n="40">def new_leaf():
+</span><span class="ln" data-n="41">    global leaf
+</span><span class="ln" data-n="42">    while leaf in trail:
+</span><span class="ln" data-n="43">        leaf = [random.randint(-9, 9) * 20, random.randint(-9, 8) * 20]
+</span><span class="ln" data-n="44"> 
+</span><span class="ln" data-n="45">def crawl():
+</span><span class="ln" data-n="46">    global x, y, size, wait
+</span><span class="ln" data-n="47">    x = x + step_x
+</span><span class="ln" data-n="48">    y = y + step_y
+</span><span class="ln" data-n="49">    if abs(x) &gt; 190 or abs(y) &gt; 190 or [x, y] in trail:
+</span><span class="ln" data-n="50">        show("Game over! Press Run to play again.", 0)
+</span><span class="ln" data-n="51">    else:
+</span><span class="ln" data-n="52">        trail.append([x, y])
+</span><span class="ln" data-n="53">        if [x, y] == leaf:
+</span><span class="ln" data-n="54">            size = size + 1
+</span><span class="ln" data-n="55">            wait = max(100, wait - 10)
+</span><span class="ln" data-n="56">            new_leaf()
+</span><span class="ln" data-n="57">        if len(trail) &gt; size:
+</span><span class="ln" data-n="58">            trail.pop(0)
+</span><span class="ln" data-n="59">        draw()
+</span><span class="ln" data-n="60">        screen.ontimer(crawl, wait)
+</span><span class="ln" data-n="61"> 
+</span><span class="ln" data-n="62">draw()
+</span><span class="ln" data-n="63">show("Click the drawing to start", 30)
+</span><span class="ln" data-n="64"> 
+</span><span class="ln" data-n="65">def turn(new_x, new_y):
+</span><span class="ln" data-n="66">    global step_x, step_y
+</span><span class="ln" data-n="67">    if [x + new_x, y + new_y] != trail[-2]:
+</span><span class="ln" data-n="68">        step_x = new_x
+</span><span class="ln" data-n="69">        step_y = new_y
+</span><span class="ln" data-n="70"> 
+</span><span class="ln" data-n="71">def left():
+</span><span class="ln" data-n="72">    turn(-20, 0)
+</span><span class="ln" data-n="73"> 
+</span><span class="ln" data-n="74">def right():
+</span><span class="ln" data-n="75">    turn(20, 0)
+</span><span class="ln" data-n="76"> 
+</span><span class="ln" data-n="77">def up():
+</span><span class="ln" data-n="78">    turn(0, 20)
+</span><span class="ln" data-n="79"> 
+</span><span class="ln" data-n="80">def down():
+</span><span class="ln" data-n="81">    turn(0, -20)
+</span><span class="ln" data-n="82"> 
+</span><span class="ln" data-n="83">def start(click_x, click_y):
+</span><span class="ln" data-n="84">    global started
+</span><span class="ln" data-n="85">    if not started:
+</span><span class="ln" data-n="86">        started = True
+</span><span class="ln" data-n="87">        crawl()
+</span><span class="ln" data-n="88"> 
+</span><span class="ln" data-n="89">screen.onclick(start)
+</span><span class="ln" data-n="90">screen.onkey(left, "Left")
+</span><span class="ln" data-n="91">screen.onkey(right, "Right")
+</span><span class="ln" data-n="92">screen.onkey(up, "Up")
+</span><span class="ln" data-n="93">screen.onkey(down, "Down")
+</span><span class="ln" data-n="94">screen.listen()
+</span></code></pre></figure>
