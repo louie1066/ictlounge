@@ -65,8 +65,8 @@ HIDDEN_COURSES = {"igcse-cs",
                   "data-course-3",
                   # Command Prompt (27 Dec 2026)
                   "cmd-course", "cmd-course-2", "cmd-course-3",
-                  # Linux Basic, Intermediate and Advanced, hidden until Mark has checked them (2 Jan 2027)
-                  "linux-course", "linux-course-2", "linux-course-3",
+                  # Linux Intermediate and Advanced, hidden until Mark has checked them (Linux Basic is public since 2 Jan 2027)
+                  "linux-course-2", "linux-course-3",
                   # Windows 11 (27 Dec 2026)
                   "windows-course",
                   # Computer Essentials (was Computer Basics) (27 Dec 2026)
