@@ -85,6 +85,7 @@ HIDDEN_COURSES = {"igcse-cs",
                   "electronics-course"}
 SOON_COURSES = HIDDEN_COURSES - {"igcse-cs"}   # listed in the menus as "Coming soon", with no link (27 Dec 2026)
 HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
+CPP_TEST_PAGE = "cpp-test.html"   # Hidden page to test the C++ engine on real devices (js/cpp-test.js). Delete when the C++ Editor is published
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
 # A topic links to its first built lesson, or to its heading on the course page until the lesson exists.
@@ -12412,6 +12413,29 @@ def main():
         nav_active="", path=None, extra_head='<meta name="robots" content="noindex">\n  ',
         content=static_card("Hidden courses", '<h1>Hidden courses</h1><p class="lead">Open a course to check it.</p>'
                             f'<ul class="sitemap">{hidden_rows}</ul>\n', static_side(None)),
+    ))
+    # The C++ engine test, for real phones, tablets and school computers (see CPP_TEST_PAGE)
+    cpp_tests = (ROOT / "scripts" / "cpp_engine" / "tests.json").read_text(encoding="utf-8").replace("<", "\\u003c")
+    write(OUT_DIR / CPP_TEST_PAGE, render_page(
+        template, root="", title="C++ test page | Compute Lounge",
+        description="A page that checks if the C++ compiler works on this device. It is not listed anywhere on Compute Lounge.",
+        nav_active="", path=None, extra_head='<meta name="robots" content="noindex">\n  <script src="js/cpp-run.js" defer></script>\n  <script src="js/cpp-test.js" defer></script>\n  ',
+        content=static_card("C++ test page", '<h1>C++ test page</h1><div data-cpptest>'
+            '<p class="lead">This page checks if C++ works on this device. The first time, it downloads 36 MB, so use Wi-Fi.</p>'
+            '<h2>1. Run the tests</h2><p>Click the button and keep this page open until it has finished. Then copy the results.</p>'
+            '<p><button type="button" class="quiz-button" data-start>Start the tests</button></p>'
+            '<p role="status" aria-live="polite"><strong data-state>Ready</strong></p>'
+            '<progress data-bar hidden style="width:100%" aria-label="Download"></progress>'
+            '<ul data-list style="list-style:none;padding:0"></ul>'
+            '<textarea data-report hidden readonly rows="8" style="width:100%" aria-label="Results"></textarea>'
+            '<p><button type="button" class="quiz-button" data-copy hidden>Copy the results</button></p>'
+            '<h2>2. Try a program</h2><p>Change the program if you like, then click Run. Type your answer in the output box and press Enter.</p>'
+            '<textarea data-code rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" style="width:100%;font:16px/1.5 Consolas,Menlo,monospace" aria-label="C++ program">'
+            '#include &lt;iostream&gt;\n#include &lt;string&gt;\n\nint main() {\n  std::string name;\n  std::cout &lt;&lt; "Your name? ";\n  std::getline(std::cin, name);\n'
+            '  std::cout &lt;&lt; "Hello, " &lt;&lt; name &lt;&lt; "!\\n";\n}\n</textarea>'
+            '<p><button type="button" class="quiz-button" data-run>Run</button> <button type="button" class="quiz-button pdf-secondary" data-stop disabled>Stop</button></p>'
+            '<div data-out role="log" aria-label="Output" tabindex="0" style="min-height:6em;max-height:16em;overflow:auto;white-space:pre-wrap;padding:12px;border:1px solid currentColor;font:16px/1.5 Consolas,Menlo,monospace"></div>'
+            f'</div><script type="application/json" id="cpp-tests">{cpp_tests}</script>\n', static_side(None)),
     ))
     add_git_lastmod(paths)   # dates for the pages that have none yet, from git history (see add_git_lastmod)
     write(OUT_DIR / "sitemap.xml", sitemap_xml([p for p in paths if not is_hidden(p)], page_images))
