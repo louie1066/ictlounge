@@ -210,7 +210,7 @@ L = [
         learn("You finished Linux Basic!", "<p><strong>Congratulations, Robin.</strong> You can find your way around, make and read files, and copy, move and delete them with care.</p><p>Type your name for your certificate on this lesson page.</p>"
               "<p>Then go on to <strong>Linux Intermediate</strong>. There, one line handles many files at once, and you search inside them.</p>",
               remember=["Back up first, then work in small steps.", "<code>cp</code> copies, <code>mv</code> moves, and <code>rm</code> deletes for good.", "Check with <code>pwd</code> and <code>ls</code> before and after each change."]),
-        certificate=True, certificate_text="and finished Linux Basic by tidying the folders of a wildlife station with typed commands.",
+        certificate=True, certificate_text="and tidied the folders of a wildlife station with typed commands.",
         certificate_note="This is a certificate of Compute Lounge. It is not an exam certificate, and it is not from Canonical or the Linux Foundation.",
     ),
 ]

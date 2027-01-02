@@ -77,7 +77,7 @@
      ],
      "answer": 0,
      "explain": "The source comes first and the destination comes last. plan.txt stays as it was, and old.txt gets the same content.",
-     "pos": 3
+     "pos": 0
     },
     {
      "type": "quiz",
@@ -90,7 +90,7 @@
      ],
      "answer": 0,
      "explain": "cp writes over the file. The old text is lost, and cp says nothing about it.",
-     "pos": 1,
+     "pos": 3,
      "predict": true,
      "code": [
       "cp notes.txt station/readme.txt",
@@ -153,7 +153,7 @@
      ],
      "answer": 0,
      "explain": "A folder needs the option -r. Without it, cp leaves the folder out.",
-     "pos": 2
+     "pos": 1
     },
     {
      "type": "fill",
@@ -284,7 +284,7 @@
      ],
      "answer": 0,
      "explain": "mv does not make a copy. The file has a new name, and the old name is gone.",
-     "pos": 0
+     "pos": 2
     },
     {
      "type": "learn",
@@ -332,7 +332,7 @@
      ],
      "answer": 0,
      "explain": "sightigns is not a folder, so mv renames the file to sightigns. The real folder sightings is still there.",
-     "pos": 3,
+     "pos": 0,
      "predict": true,
      "code": [
       "mv readme.txt sightigns",
@@ -353,7 +353,7 @@
      ],
      "answer": 0,
      "explain": "-i asks first. -v only reports what happened, after it is done. mv has no -r option.",
-     "pos": 1
+     "pos": 3
     },
     {
      "type": "fill",
@@ -499,7 +499,7 @@
      ],
      "answer": 0,
      "explain": "rm does not use the Trash. Only a backup can bring the file back.",
-     "pos": 2
+     "pos": 1
     },
     {
      "type": "learn",
@@ -531,7 +531,7 @@
      ],
      "answer": 0,
      "explain": "The folder photos has pictures in it, so rmdir refuses. Nothing is lost.",
-     "pos": 0,
+     "pos": 2,
      "predict": true,
      "code": [
       "rmdir photos"
@@ -552,7 +552,7 @@
      ],
      "answer": 0,
      "explain": "Look first, because you cannot take a delete back.",
-     "pos": 3
+     "pos": 0
     },
     {
      "type": "fill",
@@ -700,7 +700,7 @@
      ],
      "answer": 0,
      "explain": "-r means recursive: everything inside goes too. There is no Trash.",
-     "pos": 1
+     "pos": 3
     },
     {
      "type": "learn",
@@ -731,7 +731,7 @@
      ],
      "answer": 0,
      "explain": "photos /2027 is two targets: all of photos, and a folder at the top of the computer. Quotes keep old notes as one name.",
-     "pos": 2
+     "pos": 1
     },
     {
      "type": "learn",
@@ -749,7 +749,7 @@
      ],
      "answer": 0,
      "explain": "Check where you are and what is inside. Only then delete.",
-     "pos": 0
+     "pos": 2
     },
     {
      "type": "fill",
@@ -874,7 +874,7 @@
      ],
      "answer": 0,
      "explain": "cp makes a second file. mv leaves one file with a new name, and rm leaves none.",
-     "pos": 3
+     "pos": 0
     },
     {
      "type": "quiz",
@@ -887,7 +887,7 @@
      ],
      "answer": 0,
      "explain": "cp writes over the destination without asking. Only -i makes it ask.",
-     "pos": 1
+     "pos": 3
     },
     {
      "type": "quiz",
@@ -900,7 +900,7 @@
      ],
      "answer": 0,
      "explain": "rmdir only removes empty folders. mv can destroy a file by replacing it.",
-     "pos": 2
+     "pos": 1
     },
     {
      "type": "quiz",
@@ -913,7 +913,7 @@
      ],
      "answer": 0,
      "explain": "Without that folder, mv takes seals as a new name. The photo is still there.",
-     "pos": 0
+     "pos": 2
     },
     {
      "type": "quiz",
@@ -926,7 +926,7 @@
      ],
      "answer": 0,
      "explain": "mv moves the file, so it is no longer directly in photos. The folder best holds it.",
-     "pos": 3,
+     "pos": 0,
      "predict": true,
      "code": [
       "mkdir best",
@@ -948,7 +948,7 @@
      ],
      "answer": 0,
      "explain": "n keeps the file. You can look at it and decide later.",
-     "pos": 1
+     "pos": 3
     },
     {
      "type": "fill",
@@ -1062,7 +1062,7 @@
    "title": "Basic Challenge: Tidy the Station",
    "summary": "Do a real tidying job from a written request, and finish Linux Basic.",
    "certificate": true,
-   "certificate_text": "and finished Linux Basic by tidying the folders of a wildlife station with typed commands.",
+   "certificate_text": "and tidied the folders of a wildlife station with typed commands.",
    "certificate_note": "This is a certificate of Compute Lounge. It is not an exam certificate, and it is not from Canonical or the Linux Foundation.",
    "steps": [
     {
@@ -1093,7 +1093,7 @@
      ],
      "answer": 0,
      "explain": "cp -r copies a folder with all that is in it. mv would leave only one.",
-     "pos": 2
+     "pos": 1
     },
     {
      "type": "quiz",
@@ -1106,7 +1106,7 @@
      ],
      "answer": 0,
      "explain": "mv moves the file, so only one is left, in its new place.",
-     "pos": 0
+     "pos": 2
     },
     {
      "type": "quiz",
@@ -1119,7 +1119,7 @@
      ],
      "answer": 0,
      "explain": "-p makes the folders in between, here archive itself.",
-     "pos": 3
+     "pos": 0
     },
     {
      "type": "quiz",
@@ -1132,7 +1132,7 @@
      ],
      "answer": 0,
      "explain": "The two files were moved into 2027, and ls lists that folder. march.csv did not move.",
-     "pos": 1,
+     "pos": 3,
      "predict": true,
      "code": [
       "mkdir -p old/2027",
