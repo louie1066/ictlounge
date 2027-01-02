@@ -87,7 +87,7 @@ async function save(request, db, id) {
   if (!body || !Array.isArray(body.questions) || !body.questions.length || body.questions.length > MAX_QUESTIONS || !Number.isInteger(body.base)) return json({ error: "quiz" }, 400);
   const questions = body.questions.map((q) => ({
     q: text(q && q.q, 240), options: [0, 1, 2, 3].map((k) => text(q && q.options && q.options[k], 120)), correct: [0, 1, 2, 3].includes(q && q.correct) ? q.correct : 0,
-    secs: Math.min(120, Math.max(5, Math.round(Number(q && q.secs)) || 20)), explain: text(q && q.explain, 300), alt: text(q && q.alt, 160), check: text(q && q.check, 300), img: HASH.test(q && q.img) ? q.img : "",
+    secs: Math.min(120, Math.max(5, Math.round(Number(q && q.secs)) || 20)), explain: text(q && q.explain, 300), cat: text(q && q.cat, 60), alt: text(q && q.alt, 160), check: text(q && q.check, 300), img: HASH.test(q && q.img) ? q.img : "",
   }));
 
   const old = await db.prepare("SELECT updated, deleted FROM quizzes WHERE id = ?1").bind(id).first();

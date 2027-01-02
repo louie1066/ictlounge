@@ -2,6 +2,7 @@
 ; "# topic" starts a topic. One question per line:
 ; question | A | B | C | D | right letter | explanation | level (E easy, M medium, H hard)
 ; "= group" is a heading over the topics that follow it in the tick list. Keep the topics of a group together.
+; "~ name" is the category shown with the questions that follow it, up to the next "#" or "~". Without it, the topic is the category.
 = Science and nature
 # 1 Science
 What is the chemical symbol for gold?|Go|Au|Ag|Gd|B|It comes from aurum, the Latin word for gold. Ag is the symbol for silver.|M
@@ -2823,31 +2824,21 @@ What do hotel guests usually do at "check-out"?|Order clean towels|Book a table 
 What does a bellboy or porter do in a hotel?|Carries guests' bags|Cleans the pool|Repairs the lifts|Cooks the breakfast|A|Guests may give a tip in some countries.|E
 = Technology and transport
 # 19 Computers and gaming
+~ Computers
 Who invented the World Wide Web?|Tim Berners-Lee|Steve Jobs|Bill Gates|Alan Turing|A|He had the idea in 1989 at CERN in Switzerland. The internet itself is older.|M
 How many bits are there in one byte?|10|4|16|8|D|One byte can store 256 different values, from 0 to 255.|E
-Who created the game characters Mario and Donkey Kong?|Shigeru Miyamoto|Yuji Naka|Hideo Kojima|Toru Iwatani|A|He made them for Nintendo, and he also created The Legend of Zelda. Toru Iwatani created Pac-Man.|H
-In which country was Tetris created?|Japan|France|United States|Soviet Union|D|Alexey Pajitnov made it in Moscow in the 1980s. The Soviet Union later split into Russia and other countries.|H
-The early video game Pong is based on which sport?|Golf|Table tennis|Football|Boxing|B|Atari released it in 1972. Players move a bat up and down to hit a ball.|E
 What does CPU stand for?|Central program user|Control panel unit|Central processing unit|Computer power unit|C|It carries out the instructions in a program, so it is often called the brain of the computer.|E
-In which 1981 game did Mario first appear?|Pac-Man|Donkey Kong|Mario Kart|Super Mario Bros.|B|He was called Jumpman then. Super Mario Bros. came out in 1985.|M
-What is the name of the red ghost in Pac-Man?|Inky|Clyde|Blinky|Pinky|C|Pinky is pink, Inky is light blue and Clyde is orange.|H
-Which Minecraft monster creeps up almost silently and then explodes?|Creeper|Zombie|Spider|Skeleton|A|It began as a mistake, when the code for a pig model had its height and length mixed up.|E
-What does Sonic the Hedgehog collect?|Bananas|Coins|Rings|Mushrooms|C|If an enemy hits him, he drops his rings. Mario collects coins and mushrooms.|E
 Who designed the Analytical Engine, an early idea for a computer, in the 1830s?|Charles Babbage|Isaac Newton|Alan Turing|Thomas Edison|A|It was never finished. Ada Lovelace wrote a famous set of notes about it.|H
 Alan Turing helped to break which secret code in the Second World War?|Morse code|Enigma|Semaphore|Braille|B|He worked at Bletchley Park in England. The Enigma machine was used by the German forces.|M
 Which real insect was found inside the Harvard Mark II computer in the 1940s?|An ant|A moth|A bee|A wasp|B|The team taped it into their notebook. Engineers already used the word "bug" for a fault.|H
 What is HTML used for?|Protecting a computer from viruses|Making documents print faster|Editing photos and videos|Building the structure of web pages|D|Its tags mark headings, paragraphs, links and pictures. CSS changes how they look.|M
 What is the binary number 101 in our normal number system?|6|3|101|5|D|The columns are worth 4, 2 and 1, so 101 is 4 + 0 + 1 = 5.|H
 What happens to the data in RAM when a computer is switched off?|It is printed|It moves to the screen|It is lost|It doubles in size|C|RAM is temporary memory. Save your work to a drive to keep it.|E
-What type of Pokémon is Pikachu?|Fire|Electric|Water|Grass|B|It stores electricity in its red cheeks. It can evolve into Raichu.|E
 What does QR stand for in "QR code"?|Quick Response|Question Reply|Quiet Radio|Quality Reader|A|It was invented in Japan in 1994 to keep track of car parts.|M
 What was the outside of the first computer mouse made from?|Paper|Glass|Rubber|Wood|D|Douglas Engelbart and Bill English built it in California in the 1960s.|H
 The IBM computer Deep Blue beat the world champion at which game in 1997?|Go|Poker|Draughts|Chess|D|It beat Garry Kasparov. It could check about 200 million chess positions every second.|H
-In The Legend of Zelda games, what is the name of the hero you usually play as?|Ganon|Link|Epona|Zelda|B|Zelda is the princess, Ganon is the enemy and Epona is a horse.|M
-Which games console did Sony first sell in 1994?|PlayStation|GameCube|Mega Drive|Xbox|A|It went on sale in Japan first. The Xbox is made by Microsoft.|M
 Which of these makes the strongest password?|Your first name and your birthday|The name of your pet|Several random words joined together|The word "password" with a 1|C|Long passwords that nobody can guess are best. Use a different one for each account.|E
 What is phishing?|A program that copies your files|A way to make the internet faster|Fake messages that try to steal your details|A search for files that you have lost|C|Do not click links in messages you did not expect. Check who really sent them.|E
-Which company made the Game Boy, first sold in 1989?|Nintendo|Atari|Sony|Sega|A|In many countries it came with the game Tetris in the box.|E
 What does RAM stand for?|Read all memory|Run and manage|Random access memory|Rapid action machine|C|RAM holds programs and data while they are in use.|E
 What does USB stand for?|Universal Serial Bus|Ultra Speed Button|United System Board|User Storage Box|A|USB connects many devices to computers.|E
 What does "www" stand for in a web address?|Wide World Wire|World Wide Web|Web Wide Wizard|World Web Window|B|The Web is a set of linked pages that runs over the internet.|E
@@ -2860,12 +2851,7 @@ Which part of a computer is often called its "brain"?|Processor|Keyboard|Monitor
 What is a pixel?|A unit of internet speed|A type of computer virus|A small speaker|One tiny dot of a digital picture|D|Screens show images using many pixels.|E
 In a computer program, what is a "bug"?|A file that stores saved work|A part of the memory that is full|A mistake that causes a problem|A new feature added by an update|C|Finding and fixing bugs is called debugging.|E
 What is a loop used for in programming?|Repeating instructions|Drawing only circles|Turning off the computer|Storing a password|A|Loops save writing the same code many times.|H
-Which company makes the Xbox?|Nintendo|Sega|Sony|Microsoft|D|The first Xbox was released in 2001.|E
 What does URL stand for?|User Reading Layout|Uniform Resource Locator|United Records List|Universal Response Link|B|A URL is the address of a page or file on the Web.|E
-What shape are the falling pieces in Tetris made from?|Six hexagons|Five circles|Four squares|Three triangles|C|Each piece is called a tetromino.|H
-What is the name of Mario's brother?|Luigi|Wario|Yoshi|Toad|A|Luigi usually wears green.|E
-In Pac-Man, what does Pac-Man eat to chase the ghosts for a short time?|Cherries|Magic mushrooms|Gold coins|Power pellets|D|The ghosts turn blue while the effect lasts.|E
-Which company made the Mega Drive console?|Atari|Sega|Sony|Nintendo|B|In North America it was called the Genesis.|M
 In computing, what does "AI" stand for?|Advanced input|Active image|Automatic internet|Artificial intelligence|D|AI systems carry out tasks that usually need human thinking.|E
 What does a firewall help to do?|Make the screen brighter|Block unwanted network traffic|Stop the computer overheating|Clean the keyboard|B|A firewall checks data against rules.|M
 Which file type is mainly used for photographs?|EXE|MP3|TXT|JPEG|D|JPEG makes picture files smaller.|H
@@ -2880,7 +2866,6 @@ What do you wear over your ears to hear sound privately?|Goggles|Headphones|A vi
 Which device captures your voice?|Printer|Microphone|Projector|Speaker|B|It turns sound into electrical signals.|E
 What is the screen of a computer often called?|Folder|Cursor|Monitor|Tower|C|It is an output device.|E
 Which of these can you use to take photos?|Power supply|Digital camera|Router|Keyboard|B|Most phones include one.|E
-In a video game, what do you call a new, harder stage?|Cable|Pixel|Folder|Level|D|Levels often end with a boss.|E
 What is the flashing mark that shows where you are typing called?|Menu|Cursor|Icon|Window|B|It moves as you type.|E
 What is a small picture you click to open a program called?|Cursor|Cable|Icon|Pixel|C|Icons are often found on the desktop.|E
 What is the main circuit board in a computer called?|Motherboard|Hard disk|Power supply|Sound card|A|The other parts connect to it.|M
@@ -2904,11 +2889,6 @@ What does "spam" mean in email?|Secret copies|Unwanted bulk messages|Sent attach
 Which keys are often used to paste on a Windows PC?|Ctrl and Z|Ctrl and S|Ctrl and P|Ctrl and V|D|Ctrl and Z undoes.|M
 Which company makes the iPhone?|Apple|Google|Samsung|Sony|A|The first was released in 2007.|M
 Which company makes the Windows operating system?|IBM|Apple|Microsoft|Intel|C|The first version appeared in 1985.|M
-Which game involves building with blocks in a world made of cubes?|Minecraft|Pong|Tetris|Pac-Man|A|It was first developed by Markus Persson.|M
-In Super Mario games, what is the name of the princess of the Mushroom Kingdom?|Zelda|Aurora|Peach|Daisy|C|Bowser often kidnaps her.|M
-What is the name of Sonic the Hedgehog's two-tailed friend?|Knuckles|Amy|Shadow|Tails|D|He can fly by spinning his tails.|M
-Which Nintendo character is a pink, round creature that can inhale enemies?|Kirby|Yoshi|Toad|Wario|A|He can copy their powers.|M
-Which console did Nintendo release in 2017 that works at home or as a handheld?|DS|Wii|GameCube|Switch|D|It has detachable controllers called Joy-Con.|M
 How many bytes are in one kibibyte?|1,000|2,048|1,024|512|C|A kilobyte in the SI sense is 1,000 bytes.|H
 What is the binary number 1010 in our normal number system?|8|5|12|10|D|It is one eight plus one two.|H
 What is the hexadecimal digit F in our normal number system?|10|15|16|14|B|Hex digits run from 0 to 9 and then A to F.|H
@@ -2919,7 +2899,6 @@ Which company released the 4004, an early commercial microprocessor, in 1971?|In
 What was the name of the 1960s network that came before the internet?|Usenet|Ethernet|ARPANET|Minitel|C|It was funded by the US Department of Defense.|H
 Which British home computer of 1982 was made by Sinclair?|Amstrad CPC|Commodore 64|BBC Micro|ZX Spectrum|D|It had rubber keys.|H
 What does the B in the programming language name BASIC stand for?|Binary|Business|Beginner's|Byte|C|The full name is Beginner's All-purpose Symbolic Instruction Code.|H
-Which company made the Dreamcast console?|Sega|Atari|Nintendo|Sony|A|It was Sega's last home console.|H
 Who co-founded Microsoft with Bill Gates?|Steve Wozniak|Larry Page|Paul Allen|Steve Jobs|C|They founded it in 1975.|H
 Who co-founded Apple with Steve Jobs and designed its first computer?|Alan Kay|Linus Torvalds|Paul Allen|Steve Wozniak|D|Ronald Wayne was briefly a third co-founder.|H
 Who first created the Linux kernel?|Richard Stallman|Ken Thompson|Linus Torvalds|Guido van Rossum|C|He announced it in 1991.|H
@@ -2964,6 +2943,105 @@ What is two-factor authentication?|Typing the same password twice to check it|Us
 Which of these is open-source software?|Microsoft Word|Adobe Photoshop|LibreOffice|Apple Keynote|C|Its source code is free to inspect and change.|M
 Which company leads the development of the Android operating system?|Nintendo|Microsoft|Apple|Google|D|Android is built on the Linux kernel.|E
 Which part of a computer supplies it with electricity from the mains?|Heat sink|Network card|Power supply unit|Sound card|C|It changes mains voltage to the lower voltages parts need.|M
+Who created the Python programming language?|James Gosling|Bjarne Stroustrup|Dennis Ritchie|Guido van Rossum|D|It was first released in 1991.|H
+Which programming language shares its name with an Indonesian island?|Bali|Ruby|Python|Java|D|Its logo is a cup of coffee, as Java is also a type of coffee.|M
+What do we call a clickable link on a web page?|Cache|Cookie|Hyperlink|Header|C|It can lead to another page, a file or an email address.|M
+What do we use to keep related files together on a computer?|A cursor|A folder|A tab|A font|B|A folder can also hold other folders.|E
+What does "IoT" stand for?|Input or Transfer|Internet of Text|Index of Terms|Internet of Things|D|It means everyday objects, such as lights and fridges, that connect to the internet.|M
+What does "OCR" let a computer do?|Play music|Draw 3D shapes|Turn printed text into text it can edit|Speed up the internet|C|It stands for optical character recognition.|M
+Which online encyclopaedia can be edited by its readers?|YouTube|Google Maps|Britannica|Wikipedia|D|It was started in 2001 by Jimmy Wales and Larry Sanger.|E
+What is the test of whether a machine can seem human in conversation called?|Babbage test|Moore test|Turing test|Boolean test|C|Alan Turing described the idea in 1950.|M
+Which small, low-cost British computer is named after a fruit?|Raspberry Pi|BlackBerry|Apple Pi|Acorn|A|It was first sold in 2012 to help people learn to code.|M
+Which music player did Apple launch in 2001?|iMac|iPhone|iPad|iPod|D|The iPhone followed in 2007 and the iPad in 2010.|M
+What is the hexadecimal number 10 in our normal number system?|16|10|2|100|A|The 1 is in the sixteens column.|H
+What is the number 9 in binary?|1010|0111|1100|1001|D|It is one 8 and one 1.|M
+Which pioneer developed one of the first compilers and helped to shape COBOL?|Katherine Johnson|Ada Lovelace|Grace Hopper|Margaret Hamilton|C|She was also a rear admiral in the US Navy.|H
+In a spreadsheet, what is the box where a row and column meet called?|Field|Chart|Cell|Sheet|C|Each one has an address, such as B4.|E
+In most spreadsheets, which sign starts a formula?|+|#|@|=|D|For example, =A1+B1 adds the values in two cells.|M
+What is a small file a website saves in your browser called?|Crumb|Biscuit|Cookie|Byte|C|It can remember that you are logged in.|M
+Which block-based coding language for young people has a cat as its mascot?|Scratch|Python|Java|Swift|A|It was made at MIT in the USA.|E
+On a Windows PC, which keys cut the selected text?|Ctrl and V|Ctrl and C|Ctrl and K|Ctrl and X|D|The text can then be pasted somewhere else.|M
+Which keyboard layout is named after the first six letters on its top row?|AZERTY|QWERTY|DVORAK|QWERTZ|B|It was first made for typewriters in the 1870s. AZERTY is used in France.|E
+On a Windows PC, which keys switch between open windows?|Ctrl and Tab only|Alt and Shift|Shift and Tab|Alt and Tab|D|Hold down Alt and keep pressing Tab to move along the list.|M
+What does "Mbps" measure?|Screen size|Storage space|Data transfer speed|Battery life|C|It means megabits per second.|M
+What is the binary number 110 in our normal number system?|3|6|5|7|B|It is one 4, one 2 and no 1s.|M
+What did Moore's law say would double about every two years?|Battery life|Screen sizes|Transistors on a chip|Internet users|C|Gordon Moore helped to start the company Intel.|H
+Which holds the most data?|Blu-ray disc|Floppy disk|DVD|CD|A|A single-layer one holds 25 GB. A CD holds about 700 MB.|M
+Which is the largest amount of data?|1 kilobyte|1 megabyte|1 gigabyte|1 terabyte|D|A terabyte is about a thousand gigabytes.|M
+What does "GIF" stand for?|Graphic Internet Film|General Image File|Global Image Format|Graphics Interchange Format|D|It can hold short, looping animations.|H
+Which tiny electronic switch replaced valves in computers?|Resistor|Transistor|Capacitor|Diode lamp|B|It was invented at Bell Labs in 1947.|M
+Who co-founded Facebook at Harvard in 2004?|Mark Zuckerberg|Elon Musk|Bill Gates|Jeff Bezos|A|It began as a site for students.|M
+What does the "I" stand for in "ICT"?|Input|Internet|Information|Intelligence|C|ICT means information and communication technology.|E
+What is the style of letters, such as Arial, called?|Margin|Font|Header|Icon|B|Arial was designed in 1982.|E
+Which old storage disk had a common 3.5-inch size and held 1.44 MB?|CD|Blu-ray|DVD|Floppy disk|D|The save icon in many programs still looks like one.|M
+Who led the team that wrote flight software for the Apollo Moon missions?|Margaret Hamilton|Ada Lovelace|Hedy Lamarr|Grace Hopper|A|She helped to make the term "software engineering" popular.|H
+Which logic gate gives 1 when its input is 0?|OR|AND|XOR|NOT|D|It simply reverses its single input.|M
+What does "GUI" stand for?|General user input|Graphical user interface|Global unit index|Graphics under Internet|B|It lets you use windows, icons and a pointer instead of typing commands.|M
+Which 1945 computer filled a large room and used about 18,000 valves?|Altair|UNIVAC|Colossus|ENIAC|D|It was built at the University of Pennsylvania.|H
+Which British computer helped to break German codes at Bletchley Park from 1944?|EDSAC|Colossus|ENIAC|Pilot ACE|B|It broke messages made with the Lorenz machine, not Enigma.|H
+Which company makes Photoshop?|Apple|Microsoft|Adobe|Intel|C|It was first released in 1990 and is used to edit pictures.|M
+On a Windows PC, which keys select everything on a page?|Ctrl and A|Ctrl and S|Ctrl and E|Ctrl and P|A|Ctrl and P opens the print window.|M
+Which device is a small stick that stores files and plugs into a USB port?|Floppy disk|Hard disk|Webcam|Flash drive|D|It is also called a memory stick.|E
+What does the hex colour code #FF0000 show?|Red|Blue|Black|Green|A|The first two digits are for red, then green, then blue.|H
+On a Windows PC, what happens when you press the Windows key and L together?|The screen is copied|A new window opens|The computer shuts down|The computer is locked|D|It is a quick way to protect your work when you walk away.|M
+Which key do you hold to type a single capital letter?|Ctrl|Tab|Shift|Alt|C|Caps Lock keeps capitals on until you press it again.|E
+Which two people founded Google?|Jimmy Wales and Larry Sanger|Steve Jobs and Steve Wozniak|Bill Gates and Paul Allen|Larry Page and Sergey Brin|D|They met at Stanford University.|M
+Which three colours of light are mixed to make colours on a screen?|Cyan, pink and yellow|Red, green and blue|Black, white and grey|Red, yellow and blue|B|All three together at full brightness make white.|M
+Which logic gate gives 1 only when its two inputs are different?|AND|NAND|OR|XOR|D|The X stands for "exclusive".|H
+What do we call the words you type into a search engine to find something?|Usernames|Passwords|Keywords|Hyperlinks|C|Choosing exact words usually gives more useful results.|E
+Which Commodore home computer of 1982 sold many millions and was popular for games?|VIC-20|Amiga 500|PET|Commodore 64|D|The number 64 is its memory in kilobytes.|M
+Which is usually the longest key on a computer keyboard?|Caps Lock|Enter|Space bar|Shift|C|It sits in the bottom row of the keyboard.|E
+What is an email that tries to trick you into giving away a password called?|Streaming|Surfing|Phishing|Spamming|C|Check the sender before you click on a link.|E
+What is a small picture used to show a feeling in a message called?|Cursor|Emoji|Avatar|Icon|B|The word comes from Japanese.|E
+What is software that protects a computer from harmful programs called?|Antivirus|Spreadsheet|Driver|Browser|A|It needs regular updates to find new threats.|E
+What is the picture shown behind the icons on a computer desktop usually called?|Wallpaper|Screensaver|Toolbar|Thumbnail|A|You can usually change it to one of your own photos.|E
+What kind of program is Microsoft Excel?|Spreadsheet|Database|Web browser|Drawing program|A|It uses rows and columns of cells.|E
+Which symbol is used to mean multiply in spreadsheets and most programming languages?|Asterisk (*)|Caret (^)|Ampersand (&)|Hash (#)|A|Some languages, such as Python, use two of them for powers.|E
+What is the arrow on the screen moved by a mouse called?|Taskbar|Toolbar|Pointer|Pixel|C|It can change shape, for example to a hand over a link.|E
+What do we call a printed copy of a computer document?|Soft copy|Hard copy|Draft copy|Backup copy|B|A version viewed on a screen is called a soft copy.|E
+What does CC stand for in an email?|Common contact|Computer code|Carbon copy|Contact card|C|The term dates from when carbon paper was used to make copies of letters.|M
+What is the name of the penguin that is the mascot of Linux?|Penny|Tux|Skipper|Pingu|B|Linux was started by Linus Torvalds.|H
+What is an early version of a program given to users to test before its full release called?|Trial patch|Backup version|Final version|Beta version|D|Testers report problems so that they can be fixed.|M
+What does it mean to compress a file?|Delete it for good|Print it in a smaller size|Make it take up less space|Hide it from other users|C|ZIP is a common file type that can do this.|M
+What is a picture or character that stands for you online called?|A cookie|An avatar|A cache|A server|B|Games often let you choose its hair and clothes.|E
+What does "LOL" usually mean in a text message?|Leave our lobby|Lots of luck|Log on later|Laughing out loud|D|It was used in online chat in the 1980s and 1990s.|E
+What do we call watching a film online without downloading it first?|Printing|Scanning|Uploading|Streaming|D|The video arrives in small pieces as you watch.|E
+What does "uploading" a file mean?|Printing it on paper|Making it smaller|Sending it from your device to the internet|Deleting it for ever|C|Downloading is the other way round.|E
+Which symbol is used to start a hashtag?|#|&|@|*|A|It groups posts about the same subject.|E
+What does a 3D printer usually make objects from?|Folded sheets of paper|Blocks of ice|Drops of coloured ink|Thin layers of melted plastic|D|The layers build up from the bottom.|M
+In which part of California are many big technology companies based?|Beverly Hills|Napa Valley|Death Valley|Silicon Valley|D|Silicon is used to make computer chips.|E
+Which website lets people share videos and was started in 2005?|Reddit|YouTube|Wikipedia|eBay|B|Its first video was filmed at a zoo.|E
+What is the name of Amazon's voice assistant?|Cortana|Siri|Alexa|Bixby|C|Siri is made by Apple.|E
+What do we call the first screen you see on a website?|Home page|Footer|Pop-up|Sitemap|A|It usually has links to the main parts of the site.|E
+What should a strong password have?|Many characters that are hard to guess|Your birthday|The word "password"|Your first name only|A|Use a different one for each account.|E
+What is a program that talks with people by text or voice called?|A screensaver|A firewall|A browser|A chatbot|D|Many shops use one to answer simple questions.|E
+What is a webcam used for?|Sending live video of yourself|Playing discs|Storing files|Printing photos|A|One early example watched a coffee pot at Cambridge University.|E
+Which kind of computer is small enough to carry and opens like a book?|Server|Mainframe|Laptop|Desktop|C|It has its own battery.|E
+What does the first D in DVD stand for?|Data|Digital|Double|Direct|B|The full name is usually given as digital versatile disc.|H
+~ Video games
+Who created the game characters Mario and Donkey Kong?|Shigeru Miyamoto|Yuji Naka|Hideo Kojima|Toru Iwatani|A|He made them for Nintendo, and he also created The Legend of Zelda. Toru Iwatani created Pac-Man.|H
+In which country was Tetris created?|Japan|France|United States|Soviet Union|D|Alexey Pajitnov made it in Moscow in the 1980s. The Soviet Union later split into Russia and other countries.|H
+The early video game Pong is based on which sport?|Golf|Table tennis|Football|Boxing|B|Atari released it in 1972. Players move a bat up and down to hit a ball.|E
+In which 1981 game did Mario first appear?|Pac-Man|Donkey Kong|Mario Kart|Super Mario Bros.|B|He was called Jumpman then. Super Mario Bros. came out in 1985.|M
+What is the name of the red ghost in Pac-Man?|Inky|Clyde|Blinky|Pinky|C|Pinky is pink, Inky is light blue and Clyde is orange.|H
+Which Minecraft monster creeps up almost silently and then explodes?|Creeper|Zombie|Spider|Skeleton|A|It began as a mistake, when the code for a pig model had its height and length mixed up.|E
+What does Sonic the Hedgehog collect?|Bananas|Coins|Rings|Mushrooms|C|If an enemy hits him, he drops his rings. Mario collects coins and mushrooms.|E
+What type of Pokémon is Pikachu?|Fire|Electric|Water|Grass|B|It stores electricity in its red cheeks. It can evolve into Raichu.|E
+In The Legend of Zelda games, what is the name of the hero you usually play as?|Ganon|Link|Epona|Zelda|B|Zelda is the princess, Ganon is the enemy and Epona is a horse.|M
+Which games console did Sony first sell in 1994?|PlayStation|GameCube|Mega Drive|Xbox|A|It went on sale in Japan first. The Xbox is made by Microsoft.|M
+Which company made the Game Boy, first sold in 1989?|Nintendo|Atari|Sony|Sega|A|In many countries it came with the game Tetris in the box.|E
+Which company makes the Xbox?|Nintendo|Sega|Sony|Microsoft|D|The first Xbox was released in 2001.|E
+What shape are the falling pieces in Tetris made from?|Six hexagons|Five circles|Four squares|Three triangles|C|Each piece is called a tetromino.|H
+What is the name of Mario's brother?|Luigi|Wario|Yoshi|Toad|A|Luigi usually wears green.|E
+In Pac-Man, what does Pac-Man eat to chase the ghosts for a short time?|Cherries|Magic mushrooms|Gold coins|Power pellets|D|The ghosts turn blue while the effect lasts.|E
+Which company made the Mega Drive console?|Atari|Sega|Sony|Nintendo|B|In North America it was called the Genesis.|M
+In a video game, what do you call a new, harder stage?|Cable|Pixel|Folder|Level|D|Levels often end with a boss.|E
+Which game involves building with blocks in a world made of cubes?|Minecraft|Pong|Tetris|Pac-Man|A|It was first developed by Markus Persson.|M
+In Super Mario games, what is the name of the princess of the Mushroom Kingdom?|Zelda|Aurora|Peach|Daisy|C|Bowser often kidnaps her.|M
+What is the name of Sonic the Hedgehog's two-tailed friend?|Knuckles|Amy|Shadow|Tails|D|He can fly by spinning his tails.|M
+Which Nintendo character is a pink, round creature that can inhale enemies?|Kirby|Yoshi|Toad|Wario|A|He can copy their powers.|M
+Which console did Nintendo release in 2017 that works at home or as a handheld?|DS|Wii|GameCube|Switch|D|It has detachable controllers called Joy-Con.|M
+Which company made the Dreamcast console?|Sega|Atari|Nintendo|Sony|A|It was Sega's last home console.|H
 Which company made the 2600 video game console in 1977?|Atari|Coleco|Commodore|Mattel|A|Games came on cartridges.|M
 In Minecraft, which material is needed with sticks to make a torch?|Sand|Iron|Clay|Coal or charcoal|D|One piece makes four torches.|M
 In the Pokémon games, what do you throw to catch a Pokémon?|Net|Magic ring|Poké Ball|Lasso|C|There are several kinds of ball.|E
@@ -2972,69 +3050,24 @@ In Sonic games, what is the name of the villain?|Wario|Dr. Eggman|Bowser|Ganon|B
 Who is the main villain who often kidnaps Princess Peach?|Waluigi|Ganon|Bowser|Donkey Kong|C|Bowser is king of the Koopas.|E
 In which game do you slide numbered tiles to make bigger numbers, up to 2048 and beyond?|Snake|Sudoku|Minesweeper|2048|D|Matching tiles merge and double.|E
 Which puzzle game asks you to clear a grid without clicking hidden bombs?|Solitaire|Minesweeper|Pinball|Pong|B|Numbers show how many mines are next to a square.|E
-Who created the Python programming language?|James Gosling|Bjarne Stroustrup|Dennis Ritchie|Guido van Rossum|D|It was first released in 1991.|H
-Which programming language shares its name with an Indonesian island?|Bali|Ruby|Python|Java|D|Its logo is a cup of coffee, as Java is also a type of coffee.|M
 What does "FPS" mean when talking about how smooth a game looks?|Fast power supply|Frames per second|Full picture size|Files per system|B|It can also mean first-person shooter, a type of game.|M
-What do we call a clickable link on a web page?|Cache|Cookie|Hyperlink|Header|C|It can lead to another page, a file or an email address.|M
-What do we use to keep related files together on a computer?|A cursor|A folder|A tab|A font|B|A folder can also hold other folders.|E
 Which soldier in green armour is the hero of the Halo games?|Master Chief|Solid Snake|Doomguy|Marcus Fenix|A|The first Halo game came out with the Xbox in 2001.|M
-What does "IoT" stand for?|Input or Transfer|Internet of Text|Index of Terms|Internet of Things|D|It means everyday objects, such as lights and fridges, that connect to the internet.|M
-What does "OCR" let a computer do?|Play music|Draw 3D shapes|Turn printed text into text it can edit|Speed up the internet|C|It stands for optical character recognition.|M
 Which adventurer is the hero of Tomb Raider?|Lara Croft|Princess Zelda|Samus Aran|Chun-Li|A|The first game came out in 1996.|M
 What does "RPG" stand for in gaming?|Rapid puzzle game|Role-playing game|Racing point game|Real player group|B|Players take on the part of a character who grows stronger.|M
-Which online encyclopaedia can be edited by its readers?|YouTube|Google Maps|Britannica|Wikipedia|D|It was started in 2001 by Jimmy Wales and Larry Sanger.|E
-What is the test of whether a machine can seem human in conversation called?|Babbage test|Moore test|Turing test|Boolean test|C|Alan Turing described the idea in 1950.|M
-Which small, low-cost British computer is named after a fruit?|Raspberry Pi|BlackBerry|Apple Pi|Acorn|A|It was first sold in 2012 to help people learn to code.|M
-Which music player did Apple launch in 2001?|iMac|iPhone|iPad|iPod|D|The iPhone followed in 2007 and the iPad in 2010.|M
 What does "NPC" mean in a video game?|No points counted|Non-player character|Next power crystal|New player code|B|These characters are controlled by the computer.|M
-What is the hexadecimal number 10 in our normal number system?|16|10|2|100|A|The 1 is in the sixteens column.|H
-What is the number 9 in binary?|1010|0111|1100|1001|D|It is one 8 and one 1.|M
-Which pioneer developed one of the first compilers and helped to shape COBOL?|Katherine Johnson|Ada Lovelace|Grace Hopper|Margaret Hamilton|C|She was also a rear admiral in the US Navy.|H
 In Mario Kart, which item makes your kart go faster for a moment?|Banana|Mushroom|Blooper|Green shell|B|Banana skins make other drivers spin.|E
-In a spreadsheet, what is the box where a row and column meet called?|Field|Chart|Cell|Sheet|C|Each one has an address, such as B4.|E
 Which Nintendo console of 2006 used a motion-sensing remote?|GameCube|Wii|Nintendo 64|Switch|B|Players swung it like a tennis racket in Wii Sports.|M
-In most spreadsheets, which sign starts a formula?|+|#|@|=|D|For example, =A1+B1 adds the values in two cells.|M
 In Minecraft, which dimension is home to the Ender Dragon?|The End|The Deep Dark|The Nether|The Overworld|A|Players reach it through a portal found in a stronghold.|M
-What is a small file a website saves in your browser called?|Crumb|Biscuit|Cookie|Byte|C|It can remember that you are logged in.|M
-Which block-based coding language for young people has a cat as its mascot?|Scratch|Python|Java|Swift|A|It was made at MIT in the USA.|E
-On a Windows PC, which keys cut the selected text?|Ctrl and V|Ctrl and C|Ctrl and K|Ctrl and X|D|The text can then be pasted somewhere else.|M
-Which keyboard layout is named after the first six letters on its top row?|AZERTY|QWERTY|DVORAK|QWERTZ|B|It was first made for typewriters in the 1870s. AZERTY is used in France.|E
-On a Windows PC, which keys switch between open windows?|Ctrl and Tab only|Alt and Shift|Shift and Tab|Alt and Tab|D|Hold down Alt and keep pressing Tab to move along the list.|M
 In which 1978 arcade game do you shoot rows of aliens moving down the screen?|Space Invaders|Asteroids|Galaga|Frogger|A|It was made by the Japanese company Taito.|M
-What does "Mbps" measure?|Screen size|Storage space|Data transfer speed|Battery life|C|It means megabits per second.|M
-What is the binary number 110 in our normal number system?|3|6|5|7|B|It is one 4, one 2 and no 1s.|M
-What did Moore's law say would double about every two years?|Battery life|Screen sizes|Transistors on a chip|Internet users|C|Gordon Moore helped to start the company Intel.|H
-Which holds the most data?|Blu-ray disc|Floppy disk|DVD|CD|A|A single-layer one holds 25 GB. A CD holds about 700 MB.|M
 In Minecraft, what must you build a frame of to reach the Nether?|Glass|Obsidian|Gold|Diamond|B|It forms when water flows onto a lava source.|M
-Which is the largest amount of data?|1 kilobyte|1 megabyte|1 gigabyte|1 terabyte|D|A terabyte is about a thousand gigabytes.|M
 In which arcade game do you guide an animal across a busy road and a river?|Pong|Pac-Man|Frogger|Centipede|C|It came out in 1981.|M
-What does "GIF" stand for?|Graphic Internet Film|General Image File|Global Image Format|Graphics Interchange Format|D|It can hold short, looping animations.|H
 Which handheld Nintendo console from 2004 has two screens?|Nintendo DS|Wii|Switch|Game Boy|A|The lower one is a touchscreen.|M
-Which tiny electronic switch replaced valves in computers?|Resistor|Transistor|Capacitor|Diode lamp|B|It was invented at Bell Labs in 1947.|M
-Who co-founded Facebook at Harvard in 2004?|Mark Zuckerberg|Elon Musk|Bill Gates|Jeff Bezos|A|It began as a site for students.|M
-What does the "I" stand for in "ICT"?|Input|Internet|Information|Intelligence|C|ICT means information and communication technology.|E
-What is the style of letters, such as Arial, called?|Margin|Font|Header|Icon|B|Arial was designed in 1982.|E
-Which old storage disk had a common 3.5-inch size and held 1.44 MB?|CD|Blu-ray|DVD|Floppy disk|D|The save icon in many programs still looks like one.|M
-Who led the team that wrote flight software for the Apollo Moon missions?|Margaret Hamilton|Ada Lovelace|Hedy Lamarr|Grace Hopper|A|She helped to make the term "software engineering" popular.|H
 Which water type Pokémon could you choose at the start of Pokémon Red and Blue?|Psyduck|Charmander|Squirtle|Bulbasaur|C|Charmander is fire type and Bulbasaur is grass and poison type.|M
-Which logic gate gives 1 when its input is 0?|OR|AND|XOR|NOT|D|It simply reverses its single input.|M
-What does "GUI" stand for?|General user input|Graphical user interface|Global unit index|Graphics under Internet|B|It lets you use windows, icons and a pointer instead of typing commands.|M
-Which 1945 computer filled a large room and used about 18,000 valves?|Altair|UNIVAC|Colossus|ENIAC|D|It was built at the University of Pennsylvania.|H
-Which British computer helped to break German codes at Bletchley Park from 1944?|EDSAC|Colossus|ENIAC|Pilot ACE|B|It broke messages made with the Lorenz machine, not Enigma.|H
-Which company makes Photoshop?|Apple|Microsoft|Adobe|Intel|C|It was first released in 1990 and is used to edit pictures.|M
-On a Windows PC, which keys select everything on a page?|Ctrl and A|Ctrl and S|Ctrl and E|Ctrl and P|A|Ctrl and P opens the print window.|M
-Which device is a small stick that stores files and plugs into a USB port?|Floppy disk|Hard disk|Webcam|Flash drive|D|It is also called a memory stick.|E
 In The Sims, what do players look after?|Racing cars|Armies|People and their homes|Dinosaurs|C|It was created by Will Wright and came out in 2000.|E
 Who is the space bounty hunter in the Metroid games?|Lara Croft|Samus Aran|Fox McCloud|Master Chief|B|At the end of the first game, players found out that the hero is a woman.|H
-What does the hex colour code #FF0000 show?|Red|Blue|Black|Green|A|The first two digits are for red, then green, then blue.|H
-On a Windows PC, what happens when you press the Windows key and L together?|The screen is copied|A new window opens|The computer shuts down|The computer is locked|D|It is a quick way to protect your work when you walk away.|M
 What is the name of Mario's green dinosaur friend?|Yoshi|Luigi|Toad|Wario|A|He first appeared in Super Mario World.|E
-Which key do you hold to type a single capital letter?|Ctrl|Tab|Shift|Alt|C|Caps Lock keeps capitals on until you press it again.|E
-Which two people founded Google?|Jimmy Wales and Larry Sanger|Steve Jobs and Steve Wozniak|Bill Gates and Paul Allen|Larry Page and Sergey Brin|D|They met at Stanford University.|M
 What do you do to a Minecraft sheep with shears?|Collect its wool|Get milk|Make it a pet|Ride it|A|The wool grows back after the sheep eats grass.|E
 What does "VR" stand for in gaming?|Visual race|Very real|Virtual reality|Video recorder|C|Players wear a headset that shows a world all around them.|E
-Which three colours of light are mixed to make colours on a screen?|Cyan, pink and yellow|Red, green and blue|Black, white and grey|Red, yellow and blue|B|All three together at full brightness make white.|M
-Which logic gate gives 1 only when its two inputs are different?|AND|NAND|OR|XOR|D|The X stands for "exclusive".|H
 What is Pac-Man's main colour?|Yellow|Green|Blue|Red|A|His shape is often compared to a pizza with a slice missing.|E
 Which company made Pac-Man?|Atari|Capcom|Sega|Namco|D|It first appeared in arcades in Japan in 1980.|H
 How many ghosts chase Pac-Man in the original game?|6|4|5|3|B|Each ghost moves in its own way.|E
@@ -3077,7 +3110,6 @@ Who designed Tetris?|Shigeru Miyamoto|Alexey Pajitnov|Sid Meier|Will Wright|B|He
 In Tetris, what happens when a horizontal line is full?|It disappears|It turns gold|It moves to the top|It explodes the screen|A|Clearing four lines at once is called a Tetris.|E
 How many squares wide is the playing area in standard Tetris?|20|12|8|10|D|It is usually 20 squares high.|H
 Which game came with the Game Boy when it went on sale in the USA in 1989?|Super Mario Land|Tetris|Pokémon Red|Kirby's Dream Land|B|It helped to make the console popular with adults too.|H
-What do we call the words you type into a search engine to find something?|Usernames|Passwords|Keywords|Hyperlinks|C|Choosing exact words usually gives more useful results.|E
 Which four shapes are on the main buttons of a PlayStation controller?|Star, circle, cross, heart|Square, moon, arrow, circle|Triangle, circle, cross, square|Diamond, star, triangle, cross|C|Each shape has had its own colour on most controllers.|E
 Which letters are on the four main buttons of an Xbox controller?|A, B, C and D|A, B, X and Y|W, A, S and D|L, M, N and O|B|Nintendo uses the same letters in different places.|M
 In what year did the first Xbox go on sale in the USA?|2005|2001|1995|1998|B|One of its first games was Halo.|H
@@ -3089,7 +3121,6 @@ What was the name of Nintendo's 8-bit console sold in the USA from 1985?|DS|NES|
 What was Nintendo making when it was founded in 1889?|Playing cards|Televisions|Bicycles|Toy trains|A|The cards, called hanafuda, have pictures of flowers.|H
 Which company made the Game Gear handheld console?|Sega|Sony|Atari|Nintendo|A|It had a colour screen but used up batteries quickly.|H
 What was the Mega Drive called in North America?|Master System|Dreamcast|Saturn|Genesis|D|Both names are for the same 16-bit console.|M
-Which Commodore home computer of 1982 sold many millions and was popular for games?|VIC-20|Amiga 500|PET|Commodore 64|D|The number 64 is its memory in kilobytes.|M
 Which Atari 2600 game based on a film is famous for unsold copies being buried in New Mexico?|Star Wars|E.T.|Ghostbusters|Superman|B|It happened in 1983. Some of the copies were dug up in 2014.|H
 Who created the Minecraft game in 2009?|Markus Persson|Satoru Iwata|Gabe Newell|Hideo Kojima|A|He is also known as Notch.|M
 Which Swedish company develops Minecraft?|Ubisoft|Rovio|Mojang|Rockstar|C|Microsoft bought the company in 2014.|M
@@ -3135,36 +3166,8 @@ What is a short free version of a game to try called?|Sequel|Demo|Patch|Console|
 What is a 2D picture of a character or object in a game called?|Sprite|Pixel|Polygon|Texture|A|Early consoles could show only a few at once.|H
 What is changing a game by adding your own content called?|Lagging|Modding|Streaming|Buffering|B|The word is short for modifying.|M
 What do gamers call a delay between pressing a button and seeing the result?|Loot|Lag|Buff|Nerf|B|A slow internet connection can cause it.|E
-Which is usually the longest key on a computer keyboard?|Caps Lock|Enter|Space bar|Shift|C|It sits in the bottom row of the keyboard.|E
-What is an email that tries to trick you into giving away a password called?|Streaming|Surfing|Phishing|Spamming|C|Check the sender before you click on a link.|E
-What is a small picture used to show a feeling in a message called?|Cursor|Emoji|Avatar|Icon|B|The word comes from Japanese.|E
-What is software that protects a computer from harmful programs called?|Antivirus|Spreadsheet|Driver|Browser|A|It needs regular updates to find new threats.|E
-What is the picture shown behind the icons on a computer desktop usually called?|Wallpaper|Screensaver|Toolbar|Thumbnail|A|You can usually change it to one of your own photos.|E
-What kind of program is Microsoft Excel?|Spreadsheet|Database|Web browser|Drawing program|A|It uses rows and columns of cells.|E
-Which symbol is used to mean multiply in spreadsheets and most programming languages?|Asterisk (*)|Caret (^)|Ampersand (&)|Hash (#)|A|Some languages, such as Python, use two of them for powers.|E
-What is the arrow on the screen moved by a mouse called?|Taskbar|Toolbar|Pointer|Pixel|C|It can change shape, for example to a hand over a link.|E
-What do we call a printed copy of a computer document?|Soft copy|Hard copy|Draft copy|Backup copy|B|A version viewed on a screen is called a soft copy.|E
-What does CC stand for in an email?|Common contact|Computer code|Carbon copy|Contact card|C|The term dates from when carbon paper was used to make copies of letters.|M
-What is the name of the penguin that is the mascot of Linux?|Penny|Tux|Skipper|Pingu|B|Linux was started by Linus Torvalds.|H
-What is an early version of a program given to users to test before its full release called?|Trial patch|Backup version|Final version|Beta version|D|Testers report problems so that they can be fixed.|M
-What does it mean to compress a file?|Delete it for good|Print it in a smaller size|Make it take up less space|Hide it from other users|C|ZIP is a common file type that can do this.|M
 What was the name of the first video game console sold for the home, in 1972?|Sega Mega Drive|NES|Atari 2600|Magnavox Odyssey|D|Players stuck plastic sheets on the TV screen for colour.|H
-What is a picture or character that stands for you online called?|A cookie|An avatar|A cache|A server|B|Games often let you choose its hair and clothes.|E
-What does "LOL" usually mean in a text message?|Leave our lobby|Lots of luck|Log on later|Laughing out loud|D|It was used in online chat in the 1980s and 1990s.|E
-What do we call watching a film online without downloading it first?|Printing|Scanning|Uploading|Streaming|D|The video arrives in small pieces as you watch.|E
-What does "uploading" a file mean?|Printing it on paper|Making it smaller|Sending it from your device to the internet|Deleting it for ever|C|Downloading is the other way round.|E
-Which symbol is used to start a hashtag?|#|&|@|*|A|It groups posts about the same subject.|E
 What is the upright stick used to steer in a flight game called?|Webcam|Joystick|Trackpad|Modem|B|Pilots use a similar stick in some planes.|M
-What does a 3D printer usually make objects from?|Folded sheets of paper|Blocks of ice|Drops of coloured ink|Thin layers of melted plastic|D|The layers build up from the bottom.|M
-In which part of California are many big technology companies based?|Beverly Hills|Napa Valley|Death Valley|Silicon Valley|D|Silicon is used to make computer chips.|E
-Which website lets people share videos and was started in 2005?|Reddit|YouTube|Wikipedia|eBay|B|Its first video was filmed at a zoo.|E
-What is the name of Amazon's voice assistant?|Cortana|Siri|Alexa|Bixby|C|Siri is made by Apple.|E
-What do we call the first screen you see on a website?|Home page|Footer|Pop-up|Sitemap|A|It usually has links to the main parts of the site.|E
-What should a strong password have?|Many characters that are hard to guess|Your birthday|The word "password"|Your first name only|A|Use a different one for each account.|E
-What is a program that talks with people by text or voice called?|A screensaver|A firewall|A browser|A chatbot|D|Many shops use one to answer simple questions.|E
-What is a webcam used for?|Sending live video of yourself|Playing discs|Storing files|Printing photos|A|One early example watched a coffee pot at Cambridge University.|E
-Which kind of computer is small enough to carry and opens like a book?|Server|Mainframe|Laptop|Desktop|C|It has its own battery.|E
-What does the first D in DVD stand for?|Data|Digital|Double|Direct|B|The full name is usually given as digital versatile disc.|H
 # 20 Inventions and transport
 Which brothers made the first hot-air balloon to carry people?|Warner|Lumière|Wright|Montgolfier|D|It flew over Paris in 1783.|M
 Which animals flew in a hot-air balloon before people did?|A dog, a cat and a mouse|A horse, a cow and a pig|A sheep, a duck and a rooster|A monkey, a parrot and a goat|C|They took off at Versailles in front of the French king.|H

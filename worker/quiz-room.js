@@ -33,7 +33,7 @@ export function cleanQuiz(raw, most = MAX_QUESTIONS) {
     const secs = Math.round(Number(q && q.secs)) || 20;
     if (!text(q && q.q, 240) || options.length < 2 || options.length > 4 || options.some((o) => !o)) return null;
     if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct >= options.length) return null;
-    questions.push({ q: text(q.q, 240), options, correct: q.correct, secs: Math.min(120, Math.max(5, secs)), explain: text(q.explain, 300), alt: text(q.alt, 160) });
+    questions.push({ q: text(q.q, 240), options, correct: q.correct, secs: Math.min(120, Math.max(5, secs)), explain: text(q.explain, 300), cat: text(q.cat, 60), alt: text(q.alt, 160) });
   }
   return { title: text(raw.title, 80) || "Quiz", questions };
 }
@@ -141,14 +141,14 @@ export class QuizRoom extends DurableObject {
 
   async questionMsg() {
     const g = this.game, q = this.quiz.questions[g.n], now = Date.now();
-    return { t: "q", n: g.n, total: this.quiz.questions.length, q: q.q, options: q.options, alt: q.alt, img: (await this.ctx.storage.get("img:" + g.n)) || "",
+    return { t: "q", n: g.n, total: this.quiz.questions.length, q: q.q, cat: q.cat, options: q.options, alt: q.alt, img: (await this.ctx.storage.get("img:" + g.n)) || "",
       secs: q.secs, wait: Math.max(0, g.openAt - now), left: Math.max(0, g.endAt - now) };
   }
   hostReveal() {
     const g = this.game, q = this.quiz.questions[g.n], counts = q.options.map(() => 0);
     let boosted = 0;
     this.players.forEach((p) => { const a = p.answers[g.n]; if (a && a.c >= 0) { counts[a.c]++; if (a.b) boosted++; } });
-    return { t: "reveal", n: g.n, total: this.quiz.questions.length, correct: q.correct, counts, boosted, explain: q.explain, q: q.q, options: q.options, players: [...this.players.values()].filter((p) => this.counts(p, g.n)).length,
+    return { t: "reveal", n: g.n, total: this.quiz.questions.length, correct: q.correct, counts, boosted, explain: q.explain, q: q.q, cat: q.cat, options: q.options, players: [...this.players.values()].filter((p) => this.counts(p, g.n)).length,
       board: this.ranked().slice(0, 8).map((p) => ({ id: p.id, name: p.name, ship: p.ship, score: p.score, gain: (p.answers[g.n] || {}).p || 0, streak: p.streak })),
       fuel: g.asked ? g.right / g.asked : 0, mission: MISSION };
   }

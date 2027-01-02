@@ -27,7 +27,7 @@
       const q = quiz.questions[n];
       stage.style.paddingTop = stage.style.alignContent = "";   // centred again for the new question
       $("[data-score]").innerHTML = "Score: <b>" + score + "</b>";
-      stage.innerHTML = '<p class="bq-n">Question ' + (n + 1) + " of " + total + '</p><h2 class="bq-q bq-q--small">' + esc(q.q) + "</h2>" +
+      stage.innerHTML = '<p class="bq-n">Question ' + (n + 1) + " of " + total + '</p><h2 class="bq-q bq-q--small">' + BQ.category(q) + esc(q.q) + "</h2>" +
         (q.img ? '<img class="bq-img" src="' + esc(q.img) + '" alt="' + esc(q.alt || "Picture for this question") + '">' : "") +
         '<div class="bq-answers">' + q.options.map((o, i) => '<button type="button" class="bq-answer bq-a' + i + '" data-pick="' + i + '"><b>' + BQ.LETTERS[i] + "</b><span>" + esc(o) + "</span></button>").join("") + '</div><div data-after role="status"></div>';
       foot.innerHTML = ""; stage.scrollTop = 0; box.focus();

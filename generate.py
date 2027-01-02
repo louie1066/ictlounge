@@ -8140,10 +8140,13 @@ QUIZ_BANKS = [("igcse-biology", "IGCSE Biology", "gcse", "biology", "Cambridge 0
 
 def quiz_set_bank(key):
     """One question bank, topic by topic: [(topic, rows)]. A Supplement (Extended only) question is marked "x", for "Core only"."""
-    out = []
+    out, category = [], ""
     for line in (ROOT / "content" / "quiz-banks" / f"{key}.txt").read_text(encoding="utf-8").splitlines():
         if line.startswith("# "):
             out.append((line[2:].replace(" ", ". ", 1), []))
+            category = ""
+        elif line.startswith("~ "):   # the category shown with the questions that follow, when the topic's own name is too wide
+            category = line[2:]
         elif line and not line.startswith((";", "= ")):   # "= group" lines are read by quiz_bank_headings()
             fields = line.split("|")
             level = fields.pop() if len(fields) == 8 and fields[-1] in ("E", "M", "H") else ""   # difficulty, if the bank has it
@@ -8160,6 +8163,8 @@ def quiz_set_bank(key):
                 row["x"] = 1
             if level:
                 row["l"] = level
+            if category:
+                row["k"] = category
             out[-1][1].append(row)
     return out
 

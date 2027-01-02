@@ -321,7 +321,7 @@
   }
   function question() {
     const G = view.game, q = G.ask, p = G.players[G.turn], me = mine(), img = driver.image(q.i) || images[q.i];
-    $("[data-over]").innerHTML = '<div class="sl-over"><section class="sl-question" role="group" aria-labelledby="sl-q"><p class="sl-for">' + character(p.char) + "<b>" + esc(view.me === G.turn || G.players.length < 2 ? "Question for you" : "Question for " + p.name) + '</b></p><h2 id="sl-q" tabindex="-1">' + esc(q.q) + '</h2>' + (q.limit ? '<div class="sl-timer" data-timer><span><i></i></span><b></b><em class="visually-hidden">seconds left</em></div>' : "") + '<div data-img></div>' +
+    $("[data-over]").innerHTML = '<div class="sl-over"><section class="sl-question" role="group" aria-labelledby="sl-q"><p class="sl-for">' + character(p.char) + "<b>" + esc(view.me === G.turn || G.players.length < 2 ? "Question for you" : "Question for " + p.name) + '</b></p><h2 id="sl-q" tabindex="-1">' + BQ.category(q) + esc(q.q) + '</h2>' + (q.limit ? '<div class="sl-timer" data-timer><span><i></i></span><b></b><em class="visually-hidden">seconds left</em></div>' : "") + '<div data-img></div>' +
       '<div class="sl-answers">' + q.options.map((o, i) => '<button type="button" class="bq-answer bq-a' + i + '" data-pick="' + i + '"' + (me ? "" : " disabled") + "><b>" + BQ.LETTERS[i] + "</b><span>" + esc(o) + "</span></button>").join("") + '</div><div class="sl-after" data-after role="status">' + (me ? "" : "<p>" + esc(p.name) + " is answering...</p>") + "</div></section></div>";
     if (img) picture(img, q.alt);
     stage.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => { if (driver.answer(Number(b.dataset.pick))) b.classList.add("is-chosen"), stage.querySelectorAll("[data-pick]").forEach((x) => { x.disabled = true; }); }));
@@ -405,7 +405,7 @@
   }
   function connect(code, token, questions, limit, each, bounce) {
     let link = null, sent = false, over = false; view = null; open(); BQ.sound.wake(); message("Connecting...", "");
-    const upload = (qs) => { link.send({ t: "quiz", limit: limit, each: each, bounce: bounce, quiz: { title: KIND.name || "Snakes and Ladders", questions: qs.map((q) => ({ q: q.q, options: q.options, correct: q.correct, explain: q.explain, alt: q.alt })) } }); qs.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); }); link.send({ t: "loaded" }); };
+    const upload = (qs) => { link.send({ t: "quiz", limit: limit, each: each, bounce: bounce, quiz: { title: KIND.name || "Snakes and Ladders", questions: qs.map((q) => ({ q: q.q, options: q.options, correct: q.correct, explain: q.explain, cat: q.cat, alt: q.alt })) } }); qs.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); }); link.send({ t: "loaded" }); };
     const d = driver = {
       online: true, code: code, image: () => "", roll: () => link.send({ t: "roll", n: view.seq }), answer: (c) => link.send({ t: "answer", n: view.seq, c: c }), late: () => link.send({ t: "late", n: view.seq }), idle: (n) => link.send({ t: "idle", n: n }), shoot: (aimed, powered) => link.send({ t: "shoot", n: view.seq, aimed: aimed, powered: powered }), again: () => link.send({ t: "again" }), skip: (n) => link.send({ t: "next", n: n }), begin: () => link.send({ t: "start" }), without: (i, name) => link.send({ t: "without", i: i, name: name }),
       pick: (c) => link.send({ t: "pick", c: c }), ready: (name) => link.send({ t: "ready", name: name }),

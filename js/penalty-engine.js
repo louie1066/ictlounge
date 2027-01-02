@@ -110,7 +110,7 @@
     game.ask = { i: i, order: order, correct: game.places[i], until: game.limit ? now + game.limit * 1000 + 1000 : 0 };
     return { who: game.turn, kind: "question" };
   }
-  const asked = (game, questions) => { const a = game.ask, q = a && questions[a.i]; return q ? { q: q.q, options: a.order.map((k) => q.options[k]), alt: q.alt || "", i: a.i, limit: game.limit, until: a.until } : null; };
+  const asked = (game, questions) => { const a = game.ask, q = a && questions[a.i]; return q ? { q: q.q, cat: q.cat || "", options: a.order.map((k) => q.options[k]), alt: q.alt || "", i: a.i, limit: game.limit, until: a.until } : null; };
   // The next player's turn, or the end when everyone has had all their questions. winner is -1 for a draw.
   function pass(game, now) {
     const done = (p) => p.marks.length >= game.each, P = game.players;
