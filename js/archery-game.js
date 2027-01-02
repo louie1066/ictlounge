@@ -119,14 +119,14 @@
     const PACE = [0]; for (let i = 1; i <= 200; i++) { const q = (i - 0.5) / 200, w = Math.max(0, (q - 0.5) / 0.5); PACE.push(PACE[i - 1] + 0.62 + 1.5 * Math.exp(-q * 8) + 0.8 * w * w * (3 - 2 * w)); }
     const flown = (s, t) => { const q = clamp((t - PUSH) / (airtime(s) - PUSH), 0, 1); if (BQ.calm) return s.stop * q; const i = Math.min(199, Math.floor(q * 200)); return s.stop * (PACE[i] + (PACE[i + 1] - PACE[i]) * (q * 200 - i)) / PACE[200]; };
     // What the crowd thinks of it
-    const feeling = (s) => (s.points === 40 ? "wild" : s.points === 20 ? "cheer" : s.points ? "clap" : Math.hypot(s.land.x, s.land.y) < 1 && s.why !== "late" ? "ooh" : "aww"), CRY = { wild: ["wow"], cheer: ["cheer"], clap: ["applause", 0.9], ooh: ["ooh"], aww: ["aww"] };
+    const feeling = (s) => (s.points >= 40 ? "wild" : s.points === 20 ? "cheer" : s.points ? "clap" : Math.hypot(s.land.x, s.land.y) < 1 && s.why !== "late" ? "ooh" : "aww"), CRY = { wild: ["wow"], cheer: ["cheer"], clap: ["applause", 0.9], ooh: ["ooh"], aww: ["aww"] };
     async function fly(s, who) {
       const was = live; live = null; tapper(""); $("[data-act]").hidden = true; $("[data-pitch]").classList.remove("is-live"); $("[data-ready]").innerHTML = "";
       const own = was && was.mine && was.drawn !== null && was.drawn >= 0;   // this player has just drawn the bow, so the arrow goes at once
       const me = shot = { s: s, who: who, at: performance.now() - (own ? LOOSE * 1000 : 0), own: own, colour: X.ring(X.view.game.players[who]).split(":")[1] }, next = async (ms) => { await X.wait(ms); return X.box && shot === me; };
       loop(); if (!own) { BQ.sound.play("pull"); if (!await next(LOOSE * 1000)) return false; }
       BQ.sound.play("twang"); BQ.sound.play("hush"); BQ.sound.play("flight", airtime(s)); if (own && navigator.vibrate) try { navigator.vibrate(18); } catch (x) { /* not allowed here */ } if (!await next(airtime(s) * 1000)) return false;
-      if (s.points) { BQ.sound.play("thud"); if (navigator.vibrate) try { navigator.vibrate(s.points === 40 ? [40, 50, 90] : 40); } catch (x) { /* not allowed here */ } } else if (s.stop < 2.19) BQ.sound.play("turf");
+      if (s.points) { BQ.sound.play("thud"); if (navigator.vibrate) try { navigator.vibrate(s.points >= 40 ? [40, 50, 90] : 40); } catch (x) { /* not allowed here */ } } else if (s.stop < 2.19) BQ.sound.play("turf");
       return true;
     }
     function banner(cls, big, small) { $("[data-result]").innerHTML = '<div class="pk-banner ar-banner ' + cls + '"><b>' + big + "</b>" + esc(small) + "</div>"; }
@@ -138,9 +138,10 @@
       wind(ev.wind); hud(ev.who, true); X.note(ev.late ? "Time is up!" : p.name + " shoots...");
       if (!document.hidden && !await fly(ev, ev.who)) return;
       live = null; $("[data-act]").hidden = true; hud(ev.who);
-      const big = ev.points === 40 ? "BULLSEYE! +40" : ev.points ? "+" + ev.points : "MISSED! 0", small = ev.points ? (ev.points === 40 ? "" : S.rings[ev.ring].name + ". ") : WHY[ev.why] + " ";
+      const big = ev.points === 100 ? "DEAD CENTRE! +100" : ev.points === 40 ? "BULLSEYE! +40" : ev.points ? "+" + ev.points : "MISSED! 0", small = ev.points ? (ev.points >= 40 ? "" : S.rings[ev.ring].name + ". ") : WHY[ev.why] + " ";
       banner(ev.points ? "is-goal" : "is-missed", big, small + p.name + "'s total: " + ev.total); X.note(p.name + ": " + points(ev.points) + ". Total: " + ev.total + ".");
-      setTimeout(() => { if (X.box) BQ.sound.play(...CRY[feeling(ev)]); }, 150);   // the crowd needs a moment to see it if (ev.points === 40) BQ.confetti(X.box, 40);
+      setTimeout(() => { if (X.box) BQ.sound.play(...CRY[feeling(ev)]); }, 150);   // the crowd needs a moment to see it
+      if (ev.points >= 40) BQ.confetti(X.box, ev.points === 100 ? 70 : 40);
       await X.wait(AFTER); if (!X.box) return;
       $("[data-result]").innerHTML = ""; shot = null; wind(null); draw();
       if (G.phase === "end") card(false);
@@ -156,7 +157,7 @@
     }
 
     /* ---------- 5. The end card ---------- */
-    const shotName = (n) => (n ? n + (n === 40 ? " (bullseye)" : "") : "None");
+    const shotName = (n) => (n ? n + (n === 100 ? " (dead centre)" : n === 40 ? " (bullseye)" : "") : "None");
     function card(quiet) {   // quiet: it was on the screen before, so no sound and no confetti
       const G = X.view.game, P = G.players, one = P.length < 2, list = E.ranked(P), first = list.filter((r) => r.place === 1).map((r) => P[r.i]), w = P[G.winner]; X.clearOver(); hud(); X.note(""); $("[data-ready]").innerHTML = ""; wind(null);
       const title = one ? "You scored " + points(P[0].points) + "!" : w ? w.name + " wins!" : "It is a tie!", share = first.map((p) => p.name), who = (share.length > 1 ? share.slice(0, -1).join(", ") + " and " : "") + share[share.length - 1];
@@ -206,7 +207,7 @@
         }
         // It goes in deeper as it stops, and the tail shakes, fast and then slower.
         const sink = 1 - Math.pow(1 - clamp(landed / 0.09, 0, 1), 3), shake = calm ? 0 : Math.exp(-landed * 4.2) * Math.sin(landed * 92 - landed * landed * 14); look.hole = s.points > 0; look.flex = shake * 0.13; look.spin = s.stop * 30;
-        art.arrow(tip, way + shake * 0.07, size * (1 - (s.points ? 0.3 : 0.2) * sink), look); if (!calm) art.burst(tip, landed, s.points === 40 ? "gold" : s.points ? "straw" : "grass");
+        art.arrow(tip, way + shake * 0.07, size * (1 - (s.points ? 0.3 : 0.2) * sink), look); if (!calm) art.burst(tip, landed, s.points >= 40 ? "gold" : s.points ? "straw" : "grass");
       };
       const behind = s && u > 1; if (behind) arrow(); art.targetView(() => art.rocked(hit ? Math.exp(-landed * 4) * Math.sin(landed * 19) * 0.05 : 0, () => { art.target(landed >= 0 && s.points ? s.ring : -1); if (s && !behind && landed >= 0 && s.points) arrow(); })); if (s && !behind && landed >= 0 && !s.points) arrow(); if (s && !behind && landed < 0) arrow();
       if (sec && !s) art.breeze(breeze, sec);
@@ -215,7 +216,7 @@
       const pull = s ? (t < 0 ? 0.05 + (full(s.power) - 0.05) * ease(clamp((t + LOOSE - 0.25) / 0.5, 0, 1)) : full(s.power) * (1 - Math.pow(push, 1.9))) : live ? full(power) : 0;
       art.archerView(() => art.archer({ aim: turn, draw: pull, reach: s ? full(s.power) : pull, raise: s ? ease(set) : live ? ease(clamp((now - live.began) / 700, 0, 1)) : 0, armed: s ? t < PUSH : !!live, let: s && t >= 0 ? t : -1, loose: s && t >= PUSH ? t - PUSH : -1, colour: colour, look: shot ? shot.who : G.turn, t: sec, fade: clamp((close - 0.12) * 3, 0, 1) }));
       art.camera(1); windPlace();
-      if (spot && landed < 0) art.rush(move, Math.sin(Math.PI * clamp(v * 1.05, 0, 1)), t); if (hit) art.score(spot, "+" + s.points, landed - 0.06, s.points === 40);
+      if (spot && landed < 0) art.rush(move, Math.sin(Math.PI * clamp(v * 1.05, 0, 1)), t); if (hit) art.score(spot, "+" + s.points, landed - 0.06, s.points >= 40);
       if (live && live.open && live.mine) { art.cross(live.aim, !!live.locked); art.meter(power, !!live.locked, S.power.ideal, S.power.good); }
       if (live && live.open) art.time((live.ends - now) / (S.timeLimit * 1000));
     }

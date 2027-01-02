@@ -278,7 +278,8 @@ window.ArcheryArt = function (E) {
     // The paper face
     for (let i = R.length - 1; i >= 0; i--) { dot(c, x, y, R[i].radius * u, glow(c, x - edge * 0.35, y - edge * 0.45, edge * 1.7, [[0, tone(COLOURS[i], 0.2)], [0.5, COLOURS[i]], [1, tone(COLOURS[i], -0.3)]])); c.lineWidth = Math.max(0.7, u * 0.01); c.strokeStyle = "rgba(255,255,255,.9)"; c.stroke(); }
     c.lineWidth = Math.max(0.4, u * 0.004); R.forEach((z, i) => { const inner = i ? R[i - 1].radius : 0; c.beginPath(); c.arc(x, y, (z.radius + inner) / 2 * u, 0, TAU); c.strokeStyle = i === 0 ? "rgba(120,80,0,.55)" : "rgba(255,255,255,.35)"; c.stroke(); });
-    line(c, [[x - u * 0.012, y], [x + u * 0.012, y]], Math.max(0.5, u * 0.005), "#7a5200"); line(c, [[x, y - u * 0.012], [x, y + u * 0.012]], Math.max(0.5, u * 0.005), "#7a5200");
+    const plus = E.SETTINGS.centre.radius * u;   // an arrow that lands inside the plus scores 100
+    line(c, [[x - plus, y], [x + plus, y]], Math.max(0.6, u * 0.0065), "#5c3a00"); line(c, [[x, y - plus], [x, y + plus]], Math.max(0.6, u * 0.0065), "#5c3a00");
     c.font = "700 " + u * 0.075 + FONT; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#fff"; for (let i = 1; i < R.length; i++) c.fillText(R[i].points, x, y + (R[i].radius * 0.5 + R[i - 1].radius * 0.5) * u);
     [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach((d) => dot(c, x + d[0] * edge * 0.745, y + d[1] * edge * 0.745, Math.max(0.8, u * 0.014), "#e9edf3"));   // the pins
     c.save(); c.beginPath(); c.arc(x, y, edge, 0, TAU); c.clip(); c.fillStyle = glow(c, x - edge * 0.5, y - edge * 0.6, edge * 1.3, [[0, "rgba(255,255,255,.22)"], [1, "rgba(255,255,255,0)"]]); c.fillRect(x - edge, y - edge, edge * 2, edge * 2); c.restore();
