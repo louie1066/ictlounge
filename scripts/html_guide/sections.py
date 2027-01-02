@@ -16,6 +16,9 @@ PHOTO = "../images/guides/build-your-first-website/garden.jpg"
 MAP = "https://www.openstreetmap.org/"
 WIKI = "https://en.wikipedia.org/wiki/Community_garden"
 BLANK = {"html": "<!DOCTYPE html>\n<html>\n<body>\n\n</body>\n</html>", "css": "/* CSS goes here */"}
+# Web page only: how to use the Copy buttons of the complete code
+COPY_NOTE = (f"**To use our code:** Press **Copy** above a box. In the [editor]({TOOL}), open the same tab, select all the old code with `Ctrl` and `A`, and paste with `Ctrl` and `V` (`Cmd` on a Mac). This replaces your own code, so press **Download ZIP** first if you want to keep it. "
+             f"The photo is not in the code: save [garden.jpg]({PHOTO}) and add it with **Choose files**.")
 
 GUIDE = {
     "id": "build-your-first-website", "title": "Build Your First Website", "pdf": "Build_Your_First_Website.pdf",

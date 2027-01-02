@@ -60,7 +60,7 @@ def whole(text, lang, room=43):
             rows = sum(1 + max(0, len(x) - 1) // 78 for x in lines[gap:n])
     ends = [c - 1 for c in cuts[1:]] + [len(lines)]
     parts = [code_html(text, [], lang, a, b, LANG[lang] + (", continued" if a > 1 else "")) for a, b in zip(cuts, ends)]
-    return ("code", code_html(text, [], lang), parts)
+    return ("code", code_html(text, [], lang).replace('class="sg-code"', 'class="sg-code sg-copy"', 1), parts)   # sg-copy: js/guides.js adds a Copy button
 
 
 def blocks_of(s):
@@ -71,6 +71,7 @@ def blocks_of(s):
         out.append(("p", "Course lessons that match: " + ", ".join(f"[{t}]({a}.html)" for t, a in s["lessons"]) + "."))
     if s.get("final"):
         out += [("h2", "The complete code"), ("p", "Your code should look like this. Small differences in the words are fine, because it is your website."),
+                ("web", S.COPY_NOTE), ("pdf", f"**To copy the code**, open this page on the web. Every box there has a Copy button: [computelounge.com/guides/{ID}-{s['slug']}.html]({ID}-{s['slug']}.html)"),
                 *[whole(s["after"][x], x, 28 if x == "html" else 43) for x in s["after"]], ("h2", "Check your website at three sizes")]
     else:
         if number > 1:
@@ -164,7 +165,7 @@ def web_page(blocks):
             out.append(f'<li data-n="{b[1]}"><div class="sg-words"><p>{rich(b[2])}</p>{note}</div>{b[4]}{pics}</li>')
         elif k == "h2":
             out.append(f"<h2>{rich(b[1])}</h2>")
-        elif k == "p":
+        elif k in ("p", "web"):          # "web" is only on the web page, "pdf" only in the PDF
             out.append(f"<p>{rich(b[1])}</p>")
         elif k == "code":
             out.append(b[1])
@@ -218,7 +219,7 @@ def pdf_html(book):
                 out.append(f'<section class="b cstep"><span class="n">{b[1]}</span><div><p>{rich(b[2])}</p>{note}{b[4]}{"".join(row(r, b[6]) for r in b[5])}</div></section>')
             elif k == "h2":
                 out.append(f'<h3 class="b">{rich(b[1])}</h3>')
-            elif k == "p":
+            elif k in ("p", "pdf"):
                 out.append(f'<p class="b">{rich(b[1])}</p>')
             elif k == "code":
                 out += [f'<div class="b">{c}</div>' for c in (b[2] if len(b) > 2 else [b[1]])]
