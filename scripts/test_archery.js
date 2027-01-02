@@ -11,7 +11,7 @@ const areas = S.rings.map((r, i) => r.radius ** 2 - (i ? S.rings[i - 1].radius *
 ok(areas.every((a, i) => !i || a > areas[i - 1]), "each zone is smaller than the one around it");
 const W = (speed, dir = 90) => ({ speed: speed, dir: dir }), calm = W(0, 0);
 const at = (x, y) => E.judge({ x: x, y: y }, I, calm);
-[[0, 40], [0.07, 40], [0.09, 20], [0.19, 20], [0.21, 10], [0.39, 10], [0.41, 5], [0.59, 5], [0.61, 0], [1, 0]].forEach(([d, p]) => [0, 1, 2, 3, 4, 5, 6, 7].forEach((k) => {
+[[0, 100], [0.019, 100], [0.021, 40], [0.07, 40], [0.09, 20], [0.19, 20], [0.21, 10], [0.39, 10], [0.41, 5], [0.59, 5], [0.61, 0], [1, 0]].forEach(([d, p]) => [0, 1, 2, 3, 4, 5, 6, 7].forEach((k) => {
   const a = k * Math.PI / 4, y = d * Math.sin(a), s = at(d * Math.cos(a), y); ok(s.points === p, `${d} m from the middle scores ${p}, not ${s.points}`);
 }));
 
@@ -21,7 +21,7 @@ ok(E.judge({ x: 0, y: 0 }, I - 15, calm).land.y < -0.2 && E.judge({ x: 0, y: 0 }
 for (let w = 1; w <= 10; w++) for (let dir = 0; dir < 360; dir += 45) {
   const p = E.parts(W(w, dir)), s = E.judge({ x: 0, y: 0 }, I, W(w, dir));
   ok(Math.abs(s.land.x - p.x * S.wind.push) < 1e-9 && Math.abs(s.land.y - p.on * S.wind.lift) < 1e-9, "wind " + w + " at " + dir + " moves the arrow sideways and up or down");
-  ok(E.judge({ x: -p.x * S.wind.push, y: -p.on * S.wind.lift }, I, W(w, dir)).points === 40, "a player can allow for the wind and hit the bullseye");
+  ok(E.judge({ x: -p.x * S.wind.push, y: -p.on * S.wind.lift }, I, W(w, dir)).points === 100, "a player can allow for the wind and hit dead centre");
 }
 ok(E.judge({ x: 0, y: 0 }, I, W(10, 0)).land.y > 0.1 && E.judge({ x: 0, y: 0 }, I, W(10, 180)).land.y < -0.1, "a wind from behind lifts, a head-on wind drops");
 ok(E.judge({ x: 0, y: 0 }, I - 20, W(8)).land.x > E.judge({ x: 0, y: 0 }, I, W(8)).land.x, "the wind moves a slow arrow more");
@@ -55,7 +55,7 @@ function game(count, each, right, take, spare = 0, leave = -1) {
 }
 for (const each of S.questions) for (let n = 1; n <= 4; n++) for (let i = 0; i < 40; i++) { game(n, each, () => rnd(2), null, rnd(9)); if (n > 2) game(n, each, () => rnd(2), null, 0, rnd(n * each)); }
 const time = (p) => Math.acos(1 - p / 50) / (2 * Math.PI) * S.meter.seconds, bull = (G) => E.shoot(G, { x: -E.parts(G.shot.wind).x * S.wind.push, y: -E.parts(G.shot.wind).on * S.wind.lift }, time(I), 0);
-let G = game(4, 5, () => true, (G, who) => (who === 2 ? bull(G) : E.shoot(G, { x: 1.1, y: 1 }, 0, 0))); ok(G.winner === 2 && G.players[2].points === 200 && G.players[2].best === 40, "the highest total wins");
+let G = game(4, 5, () => true, (G, who) => (who === 2 ? bull(G) : E.shoot(G, { x: 1.1, y: 1 }, 0, 0))); ok(G.winner === 2 && G.players[2].points === 500 && G.players[2].best === 100, "the highest total wins");
 G = game(3, 5, () => true, bull); ok(G.winner === -1 && E.ranked(G.players).every((r) => r.place === 1), "equal top scores: a tie");
 ok(E.ranked([{ points: 10 }, { points: 30 }, { points: 30 }, { points: 0 }]).map((r) => r.i + ":" + r.place).join() === "1:1,2:1,0:3,3:4", "equal points share a place");
 G = E.newGame(names.slice(0, 1), 5, rnd, 0, null, 0, 5); E.roll(G, bank(5), rnd, 0); E.answer(G, bank(5), G.ask.correct, rnd, 0); const late = E.shoot(G, null, null, 0); ok(late.late && late.points === 0, "time runs out: the arrow drops short");
@@ -67,9 +67,9 @@ function tap(x, y, reflex, patience) { const a = Math.random() * 99; let t = 0.5
 for (let i = 0; i < 5000; i++) { const t = Math.random() * 25, a = Math.random() * 99, s = E.sweepAt(t, a), n = E.sweepAt(t + 0.3, a); ok(Math.abs(s.x) <= S.sweep.wide && Math.abs(s.y) <= S.sweep.high && (s.x !== n.x || s.y !== n.y), "the crosshair keeps moving over the target"); }
 ok(S.sweep.wide * 0.88 > S.wind.strongest * S.wind.push && S.sweep.high * 0.9 > S.wind.strongest * S.wind.lift, "the crosshair reaches far enough to allow for the strongest wind");
 function player(guess, hand, timing, reflex, patience) {   // guess: how much of the wind they allow for, on average
-  const n = { 40: 0, 20: 0, 10: 0, 5: 0, 0: 0 }, N = 20000; let sum = 0;
+  const n = { 100: 0, 40: 0, 20: 0, 10: 0, 5: 0, 0: 0 }, N = 20000; let sum = 0;
   for (let i = 0; i < N; i++) { const w = E.newWind(rnd, null), p = E.parts(w), k = guess + bell() * (1 - guess) * 0.5, s = E.judge(tap(-p.x * S.wind.push * k + bell() * hand, -p.on * S.wind.lift * k + bell() * hand, reflex, patience), E.powerAt(Math.max(0, time(I) + bell() * timing)), w); n[s.points]++; sum += s.points; }
-  return { mean: sum / N, text: "average " + (sum / N).toFixed(1) + " points. " + [40, 20, 10, 5, 0].map((k) => k + ": " + Math.round(100 * n[k] / N) + "%").join(", ") };
+  return { mean: sum / N, text: "average " + (sum / N).toFixed(1) + " points. " + [100, 40, 20, 10, 5, 0].map((k) => k + ": " + Math.round(100 * n[k] / N) + "%").join(", ") };
 }
 const first = player(0.35, 0.06, 0.1, 0.12, 5), good = player(0.9, 0.025, 0.035, 0.05, 12);
 console.log("Zone widths: " + widths.map((w) => w.toFixed(2)).join(", ") + " m\nFirst-time player: " + first.text + "\nPractised player:  " + good.text);

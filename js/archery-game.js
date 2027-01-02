@@ -119,14 +119,14 @@
     const PACE = [0]; for (let i = 1; i <= 200; i++) { const q = (i - 0.5) / 200, w = Math.max(0, (q - 0.5) / 0.5); PACE.push(PACE[i - 1] + 0.62 + 1.5 * Math.exp(-q * 8) + 0.8 * w * w * (3 - 2 * w)); }
     const flown = (s, t) => { const q = clamp((t - PUSH) / (airtime(s) - PUSH), 0, 1); if (BQ.calm) return s.stop * q; const i = Math.min(199, Math.floor(q * 200)); return s.stop * (PACE[i] + (PACE[i + 1] - PACE[i]) * (q * 200 - i)) / PACE[200]; };
     // What the crowd thinks of it
-    const feeling = (s) => (s.points === 40 ? "wild" : s.points === 20 ? "cheer" : s.points ? "clap" : Math.hypot(s.land.x, s.land.y) < 1 && s.why !== "late" ? "ooh" : "aww"), CRY = { wild: ["wow"], cheer: ["cheer"], clap: ["applause", 0.9], ooh: ["ooh"], aww: ["aww"] };
+    const feeling = (s) => (s.points >= 40 ? "wild" : s.points === 20 ? "cheer" : s.points ? "clap" : Math.hypot(s.land.x, s.land.y) < 1 && s.why !== "late" ? "ooh" : "aww"), CRY = { wild: ["wow"], cheer: ["cheer"], clap: ["applause", 0.9], ooh: ["ooh"], aww: ["aww"] };
     async function fly(s, who) {
       const was = live; live = null; tapper(""); $("[data-act]").hidden = true; $("[data-pitch]").classList.remove("is-live"); $("[data-ready]").innerHTML = "";
       const own = was && was.mine && was.drawn !== null && was.drawn >= 0;   // this player has just drawn the bow, so the arrow goes at once
       const me = shot = { s: s, who: who, at: performance.now() - (own ? LOOSE * 1000 : 0), own: own, colour: X.ring(X.view.game.players[who]).split(":")[1] }, next = async (ms) => { await X.wait(ms); return X.box && shot === me; };
       loop(); if (!own) { BQ.sound.play("pull"); if (!await next(LOOSE * 1000)) return false; }
       BQ.sound.play("twang"); BQ.sound.play("hush"); BQ.sound.play("flight", airtime(s)); if (own && navigator.vibrate) try { navigator.vibrate(18); } catch (x) { /* not allowed here */ } if (!await next(airtime(s) * 1000)) return false;
-      if (s.points) { BQ.sound.play("thud"); if (navigator.vibrate) try { navigator.vibrate(s.points === 40 ? [40, 50, 90] : 40); } catch (x) { /* not allowed here */ } } else if (s.stop < 2.19) BQ.sound.play("turf");
+      if (s.points) { BQ.sound.play("thud"); if (navigator.vibrate) try { navigator.vibrate(s.points >= 40 ? [40, 50, 90] : 40); } catch (x) { /* not allowed here */ } } else if (s.stop < 2.19) BQ.sound.play("turf");
       return true;
     }
     function banner(cls, big, small) { $("[data-result]").innerHTML = '<div class="pk-banner ar-banner ' + cls + '"><b>' + big + "</b>" + esc(small) + "</div>"; }
@@ -138,9 +138,10 @@
       wind(ev.wind); hud(ev.who, true); X.note(ev.late ? "Time is up!" : p.name + " shoots...");
       if (!document.hidden && !await fly(ev, ev.who)) return;
       live = null; $("[data-act]").hidden = true; hud(ev.who);
-      const big = ev.points === 40 ? "BULLSEYE! +40" : ev.points ? "+" + ev.points : "MISSED! 0", small = ev.points ? (ev.points === 40 ? "" : S.rings[ev.ring].name + ". ") : WHY[ev.why] + " ";
+      const big = ev.points === 100 ? "DEAD CENTRE! +100" : ev.points === 40 ? "BULLSEYE! +40" : ev.points ? "+" + ev.points : "MISSED! 0", small = ev.points ? (ev.points >= 40 ? "" : S.rings[ev.ring].name + ". ") : WHY[ev.why] + " ";
       banner(ev.points ? "is-goal" : "is-missed", big, small + p.name + "'s total: " + ev.total); X.note(p.name + ": " + points(ev.points) + ". Total: " + ev.total + ".");
-      setTimeout(() => { if (X.box) BQ.sound.play(...CRY[feeling(ev)]); }, 150);   // the crowd needs a moment to see it if (ev.points === 40) BQ.confetti(X.box, 40);
+      setTimeout(() => { if (X.box) BQ.sound.play(...CRY[feeling(ev)]); }, 150);   // the crowd needs a moment to see it
+      if (ev.points >= 40) BQ.confetti(X.box, ev.points === 100 ? 70 : 40);
       await X.wait(AFTER); if (!X.box) return;
       $("[data-result]").innerHTML = ""; shot = null; wind(null); draw();
       if (G.phase === "end") card(false);
@@ -156,7 +157,7 @@
     }
 
     /* ---------- 5. The end card ---------- */
-    const shotName = (n) => (n ? n + (n === 40 ? " (bullseye)" : "") : "None");
+    const shotName = (n) => (n ? n + (n === 100 ? " (dead centre)" : n === 40 ? " (bullseye)" : "") : "None");
     function card(quiet) {   // quiet: it was on the screen before, so no sound and no confetti
       const G = X.view.game, P = G.players, one = P.length < 2, list = E.ranked(P), first = list.filter((r) => r.place === 1).map((r) => P[r.i]), w = P[G.winner]; X.clearOver(); hud(); X.note(""); $("[data-ready]").innerHTML = ""; wind(null);
       const title = one ? "You scored " + points(P[0].points) + "!" : w ? w.name + " wins!" : "It is a tie!", share = first.map((p) => p.name), who = (share.length > 1 ? share.slice(0, -1).join(", ") + " and " : "") + share[share.length - 1];
@@ -206,7 +207,7 @@
         }
         // It goes in deeper as it stops, and the tail shakes, fast and then slower.
         const sink = 1 - Math.pow(1 - clamp(landed / 0.09, 0, 1), 3), shake = calm ? 0 : Math.exp(-landed * 4.2) * Math.sin(landed * 92 - landed * landed * 14); look.hole = s.points > 0; look.flex = shake * 0.13; look.spin = s.stop * 30;
-        art.arrow(tip, way + shake * 0.07, size * (1 - (s.points ? 0.3 : 0.2) * sink), look); if (!calm) art.burst(tip, landed, s.points === 40 ? "gold" : s.points ? "straw" : "grass");
+        art.arrow(tip, way + shake * 0.07, size * (1 - (s.points ? 0.3 : 0.2) * sink), look); if (!calm) art.burst(tip, landed, s.points >= 40 ? "gold" : s.points ? "straw" : "grass");
       };
       const behind = s && u > 1; if (behind) arrow(); art.targetView(() => art.rocked(hit ? Math.exp(-landed * 4) * Math.sin(landed * 19) * 0.05 : 0, () => { art.target(landed >= 0 && s.points ? s.ring : -1); if (s && !behind && landed >= 0 && s.points) arrow(); })); if (s && !behind && landed >= 0 && !s.points) arrow(); if (s && !behind && landed < 0) arrow();
       if (sec && !s) art.breeze(breeze, sec);
@@ -215,7 +216,7 @@
       const pull = s ? (t < 0 ? 0.05 + (full(s.power) - 0.05) * ease(clamp((t + LOOSE - 0.25) / 0.5, 0, 1)) : full(s.power) * (1 - Math.pow(push, 1.9))) : live ? full(power) : 0;
       art.archerView(() => art.archer({ aim: turn, draw: pull, reach: s ? full(s.power) : pull, raise: s ? ease(set) : live ? ease(clamp((now - live.began) / 700, 0, 1)) : 0, armed: s ? t < PUSH : !!live, let: s && t >= 0 ? t : -1, loose: s && t >= PUSH ? t - PUSH : -1, colour: colour, look: shot ? shot.who : G.turn, t: sec, fade: clamp((close - 0.12) * 3, 0, 1) }));
       art.camera(1); windPlace();
-      if (spot && landed < 0) art.rush(move, Math.sin(Math.PI * clamp(v * 1.05, 0, 1)), t); if (hit) art.score(spot, "+" + s.points, landed - 0.06, s.points === 40);
+      if (spot && landed < 0) art.rush(move, Math.sin(Math.PI * clamp(v * 1.05, 0, 1)), t); if (hit) art.score(spot, "+" + s.points, landed - 0.06, s.points >= 40);
       if (live && live.open && live.mine) { art.cross(live.aim, !!live.locked); art.meter(power, !!live.locked, S.power.ideal, S.power.good); }
       if (live && live.open) art.time((live.ends - now) / (S.timeLimit * 1000));
     }
@@ -248,24 +249,5 @@
     turf: () => { note(38, 0, 0.14, "sine", 0.45, 28); noise(0, 0.12, 0.35, 600, 150); for (let i = 0; i < 5; i++) note(55, 0.05 + i * 0.045, 0.035, "triangle", 0.07 / (i + 1)); }
   }, {});
 
-  /* ---------- The underwater scene behind the name entry and the final results (css/archery.css shows it only there) ---------- */
-  const fish = (colour) => '<svg viewBox="0 0 60 32" aria-hidden="true"><path fill="' + colour + '" d="M2 5l14 9C22 5 34 2 44 6c7 2.600 12 7 14 10-2 3-7 7.400-14 10-10 4-22 1-28-8L2 27l4-11z"/><circle cx="47" cy="13" r="2.600" fill="#06263f"/></svg>';
-  const bed = () => {
-    let d = '<svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">';
-    [[40, 150, "#1f9d6b"], [95, 100, "#37b679"], [150, 125, "#177f5a"], [330, 70, "#1f9d6b"], [860, 80, "#37b679"], [1040, 140, "#1f9d6b"], [1100, 180, "#177f5a"], [1160, 110, "#37b679"]].forEach(([x, h, c]) => {
-      d += '<path class="bq-weed" fill="none" stroke="' + c + '" stroke-width="13" stroke-linecap="round" d="M' + x + " 220q-22 " + -h / 4 + " 0 " + -h / 2 + "t0 " + -h / 2 + '"/>';
-    });
-    [[235, "#ff6f8b"], [960, "#ff9f45"]].forEach(([x, c]) => { d += '<path fill="none" stroke="' + c + '" stroke-width="12" stroke-linecap="round" d="M' + x + " 215v-60m0 35l-28-26v-22m28 30l30-24v-28m-30 20v-24\"/>"; });
-    return d + '<path fill="#d8b878" d="M0 220v-34q150-26 300-6t300 4t300-8t300 10v34z"/><path fill="#c29d5c" d="M0 220v-14q200-18 420 0t420-4t360 2v16z"/></svg>';
-  };
-  const sea = (box) => {
-    const sea = document.createElement("div"); sea.className = "bq-sea"; sea.setAttribute("aria-hidden", "true");
-    const any = (a, b) => (a + Math.random() * (b - a)).toFixed(1);
-    sea.innerHTML = '<i class="bq-rays"></i><div class="bq-shark"><img src="../images/archery-shark.webp" alt="" width="780" height="490"><img class="bq-bite" src="../images/archery-shark-open.webp" alt="" width="780" height="490"></div><div class="bq-diver"><svg viewBox="0 0 200 150" aria-hidden="true"><g class="bq-leg"><path fill="none" stroke="#141c26" stroke-width="13" stroke-linecap="round" d="M90 76L74 40"/><path fill="#f2b705" d="M68 44L50 10C58 2 70 0 78 6L82 38Z"/><path stroke="#a97c00" stroke-width="2" d="M60 10L72 40M70 8L77 38"/></g><g transform="matrix(-1 0 0 1 200 0)"><g class="bq-leg"><path fill="none" stroke="#141c26" stroke-width="13" stroke-linecap="round" d="M90 76L74 40"/><path fill="#f2b705" d="M68 44L50 10C58 2 70 0 78 6L82 38Z"/><path stroke="#a97c00" stroke-width="2" d="M60 10L72 40M70 8L77 38"/></g></g><rect x="84" y="38" width="32" height="44" rx="14" fill="#c9d2d8"/><rect x="95" y="30" width="10" height="12" rx="3" fill="#6b7780"/><path fill="#1b2430" d="M62 88C66 70 82 64 100 64C118 64 134 70 138 88C134 108 120 118 100 118C80 118 66 108 62 88Z"/><g class="bq-arm"><path fill="none" stroke="#1b2430" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" d="M72 84L40 96L22 66"/><path fill="none" stroke="#f2b705" stroke-width="3" d="M66 78L44 86"/><path fill="#e2a27c" d="M14 58C10 48 12 40 17 42L19 46C19 36 25 35 26 45C29 37 34 40 32 49C38 46 38 52 33 58C31 66 18 67 14 58Z"/></g><g transform="matrix(-1 0 0 1 200 0)"><g class="bq-arm"><path fill="none" stroke="#1b2430" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" d="M72 84L40 96L22 66"/><path fill="none" stroke="#f2b705" stroke-width="3" d="M66 78L44 86"/><path fill="#e2a27c" d="M14 58C10 48 12 40 17 42L19 46C19 36 25 35 26 45C29 37 34 40 32 49C38 46 38 52 33 58C31 66 18 67 14 58Z"/></g></g><path fill="#141c26" d="M100 56C120 56 130 72 130 92C130 114 117 128 100 128C83 128 70 114 70 92C70 72 80 56 100 56Z"/><path fill="#e2a27c" d="M100 68C114 68 121 79 121 93C121 110 112 121 100 121C88 121 79 110 79 93C79 79 86 68 100 68Z"/><path fill="#0d1319" d="M76 80Q100 70 124 80L122 98Q112 106 105 99Q100 94 95 99Q88 106 78 98Z"/><path fill="#bfe9f2" d="M81 83Q100 76 119 83L117 96Q111 100 106 95Q100 89 94 95Q89 100 83 96Z"/><circle cx="90.5" cy="88" r="5.5" fill="#fff"/><circle cx="109.5" cy="88" r="5.5" fill="#fff"/><circle cx="90.5" cy="88.5" r="2" fill="#10202a"/><circle cx="109.5" cy="88.5" r="2" fill="#10202a"/><path fill="none" stroke="#7a4a30" stroke-width="2" stroke-linecap="round" d="M84 78l9-4M116 78l-9-4"/><path fill="none" stroke="#0d1319" stroke-width="5" d="M110 112C128 116 136 104 128 84"/><rect x="89" y="103" width="22" height="15" rx="7" fill="#2b3742"/><circle cx="100" cy="110.5" r="4" fill="#f2b705"/><g fill="none" stroke="#d8f4fa" stroke-opacity=".8" stroke-width="1.5"><circle cx="76" cy="58" r="5"/><circle cx="66" cy="44" r="3.5"/><circle cx="128" cy="54" r="4"/><circle cx="136" cy="38" r="6"/></g></svg></div>' + Array.from({ length: 22 }, () => '<i class="bq-bubble" style="left:' + any(1, 99) + "%;width:" + any(6, 22) + "px;animation-duration:" + any(7, 16) + "s;animation-delay:-" + any(0, 16) + 's"></i>').join("") +
-      [["#ffd84d", 18, 26, 0], ["#ff8a5b", 38, 34, 1], ["#6dffc4", 62, 30, 0], ["#ff86c8", 78, 42, 1]].map(([c, top, secs, back]) => '<span class="bq-fish' + (back ? " is-back" : "") + '" style="top:' + top + "%;animation-duration:" + secs + "s;animation-delay:-" + any(0, secs) + 's">' + fish(c) + "</span>").join("") + bed();
-    box.appendChild(sea);
-
-  };
-
-  window.BoardKind = { id: "archery", name: "Archery Quiz", logo: "Archery <b>Quiz</b>", seat: "computelounge-archery", players: 4, plain: true, full: "All the players have already joined.", join: "/archery", engine: E, quiet: true, first: "Your first question is coming.", home: "./#classroom-and-revision-tools", play: play, dress: sea };
+  window.BoardKind = { id: "archery", name: "Archery Quiz", logo: "Archery <b>Quiz</b>", seat: "computelounge-archery", players: 4, plain: true, full: "All the players have already joined.", join: "/archery", engine: E, quiet: true, first: "Your first question is coming.", home: "./#classroom-and-revision-tools", play: play, dress: window.ArcherySea };
 })();

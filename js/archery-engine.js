@@ -18,6 +18,7 @@
       { points: 10, radius: 0.4, name: "1st inner ring" },
       { points: 5, radius: 0.6, name: "Outer ring" }
     ],
+    centre: { points: 100, radius: 0.02, name: "Dead centre" },   // the plus in the middle of the bullseye. It is drawn exactly this big
     meter: { seconds: 2.4 },       // seconds for the power to go from 0 to 100 and back
     power: { ideal: 60, good: 3, slowest: 160, fastest: 226.7 },   // ideal: the arrow flies exactly as high as the aim. good: half the width of the green part of the meter. Arrow speeds at power 0 and 100
     wind: { strongest: 10, push: 0.05, lift: 0.02, calm: 4 },  // push and lift: how far one point of wind moves an arrow with the ideal power, sideways and up or down. calm: about one shot in this many has no wind
@@ -65,7 +66,7 @@
     const s = { aim: { x: aim.x, y: aim.y }, power: power, wind: wind, seconds: seconds(power), points: 0, ring: -1, why: "", stop: 1 };
     let land = flightAt(s, 1), far = Math.hypot(land.x, land.y);
     s.ring = S.rings.findIndex((r) => far <= r.radius);
-    if (s.ring >= 0) s.points = S.rings[s.ring].points;
+    if (s.ring >= 0) s.points = far <= S.centre.radius ? S.centre.points : S.rings[s.ring].points;
     else {
       // A near miss is drawn clearly outside, so it never looks like a hit.
       if (far < EDGE + 0.07) { const k = (EDGE + 0.07) / far - 1; s.nudge = { x: land.x * k, y: land.y * k }; land = flightAt(s, 1); }

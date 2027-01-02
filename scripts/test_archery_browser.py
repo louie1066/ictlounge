@@ -67,7 +67,7 @@ with sync_playwright() as pw:
     ok(p.eval_on_selector_all("[data-each-player] option", "(o) => o.map((x) => x.value).join()") == "5,10,15,20,25,30,40,50,75,100", "5 to 100 questions each")
 
     print("1 player, every zone"); p = new(); setup(p, 10, "1", "10"); p.click("[data-start-game]"); p.fill("#sl-name", "Ana"); p.click(".sl-choose .bq-btn--go"); sum_ = 0
-    plan = [("BULLSEYE! +40", 40, 0, 0, 60), ("+20 2nd inner ring", 20, 0.14, 0, 60), ("+10 1st inner ring", 10, -0.3, 0, 60), ("+5 Outer ring", 5, 0, 0.5, 60), ("ide", 0, 0.85, 0, 60), ("Too little power", 0, 0, 0, 12), ("Too much power", 0, 0, 0.3, 97), ("late", 0, 0, 0, 0)]
+    plan = [("DEAD CENTRE! +100", 100, 0, 0, 60), ("BULLSEYE! +40", 40, 0.05, 0, 60), ("+20 2nd inner ring", 20, 0.14, 0, 60), ("+10 1st inner ring", 10, -0.3, 0, 60), ("+5 Outer ring", 5, 0, 0.5, 60), ("ide", 0, 0.85, 0, 60), ("Too little power", 0, 0, 0, 12), ("Too much power", 0, 0, 0.3, 97), ("late", 0, 0, 0, 0)]
     for i, (say, want, x, y, power) in enumerate(plan):
         pick(p, True); p.wait_for_selector(".ar-wind.is-big"); ok(p.is_disabled("[data-act]"), "the wind is shown before the player can aim") if i == 0 else None
         if say == "late": text = banner(p); ok("Time ran out" in text and points(text) == 0, f"no shot for 25 seconds: {text}"); gone(p); continue
@@ -77,11 +77,11 @@ with sync_playwright() as pw:
         aim(p, x, y)
         p.evaluate("(x) => T.fire(x)", power); text = banner(p); m = p.T["mark"]; sum_ += want; shot(p, f"zone-{i}-{want}")
         ok(say in text and points(text) == want and f"total: {sum_}" in text, f"{text} | arrow drawn {far(m):.2f} m from the middle")
-        if want: ok({40: 0, 20: 1, 10: 2, 5: 3}[want] == p.T["ring"] and [(0, .08), (.08, .2), (.2, .4), (.4, .6)][p.T["ring"]][0] <= far(m) <= [.08, .2, .4, .6][p.T["ring"]], "the arrow is drawn in the ring that scored, and that ring is lit")
+        if want: ok({100: 0, 40: 0, 20: 1, 10: 2, 5: 3}[want] == p.T["ring"] and [(0, .08), (.08, .2), (.2, .4), (.4, .6)][p.T["ring"]][0] <= far(m) <= [.08, .2, .4, .6][p.T["ring"]], "the arrow is drawn in the ring that scored, and that ring is lit")
         gone(p)
-    for i in range(2):
+    for i in range(1):
         pick(p, False); text = banner(p); shot(p, f"wrong-{i}"); ok("Wrong answer" in text and points(text) == 0 and p.T["ring"] == -1, f"wrong answer, no control: {text}"); ok(p.is_hidden("[data-act]") and not p.query_selector(".is-live"), "no aiming after a wrong answer"); gone(p)
-    p.wait_for_selector(".ar-end"); text = p.inner_text(".ar-end").replace("\n", " "); ok(all(s in text for s in (f"You scored {sum_} points", "8 of 10", "40 (bullseye)", "Play again", "Back to games")), text); shot(p, "end-1")
+    p.wait_for_selector(".ar-end"); text = p.inner_text(".ar-end").replace("\n", " "); ok(all(s in text for s in (f"You scored {sum_} points", "9 of 10", "100 (dead centre)", "Play again", "Back to games")), text); shot(p, "end-1")
     p.click("[data-again]"); p.wait_for_selector("[data-pick]"); ok("1 of 10" in p.inner_text(".pk-count").replace("\n", " ") and total(p, "Ana") == 0, "Play again starts from 0")
 
     print("Real taps on a phone"); p = new(390, 780, **phone); setup(p, 5); p.tap("[data-start-game]"); p.fill("#sl-name", "Ana"); p.tap(".sl-choose .bq-btn--go"); pick(p, True); p.wait_for_selector("text=Tap to aim"); b0 = p.locator("[data-pitch]").bounding_box()
@@ -96,7 +96,7 @@ with sync_playwright() as pw:
         p.tap("[data-question]"); ok(p.is_visible(".ar-side"), "the scoreboard stays on screen during a question") if i == 0 else None
         right = not (who == "Dee" or i > 15); pick(p, right)
         if right:
-            want, x = {"Ana": (40, 0), "Ben": (20, 0.14), "Cat": (10, 0.3)}[who]; aim(p, x, 0); winds.append(wind(p)); shot(p, "phone-aim") if i < 2 else None; p.evaluate("T.fire(60)"); text = banner(p); mine[who] += points(text); ok(points(text) == want, f"{who}: {text}")
+            want, x = {"Ana": (40, 0.05), "Ben": (20, 0.14), "Cat": (10, 0.3)}[who]; aim(p, x, 0); winds.append(wind(p)); shot(p, "phone-aim") if i < 2 else None; p.evaluate("T.fire(60)"); text = banner(p); mine[who] += points(text); ok(points(text) == want, f"{who}: {text}")
         else: banner(p)
         ok(total(p, who) == mine[who], f"scoreboard: {who} {mine[who]}") if i in (0, 5, 19) else None; gone(p)
     p.wait_for_selector(".ar-end"); r = rows(p); shot(p, "end-4"); ok(all(order[i] == order[i - 4] for i in range(4, 20)) and len(set(order[:4])) == 4, "turns go round")
