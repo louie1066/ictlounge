@@ -118,10 +118,11 @@ def blocks_of(s):
         out += [("h2", "The JavaScript of this section"), ("p", f"Compare it with yours. The complete HTML, CSS and JavaScript are in [Section {len(S.SECTIONS)}]({last})."),
                 ("code", code_html(text, new if small else [], "js", lo if lo > 1 and text.split(chr(10))[lo - 1].strip() else min(lo + 1, hi) if lo > 1 else 1, hi))]
         return out + [("h2", "If something goes wrong"), ("table", ["What goes wrong", "How to fix it"], s["wrong"])]
-    out += [("h2", "Your code so far"), ("p", "The highlighted lines are new in this section.")]
+    out += [("h2", "Your code so far"), ("p", "The highlighted lines are new in this section."),
+           ("web", "**Stuck?** Press **Copy** above a box. In the editor, open the same tab, select all the old code and paste. This replaces your own words with ours. Try the steps yourself first, so that you learn them.")]
     for lang in S.BLANK:
         if s["new"].get(lang):
-            out.append(("code", code_html(s["after"][lang], s["new"][lang], lang)))
+            out.append(("code", code_html(s["after"][lang], s["new"][lang], lang).replace('class="sg-code"', 'class="sg-code sg-copy"', 1)))
     return out + [("h2", "If something goes wrong"), ("table", ["What goes wrong", "How to fix it"], s["wrong"])]
 
 
@@ -259,7 +260,7 @@ def entry(pages):
         "image": f"images/guides/{ID}/" + G.get("image", "final-website-finished.webp"), "image_alt": G.get("image_alt") or "A web page with a dark green heading, Green Corner Garden, above a wide photo of raised garden beds.",
         "title": G["title"], "tag": "Web guide and PDF", "kind": "free", "summary": G["summary"],
         "web": {"pdf": f"files/guides/{PDF.name}", "pdf_note": f"{pages} pages, {PDF.stat().st_size / 1e6:.1f} MB", "unit": "section", "contents_heading": "The sections", "page_title": G["page_title"],
-                "css": "guide-website.css", "intro": G["intro"], "related": G["related"], "terms": G["terms"], "contents_note": G["contents_note"],
+                "css": "guide-website.css", "demo": f'files/guides/{G["demo"]}/index.html', "intro": G["intro"], "related": G["related"], "terms": G["terms"], "contents_note": G["contents_note"],
                 "pages": [{"title": "Before you start", "slug": "", "label": "Start", "kind": "", "summary": "", "description": ""}]
                 + [{"title": s["title"], "slug": s["slug"], "label": f"Section {n}", "kind": f"{s['kind']} · about {s['minutes']} minutes", "summary": s["summary"], "description": s["description"]} for n, s in enumerate(S.SECTIONS, 1)]},
     }
@@ -267,6 +268,7 @@ def entry(pages):
 
 def main():
     S.states()
+    S.site(ROOT)
     for d in (WEB, PICS):
         d.mkdir(parents=True, exist_ok=True)
         for old in d.iterdir():

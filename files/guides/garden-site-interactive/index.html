@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="A friendly community garden, open to everyone on Saturdays.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Corner Garden</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<h1>Green Corner Garden</h1>
+<button type="button" id="menu-button" aria-expanded="false">Menu</button>
+<nav id="menu">
+  <a href="#what">What we do</a>
+  <a href="#photos">Photos</a>
+  <a href="#plants">Plants</a>
+  <a href="#visit">Visit us</a>
+  <a href="#book">Book</a>
+</nav>
+<img src="garden.jpg" alt="Raised beds full of plants, with a red shed behind them" width="400">
+<p>Welcome! We are neighbours who grow fruit and vegetables together.</p>
+<button type="button" id="more-button">Read more</button>
+<p id="more-text" hidden>We started in 2015 with one raised bed. Now we have twelve beds, a shed and a small pond.</p>
+<p><a href="#visit">Plan your visit</a></p>
+<h2 id="what">What we do</h2>
+<p>Every Saturday we dig, plant and share.</p>
+<div class="cards">
+  <div class="card">
+    <h3>Grow</h3>
+    <p>Plant seeds and watch them grow.</p>
+  </div>
+  <div class="card">
+    <h3>Share</h3>
+    <p>Take home fresh vegetables.</p>
+  </div>
+  <div class="card">
+    <h3>Learn</h3>
+    <p>Get tips from our gardeners.</p>
+  </div>
+</div>
+<p><a href="https://en.wikipedia.org/wiki/Community_garden">Read about community gardens</a></p>
+<h2 id="photos">Photos</h2>
+<div id="gallery">
+  <figure>
+    <img src="harvest.jpg" alt="A wooden basket of tomatoes, onions and other vegetables">
+    <figcaption>Our harvest in August</figcaption>
+  </figure>
+  <figure hidden>
+    <img src="strawberries.jpg" alt="A red strawberry and two green ones on a plant">
+    <figcaption>Strawberries in June</figcaption>
+  </figure>
+  <figure hidden>
+    <img src="sunflower.jpg" alt="A bee flying to an orange sunflower">
+    <figcaption>A visitor in July</figcaption>
+  </figure>
+</div>
+<div class="gallery-buttons">
+  <button type="button" id="previous">Previous</button>
+  <span id="photo-number" aria-live="polite">Photo 1 of 3</span>
+  <button type="button" id="next">Next</button>
+</div>
+<h2 id="plants">Plant finder</h2>
+<label for="search">Type the name of a plant</label>
+<input type="text" id="search">
+<p id="result" aria-live="polite"></p>
+<ul id="plant-list">
+  <li>Beans: bed 1</li>
+  <li>Carrots: bed 2</li>
+  <li>Courgettes: bed 3</li>
+  <li>Garlic: bed 2</li>
+  <li>Lettuce: bed 4</li>
+  <li>Onions: bed 2</li>
+  <li>Strawberries: bed 5</li>
+  <li>Tomatoes: bed 1</li>
+</ul>
+<h2 id="visit">Visit us</h2>
+<p>We are open on Saturdays from 9 am to 1 pm. Entry is free.</p>
+<p id="open-today"></p>
+<p id="countdown"></p>
+<p><a href="https://www.openstreetmap.org/">Find us on the map</a></p>
+<h2 id="book">Book a visit</h2>
+<form id="visit-form" novalidate>
+  <label for="visitor">Your name</label>
+  <input type="text" id="visitor" autocomplete="name">
+  <label for="people">How many people? (1 to 10)</label>
+  <input type="number" id="people">
+  <button>Check my booking</button>
+  <p id="form-message" role="status"></p>
+</form>
+<footer>&copy; <span id="year"></span> Green Corner Garden</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
