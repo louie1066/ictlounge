@@ -18,8 +18,10 @@ data: working well, needs changing :: Find what must change + what works well
 problems with current system :: limitations, bugs
 problem to solve :: calculate pay, invoices
 inputs, processing, outputs, requirements :: inputs, processing, outputs + tasks to handle
+user and information requirements :: User requirements: what users need it to do + Information requirements: what it must produce
 cost-benefit analysis :: Cost-benefit analysis: worth the money
 fact finding, four methods :: Fact finding + Questionnaires + Interviews + Observation + Existing documents
+when to use each method :: many users + few people, more detail + how it works in practice + use if forms, manuals exist
 questionnaires nature :: simple; tick, circle, shade
 questionnaire advantages :: quick, cheap; anonymous: honest + OMR
 questionnaire disadvantages :: often not returned + can't explain: wrong data + poor for detail
@@ -74,6 +76,7 @@ outputs tested :: correct, clear, complete
 % Lesson 5 Testing
 why test :: before real data is at risk, cheaper to fix + requirements met
 test strategy :: what is tested, in what order
+test designs :: how to test data and file structures + input and output formats, validation routines
 three levels :: unit testing + Function + integration testing
 module errors fixed by creator and retested :: programmer fixes, retests
 function examples :: calculation, search, sort

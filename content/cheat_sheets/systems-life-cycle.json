@@ -70,6 +70,8 @@
     "Establishing the problem to solve, e.g. calculate pay, produce invoices",
     "Identifying inputs, processing and outputs",
     "Identifying requirements: the tasks the system must handle",
+    "User requirements: what users need the new system to do",
+    "Information requirements: what information it must produce",
     "Cost-benefit analysis: is it financially worth building the system?"
    ]
   ],
@@ -77,7 +79,9 @@
    "Fact finding",
    [
     "Finding out information about a system",
-    "Four methods: questionnaires, interviews, observation, looking at existing documentation"
+    "Four methods: questionnaires, interviews, observation, looking at existing documentation",
+    "Questionnaires: many users; interviews: detailed information from a few people",
+    "Observation: see how the system works in practice; documents: forms, records and manuals exist"
    ]
   ],
   [
@@ -309,6 +313,15 @@
     "Module: each part tested on its own (unit testing)",
     "Function: each task, e.g. calculation, search, sort, gives the correct result",
     "Whole system: all parts working together (integration testing)"
+   ]
+  ],
+  [
+   "Test designs",
+   [
+    "Plan how to test each part of the system",
+    "Data structures and file structures: do they store data correctly?",
+    "Input formats and output formats: are they correct and complete?",
+    "Validation routines: is incorrect data rejected?"
    ]
   ],
   [
