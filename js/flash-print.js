@@ -125,7 +125,7 @@
   function sides(card, d) {
     if (d.layout === "cloze") { const c = make.cloze(card); return { front: c.front, back: c.back, labels: ["Fill in the blank", "Answer"] }; }
     const qa = d.layout === "qa" || card.kind === "qa";
-    return { front: make.strip(card.front), back: make.strip(card.back), labels: d.layout === "image" ? ["", ""] : qa ? ["Question", "Answer"] : ["Term", "Definition"] };
+    return { front: d.layout === "qa" ? make.ask(card) : make.strip(card.front), back: make.strip(card.back), labels: d.layout === "image" ? ["", ""] : qa ? ["Question", "Answer"] : ["Term", "Definition"] };
   }
   // d: the design. w, h: the card's size in points. Gives { w, h, fill, border, items, over } where over means that the words do not fit.
   function scene(card, side, d, w, h) {

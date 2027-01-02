@@ -1,7 +1,7 @@
 /* Flash Card Builder, part 2: turning study material into front and back pairs (tools/flash-cards.html). No page code here, so it can be
    tested on its own (scripts/test_flash_make.js).
    1. Small helpers   2. Pairs from one line   3. Cards from the blocks of a file (js/flash-read.js)   4. Cards from spreadsheet columns
-   5. Ready-made cards   6. Joining lists, without repeats   7. Fill in the blank
+   5. Ready-made cards   6. Joining lists, without repeats   7. Fill in the blank   8. A key word as a question
    Every word on a card comes from the material. A card is { front, back, kind } and kind is "term", "qa" or "concept". */
 (function () {
   "use strict";
@@ -158,6 +158,30 @@
     return { front: GAP + ": " + (/^[A-Z][a-z]/.test(back) ? back.charAt(0).toLowerCase() + back.slice(1) : back), back: front };
   }
 
-  const api = { fromBlocks: fromBlocks, fromLines: fromLines, fromColumns: fromColumns, columns: columns, fromUnit: fromUnit, choose: choose, plainText: plainText, cloze: cloze, strip: strip, key: key, tidy: tidy, words: words };
+  /* ---------- 8. A key word as a question ---------- */
+  // The Question and answer layout: "Linker" becomes "What is a linker?". "a" or "an" is only used with the nouns in COUNT, and no article with
+  // the endings in MASS. Every other word gets "What does “...” mean?", which is always correct. Questions and tasks stay as they are.
+  const ASKS = /^(what|who|whose|which|when|where|why|how|is|are|was|were|does|did|can|could|should|would|will)\s+\S/i, TASK = /^(name|list|give|state|explain|describe|define|complete|identify|compare|write|calculate|convert|true or false|fill in) .*\s/i;
+  const DOES = /^(accepts|adds|aligns|allows|applies|arranges|asks|blocks|boosts|brings|builds|calculates|captures|carries|centres|changes|checks|chooses|closes|combines|compares|connects|controls|converts|copies|counts|creates|cuts|deletes|detects|digitises|draws|fills|finds|fixes|gives|helps|hides|holds|identifies|inserts|joins|keeps|lets|limits|locks|makes|manages|measures|moves|opens|picks|plays|produces|protects|provides|puts|reads|receives|removes|repeats|replaces|returns|runs|saves|scans|searches|sends|shows|slants|sorts|splits|sprays|starts|stops|stores|switches|takes|tells|translates|turns|undoes|uses|warns|works out)\s(?!(that|which|who|from|of|for|and|or)\b)/i;
+  const COUNT = /(^|[\s-])(act|actuator|address|algorithm|animation|app|applet|application|attachment|average|barcode|base|battery|blog|board|border|bridge|browser|budget|bus|button|byte|cable|camera|card|category|cell|certificate|chart|check|cheque|circuit|clipboard|code editor|column|compiler|component|computer|condition|controller|converter|cursor|dashboard|database|device|diagram|digit|dimension|disc|disk|display|document|drive|driver|engine|error|extranet|field|file|filter|firewall|flowchart|folder|font|form|format|formula|forum|function|gate|graph|group|guide|handle|handout|histogram|hub|hyperlink|image|instruction|interface|interview|intranet|invoice|joystick|key|keyboard|keypad|programming language|laptop|layout|legend|length|library|line|link|linker|list|loop|machine|map|margin|median|menu|message|method|microphone|microprocessor|millimetre|model|module|monitor|motherboard|mouse|network|nozzle|number|object|operator|outlier|overhang|packet|page|paragraph|password|pen|phablet|phone|photo|picture|pixel|PivotTable|PivotChart|placeholder|player|plotter|poster|presentation|printer|process|processor|program|projector|protocol|prototype|QR code|query|questionnaire|range|rate|reader|record|reference|register|relationship|remote control|report|robot|router|routine|row|rule|scanner|scheme|screen|sensor|sentence|server|shape|shortcut|slicer|slide|smartphone|socket|speaker|spreadsheet|stick|storyboard|strategy|string|structure|style|subroutine|subtotal|switch|symbol|system|table|tablet|tag|template|terminal|test|theme|thumbnail|title|text box|token|tool|touchpad|trackpad|transition|translator|trendline|truth table|variable|vehicle|vessel|video call|virus|website|wheel|wiki|wildcard|window|workbook|worksheet|worm)$/i;
+  const MASS = /(ware|[a-z]{3,}ing|data|storage|memory|piracy|recognition|encryption|authentication|intelligence|reality|fraud|spam|ability|technology|netiquette|copyright|legislation|Bluetooth|Wi-Fi)$/i, NOT_MASS = /\b(ascending|descending|warning|heading|setting|string|drawing|building)$/i;
+  const NAMES = /^(Bluetooth|Excel|Word(?! process)|PowerPoint|Access|Windows|Linux|Python|Google|Microsoft|Apple|Android|Internet|English|Boolean|Ethernet|Gantt|Unicode|Cartesian|Caesar|Morse|Wi-Fi)\b/;
+  function ask(card) {
+    const front = tidy(strip(card.front)), back = tidy(strip(card.back)), plain = tidy(front.replace(/\s*\[[^\]]*\]/g, "")) || front, letters = front.replace(/[^\p{L}]/gu, "");   // [other names for the same word] are left out
+    if (!front || card.kind === "qa" || (/[?.:;]$/.test(front) && !/^#\S+$|\.\.\.$/.test(front)) || /_{2,}/.test(front) || TASK.test(front)) return front;
+    if (ASKS.test(front) && words(front) > 2 && !/^[A-Z]\S* [A-Z]/.test(front)) return front + "?";
+    if (!letters || /[^\p{Script=Latin}]/u.test(letters) || words(plain) > 10 || (words(back) > 5 && !/\b(an?|the|of|to|in|into|is|are|that|for|and|or|with|it|you|your|on|by|from|as|at|not|this|what|when|where|how)\b/i.test(back) && !DOES.test(back))) return front;   // sums, and words in other languages
+    const bare = plain.replace(/\s*\([^)]*\)/g, ""), named = bare.split(" ").slice(1).some((w) => /^[A-Z][a-z]/.test(w)), known = NAMES.test(plain);
+    const low = known || !/^[A-Z][a-z]+(?![\p{L}\p{N}])/u.test(plain) ? plain : plain.charAt(0).toLowerCase() + plain.slice(1), quoted = "\u201c" + plain + "\u201d";
+    const simple = !named && !/[^\p{L}\p{N}\s()'\u2019,.-]/u.test(plain) && !/^\W/.test(plain) && !/\s(of|in|on|to|for|from|by|and|or|as|if|without)\s/i.test(bare) && !/^(to|not|if|or|by|over|show|new|save|insert|find|go|add|print|select|delete|all)\s/i.test(bare);
+    const article = /^(?:[aeio]|u(?!ni[a-mo-z]|s[abe]|ti|rl|k\b)|[AEFHILMNORSX](?:[A-Z]|\d)|xD|hour|honest)/.test(low) && !/^(one|eu|RAM|ROM|LAN|MAN|SIM|RAID|MIDI)/.test(low) ? "an " : "a ";
+    const thing = !simple ? "" : COUNT.test(bare) && !/^to\s/i.test(back) ? article + low : MASS.test(bare) && !NOT_MASS.test(bare) ? low : "";
+    if (DOES.test(back)) return "What does " + (thing || quoted) + " do?";
+    if (thing) return "What is " + thing + "?";
+    if (simple && !known && /[a-z]s$/.test(bare) && !/(ss|us|is|ics|news|canvas|alias|lens|bias)$/i.test(bare) && !/^(an?|one|to|how|what|when|where)\s/i.test(back)) return "What are " + low + "?";
+    return "What does " + quoted + " mean?";
+  }
+
+  const api = { fromBlocks: fromBlocks, fromLines: fromLines, fromColumns: fromColumns, columns: columns, fromUnit: fromUnit, choose: choose, plainText: plainText, cloze: cloze, ask: ask, strip: strip, key: key, tidy: tidy, words: words };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else window.FlashMake = api;
 })();
