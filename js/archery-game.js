@@ -239,5 +239,24 @@
     turf: () => { note(38, 0, 0.14, "sine", 0.45, 28); noise(0, 0.12, 0.35, 600, 150); for (let i = 0; i < 5; i++) note(55, 0.05 + i * 0.045, 0.035, "triangle", 0.07 / (i + 1)); }
   }, {});
 
-  window.BoardKind = { id: "archery", name: "Archery Quiz", logo: "Archery <b>Quiz</b>", seat: "computelounge-archery", players: 4, plain: true, full: "All the players have already joined.", join: "/archery", engine: E, quiet: true, first: "Your first question is coming.", home: "./#classroom-and-revision-tools", play: play };
+  /* ---------- The underwater scene behind the name entry and the final results (css/archery.css shows it only there) ---------- */
+  const fish = (colour) => '<svg viewBox="0 0 60 32" aria-hidden="true"><path fill="' + colour + '" d="M2 5l14 9C22 5 34 2 44 6c7 2.600 12 7 14 10-2 3-7 7.400-14 10-10 4-22 1-28-8L2 27l4-11z"/><circle cx="47" cy="13" r="2.600" fill="#06263f"/></svg>';
+  const bed = () => {
+    let d = '<svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">';
+    [[40, 150, "#1f9d6b"], [95, 100, "#37b679"], [150, 125, "#177f5a"], [330, 70, "#1f9d6b"], [860, 80, "#37b679"], [1040, 140, "#1f9d6b"], [1100, 180, "#177f5a"], [1160, 110, "#37b679"]].forEach(([x, h, c]) => {
+      d += '<path class="bq-weed" fill="none" stroke="' + c + '" stroke-width="13" stroke-linecap="round" d="M' + x + " 220q-22 " + -h / 4 + " 0 " + -h / 2 + "t0 " + -h / 2 + '"/>';
+    });
+    [[235, "#ff6f8b"], [960, "#ff9f45"]].forEach(([x, c]) => { d += '<path fill="none" stroke="' + c + '" stroke-width="12" stroke-linecap="round" d="M' + x + " 215v-60m0 35l-28-26v-22m28 30l30-24v-28m-30 20v-24\"/>"; });
+    return d + '<path fill="#d8b878" d="M0 220v-34q150-26 300-6t300 4t300-8t300 10v34z"/><path fill="#c29d5c" d="M0 220v-14q200-18 420 0t420-4t360 2v16z"/></svg>';
+  };
+  const sea = (box) => {
+    const sea = document.createElement("div"); sea.className = "bq-sea"; sea.setAttribute("aria-hidden", "true");
+    const any = (a, b) => (a + Math.random() * (b - a)).toFixed(1);
+    sea.innerHTML = '<i class="bq-rays"></i>' + Array.from({ length: 22 }, () => '<i class="bq-bubble" style="left:' + any(1, 99) + "%;width:" + any(6, 22) + "px;animation-duration:" + any(7, 16) + "s;animation-delay:-" + any(0, 16) + 's"></i>').join("") +
+      [["#ffd84d", 18, 26, 0], ["#ff8a5b", 38, 34, 1], ["#6dffc4", 62, 30, 0], ["#ff86c8", 78, 42, 1]].map(([c, top, secs, back]) => '<span class="bq-fish' + (back ? " is-back" : "") + '" style="top:' + top + "%;animation-duration:" + secs + "s;animation-delay:-" + any(0, secs) + 's">' + fish(c) + "</span>").join("") + bed();
+    box.appendChild(sea);
+
+  };
+
+  window.BoardKind = { id: "archery", name: "Archery Quiz", logo: "Archery <b>Quiz</b>", seat: "computelounge-archery", players: 4, plain: true, full: "All the players have already joined.", join: "/archery", engine: E, quiet: true, first: "Your first question is coming.", home: "./#classroom-and-revision-tools", play: play, dress: sea };
 })();
