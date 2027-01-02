@@ -1,0 +1,56 @@
+{
+ "title": "Linux Advanced: Run It, Script It, Automate It",
+ "page_title": "Linux Advanced: Free Bash Scripting and Admin Course",
+ "intro": "Look after a whole Linux computer. Control programs and services, install software, work on another computer, and write Bash scripts that do whole jobs. You finish by building a station manager in a safe terminal on the page.",
+ "description": "Free advanced Linux course: processes, systemd services, apt, ssh, networks, Bash scripts and cron jobs, with a final project, all in your browser.",
+ "level": "Advanced",
+ "teaches": "Linux administration and Bash scripting (Ubuntu): processes, signals, systemd services and logs, apt, network tests, curl, ssh and rsync, variables, .bashrc, scripts with if, case, loops, functions and exit status, and cron",
+ "before": "Do <a href=\"../linux-course-2/index.html\">Linux Intermediate</a> first, or be confident with pipes, permissions and sudo. For ages 12 and up, and for adults.",
+ "device_note": "Best with a keyboard, on a computer or tablet. It works on a phone too.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea. Click <strong>Try it</strong> to run the examples yourself.",
+  "<strong>Type:</strong> each task gives you a practice computer with its own files. <strong>Submit</strong> checks your work and tells you what to fix.",
+  "<strong>One story:</strong> you are still Robin, the computer helper at Puffin Point, a made-up wildlife station. Now you keep its services running and build the tools for its daily jobs.",
+  "<strong>Safe:</strong> the practice computer lives only on this page. It copies the most useful parts of Ubuntu, a popular version of Linux, not everything.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the task. For more room, open the task in the <a href=\"../tools/linux-terminal.html\">Linux Terminal</a>.",
+  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Start again</strong> gives you a fresh practice computer.",
+  "<strong>Certificate:</strong> finish the last section of this course to claim it."
+ ],
+ "trademark": "Linux is a registered trademark of Linus Torvalds. Ubuntu is a registered trademark of Canonical Ltd. This course is not made or endorsed by either of them.",
+ "next_course": {
+  "href": "../python-course/index.html",
+  "label": "Next: Python Basic"
+ },
+ "sections": [
+  {
+   "number": 10,
+   "title": "Programs and Services",
+   "summary": "See what is running, stop what is stuck, and read a service's log.",
+   "picture": null
+  },
+  {
+   "number": 11,
+   "title": "Software and Networks",
+   "summary": "Install programs, test a connection, and work on another computer.",
+   "picture": null
+  },
+  {
+   "number": 12,
+   "title": "Make the Shell Yours",
+   "summary": "Use variables, short names of your own and the order Bash reads a line.",
+   "picture": null
+  },
+  {
+   "number": 13,
+   "title": "Shell Scripts",
+   "summary": "Write scripts that take input, decide, repeat and check for mistakes.",
+   "picture": null
+  },
+  {
+   "number": 14,
+   "title": "Automate, Challenge and Final Project",
+   "summary": "Let jobs run by themselves, then build the station manager.",
+   "picture": null
+  }
+ ]
+}

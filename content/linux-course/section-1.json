@@ -1,0 +1,1108 @@
+{
+ "lessons": [
+  {
+   "id": "talk-to-a-linux-computer",
+   "title": "Talk to a Linux Computer",
+   "summary": "Find out what Linux and a terminal are, and type your first command.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What is Linux?",
+     "html": "<p>A computer needs a main program that runs everything else. Windows is one. <strong>Linux</strong> is another, and it is free.</p><p>You use Linux every day, often without seeing it. It runs most web servers, all Android phones and the 500 fastest computers in the world.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Operating system",
+       "say": "The main program of a computer. It runs the other programs and looks after the files.",
+       "eg": "Linux, Windows, macOS"
+      },
+      {
+       "word": "Distribution",
+       "say": "A ready-to-use version of Linux, with programs included. Some people say distro.",
+       "eg": "Ubuntu, Fedora, Debian"
+      }
+     ],
+     "after": "<p>This course uses <strong>Ubuntu</strong>, one of the most popular distributions. Most commands are the same in the others.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "The window and the reader",
+     "html": "<p>You talk to Linux with words. You type a <strong>command</strong>, press Enter, and the answer comes back as text.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Command",
+       "say": "A word that tells the computer to do one job.",
+       "eg": "date"
+      },
+      {
+       "word": "Terminal",
+       "say": "The window where you type commands."
+      },
+      {
+       "word": "Shell",
+       "say": "The program inside the terminal that reads your line and starts the job.",
+       "eg": "Bash"
+      }
+     ],
+     "image": {
+      "src": "linux-course/terminal-shell-linux.svg",
+      "alt": "A terminal window sends the typed word date to the shell, called Bash. Bash asks Linux to do the job, and the answer, Mon Jun 14, comes back to the terminal.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the difference between a terminal and a shell?",
+     "options": [
+      "The terminal is the window, and the shell reads what you type",
+      "The terminal is the keyboard, and the shell is the screen",
+      "The terminal is for Windows, and the shell is for Linux",
+      "There is no difference: they are two names for one thing"
+     ],
+     "answer": 0,
+     "explain": "You look at the terminal. The shell, called Bash on Ubuntu, works inside it and reads each line.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Your job at Puffin Point",
+     "html": "<p>In this course you are <strong>Robin</strong>, the new helper at <strong>Puffin Point</strong>, a wildlife station by the sea. The station has cameras, bird counts and a Linux computer that nobody has tidied for a long time.</p><p>You will look after it with commands.</p><p><strong>It is safe to try things.</strong> The dark windows in these lessons are a <strong>practice computer</strong>. It lives only on this page. It cannot see or change anything on your own computer.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a Linux distribution, such as Ubuntu?",
+     "options": [
+      "A ready-to-use version of Linux",
+      "A file that you send to other people",
+      "A faster kind of computer",
+      "A program that only draws pictures"
+     ],
+     "answer": 0,
+     "explain": "Linux comes in many ready-to-use versions. Each one is called a distribution.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Your first command",
+     "html": "<p>The command <code>echo</code> says your words back to you, like an echo in the mountains.</p>",
+     "code": [
+      "echo Hello, Puffin Point!",
+      "echo I am the new helper"
+     ],
+     "after": "<ul><li>First comes the command: <code>echo</code>.</li><li>Then a space.</li><li>Then the words to show.</li></ul><p>Nothing happens until you press <strong>Enter</strong>.</p>",
+     "cheat": [
+      {
+       "code": "echo Hello",
+       "say": "Shows the word Hello"
+      },
+      {
+       "code": "Enter",
+       "say": "Sends your command"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this command show?",
+     "options": [
+      "Good morning",
+      "echo Good morning",
+      "echo",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "echo is the command, so it is not shown. You see the words that come after it.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "echo Good morning"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Clean the window",
+     "html": "<p>After many commands the window is full. The command <code>clear</code> makes it empty.</p>",
+     "code": [
+      "echo Hello",
+      "clear"
+     ],
+     "after": "<p>It only clears the text. It does not delete any files.</p>",
+     "cheat": [
+      {
+       "code": "clear",
+       "say": "Clears the window"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands. The first one shows a word, and the second one empties the window.",
+     "code": [
+      "[[echo]] Hello",
+      "[[clear]]"
+     ],
+     "extra": [
+      "hello",
+      "clean"
+     ],
+     "explain": "echo shows the words after it. clear empties the window."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: greet the station",
+     "html": "<ol><li>Show the words <strong>Hello Puffin Point</strong>.</li><li>Clear the window.</li><li>Show the words <strong>Hello again</strong>.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Shows Hello Puffin Point",
+       "fail": "Type echo, a space, and then Hello Puffin Point",
+       "text": "Hello Puffin Point"
+      },
+      {
+       "type": "typed",
+       "label": "Clears the window",
+       "fail": "Type the word clear and press Enter.",
+       "pattern": "^clear$"
+      },
+      {
+       "type": "output_has",
+       "label": "Shows Hello again",
+       "fail": "Use echo once more, with the words Hello again",
+       "text": "Hello again"
+      }
+     ],
+     "solution": [
+      "echo Hello Puffin Point",
+      "clear",
+      "echo Hello again"
+     ],
+     "hint": "Type the word echo first, then one space, then the words. Press Enter after each command."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now give a Linux computer an order with words. Next, you will find out what the parts of a command are called.</p>",
+     "remember": [
+      "The terminal is the window. The shell, Bash, reads what you type.",
+      "<code>echo</code> shows words, and <code>clear</code> empties the window.",
+      "The practice computer is safe. It never touches your own computer."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parts-of-a-command",
+   "title": "The Parts of a Command",
+   "summary": "Read the prompt, and learn what comes after the command: options and arguments.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The prompt is waiting for you",
+     "html": "<p>Look at the start of the line in the terminal. This text is the <strong>prompt</strong>. It means \"I am ready.\"</p><!--term-->",
+     "terms": [
+      {
+       "word": "Prompt",
+       "say": "The text that shows the shell is ready for a command.",
+       "eg": "robin@puffin:~$"
+      }
+     ],
+     "image": {
+      "src": "linux-course/prompt-parts.svg",
+      "alt": "The prompt robin@puffin:~$ in four parts: robin is who you are, puffin is which computer, the wavy line ~ is which folder, and $ means ready for a normal user.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>The sign <code>~</code> is a short name for your own home folder. You will meet it again in Section 2.</p><p>You do not type the prompt. You type after the <code>$</code>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the $ at the end of the prompt tell you?",
+     "options": [
+      "The shell is ready, and you are a normal user",
+      "The next command costs money",
+      "The last command had an error",
+      "The computer is locked"
+     ],
+     "answer": 0,
+     "explain": "$ is the sign for a normal user. Later you will see #, the sign for root, the user who may do anything.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Commands that tell you something",
+     "html": "<p>These commands change nothing. They only answer a question.</p>",
+     "code": [
+      "whoami",
+      "hostname",
+      "date"
+     ],
+     "after": "<ul><li><code>whoami</code> (who am I) shows the user who is signed in.</li><li><code>hostname</code> shows the name of the computer.</li><li><code>date</code> shows the date and the time.</li></ul><p>BST is British Summer Time, the time at Puffin Point.</p>",
+     "cheat": [
+      {
+       "code": "whoami",
+       "say": "Shows who is signed in"
+      },
+      {
+       "code": "hostname",
+       "say": "Shows the name of the computer"
+      },
+      {
+       "code": "date",
+       "say": "Shows the date and time"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Options and arguments",
+     "html": "<p>Many commands can do their job in more than one way. You choose the way with an <strong>option</strong>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Option",
+       "say": "A part that changes how a command works. It starts with a dash.",
+       "eg": "-u"
+      },
+      {
+       "word": "Argument",
+       "say": "What the command works with, such as a name or some words.",
+       "eg": "echo Hello"
+      }
+     ],
+     "image": {
+      "src": "linux-course/command-parts.svg",
+      "alt": "The command ls -l photos in three coloured parts: ls is the command, what to do. -l is the option, how to do it. photos is the argument, what to use.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>You will use <code>ls</code> in Section 2. Here, look only at the three parts.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Your first option",
+     "html": "<p>Scientists in many countries share the bird counts, so they all write the same world time. It is called <strong>UTC</strong>. The option <code>-u</code> asks <code>date</code> for it.</p>",
+     "code": [
+      "date",
+      "date -u"
+     ],
+     "after": "<p>In summer, the clock at Puffin Point is one hour ahead of UTC.</p>",
+     "cheat": [
+      {
+       "code": "date -u",
+       "say": "Shows the time in UTC, world time"
+      },
+      {
+       "code": "-",
+       "say": "Starts an option"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Look at this command: date -u. Which part is the option?",
+     "options": [
+      "-u",
+      "date",
+      "The space",
+      "There is no option"
+     ],
+     "answer": 0,
+     "explain": "date is the command. -u starts with a dash and changes how date works, so it is the option.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Small letters and spaces matter",
+     "html": "<p>In Linux, <code>Date</code> and <code>date</code> are two different words. Only one of them is a command.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: Date\"><code><span class=\"lx-prompt\">robin@puffin:~$ </span><b>Date</b>\nDate: command not found</code></pre><p>Spaces matter too. They separate the parts. <code>date -u</code> has two parts, but <code>date-u</code> is one strange word.</p>",
+     "after": "<p>One more surprise: many commands print <strong>nothing</strong> when they work. In Linux, no news is good news.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line shows the date?",
+     "options": [
+      "date",
+      "Date",
+      "DATE",
+      "da te"
+     ],
+     "answer": 0,
+     "explain": "Linux commands use small letters, and a command is one word.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the time in UTC, the user, and the name of the computer.",
+     "code": [
+      "date [[-u]]",
+      "[[whoami]]",
+      "[[hostname]]"
+     ],
+     "extra": [
+      "/u",
+      "Whoami"
+     ],
+     "explain": "An option starts with a dash, not with a slash. Commands use small letters."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fill in the station card",
+     "html": "<p>The station needs a card with facts about this computer. Find them with commands.</p><ol><li>Show who is signed in.</li><li>Show the name of the computer.</li><li>Show the time in UTC.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Shows who is signed in",
+       "fail": "Use the command whoami. It has no spaces.",
+       "pattern": "^whoami$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the name of the computer",
+       "fail": "Use the command hostname.",
+       "pattern": "^hostname$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the time in UTC",
+       "fail": "Type date, a space, and the option -u",
+       "pattern": "^date (-u|--utc|--universal)$"
+      }
+     ],
+     "solution": [
+      "whoami",
+      "hostname",
+      "date -u"
+     ],
+     "hint": "The first two commands are one word each. The third one needs an option."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Every command in this course has the same shape: the command first, then options and arguments.</p>",
+     "remember": [
+      "The prompt shows who you are, which computer this is and where you are.",
+      "An option starts with <code>-</code> and changes how the command works.",
+      "Capital letters matter: <code>date</code> works, <code>Date</code> does not."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask-for-help",
+   "title": "Ask for Help",
+   "summary": "Let the computer explain its own commands, and get out of a manual page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Nobody knows every option",
+     "html": "<p>People who use Linux every day still look things up. Add <code>--help</code> to a command, and it explains itself.</p>",
+     "code": [
+      "date --help"
+     ],
+     "after": "<p>Options can be short, like <code>-u</code>, or long, like <code>--utc</code>. Here both do the same. A long one starts with two dashes.</p><p>The practice computer gives short help. A real one gives you more.</p>",
+     "cheat": [
+      {
+       "code": "date --help",
+       "say": "Explains the command date"
+      },
+      {
+       "code": "--utc",
+       "say": "A long option has two dashes"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to read the first line",
+     "html": "<p>Help starts with a line like this:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Script\"><code>Usage: date [OPTION]... [+FORMAT]</code></pre><ul><li><strong>Square brackets</strong> mean \"you can leave this out\".</li><li><strong>Three dots</strong> mean \"you can use more than one\".</li><li><strong>CAPITALS</strong> stand for something that you choose.</li></ul><p>So you can type only <code>date</code>, or add one or more options. You never type the brackets or the dots.</p>",
+     "cheat": [
+      {
+       "code": "[OPTION]",
+       "say": "You can leave this part out"
+      },
+      {
+       "code": "...",
+       "say": "You can use more than one"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Help shows: Usage: date [OPTION]... What do the square brackets mean?",
+     "options": [
+      "You can leave this part out",
+      "You must type the brackets",
+      "This part is broken",
+      "This part only works for root"
+     ],
+     "answer": 0,
+     "explain": "Parts in square brackets are not needed. You never type the brackets.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "The manual",
+     "html": "<p>Most commands also have a page in the manual. The command <code>man</code> opens it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Space</td><td>Goes to the next page</td></tr><tr><td>/ and a word, then Enter</td><td>Finds the word</td></tr><tr><td>q</td><td>Leaves the manual</td></tr></tbody></table></div><p>The manual fills the whole terminal and waits. Remember the <strong>q</strong>. It stands for quit.</p>",
+     "code": [
+      "man date"
+     ],
+     "cheat": [
+      {
+       "code": "man date",
+       "say": "Opens the manual page of date"
+      },
+      {
+       "code": "q",
+       "say": "Leaves the manual"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You opened a manual page. How do you leave it?",
+     "options": [
+      "Press q",
+      "Press Enter",
+      "Type exit",
+      "Close the browser"
+     ],
+     "answer": 0,
+     "explain": "q stands for quit. It also closes other programs that show one page at a time.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Help for commands of the shell",
+     "html": "<p>Some commands are part of Bash itself. They often have no manual page of their own. Use <code>help</code> for those.</p>",
+     "code": [
+      "help",
+      "help echo"
+     ],
+     "after": "<p><code>help</code> alone lists the commands that belong to Bash. With a name after it, it explains that one.</p>",
+     "cheat": [
+      {
+       "code": "help",
+       "say": "Lists the commands that are part of Bash"
+      },
+      {
+       "code": "help echo",
+       "say": "Explains one of them"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to know every detail about the command date. Which one do you use?",
+     "options": [
+      "man date",
+      "help",
+      "date",
+      "echo date"
+     ],
+     "answer": 0,
+     "explain": "man opens the full manual page. date --help is quicker, but shorter. help is for commands that are part of Bash.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the manual page, the short help, and the help for a command of Bash.",
+     "code": [
+      "[[man]] date",
+      "date [[--help]]",
+      "[[help]] echo"
+     ],
+     "extra": [
+      "-help",
+      "manual"
+     ],
+     "explain": "man opens the manual. --help has two dashes. help explains the commands that are part of Bash."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find it yourself",
+     "html": "<p>Mei needs the time in UTC. Pretend that you forgot the option, and find it.</p><ol><li>Open the manual page of <code>date</code>. Press <strong>q</strong> to leave it.</li><li>Show the short help of <code>date</code>.</li><li>Use the option that you found to show the time in UTC.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Opens the manual of date",
+       "fail": "Type man, a space, and date.",
+       "pattern": "^man date$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the short help of date",
+       "fail": "Type date, a space, and --help",
+       "pattern": "^date --help$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the time in UTC",
+       "fail": "Look at the help again. Which option shows UTC? Use it after date.",
+       "pattern": "^date (-u|--utc|--universal)$"
+      }
+     ],
+     "solution": [
+      "man date",
+      "date --help",
+      "date -u"
+     ],
+     "hint": "The help has a line with the word UTC. The option is at the start of that line."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You do not need to learn options by heart. You only need to know where to look.</p>",
+     "remember": [
+      "<code>--help</code> gives short help. <code>man</code> opens the full manual page.",
+      "Press <code>q</code> to leave the manual.",
+      "Square brackets in the help mean that you can leave that part out."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "when-something-goes-wrong",
+   "title": "When Something Goes Wrong",
+   "summary": "Read error messages without fear, and fix a mistake with a few keys.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The most famous error message",
+     "html": "<p>Everybody makes typing mistakes. This is what happens:</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: hostnam\"><code><span class=\"lx-prompt\">robin@puffin:~$ </span><b>hostnam</b>\nhostnam: command not found</code></pre><p>Nothing is broken. Bash looked for a command with this name and did not find one.</p>",
+     "image": {
+      "src": "linux-course/read-an-error.svg",
+      "alt": "The error hostnam: command not found in two parts. Before the colon is the word with the problem. After it is what is wrong: there is no such command. So check the spelling of that word.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "command not found",
+       "say": "The first word is not a command. Check its spelling"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three questions to ask",
+     "html": "<p>When you see an error, ask yourself:</p><ol><li><strong>Who</strong> is speaking? It is the word before the first colon.</li><li><strong>What</strong> is the problem? Look at the last words.</li><li><strong>Which</strong> part of my line does it name?</li></ol><p>In our practice terminal, a yellow <strong>Hint</strong> box also helps you. A real terminal does not have this box, so read the message first.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You see: ehco: command not found. What does it mean?",
+     "options": [
+      "There is no command with the name ehco",
+      "The computer has no internet",
+      "The words after the command are wrong",
+      "You may not use this computer"
+     ],
+     "answer": 0,
+     "explain": "The word before the colon has the problem. It should be echo.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does Echo Hello give an error?",
+     "options": [
+      "The command starts with a capital letter",
+      "Hello starts with a capital letter",
+      "There are too few words",
+      "echo needs an option"
+     ],
+     "answer": 0,
+     "explain": "Echo and echo are different words in Linux. The command is echo. Words after it may have capitals.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Keys that save you time",
+     "html": "<p>Good users do not type everything twice.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Up arrow</td><td>Brings back the last command. Press it again to go further back.</td></tr><tr><td>Down arrow</td><td>Goes forward again.</td></tr><tr><td>Tab</td><td>Finishes a command or a name that you started.</td></tr><tr><td>Ctrl + C</td><td>Stops a command that is still working.</td></tr><tr><td>Ctrl + L</td><td>Clears the window, like <code>clear</code>.</td></tr></tbody></table></div><p>Ctrl + C means: hold the key Ctrl and press C. On a phone, use the small buttons under the window.</p>",
+     "cheat": [
+      {
+       "code": "Up arrow",
+       "say": "Brings back the last command"
+      },
+      {
+       "code": "Tab",
+       "say": "Finishes a name that you started"
+      },
+      {
+       "code": "Ctrl + C",
+       "say": "Stops a command that is still working"
+      },
+      {
+       "code": "Ctrl + L",
+       "say": "Clears the window"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Help, the prompt is gone!",
+     "html": "<p>Look at this. The line has an opening quote, but no closing one. Bash waits for the rest and shows only <code>&gt;</code>.</p><pre class=\"cmd-shot lx-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Terminal: echo &quot;Hello; ^C\"><code><span class=\"lx-prompt\">robin@puffin:~$ </span><b>echo \"Hello</b>\n<span class=\"lx-prompt\">&gt; </span><b>^C</b></code></pre><p>Press <strong>Ctrl + C</strong>. Bash forgets the line, and your prompt comes back.</p>",
+     "cheat": [
+      {
+       "code": ">",
+       "say": "Bash waits for the rest of your line. Ctrl + C gets you out"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A command does not stop, and you want your prompt back. Which keys do you press?",
+     "options": [
+      "Ctrl + C",
+      "Ctrl + L",
+      "The up arrow",
+      "Tab"
+     ],
+     "answer": 0,
+     "explain": "Ctrl + C stops the command that is running. Ctrl + L only clears the window.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What did I type?",
+     "html": "<p>Bash remembers your commands. <code>history</code> shows them as a list with numbers.</p>",
+     "code": [
+      "whoami",
+      "hostname",
+      "history"
+     ],
+     "after": "<p>Never type a password as part of a command. It would be in this list, and other people could read it.</p>",
+     "cheat": [
+      {
+       "code": "history",
+       "say": "Lists the commands that you typed"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the list of old commands, and the name of the computer.",
+     "code": [
+      "[[history]]",
+      "[[hostname]]"
+     ],
+     "extra": [
+      "hostnam",
+      "History"
+     ],
+     "explain": "history lists your commands. hostname has an e at the end, and both use small letters."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a bad note",
+     "html": "<p>The last helper left a note with two commands:</p><ul><li><code>Whoami</code></li><li><code>hostnam</code></li></ul><ol><li>Type both commands <strong>as they are</strong>, and read the errors.</li><li>Type them again, without the mistakes. The up arrow saves you work.</li><li>List everything that you typed.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Tries the first bad command",
+       "fail": "Type Whoami with a capital letter first, to see the error.",
+       "pattern": "^Whoami$",
+       "any": true
+      },
+      {
+       "type": "typed",
+       "label": "Tries the second bad command",
+       "fail": "Type hostnam without the last letter first, to see the error.",
+       "pattern": "^hostnam$",
+       "any": true
+      },
+      {
+       "type": "typed",
+       "label": "Shows the user",
+       "fail": "Commands have small letters: whoami",
+       "pattern": "^whoami$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the name of the computer",
+       "fail": "The word is hostname, with an e at the end.",
+       "pattern": "^hostname$"
+      },
+      {
+       "type": "typed",
+       "label": "Lists the commands",
+       "fail": "Use the command history.",
+       "pattern": "^history$"
+      }
+     ],
+     "solution": [
+      "Whoami",
+      "hostnam",
+      "whoami",
+      "hostname",
+      "history"
+     ],
+     "hint": "One word has a capital letter that should be small. The other one has lost its last letter.",
+     "error_ok": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Errors are messages, not punishments. Read them, fix one thing and try again.</p>",
+     "remember": [
+      "\"Command not found\" means that the first word is not a command. Check its spelling.",
+      "Press the up arrow to bring back a command and fix it.",
+      "Ctrl + C stops a command and gives you the prompt back."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linux-on-your-own-computer",
+   "title": "Linux on Your Own Computer",
+   "summary": "Choose a safe way to get a real Linux terminal, and learn the rules that protect you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four safe ways",
+     "html": "<p>You can do this whole course on this page. If you also want a real terminal, these ways keep your own system and files as they are.</p>",
+     "image": {
+      "src": "linux-course/ways-to-get-linux.svg",
+      "alt": "Four ways to get Linux. Windows: WSL, Linux inside Windows. Mac: its Terminal is very similar. Virtual machine: a pretend computer in a window. Live USB: starts from a stick and changes nothing.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li><strong>Windows:</strong> WSL (Windows Subsystem for Linux) runs Ubuntu inside Windows. It comes from Microsoft and is free.</li><li><strong>Mac:</strong> open the app Terminal. Its shell is called zsh. Most commands in this course work, but some options differ.</li><li><strong>Virtual machine:</strong> a program such as VirtualBox acts like a second computer in a window.</li><li><strong>Live USB:</strong> Ubuntu starts from a USB stick. Choose <strong>Try</strong>, not Install.</li></ul><p>On a computer with Ubuntu, the keys <strong>Ctrl + Alt + T</strong> open a terminal.</p>",
+     "cheat": [
+      {
+       "code": "Ctrl + Alt + T",
+       "say": "Opens a terminal on Ubuntu"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is WSL for?",
+     "options": [
+      "To run Linux inside Windows",
+      "To make Windows faster",
+      "To delete Windows",
+      "To send files to a Mac"
+     ],
+     "answer": 0,
+     "explain": "WSL stands for Windows Subsystem for Linux. Windows stays as it is, and Ubuntu runs inside it.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Installing is a big step",
+     "html": "<p>You can also install Linux as the main system of a computer. Think twice first.</p><div class=\"lx-danger\" role=\"note\"><strong>⚠ Installing can erase everything</strong><p>If you install Linux in place of Windows, <strong>all files on that drive are deleted</strong>. Make a backup on another drive first, and ask the owner of the computer.</p></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which way is safest for a beginner who has one Windows computer with all the family photos on it?",
+     "options": [
+      "Use WSL",
+      "Install Linux over Windows",
+      "Delete Windows first",
+      "Buy a faster drive"
+     ],
+     "answer": 0,
+     "explain": "WSL leaves Windows and all files in place. Installing over Windows deletes what is on the drive.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Which system is this?",
+     "html": "<p>The command <code>uname</code> tells you which system runs the computer. With <code>-r</code> it shows the version of the <strong>kernel</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Kernel",
+       "say": "The heart of Linux. It lets programs use the processor, the memory and the drives."
+      }
+     ],
+     "code": [
+      "uname",
+      "uname -r"
+     ],
+     "after": "<p>On a Mac, <code>uname</code> says Darwin. Your version number can be different from the one here.</p>",
+     "cheat": [
+      {
+       "code": "uname",
+       "say": "Shows the name of the system"
+      },
+      {
+       "code": "uname -r",
+       "say": "Shows the version of the kernel"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the kernel?",
+     "options": [
+      "The heart of Linux, which lets programs use the hardware",
+      "The window where you type",
+      "The first file in your home folder",
+      "A list of old commands"
+     ],
+     "answer": 0,
+     "explain": "The kernel is the part of Linux that works with the hardware: the processor, the memory and the drives.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Close the terminal",
+     "html": "<p>When you finish, type <code>exit</code>. The shell stops, and the window closes.</p>",
+     "code": [
+      "exit"
+     ],
+     "after": "<p>In the practice terminal a new one opens at once, so you can go on.</p>",
+     "cheat": [
+      {
+       "code": "exit",
+       "say": "Closes the terminal"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two rules for real life",
+     "html": "<div class=\"lx-danger\" role=\"note\"><strong>⚠ Never paste a command that you do not understand</strong><p>One line can delete all your files or give a stranger control of your computer. Look up each part first with <code>man</code> or <code>--help</code>.</p><p>Some fake web pages say \"Prove that you are human: paste this\". It is a trick. Close the page.</p></div><p><strong>Only work on computers that are yours,</strong> or when the owner says yes. At school, ask your teacher.</p>"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the version of the kernel, and the end of your work.",
+     "code": [
+      "uname [[-r]]",
+      "[[exit]]"
+     ],
+     "extra": [
+      "/r",
+      "end"
+     ],
+     "explain": "-r is the option for the version, called the release. exit closes the terminal."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: check the system, then leave",
+     "html": "<ol><li>Show the name of the system.</li><li>Show the version of the kernel.</li><li>Close the terminal.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Shows the name of the system",
+       "fail": "Use the command uname.",
+       "pattern": "^uname( -s)?$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the version of the kernel",
+       "fail": "Type uname, a space, and -r",
+       "pattern": "^uname (-r|--kernel-release)$"
+      },
+      {
+       "type": "typed",
+       "label": "Closes the terminal",
+       "fail": "Use the command exit.",
+       "pattern": "^exit$"
+      }
+     ],
+     "solution": [
+      "uname",
+      "uname -r",
+      "exit"
+     ],
+     "hint": "The same command does the first two jobs. The second time, it needs an option."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know how to get a real terminal, and how to stay safe in it.</p>",
+     "remember": [
+      "WSL, a virtual machine or a live USB leave your own system as it is.",
+      "Installing Linux over Windows deletes the files on that drive.",
+      "Never paste a command that you do not understand."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-1-quiz-and-project",
+   "title": "Section 1 Quiz and Project",
+   "summary": "Check what you know, then do your first job at Puffin Point.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 1 in one picture",
+     "html": "<p>Here is the shape of every command once more:</p>",
+     "image": {
+      "src": "linux-course/command-parts.svg",
+      "alt": "The command ls -l photos in three coloured parts: command, option and argument.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>The help tells you which options there are. The prompt tells you who and where you are. Now show what you know.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of a command starts with a dash?",
+     "options": [
+      "The option",
+      "The argument",
+      "The prompt",
+      "The command"
+     ],
+     "answer": 0,
+     "explain": "An option, such as -u, starts with a dash. It changes how the command works.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is Bash?",
+     "options": [
+      "The shell, which reads the lines that you type",
+      "A distribution of Linux",
+      "The name of the computer",
+      "A key on the keyboard"
+     ],
+     "answer": 0,
+     "explain": "Bash is the shell on Ubuntu. Ubuntu is the distribution.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You want short help for the command uname. What do you type?",
+     "options": [
+      "uname --help",
+      "uname help",
+      "help --uname",
+      "Help uname"
+     ],
+     "answer": 0,
+     "explain": "Add --help after the command. It starts with two dashes.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You see: dat: command not found. What do you do?",
+     "options": [
+      "Check the spelling: it should be date",
+      "Restart the computer",
+      "Type it again in capitals",
+      "Wait until it works"
+     ],
+     "answer": 0,
+     "explain": "The word before the colon has the mistake. The up arrow brings it back, so you can add the missing letter.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The terminal shows only the sign > and waits. How do you get out?",
+     "options": [
+      "Press Ctrl + C",
+      "Press q",
+      "Type clear",
+      "Type man"
+     ],
+     "answer": 0,
+     "explain": "A quote is still open, and Bash waits for the rest. Ctrl + C forgets the line. q is for the manual.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A website tells you to copy a long command and paste it into your terminal. You do not know what it does. What is best?",
+     "options": [
+      "Do not run it, and look up what each part does",
+      "Run it, because websites are checked",
+      "Run it twice to be sure",
+      "Run it on a computer at school"
+     ],
+     "answer": 0,
+     "explain": "One line can do great damage. Only run what you understand.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: short help, and the time in UTC.",
+     "code": [
+      "date [[--help]]",
+      "date [[-u]]"
+     ],
+     "extra": [
+      "-help",
+      "help"
+     ],
+     "explain": "A long option has two dashes, and a short one has one."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands: the manual, and the list of old commands.",
+     "code": [
+      "[[man]] uname",
+      "[[history]]"
+     ],
+     "extra": [
+      "help",
+      "clear"
+     ],
+     "explain": "man opens a manual page. history lists what you typed."
+    },
+    {
+     "type": "code",
+     "title": "Project: first day",
+     "html": "<p>It is your first morning at Puffin Point. Mei, who runs the station, asks you to check the computer:</p><ol><li>Show the words <strong>First day</strong>.</li><li>Show who is signed in.</li><li>Show the name of the computer.</li><li>Show the time in UTC.</li><li>List the commands that you typed.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Shows First day",
+       "fail": "Use echo with the words First day",
+       "text": "First day"
+      },
+      {
+       "type": "typed",
+       "label": "Shows who is signed in",
+       "fail": "Use whoami.",
+       "pattern": "^whoami$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the name of the computer",
+       "fail": "Use hostname.",
+       "pattern": "^hostname$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the time in UTC",
+       "fail": "Use date with the option -u",
+       "pattern": "^date (-u|--utc|--universal)$"
+      },
+      {
+       "type": "typed",
+       "label": "Lists the commands",
+       "fail": "Use history.",
+       "pattern": "^history$"
+      }
+     ],
+     "solution": [
+      "echo First day",
+      "whoami",
+      "hostname",
+      "date -u",
+      "history"
+     ],
+     "hint": "You know all five commands: echo, whoami, hostname, date and history. One of them needs an option.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done, Robin",
+     "html": "<p>The computer works, and you can talk to it. But what is on it? In Section 2 you will look around: where you are, which folders there are, and how to move between them.</p>"
+    }
+   ]
+  }
+ ]
+}
