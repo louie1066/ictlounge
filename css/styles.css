@@ -5459,6 +5459,60 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
   .py-workspace { grid-template-columns: minmax(0, var(--ce-colA, 1.15fr)) minmax(0, var(--ce-colB, 1fr)); }   /* js/python-editor.js sets --ce-colA, --ce-colB and --ce-split when the bar is dragged; the bar itself is the .ce-split rule above */
   .py-console { height: calc(var(--ce-h) + 2px); }
 }
+/* C++ Editor (content/tools/cpp-editor.html, js/cpp-editor.js): the Python Editor rules above, plus these parts.
+   The only movement is the small turning ring while compiling, which stays still with prefers-reduced-motion. */
+.cpp { --cpp-errout: #fdba74; --cpp-tip-line: #60a5fa; }
+:root[data-theme="light"] .cpp { --cpp-errout: #9a3412; --cpp-tip-line: #1d4ed8; }
+.cpp-old { margin: 0 0 12px; padding: 10px 14px; background: var(--py-help-bg); border-left: 5px solid var(--py-help-line); border-radius: 0 6px 6px 0; }
+.cpp-old[hidden] { display: none; }
+.cpp-load { display: flex; flex-direction: column; justify-content: center; gap: 2px; flex: 0 1 30rem; min-width: 14rem; min-height: 44px; font-size: 0.85rem; line-height: 1.3; color: var(--text-muted); }
+.cpp-load[hidden] { display: none; }
+.cpp-load.is-done { visibility: hidden; }   /* keeps its room, so nothing jumps when it finishes */
+.cpp-load.is-failed .cpp-load-bar { display: none; }
+.cpp-load-bar { width: 100%; height: 6px; accent-color: #16a34a; }
+.cpp-err { color: var(--cpp-errout); }
+.cpp-note { display: block; color: var(--ce-com); }
+.cpp-spin { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.5em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; vertical-align: -0.05em; }
+@media (prefers-reduced-motion: no-preference) { .cpp-spin { animation: cpp-turn 0.9s linear infinite; } }
+@keyframes cpp-turn { to { transform: rotate(360deg); } }
+.cpp-fullmsg { margin: 0 0 10px; }
+.cpp-fullmsg[hidden] { display: none; }
+.cpp-fullmsg summary, .cpp-files summary { min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; }
+.cpp-fullmsg summary::before, .cpp-files summary::before { content: "\25B8"; }
+.cpp-fullmsg[open] > summary::before, .cpp-files[open] > summary::before { content: "\25BE"; }
+.cpp-fullmsg pre, .cpp-fileview { max-height: 12rem; margin: 0; padding: 8px 10px; overflow: auto; font-size: 0.85rem; line-height: 1.45; color: var(--ce-text); background: var(--ce-bg); border: 2px solid var(--border); border-radius: 6px; }
+.cpp-tips { margin: 12px 0 0; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--cpp-tip-line); border-radius: 0 6px 6px 0; }
+.cpp-tips[hidden] { display: none; }
+.cpp .cpp-tips ul, .cpp .cpp-files ul { list-style: none; margin: 0; padding: 0; }
+.cpp .cpp-tips li, .cpp .cpp-files li { list-style: none; }
+.cpp .cpp-tips li::marker, .cpp .cpp-files li::marker { content: none; }
+.cpp .cpp-tips li + li { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.cpp-tips p { margin: 0 0 8px; }
+.cpp-tips code { overflow-wrap: anywhere; }
+.cpp-files { margin: 12px 0 0; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.cpp-files[open] { padding-bottom: 12px; }
+.cpp-files-note { margin: 0 0 8px; font-size: 0.9rem; color: var(--text-muted); }
+.cpp .cpp-files li { margin: 0 0 8px; padding: 0 0 8px; border-bottom: 1px solid var(--border); }
+.cpp-filerow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.cpp-filename { font-weight: 700; overflow-wrap: anywhere; }
+.cpp-filesize { margin-right: auto; font-size: 0.9rem; color: var(--text-muted); }
+.cpp-filerow .quiz-button { font-size: 0.9rem; }
+.cpp-fileview { margin-top: 6px; white-space: pre; }
+.cpp-fileview[hidden] { display: none; }
+@media (max-width: 1023.98px) {
+  .py.cpp .cpp-old { order: 0; }
+  .cpp-load { flex: 1 1 100%; min-height: 2.75rem; margin: -6px 0 -4px; }
+  .py.cpp .cpp-tips { order: 9; }
+  .py.cpp .cpp-files { order: 10; flex-shrink: 0; }
+}
+
+/* C++ lessons (js/cpp-course.js): the Python lesson editor (.pc-*) with the C++ parts above. */
+.pc-editor.cpp > .cpp-load { min-height: 0; margin: 0 0 8px; }
+.pc-editor.cpp > .pc-reset-row { flex-wrap: wrap; gap: 0 16px; }
+.cpp-toollink { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; }
+.pc-editor.cpp .pc-vfile > .pc-files-head .pc-file-label { min-width: 0; overflow-wrap: anywhere; }
+.pc-editor.cpp .cpp-files-note { margin: 4px 0 0; }
+
 /* Full screen: the editor covers the whole window. The page behind it does not scroll. */
 html.py-full-open, html.py-full-open body { overflow: hidden; }
 html.py-full-open, html.ce-full-open { scrollbar-gutter: auto; }   /* the page behind is hidden, so no dark strip is left where its scroll bar was */
@@ -6873,6 +6927,7 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
   .py.pc-editor > .pc-toolbar-spacer { order: 3; }   /* holds the bar's place while it floats above the keyboard */
   .py.pc-editor > .pc-reset-row { order: 4; }
   .py.pc-editor > .pc-status { order: 5; }
+  .py.pc-editor > .cpp-load { order: 5; }   /* C++ lessons: the download bar, under the status line */
   .py.pc-editor > .pc-outputs { order: 6; }
   .py.pc-editor > .pc-files { order: 6; }   /* virtual files: after the output */
   .py.pc-editor > .pc-result { order: 7; }
@@ -7629,28 +7684,28 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
   --btn-next-bg: #fda35a; --btn-next-hover: #fdba74; --btn-next-text: #1c0a00; --btn-next-glow: rgba(253, 163, 90, 0.5);
   --btn-extra-border: #94a3b8; --btn-focus: #f1f5f9;
 }
-:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) .quiz-button {
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-cppeditor], [data-mdeditor]) .quiz-button {
   background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); text-decoration: none;
 }
-:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) .quiz-button:hover:not(:disabled) {
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-cppeditor], [data-mdeditor]) .quiz-button:hover:not(:disabled) {
   background: var(--btn-main-hover); border-color: var(--btn-main-hover); color: var(--btn-main-text);
 }
-:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) .quiz-button:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
-:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) :is(.quiz-button.pdf-secondary, .pc-progress-tools .quiz-button) {
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-cppeditor], [data-mdeditor]) .quiz-button:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-cppeditor], [data-mdeditor]) :is(.quiz-button.pdf-secondary, .pc-progress-tools .quiz-button) {
   background: var(--surface); border-color: var(--btn-extra-border); color: var(--text); box-shadow: none;
 }
-:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) :is(.quiz-button.pdf-secondary, .pc-progress-tools .quiz-button):hover:not(:disabled) {
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-cppeditor], [data-mdeditor]) :is(.quiz-button.pdf-secondary, .pc-progress-tools .quiz-button):hover:not(:disabled) {
   background: var(--current-row); border-color: var(--text); color: var(--text);
 }
-:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) :is(.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled), .pc-notes .quiz-button[data-runfirst], .quiz-button.ce-run[data-runfirst], .quiz-button.py-run[data-runfirst]) {
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-cppeditor], [data-mdeditor]) :is(.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled), .pc-notes .quiz-button[data-runfirst], .quiz-button.ce-run[data-runfirst], .quiz-button.py-run[data-runfirst]) {
   background: var(--btn-next-bg); border-color: var(--btn-next-bg); color: var(--btn-next-text);
   box-shadow: 0 0 0 4px var(--btn-next-glow);
 }
-:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) :is(.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled), .pc-notes .quiz-button[data-runfirst], .quiz-button.ce-run[data-runfirst], .quiz-button.py-run[data-runfirst]):hover {
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-cppeditor], [data-mdeditor]) :is(.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled), .pc-notes .quiz-button[data-runfirst], .quiz-button.ce-run[data-runfirst], .quiz-button.py-run[data-runfirst]):hover {
   background: var(--btn-next-hover); border-color: var(--btn-next-hover); color: var(--btn-next-text);
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-mdeditor]) :is(.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled), .pc-notes .quiz-button[data-runfirst], .quiz-button.ce-run[data-runfirst], .quiz-button.py-run[data-runfirst]) {
+  :is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor], [data-pyeditor], [data-cppeditor], [data-mdeditor]) :is(.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled), .pc-notes .quiz-button[data-runfirst], .quiz-button.ce-run[data-runfirst], .quiz-button.py-run[data-runfirst]) {
     animation: btn-next-glow 1.8s ease-in-out infinite;
   }
 }

@@ -10,14 +10,16 @@
    CppRun.supported()                      true or false
    CppRun.load(onState)                    onState({ state: "download" | "starting" | "ready", loaded, total })
    CppRun.compile(code)                    -> { ok, module, messages, log, ms }
-   CppRun.run(module, options)             -> { end: "done" | "crash" | "stopped" | "time", code, crash, files, ms, out }
-       options: inputs: [...]   lines that are already typed (Submit). Without ask, the input ends after them
+   CppRun.run(module, options)             -> { end: "done" | "crash" | "stopped" | "time" | "input", code, crash, files, ms, out }
+       options: inputs: [...]   lines that are already typed. Without ask, the input ends after them
+                echo: function (text)   Submit: gets each typed line as the program reads it. A program that wants more lines than inputs has
+                                        is stopped, with end "input"
                 ask: function (answer) { ... answer("text") }   called when the program waits for a line
                 write: function (text, isError), files: { name: text }, limit: milliseconds of running (waiting for the learner does not count)
    CppRun.stop() */
 (function (G) {
   "use strict";
-  var BASE = document.currentScript.src.replace(/[^\/]*$/, ""), V = "?v=1";   // raise V when a worker changes
+  var BASE = document.currentScript.src.replace(/[^\/]*$/, ""), V = "?v=2";   // raise V when a worker changes
 
   /* ---------- 1. Can this browser do it? ---------- */
   // A tiny program with the newest part that we need (try_table, for exceptions): Chrome and Edge 137, Firefox 131, Safari 18.4
@@ -128,8 +130,9 @@
           var m = e.data;
           if (over) { return; }
           if (m.type === "out") {
-            m.parts.forEach(function (p) { out += p[1]; if (o.write) { o.write(p[1], p[0] === 2); } });
+            m.parts.forEach(function (p) { if (!p[0]) { o.echo(p[1]); return; } out += p[1]; if (o.write) { o.write(p[1], p[0] === 2); } });
           } else if (m.type === "need") {
+            if (!o.ask) { finish("input"); return; }
             clearTimeout(timer);
             used += performance.now() - began;
             sent = m.sent;
@@ -138,7 +141,7 @@
         };
         began = performance.now();
         if (o.limit) { timer = setTimeout(function () { finish("time"); }, Math.max(1000, o.limit - used)); }
-        w.postMessage({ module: module, inputs: inputs, files: o.files || {}, seed: seed, start: start, skip: sent, waits: !!o.ask });
+        w.postMessage({ module: module, inputs: inputs, files: o.files || {}, seed: seed, start: start, skip: sent, waits: !!(o.ask || o.echo), echo: !!o.echo });
       }
       go();
     });

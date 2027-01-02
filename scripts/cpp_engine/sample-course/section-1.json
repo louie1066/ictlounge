@@ -1,0 +1,295 @@
+{
+ "lessons": [
+  {
+   "id": "sample-lesson",
+   "title": "Scores and Files",
+   "summary": "Ask for a number, make a decision, and read a file. This lesson tests every step type of the C++ courses.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask for a number",
+     "html": "<p>A program can ask a question and store the answer. <code>std::cin</code> reads what the user types.</p><!--term-->",
+     "terms": [
+      {
+       "word": "std::cin",
+       "say": "Reads what the user types and stores it in a variable.",
+       "eg": "std::cin >> age;",
+       "mark": "std::cin"
+      }
+     ],
+     "code": [
+      "#include <iostream>",
+      "",
+      "int main() {",
+      "  int age = 0;",
+      "  std::cout << \"How old are you? \";",
+      "  std::cin >> age;",
+      "  std::cout << \"Next year: \"",
+      "            << age + 1 << \"\\n\";",
+      "}"
+     ],
+     "after": "<p><code>int age = 0;</code> makes a whole number variable.</p>",
+     "remember": [
+      "<code>std::cin >></code> reads from the keyboard."
+     ],
+     "cheat": [
+      {
+       "code": "std::cin >> age;",
+       "say": "Read a number into age"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict, then run",
+     "ask": "What does this program show?",
+     "predict": true,
+     "code": [
+      "#include <iostream>",
+      "",
+      "int main() {",
+      "  std::cout << 17 / 5 << \"\\n\";",
+      "}"
+     ],
+     "options": [
+      "3",
+      "3.4",
+      "4",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "Both numbers are whole, so the answer is whole too. The .4 is lost."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the gaps",
+     "ask": "Show the first score in the list.",
+     "code": [
+      "#include <iostream>",
+      "#include <vector>",
+      "",
+      "int main() {",
+      "  std::vector<int> scores = {7, 9};",
+      "  std::cout [[<<]] scores[[[0]]];",
+      "}"
+     ],
+     "extra": [
+      ">>",
+      "1"
+     ],
+     "explain": "The first item has the index 0."
+    },
+    {
+     "type": "trace",
+     "title": "Trace the loop",
+     "ask": "Fill in the value of total after each round.",
+     "code": [
+      "int total = 0;",
+      "for (int i = 1; i <= 3; i++) {",
+      "  total += i;",
+      "}"
+     ],
+     "columns": [
+      "i",
+      "total"
+     ],
+     "rows": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "2",
+       "3"
+      ],
+      [
+       "3",
+       "6"
+      ]
+     ],
+     "given": 1,
+     "explain": "The loop adds 1, then 2, then 3."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: next year",
+     "html": "<p>Finish the program so that it shows the age next year.</p>",
+     "starter": [
+      "#include <iostream>",
+      "",
+      "int main() {",
+      "  int age = 0;",
+      "  std::cout << \"Age: \";",
+      "  std::cin >> age;",
+      "  // Show the age next year here",
+      "}"
+     ],
+     "inputs": [
+      12
+     ],
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Next year: 13",
+       "label": "Shows the age next year",
+       "fail": "The program should show Next year: and then the age plus 1."
+      },
+      {
+       "type": "code_has",
+       "pattern": "age\\s*\\+\\s*1",
+       "label": "Adds 1 to age",
+       "fail": "Work out age + 1 in your code."
+      }
+     ],
+     "hint": "Use std::cout and age + 1.",
+     "solution": [
+      "#include <iostream>",
+      "",
+      "int main() {",
+      "  int age = 0;",
+      "  std::cout << \"Age: \";",
+      "  std::cin >> age;",
+      "  std::cout << \"Next year: \"",
+      "            << age + 1 << \"\\n\";",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: pass or fail",
+     "html": "<p>A mark of 50 or more is a pass. This program has a bug. Find it and fix it.</p>",
+     "starter": [
+      "#include <iostream>",
+      "",
+      "int main() {",
+      "  int mark = 0;",
+      "  std::cout << \"Mark: \";",
+      "  std::cin >> mark;",
+      "  if (mark > 50) {",
+      "    std::cout << \"Pass\\n\";",
+      "  } else {",
+      "    std::cout << \"Fail\\n\";",
+      "  }",
+      "}"
+     ],
+     "checks": [
+      {
+       "type": "code_lacks",
+       "pattern": "using\\s+namespace",
+       "label": "Writes std:: in full",
+       "fail": "Take out using namespace std; and write std:: in full."
+      }
+     ],
+     "tests": [
+      {
+       "name": "A good mark",
+       "kind": "normal",
+       "inputs": [
+        72
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Pass",
+         "label": "Shows Pass",
+         "fail": "The program should show Pass."
+        }
+       ]
+      },
+      {
+       "name": "A low mark",
+       "kind": "normal",
+       "inputs": [
+        20
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Fail",
+         "label": "Shows Fail",
+         "fail": "The program should show Fail."
+        }
+       ]
+      },
+      {
+       "name": "Exactly 50",
+       "kind": "boundary",
+       "inputs": [
+        50
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Pass",
+         "label": "Shows Pass",
+         "fail": "50 is a pass."
+        }
+       ]
+      }
+     ],
+     "hint": "What should happen when the mark is exactly 50?",
+     "solution": [
+      "#include <iostream>",
+      "",
+      "int main() {",
+      "  int mark = 0;",
+      "  std::cout << \"Mark: \";",
+      "  std::cin >> mark;",
+      "  if (mark >= 50) {",
+      "    std::cout << \"Pass\\n\";",
+      "  } else {",
+      "    std::cout << \"Fail\\n\";",
+      "  }",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project: add a score",
+     "project": true,
+     "html": "<p>Add the line <code>Chen 91</code> to the end of <code>scores.txt</code>, and keep the lines that are there.</p>",
+     "vfiles": {
+      "scores.txt": [
+       "Ana 78",
+       "Ben 64"
+      ]
+     },
+     "starter": [
+      "#include <fstream>",
+      "",
+      "int main() {",
+      "  std::ofstream out(\"scores.txt\");",
+      "  out << \"Chen 91\\n\";",
+      "}"
+     ],
+     "checks": [
+      {
+       "type": "file_has",
+       "name": "scores.txt",
+       "text": "Ben 64",
+       "label": "Keeps the old lines",
+       "fail": "The old lines are gone."
+      },
+      {
+       "type": "file_has",
+       "name": "scores.txt",
+       "text": "Chen 91",
+       "label": "Adds Chen 91",
+       "fail": "The new line is missing."
+      }
+     ],
+     "hint": "Open the file with std::ios::app.",
+     "solution": [
+      "#include <fstream>",
+      "",
+      "int main() {",
+      "  std::ofstream out(\"scores.txt\",",
+      "                    std::ios::app);",
+      "  out << \"Chen 91\\n\";",
+      "}"
+     ]
+    }
+   ]
+  }
+ ]
+}
